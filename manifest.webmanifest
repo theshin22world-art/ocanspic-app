@@ -8,7 +8,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101115",
+  "background_color": "#FFFFFF",
   "theme_color": "#000000",
   "categories": ["education"],
   "icons": [
