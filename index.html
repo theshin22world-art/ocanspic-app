@@ -6540,7 +6540,7 @@ html.phonefs #sc-custom .xm-card .rv-cta .btn{font-size:11.33px}   /* 12.67 → 
 
     <!-- 계정 -->
     <div class="setpane" data-pane="acct" style="display:none">
-      <div class="lic" id="setLicRow"><span class="sub" id="setLicInfo" style="margin:0"></span><button class="btn sm" id="setBuy">이용권 구매</button><button class="btn ghost sm" id="setLicRefresh">상태 새로고침</button></div>
+      <div class="lic" id="setLicRow"><span class="sub" id="setLicInfo" style="margin:0"></span><button class="btn sm" id="setBuy">이용권 구매</button><button class="btn sm" id="setUpgrade" style="display:none">다이나믹 플러스로 업그레이드</button><button class="btn ghost sm" id="setLicRefresh">상태 새로고침</button></div>
       <div class="kv">
         <span>이름</span><b><span id="setNameVal"></span> <button class="btn ghost sm" id="setRename" style="padding:2px 9px;font-size:12px;margin-left:6px">바꾸기</button></b>
         <span>로그인 계정</span><b id="setAccInfo"></b>
@@ -6904,14 +6904,15 @@ window.CLOUD = {
   kakao: true,        // 카카오 로그인: Supabase Auth › Providers › Kakao 설정(REST API 키·Client Secret) 뒤 true
   maxDevices: 2,
   reviewEmails: ['happycat@vibivi.co.kr', 'qa-test1@example.com', 'qa-test2@example.com', 'qa-test3@example.com', 'qa-test4@example.com', 'qa-test5@example.com'],   // 2026-11-27 QA 테스트 계정 A-1~A-5 도 인증 코드 없이 비밀번호로 (Supabase 에서 Auto confirm 으로 직접 생성) · 앱 심사용 계정: 이 주소들만 이메일 코드 대신 비밀번호로 로그인
-  playSku: 'plus_3m',              // 앱 안 기본 상품 = 오캔플러스 (Play Console 에 같은 ID · 160,000원). dyn_3m(233,700) · up_dyn(30,000) 은 AL·영숙어 페이지가 생기면 앱 안에서 노출
+  playSkuUp: 'up_dyn',             // 2026-12-02 오캔플러스 → 다이나믹 업그레이드 인앱 상품 (Play Console 에 같은 ID 로 만들어야 함 · 139,000원)
+  playSku: 'plus_3m',              // 앱 안 기본 상품 = 오캔플러스 (Play Console 에 같은 ID · 160,000원). dyn_3m(233,700) · up_dyn(139,000) 은 AL·영숙어 페이지가 생기면 앱 안에서 노출
   vapidPublic: 'BHC4YqEAptlfwwCFv6Gx2_BbJaG55AF8ebFossqKfMNbw4PUDW90Tpt70WZptgQJ59ccbbcvLHiZ9Mki6rxjdd4',   // 웹푸시 공개키 (비밀키는 Supabase 함수 시크릿 VAPID_PRIVATE_KEY)
   pushHour: 20,                    // 매일 알림 시각 (KST)
   price: 111600, pricePlay: 160000, planMonths: 3, planName: '오캔플러스 3개월', planDays: 90,   // 앱 안 표시 기준 = 오캔플러스
   plans: {   /* 요금제표 (docs/오캔스픽-요금제.xlsx): 웹 web / 스토어 store */
     dyn:  { name: '오캔 다이나믹 플러스', web: 146700, store: 299000, monthlyWeb: 48900, sku: 'dyn_3m', days: 90 },   /* 2026-11-14 웹 146,700 · 기준 정가 299,000 (표시용, 실제 스토어 청구액은 콘솔 설정가) */
     plus: { name: '오캔플러스',         web: 111600, store: 160000, monthlyWeb: 37200, sku: 'plus_3m', days: 90 },
-    up:   { name: '플러스 → 다이나믹 업그레이드', web: 27000, store: 30000, sku: 'up_dyn', days: 0 }
+    up:   { name: '플러스 → 다이나믹 업그레이드', web: 35100, store: 139000, sku: 'up_dyn', days: 0 }   /* 2026-12-02 차액: 웹 146,700 - 111,600 · 스토어 299,000 - 160,000 (실제 청구액은 Play Console 가격) */
   }
 };
 
@@ -24550,6 +24551,8 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       : '<b style="color:var(--warn)">체험 중</b> · 이용권 없음';
     var rs = $('setResume'); if (rs) rs.onclick = function () { rs.disabled = true; rs.textContent = '처리 중…'; window.licenseResume().then(function () { paintLicense(); }); };
     var b = $('setBuy'); if (b) { b.style.display = ((window.IS_STORE_APP && !playOK()) || (st.s === 'active' && st.days > 7)) ? 'none' : ''; b.textContent = st.s === 'none' ? '이용권 구매' : '연장하기'; }
+    /* 2026-12-02 오캔플러스 → 다이나믹 업그레이드: 구글 플레이 앱은 인앱 상품(up_dyn), 데스크톱 · 웹은 홈페이지 차액 결제. 아이폰은 아직 열지 않음 */
+    var ub = $('setUpgrade'); if (ub) ub.style.display = (st.s === 'active' && cloud.lic && cloud.lic.tier === 'plus' && ((window.playBilling && window.playBilling.available()) || !window.IS_STORE_APP)) ? '' : 'none';
   }
   /* 타이틀 배너: 만료 7일 전부터, 그리고 만료 후 */
   function paintBanner() {
@@ -24590,6 +24593,15 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
   document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-title') { paintBanner(); setTimeout(maybeExpiredPopup, 400); } });
   document.addEventListener('opic:license', function () { setTimeout(maybeExpiredPopup, 400); });
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.id === 'setUpgrade')) return;
+    if (!(window.playBilling && window.playBilling.available())) { window.goBuy('up'); return; }
+    window.ask('다이나믹 플러스로 업그레이드할까요?\n남은 이용 기간은 그대로 두고, 차액만 결제돼요.', '업그레이드', '닫기').then(function (ok) {
+      if (!ok) return;
+      $('mask').classList.remove('on');
+      window.playBilling.buy(C.playSkuUp || 'up_dyn').then(function () { window.toast && window.toast('오캔 다이나믹 플러스로 업그레이드됐어요.'); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); });
+    });
+  });
   document.addEventListener('click', function (e) { if (e.target && e.target.id === 'setBuy') { if (playOK()) { $('mask').classList.remove('on'); storeB().buy().then(function () { window.toast && window.toast('이용권이 확인됐습니다.'); return window.playBilling.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); }); } else window.goBuy(); } if (e.target && e.target.id === 'setLicRefresh') { if (window.IS_IOS_APP && window.appleBilling) { window.appleBilling.restore().then(function () { window.toast && window.toast(window.isPro() ? '구매를 복원했습니다. 이용권이 확인됐습니다.' : '이 계정에 복원할 이용권이 없습니다.'); }, function (x) { window.tell('복원에 실패했습니다.\n' + (x && x.message || x)); }); return; } cloud.refreshLicense().then(function () { window.toast && window.toast('이용권 상태를 새로 확인했습니다.'); }); } });
 
   /* ---------- 기기 제한 ---------- */
@@ -24785,14 +24797,14 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     try { return !!(window.IS_STORE_APP && localStorage.getItem('opic_platform') === 'android' && 'getDigitalGoodsService' in window && window.cloud && window.cloud.enabled); } catch (e) { return false; }
   };
   pb.price = null;
-  pb.load = function () {
+  pb.load = function (skuOpt) {
     if (!pb.available()) return Promise.resolve(null);
-    return window.getDigitalGoodsService(PLAY).then(function (svc) { return svc.getDetails([C.playSku || 'pass_3m']); })
-      .then(function (items) { var it = items && items[0]; if (it && it.price) pb.price = it.price; return it || null; }).catch(function () { return null; });
+    return window.getDigitalGoodsService(PLAY).then(function (svc) { return svc.getDetails([skuOpt || C.playSku || 'pass_3m']); })
+      .then(function (items) { var it = items && items[0]; if (it && it.price && !skuOpt) pb.price = it.price; return it || null; }).catch(function () { return null; });
   };
-  pb.buy = function () {
+  pb.buy = function (skuOpt) {   /* skuOpt: 다른 상품(업그레이드 up_dyn 등). 비우면 기본 이용권 */
     if (!pb.available()) return Promise.reject(new Error('Google Play 결제를 쓸 수 없는 환경입니다.'));
-    var sku = C.playSku || 'pass_3m', svc = null, token = null, resp = null, step = 'connect';
+    var sku = skuOpt || C.playSku || 'pass_3m', svc = null, token = null, resp = null, step = 'connect';
     return window.getDigitalGoodsService(PLAY).then(function (s) { svc = s; step = 'details'; return s.getDetails([sku]); }).then(function (items) {
       var it = items && items[0]; if (!it) throw new Error('상품을 찾을 수 없습니다 (' + sku + '). Play Console 의 인앱 상품이 활성 상태인지 확인하세요.');
       step = 'show';
