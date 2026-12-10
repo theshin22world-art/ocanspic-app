@@ -28428,15 +28428,15 @@ window.OCV_ART = {
      웹 · 데스크톱: 두 요금제를 위 세그먼트로 골라 보고(기본 오캔 다이나믹 플러스) 홈페이지 결제 페이지로 간다.
      스토어 앱(Google Play · App Store): 2026-11-26 두 요금제 비교(혜택)는 함께 보여 주되, 가격 · 구매 버튼은 앱에서 파는 오캔플러스에만(스토어 실제 청구액). 웹 가격 · 할인율 · 홈페이지 결제 링크는 넣지 않는다(스토어 정책). */
   var PLAN_TXT = {   /* 2026-12-11 공식 웹 2플랜 디코이(dyn vs pass14) + 스토어 앱 전용(dyn vs plus) 분리 */
-    dyn: { tab: '오캔 다이나믹 플러스', seg: '다이나믹 플러스', chip: '★ 압도적 최다 선택 · 주력 추천', storeChip: '추천', save: '최대 15,000원 중복 할인', list: 299000,
-      def: '90일 풀트랙으로 IH · AL 끝내고 5만 원 페이백과 영어면접까지 다 챙기는 주력 패스',
-      feats: ['수강 기간 90일 넉넉한 풀트랙', '15문항 실전 AI 모의고사 30회 풀세트 제공 (14일 패스의 10배)', '과외쌤 오달이 AI 무제한 질문 · 내 경험 맞춤 대본 첨삭', 'IH · AL 승급 풀트랙 + 영어면접 변환 마스터북(PDF) 제공', '오캔토스 출시 시 평생 무료 자동 해금', 'IH · AL 달성 시 50,000원 현금 페이백 자격 (달성 조건 충족 시)', '동시 3대 기기 자유 연동 (PC + 태블릿 + 스마트폰)'],
-      storeFeats: ['15문항 실전 AI 모의고사 30회 풀세트 제공 (5대 족보별 정밀 채점)', '오달이 1:1 전담 과외 ＆ "내 경험 맞춤 4단 영작 · 돌려막기 컨설팅" 무제한', '목표 달성 응시료 장학금 50,000원 현금 환급 자격', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '차후 신규 자격증(오캔토스 등) 오픈 시 무료 해금 특전', '동시 3대 기기 자유 연동 (집 PC + 태블릿 + 스마트폰)'],
+    dyn: { tab: '오캔 다이나믹 플러스', seg: '다이나믹 플러스', chip: '★ 수험생 대다수의 선택 · 주력 추천', storeChip: '추천', save: '90일 수강', list: 299000,
+      def: '90일 풀트랙으로 IH · AL 끝내고 5만 원 페이백과 영어면접·오캔토스까지 다 챙기는 주력 패스',
+      feats: ['오달이 14일 일일 코칭 + IH · AL 승급 풀트랙 ＆ 2주스퍼트 정규 교재 전 챕터', '15문항 실전 AI 모의고사 30회 풀세트 제공 · 5대 족보별 정밀 채점', '오달이 1:1 코칭 무제한 질문 · 내 경험 맞춤 대본 첨삭', '90일 내 IH · AL 달성 인증 시 응시료 장학금 50,000원 현금 페이백 (달성 조건 충족 시)', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '차후 오캔토스 정식 출시 시 평생 무료 자동 해금', '동시 3대 기기 연동 가능'],
+      storeFeats: ['15문항 실전 AI 모의고사 30회 풀세트 제공 (5대 족보별 정밀 채점)', '오달이 1:1 전담 과외 ＆ "내 경험 맞춤 4단 영작 · 돌려막기 컨설팅" 무제한', '목표 달성 응시료 장학금 50,000원 현금 환급 자격', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '차후 신규 자격증(오캔토스 등) 오픈 시 무료 해금 특전', '동시 3대 기기 연동 가능'],
       no: [] },
-    pass14: { tab: '오캔 14일 패스', seg: '14일 패스', chip: '단기 시험 직전 점검용', save: '플친 쿠폰 시 79,000원', list: 84000,
+    pass14: { tab: '오캔 14일 패스', seg: '14일 패스', chip: '효율 상품 · 단기 점검용', save: '플친 쿠폰 시 79,000원', list: 84000,
       def: '오픽 1회 응시료(84,000원)와 같은 금액으로 실전 모의고사 3회 치고 시험장 가는 단기 패스',
-      feats: ['기본 14일 + 2주 차 7일 무료 연장 기회 (최대 21일)', '15문항 실전 AI 모의고사 3회 응시', '과외쌤 오달이 AI 코칭 일 5회 질문 가능', '기본 실전 발화 학습 + IH · AL 핵심 트랙 · 동시 2대 기기 연동', '결제 후 14일 이내 차액 결제 시 다이나믹 플러스 전환 가능 (총 90일)'],
-      no: ['오캔파트너스 10,000원 추천코드 할인 미적용', 'IH · AL 달성 50,000원 페이백 및 영어면접 마스터북(PDF) 미포함', '오캔토스 출시 시 평생 무료 해금 미포함'] },
+      feats: ['오달이 14일 일일 코칭 + IH · AL 승급 풀트랙 ＆ 2주스퍼트 정규 교재 전 챕터', '15문항 실전 AI 모의고사 총 3회 제공', '오달이 1:1 코칭 일 5회 질문 가능 · 동시 2대 기기 연동 (PC 1 + 모바일 1)', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '결제 후 14일 이내 차액 결제 시 다이나믹 플러스 전환 가능 (최초 결제일 기준 총 90일 부여)'],
+      no: ['오캔파트너스 추천코드 할인 미적용 (카카오 플친 5,000원 쿠폰만 단독 적용 가능)', 'IH · AL 달성 50,000원 페이백 및 오캔토스 평생 무료 자동 해금 미포함'] },
     plus: { tab: '오캔플러스', seg: '플러스', chip: '실속형', save: '실속 구성', list: 188700, def: '오픽 IH 기본기를 가볍게 연습하는 실속형 이용권',
       feats: ['오달이 14일 일일 코칭(IH 표준 트랙) + 2주스퍼트 교재 + OCTC 훈련소', '15문항 실전 AI 모의고사 총 7회 응시권 제한', '오달이 1:1 전담 과외 ＆ "내 경험 맞춤 4단 영작 · 돌려막기 컨설팅" 무제한', '"오픽 대본 그대로 돌려쓰는 대기업 · 외국계 영어면접 변환 마스터북(PDF)" 제공', '동시 2대 기기 연동 (PC 1 + 모바일 1)'],
       no: ['AL 하이패스 마스터 트랙 미포함', '응시료 장학금 50,000원 환급 자격 미포함', '신규 자격증 무료 해금 특전 미포함'] }
@@ -28456,7 +28456,7 @@ window.OCV_ART = {
       var w = (C.plans && C.plans[k]) || {}, total = w.web || 146700;
       var strike = (!store && P.showListStrike && t.list) ? '<s>정가 ' + wonS(t.list) + '원</s>' : '';
       var pay = store ? (k === 'plus' ? pwPay(pwBuyBtn(label), k) : '<p class="pw2-na">이 앱에서는 판매하지 않는 이용권입니다</p>')
-        : '<div class="pw2-price">' + strike + '<div class="pw2-mo"><b>' + wonS(total) + '</b><span>원</span><em>/ 90일</em></div><p class="pw2-note">*파트너 추천코드(-10,000원) + 카카오 플친 쿠폰(-5,000원) 중복 시 최저 131,700원 · 부가세 포함</p></div>';
+        : '<div class="pw2-price">' + strike + '<div class="pw2-mo"><b>' + wonS(total) + '</b><span>원</span><em>/ 90일</em></div><p class="pw2-note">*월 환산 48,900원 · 부가세 포함</p></div>';
       var chip = store && t.storeChip ? t.storeChip : t.chip;
       var feats = store && t.storeFeats ? t.storeFeats : t.feats;
       return '<div class="pw2-card ' + k + (k === cur ? ' sel' : '') + '"><div class="pw2-bds"><span class="pw2-chip">' + esc(chip) + '</span>' + (store ? '' : '<span class="pw2-save">' + esc(t.save) + '</span>') + '</div>'
@@ -33507,29 +33507,9 @@ window.DEFAV = [
   }
   mb.close = function () { var el = $('mbSheet'); if (el) el.classList.remove('on'); document.documentElement.classList.remove('mb-open'); };
   function show() { sheetEl().classList.add('on'); document.documentElement.classList.add('mb-open'); var pg = document.querySelector('#mbSheet .mbpage'); if (pg) pg.scrollTop = 0; window.metric && window.metric('masterbook_open'); }
-  function isPass14Only() {
-    var c = window.cloud;
-    return !!(c && c.enabled && c.lic && c.lic.active && c.lic.plan === 'pass14');
-  }
-  /* 열람: 다이나믹 플러스(및 구 플러스 · 3m) 보유자만. 오캔 14일 패스는 전용 업그레이드 안내 */
+  /* 열람: 유료 이용권(오캔 다이나믹 플러스 · 오캔 14일 패스 · 구 플러스 · 3m) 보유자 전원 제공 */
   mb.open = function () {
     if (window.isPro && !window.isPro()) { if (window.paywall) window.paywall('영어면접 변환 마스터북', {}); return; }
-    if (isPass14Only()) {
-      var c = window.cloud || {}, l = c.lic || {}, web = !window.IS_STORE_APP && !window.IS_IOS_APP;
-      var up14 = !!l.up14_eligible, amt = Number(l.up14_amount || 62700).toLocaleString();
-      var ctaTxt = up14 ? '다이나믹 플러스 차액 전환 (' + amt + '원)' : '다이나믹 플러스 알아보기';
-      if (window.upPopup) {
-        window.upPopup('<div class="ocp-in"><h3 class="ocp-t">다이나믹 플러스 전용 특전이에요</h3>'
-          + '<p class="ocp-b">영어면접 변환 마스터북(PDF)은\n[오캔 다이나믹 플러스] 전용 부록입니다.\n전환 시 실전 모의고사 30회 풀세트와\n5만 원 페이백 자격까지 함께 열립니다.</p>'
-          + (web ? '<button class="ocp-go" type="button" id="mbUpGo">' + esc(ctaTxt) + '</button>' : '') + '</div>'
-          + '<div class="ocp-ft"><span></span><button type="button" id="mbUpX">닫기</button></div>', { cls: 'ocp' });
-        if ($('mbUpX')) $('mbUpX').onclick = function () { window.upPopupClose(); };
-        if ($('mbUpGo')) $('mbUpGo').onclick = function () { window.upPopupClose(); if (window.goBuy) window.goBuy(up14 ? 'up14' : 'dyn'); };
-      } else if (window.tell) {
-        window.tell('영어면접 변환 마스터북(PDF)은 [오캔 다이나믹 플러스] 전용 부록입니다.');
-      }
-      return;
-    }
     if (mb.opened()) { show(); return; }
     window.ask(CONSENT, '마스터북 열람하기', '닫기', { html: CONSENT_HTML }).then(function (ok) {
       if (!ok) return;
@@ -33545,7 +33525,7 @@ window.DEFAV = [
     var row = $('setLicRow'); if (!row) return;
     var b = $('setMasterbook');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm'; b.id = 'setMasterbook'; row.appendChild(b); b.onclick = function () { var m = $('mask'); if (m) m.classList.remove('on'); mb.open(); }; }
-    b.textContent = isPass14Only() ? '영어면접 변환 마스터북 (다이나믹 전용)' : '영어면접 변환 마스터북 열람 · 저장';
+    b.textContent = '영어면접 변환 마스터북 열람 · 저장';
     b.style.display = (window.isPro && window.isPro()) ? '' : 'none';
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#btn-settings')) setTimeout(paintBtn, 60); });
