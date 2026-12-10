@@ -4628,8 +4628,8 @@ html:not([data-theme="light"]) #gBody .ih-cat-tab.active {
 #sc-exp #expCats .xcat .xsym{opacity:.28}
 @media(max-width:680px){#sc-exp #expCats .xcards{grid-template-columns:1fr!important}}
 /* 5. 교재 모범답안 위쪽 우측 알약 + 3회독 인라인 드릴 */
-#gBody .ih-ans-note-row{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:10px 0 15px;border-bottom:1px solid var(--ih-line,#E4E3F0)}
-#gBody .ih-ans-note-row .ih-ans-note{margin:0;flex:1;min-width:0}
+#gBody .ih-ans-note-row{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--ih-line,#E4E3F0)}
+#gBody .ih-ans-note-row .ih-ans-note{margin:0;padding:0;border-bottom:0;flex:1;min-width:0}
 #gBody .ih-ans-drill-trigger{flex:none!important;border-radius:999px!important;white-space:nowrap;font-size:12px;padding:7px 13px}
 #gBody .ih-inline-drill{padding:22px 4px 28px}
 #gBody .bk-drill-h{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px}
@@ -5894,7 +5894,7 @@ body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(ellipse,rgb
 #sc-learn.ocv-on>.octc{display:none!important}
 @media(max-width:640px){#sc-learn.ocv-on #ocv{margin:0 -14px}}   /* 폰: 바깥 틀(.wrap) 좌우 14px 를 상쇄해 시안처럼 화면 폭 전체 (카드 줄이 화면 끝까지 밀림) */
 #ocv[hidden]{display:none!important}
-#ocv{--ocv-purple:#6e52ae;--ocv-track:#eceef1;--ocv-dial:#101116;--ocv-card:#fff;--ocv-sh:0 1.05cqw 2.7cqw rgba(42,28,43,.045),0 .22cqw .34cqw rgba(42,28,43,.075);container-type:inline-size;max-width:550px;margin:0 auto;padding-bottom:8px;color:#101013}
+#ocv{--ocv-purple:#6e52ae;--ocv-track:#eceef1;--ocv-dial:#101116;--ocv-card:#fff;--ocv-sh:0 1.05cqw 2.7cqw rgba(42,28,43,.045),0 .22cqw .34cqw rgba(42,28,43,.075);container-type:inline-size;max-width:550px;margin:0 auto;padding-bottom:0;color:#101013}
 #ocv,#ocv *{box-sizing:border-box;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 #ocv button{border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none;min-height:0;border-radius:0;letter-spacing:inherit}
 #ocv button:focus-visible{outline:2px solid #6758b2;outline-offset:-2px}
@@ -5985,7 +5985,13 @@ html.phonefs #ocv .quest{font-size:calc(3.65cqw + 0.667px)}
 /* 끝낸 퀘스트 (시안에 없는 상태 · 시안 값으로만): 줄 점을 채우고(요일바 끊긴 완료 원과 같은 #44454f) 글자는 시안 «예정» 글자색 */
 #ocv .quest.done{color:#94939c}#ocv .quest.done:before{background:#44454f;border-color:#44454f}
 #ocv .ocv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#ocv .legal{text-align:center;margin:40px 0 28px;font-size:13.17px;color:#797a80}#ocv .legal a{color:#797a80;text-decoration:none}#ocv .legal span{margin:0 8px}
+#ocv .legal{text-align:center;margin:10px 0 2px;font-size:12px;color:#8D8E96}#ocv .legal a{color:#797a80;text-decoration:none}#ocv .legal span{margin:0 8px}
+#ocv .legal-tgl{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:3px 8px;background:none;border:0;color:#8D8E96;font-size:11.5px;font-weight:500;line-height:1.2;cursor:pointer}
+#ocv .legal-tgl .legal-chv{width:11px;height:11px;display:block;transition:transform .18s ease}
+#ocv .legal-tgl.open .legal-chv{transform:rotate(180deg)}
+#ocv .legal-links{margin-top:6px;font-size:12px}
+#ocv .legal-links[hidden]{display:none!important}
+@media(max-width:899.98px){html.shell body:has(#sc-learn.on.ocv-on){padding-bottom:calc(54px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))}}
 @media(prefers-reduced-motion:reduce){#ocv *,#ocv *::before,#ocv *::after{animation:none!important;transition:none!important}#ocv button:active{opacity:.75}}
 /* 떠 있는 버튼 정렬: 우측 하단 구석에 세로 일렬(오달이 54px 위 · 다짐 44px 아래 중앙축 일치) + html.shell 이중 margin-bottom 제거 + 컨설팅/2주스퍼트 다짐 숨김 및 오달이 하단 이동 모션 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -6566,7 +6572,7 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background:#FFFFFF!important}
   html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:block!important}
   body:has(#sc-learn.on.ocv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
-  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,0.92fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:22px;row-gap:16px;align-items:start;max-width:1060px;width:100%;margin:0 auto;padding:28px 34px 44px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
+  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,0.92fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:22px;row-gap:16px;align-items:start;max-width:1060px;width:100%;margin:0 auto;padding:28px 34px 14px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
   html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-sh:0 0 0 1px var(--line)}
   #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 6px;padding:0}
   #ocv h1.octt{font-size:30px;font-weight:800;letter-spacing:-0.9px}
@@ -6652,7 +6658,7 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   #ocv .quest:last-child .glass{bottom:-6px}
   #ocv .chips{gap:6px;margin-top:9px}
   #ocv .chips span{height:23px;padding:0 10px;display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;border-radius:9999px}
-  #ocv .legal{grid-column:1/-1;grid-row:7;margin:18px 0 4px}
+  #ocv .legal{grid-column:1/-1;grid-row:7;margin:4px 0 0}
 
   /* 3. 필수표현(#xmv) · 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): --xvp 호버/스크롤 아코디언 + 풀폭 하단 액션 바 */
   html[data-theme="light"] :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){background:#FFFFFF}
@@ -8232,8 +8238,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.6.3';
+window.APP_VERSION = '1.6.4';
 window.CHANGELOG = [
+  { v: '1.6.4', d: '2026-12-11', items: [
+    '진단 리포트 섹션 타이틀(오픽 실력 · 평가 영역별 IH · AL 기준 비교 · 등급 추이 · 공부 시간) +1pt 확대 및 육각형 레이더 6대 키워드 -1.5pt 축소 · 유창성/구조·문법 상하 꼭짓점 밀착 조정(모바일 · PC 비율 적용)',
+    '오달이 코칭 템플릿에 저장됨 초록 배경 박스 제거 및 텍스트 단독 노출(PC · 모바일 공통)',
+    '오캔오픽 2주스퍼트 모범답안 펼침 패널 이중 구분선 정리 · 구분선 상향 조정 및 한 문장씩 스피킹퀴즈 명칭 변경',
+    'OCTC 메인화면 하단 이용약관 · 개인정보처리방침 기본 접기(펼치기 텍스트 버튼 토글) 및 하단 여백 축소'
+  ] },
   { v: '1.6.3', d: '2026-12-11', items: [
     '오달이 Day N 템플릿 퀴즈 페이지에서 다음 버튼을 누를 때마다 고투과 프로스트글라스 알약 토스트가 아래에서 위로 부드럽게 떠오르며 8종 스피킹 공부 꿀팁을 순환 안내(PC · 모바일 공통)',
     '오달이 일일 코칭 하단 오늘의 메인 성취 미션 알약 버튼에 브랜드 라벤더 하이라이트 링 테두리 상시 적용(PC · 모바일 공통)'
@@ -19658,7 +19670,7 @@ window.koOf = function (en) {
       + '</div>'
       + '<div id="' + esc(ansId) + '" class="ih-ans-panel" hidden>'
       + '<div class="ih-ans-note-row"><p class="ih-ans-note">' + esc(c.ans.note) + '</p>'
-      + '<button type="button" class="ih-btn-pill-outline ih-ans-drill-trigger" data-ansdrill="' + esc(q.id + ':' + c.id) + '">한 문장씩 스피킹 드릴</button></div>'
+      + '<button type="button" class="ih-btn-pill-outline ih-ans-drill-trigger" data-ansdrill="' + esc(q.id + ':' + c.id) + '">한 문장씩 스피킹퀴즈</button></div>'
       + '<div class="ih-inline-drill" id="drill-' + esc(c.id) + '" hidden></div>'
       + '<div class="ih-ans-content">' + ansItemsHtml + '</div>'
       + '</div></div>'
@@ -20104,7 +20116,7 @@ window.koOf = function (en) {
     if (!A || !el) return;
     var steps = A.c.ans.steps, complete = A.round > 3, s = steps[Math.min(A.i,steps.length-1)];
     var done = A.round > 1 ? 3 : 1;
-    var head = '<div class="bk-drill-h"><strong>한 문장씩 스피킹 드릴</strong><span>' + (complete ? '3 / 3회독 완료' : A.round + ' / 3회독 · ' + (A.i + 1) + ' / ' + steps.length + '문장') + '</span><button type="button" class="bk-close" data-bkclose="1" aria-label="스피킹 드릴 닫기">×</button></div>';
+    var head = '<div class="bk-drill-h"><strong>한 문장씩 스피킹퀴즈</strong><span>' + (complete ? '3 / 3회독 완료' : A.round + ' / 3회독 · ' + (A.i + 1) + ' / ' + steps.length + '문장') + '</span><button type="button" class="bk-close" data-bkclose="1" aria-label="스피킹퀴즈 닫기">×</button></div>';
     var progress = '<div class="bk-round-dots">' + [1,2,3].map(function (x) { return '<span class="' + (x < A.round ? 'pass' : (x === A.round ? 'now' : '')) + '">' + x + '회독</span>'; }).join('') + '</div>';
     if (complete) {
       el.innerHTML = head + progress + '<div class="bk-end">3회독을 완료했습니다.</div>'
@@ -25736,7 +25748,7 @@ window.OCV_ART = {
       + '<h2 class="training">필요한 훈련을 해보세요</h2><div class="cards"></div>'
       + '<button type="button" class="surface book" data-oc="lc-guide"><span class="stage"><span class="shadow" aria-hidden="true"></span><span class="volume"><span class="face front"><img src="' + (ART.front || '') + '" alt="오캔오픽 2주스퍼트 앞표지" draggable="false"></span><span class="face back"><img src="' + (ART.back || '') + '" alt="오캔오픽 2주스퍼트 뒷표지" draggable="false"></span><span class="face spine"><img src="' + (ART.spine || '') + '" alt="오캔오픽 2주스퍼트 책등" draggable="false"></span><span class="face pages"></span></span></span><span class="ocv-mb"><b>오캔오픽 2주스퍼트</b><small>교재로 학습하기 ›</small></span><span class="ocv-dk"><span class="ocv-dk-copy"><strong class="ocv-dk-t">오캔오픽 2주 스퍼트</strong><span class="ocv-dk-d">입에서 말이 터져 나올 때까지 훈련시킵니다</span></span><span class="ocv-dk-pill"><span>교재 펼치기</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></span></span></button>'
       + '<section class="quests" id="ocvQ"><h2>오늘의 퀘스트 <time></time></h2><div class="qlist"></div></section>'
-      + '<div class="legal"><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div>';
+      + '<div class="legal"><button type="button" class="legal-tgl" data-act="legal" aria-expanded="false"><span class="legal-tgl-tx">펼치기</span><svg class="legal-chv" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="legal-links" hidden><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div></div>';
     var old = sc.querySelector('.octc'); sc.insertBefore(root, old ? old.nextSibling : null);
     root.addEventListener('click', onClick);
     return root;
@@ -25818,6 +25830,17 @@ window.OCV_ART = {
     }
     if (!b.classList.contains('book')) pulse(b);
     var act = b.dataset.act, oc = b.dataset.oc;
+    if (act === 'legal') {
+      var lk = root.querySelector('.legal-links'), tx = b.querySelector('.legal-tgl-tx');
+      if (lk) {
+        var open = lk.hidden;
+        lk.hidden = !open;
+        b.classList.toggle('open', open);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (tx) tx.textContent = open ? '접기' : '펼치기';
+      }
+      return;
+    }
     if (act === 'track') { window.renderConsult('track'); window.navScreen('sc-consult'); return; }
     if (b.parentNode && b.parentNode.classList && b.parentNode.classList.contains('week')) { window.renderConsult('track'); window.navScreen('sc-consult'); return; }   /* 요일 = 학습 추적(공부 달력) */
     if (act === 'survey') { var g2 = window.getSurveySummary ? window.getSurveySummary() : null; if (window.svOpen) window.svOpen(g2 ? 'peek' : 'menu', b); return; }
@@ -26073,7 +26096,7 @@ window.OCV_ART = {
     /* 본문 (PC) */
     + '.rp2{zoom:var(--r2z,1);margin-left:var(--r2ml,0px);width:' + W0 + 'px;padding:96px 28px 48px}'
     + '.rp2 .r2-cd{background:var(--r2card);border:1.5px solid var(--r2ln2);border-radius:6px;min-width:0}'   /* 49차 4: 위 박스 4개와 같은 테두리 */
-    + '.rp2 .r2-cd h3{font-size:23px;font-weight:700;letter-spacing:-.4px}'
+    + '.rp2 .r2-cd h3{font-size:23px;font-weight:700;letter-spacing:-.4px}.rp2d .r2-cd h3{font-size:24.33px}'
     + '.rp2 .r2-dsc{margin:10px 0 0;font-size:14.5px;color:var(--r2mut);line-height:1.5;word-break:keep-all}'
     + '.rp2 .r2-btng{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 30px;border-radius:999px;background:var(--r2card);color:var(--r2pp);font-size:17.3px;font-weight:700}'
     + '.rp2 .r2-empty{border:1px dashed #D6D6DC;border-radius:4px;background:#FAFAFA;display:grid;place-items:center;font-size:19.6px;color:var(--r2mut);text-align:center}'
@@ -26103,7 +26126,7 @@ window.OCV_ART = {
     + '.rp2 .r2-rc{padding:30px 28px 30px}'
     + '.rp2 .r2-rc.r2-rad{display:flex;flex-direction:column}'
     + '.rp2 .r2-rc.r2-rad .r2-rbx{margin:auto 0}'   /* 49차: 육각형 · 범례를 남는 공간 가운데로 (아래 공백 줄임) */
-    + '.rp2 .r2-radar{display:block;margin:4px auto 0;width:360px;max-width:100%;overflow:visible;font-size:16.7px}'
+    + '.rp2 .r2-radar{display:block;margin:4px auto 0;width:360px;max-width:100%;overflow:visible;font-size:14.7px}'
     + '.rp2 .r2-rc .r2-lgd{margin-top:10px}'
     + '.rp2 .r2-rc .r2-empty{height:322px;margin-top:34px}'
     + '.rp2 .r2-trc .r2-empty{height:124px;margin-top:24px}'
@@ -26209,7 +26232,7 @@ window.OCV_ART = {
     + '@media(min-width:700px) and (max-width:899.98px){.rp2{margin:0 -20px!important;padding:22px 20px 32px!important}}'
     + '@media(max-width:899.98px){'
     + '.rp2{zoom:1;margin:0 -14px;width:auto;padding:22px 14px 32px}'
-    + '.rp2 .r2-cd h3{font-size:15px}'
+    + '.rp2 .r2-cd h3{font-size:15px}.rp2d .r2-cd h3{font-size:16.33px}'
     + '.rp2 .r2-dsc{font-size:12px;margin-top:6px}'
     + '.rp2 .r2-btng{height:38px;padding:0 22px;font-size:13.5px}'
     + '.rp2 .r2-empty{font-size:13px}'
@@ -26228,7 +26251,7 @@ window.OCV_ART = {
     + '.rp2 .r2-g2,.rp2 .r2-g2t{grid-template-columns:1fr;gap:12px;margin-top:12px}.rp2 .r2-g2+.r2-g2{margin-top:12px}'
     + '.rp2 .r2-rc,.rp2 .r2-stc,.rp2 .r2-calc,.rp2 .r2-wk{padding:20px 16px}'
     + '.rp2 .r2-rc .r2-empty{height:200px;margin-top:16px}.rp2 .r2-trc .r2-empty{height:100px;margin-top:14px}'
-    + '.rp2 .r2-radar{width:320px;margin-top:6px;font-size:16.9px}'   /* 49차 4: 항목 글자 = 카드 제목(15px) 크기 (16.9 × 320/360). em 이라 폰 글자 배율도 같이 따른다 */
+    + '.rp2 .r2-radar{width:320px;margin-top:6px;font-size:14.65px}'   /* 육각형 6개 키워드 -1.5pt(-2px) 축소: 14.65 × 320/360 = 13.02px */
     + '.rp2 .r2-stc h3{padding-bottom:14px}.rp2 .r2-stc .r2-kv{margin-top:14px}.rp2 .r2-stc .r2-kv small{margin-bottom:8px}.rp2 .r2-stc .r2-kv .r2-num{font-size:17px}'
     + '.rp2 .r2-tri{grid-template-columns:1fr;margin-top:8px}'
     + '.rp2 .r2-tc{padding:12px 0 10px}'
@@ -26300,7 +26323,8 @@ window.OCV_ART = {
     var cx = 180, cy = 166, R = 115, n = 6, LB = window.CONSULT_LABELS;
     var pt = function (i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * v / 100 * Math.cos(a), cy + R * v / 100 * Math.sin(a)]; };
     var rg = function (v) { return AX.map(function (_, i) { return pt(i, v).map(function (q) { return q.toFixed(1); }).join(','); }).join(' '); };
-    var h = '<svg class="r2-radar" viewBox="0 0 360 336" role="img" aria-label="6가지 지표 실력 그래프">';
+    var vb = agg ? '0 8 360 318' : '0 18 360 296';
+    var h = '<svg class="r2-radar" viewBox="' + vb + '" role="img" aria-label="6가지 지표 실력 그래프">';
     /* 49차 4: 선 두께 절반 · 화면에 보이면 선이 그려지며 차오른다 (92_motion g.r2-rgrid → grow-in) */
     var dl = function (ms) { return ' style="--r2d:' + ms + 'ms"'; };
     h += '<g class="r2-rgrid">';
@@ -26311,9 +26335,10 @@ window.OCV_ART = {
     h += '<polygon class="r2-dr" pathLength="1"' + dl(420) + ' points="' + rg(AL) + '" fill="none" stroke="var(--r2al,#44455C)" stroke-width="1"/></g>';
     if (agg) h += '<polygon class="rp-poly" style="transform-origin:' + cx + 'px ' + cy + 'px" points="' + AX.map(function (k, i) { return pt(i, agg[k] || 0).map(function (q) { return q.toFixed(1); }).join(','); }).join(' ') + '" fill="url(#r2gRad)" stroke="url(#r2gB)" stroke-width="1.1"/>';
     AX.forEach(function (k, i) {
-      var p = pt(i, 124), dx = i === 1 || i === 2 ? 14 : i === 4 || i === 5 ? -14 : 0, y = i === 0 ? p[1] - 6 : i === 3 ? p[1] + 6 : p[1];
+      var p = pt(i, 124), dx = i === 1 || i === 2 ? 14 : i === 4 || i === 5 ? -14 : 0;
+      var y = i === 0 ? (agg ? p[1] + 2 : p[1] + 11) : i === 3 ? p[1] - 11 : p[1];
       h += '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="1em" font-weight="600" fill="currentColor">' + esc(LB[k]) + '</text>';
-      if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 18).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2pp)">' + (agg[k] || 0) + '</text>';
+      if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2pp)">' + (agg[k] || 0) + '</text>';
     });
     return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:linear-gradient(135deg,rgba(76,98,240,.4),rgba(149,88,223,.4));box-shadow:inset 0 0 0 1.5px #6F5DE8"></i>내 실력</span>' : '')
       + '<span><i style="box-shadow:inset 0 0 0 1.5px #2F7E4F;border-radius:3px;background:repeating-linear-gradient(90deg,var(--r2card) 0 2px,transparent 2px 4px)"></i>IH 기준 76</span><span><i class="r2-alsw"></i>AL 기준 88</span></div>';
@@ -34698,7 +34723,7 @@ window.DEFAV = [
   }
   function bagBuild(n, D, cb, instant) {
     var k = D.bag.key, saved = P.bag(k);
-    if (instant || saved) { block('<div class="occard">' + bagCard(k) + '<div class="row"><span class="ocstamp pass">' + IC.chk + '템플릿에 저장됨</span></div></div>'); if (cb) cb(); return; }
+    if (instant || saved) { block('<div class="occard">' + bagCard(k) + '<div class="row"><span class="ocstamp pass bare" style="margin:0">템플릿에 저장됨</span></div></div>'); if (cb) cb(); return; }
     var card;
     if (k === 'intro') {
       var C = P.lv() === 'IH' ? window.ODAL_INTRO_CHIPS_IH : window.ODAL_INTRO_CHIPS, pick = { role: 0, home: 0, hobby: 0 };
@@ -34849,7 +34874,7 @@ window.DEFAV = [
     var paint = function () {
       var b = card.querySelector('[data-body]'), V = window.odalV2().eva_ask;
       if (tab === 'eva') b.innerHTML = cardHead('내 만능 템플릿' + (saved ? ' · 저장됨' : '')) + '<h3>' + esc(V.title) + '</h3>' + stepHTML('15번 변칙 · 에바에게 역질문하기 완전체', V.en, V.ko)
-        + '<div class="row">' + (saved ? '<span class="ocstamp pass" style="margin-top:4px">' + IC.chk + '템플릿에 저장됨</span>' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
+        + '<div class="row" style="align-items:center">' + (saved ? '<span class="ocstamp pass bare" style="margin:0;height:32px;padding:0 4px">템플릿에 저장됨</span>' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
       else b.innerHTML = '<h4>요약 카드</h4><h3>실전 40분 강약 조절 & 난이도 선택 치트시트</h3>' + window.ODAL_PACE_SHEET.map(function (r) { return '<div class="ocstep"><span class="lab">' + esc(r[0]) + '</span><p class="ko" style="color:#20213B;font-size:13.5px">' + fmt(r[1]) + '</p></div>'; }).join('');
       card.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === tab); });
     };
@@ -35044,7 +35069,7 @@ window.DEFAV = [
       + parts.map(function (p, i) { return stepHTML(L2[i], p[0], p[1]); }).join('')
       + (k === 'routine' ? tipsHTML(window.odalV2().routine.tips) : '')
       + (k === 'origin' && window.odalV2().origin.tips ? '<span class="lab" style="margin-top:14px">' + esc(window.odalV2().origin.tipsLab) + '</span>' + tipsHTML(window.odalV2().origin.tips) : '')   /* Day 5 최근 방문기 1줄 스위치 (IH) */
-      + '<div class="row"><button type="button" class="ocp" data-swap>' + esc(swapLabel || '다른 스타일 템플릿으로 바꾸기') + '</button>' + (saved ? '<span class="ocstamp pass" style="margin-top:4px">' + IC.chk + '템플릿에 저장됨</span>' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
+      + '<div class="row" style="align-items:center"><button type="button" class="ocp" data-swap>' + esc(swapLabel || '다른 스타일 템플릿으로 바꾸기') + '</button>' + (saved ? '<span class="ocstamp pass bare" style="margin:0;height:32px;padding:0 4px">템플릿에 저장됨</span>' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
   }
   function switchParts() {
     var lv = P.lv(), S = window.odalV2(lv).sw, sp = P.v2Cur('space'), fx = S.cafeFix && S.cafeFix[sp.idx];
