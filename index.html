@@ -15,9 +15,9 @@
 <title>오캔스픽</title>
 <style>
 /* 2026-12-11 공식 빈 배경 + 메인 4컬러 2D 평면 단색 벡터 도트 로딩 화면 (#bootCurtain · #ocanLoader · 79n_curtain.js) */
-.oc-ld{position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:grid;place-items:center;overflow:hidden;opacity:1;transition:opacity .26s cubic-bezier(.22,1,.36,1)}
-#bootCurtain{animation:bcOff .24s ease 7.5s forwards}
-.oc-ld.off{opacity:0;pointer-events:none}
+.oc-ld{position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:grid;place-items:center;overflow:hidden;opacity:1;transition:none}
+#bootCurtain{animation:bcOff .24s ease 9.6s forwards}
+.oc-ld.off{opacity:0;pointer-events:none;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 html[data-theme="dark"] .oc-ld{background:#101115}
 @keyframes bcOff{to{opacity:0;visibility:hidden;pointer-events:none}}
 .oc-ld-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -6849,7 +6849,12 @@ html:not([data-theme="light"]) .ih-scope-note{color:#B2A9F4!important}
 @media (prefers-reduced-motion:reduce){#qzTipFloat.on{-webkit-animation:none;animation:none;opacity:1;transform:translate3d(-50%,0,0)}}
 html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-color:rgba(255,255,255,.18);box-shadow:0 12px 28px -8px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.14);color:#F4F4FA}
 #sc-coach .ocend.v2 .grp.ocmission{gap:12px}
-#sc-coach .ocmission .ocp.pri:not(:disabled),#sc-coach .ocmission .ocp.acc:not(:disabled),#sc-coach .ocmission:not(:has(.ocp.pri:not(:disabled))) .ocp[data-go="m0"]:not(.done):not(:disabled){margin:3px 0;box-shadow:0 0 0 3px #FFFFFF,0 0 0 5.5px #B6A3EF,0 8px 20px -8px rgba(110,98,180,.42)}
+#sc-coach .ocmission .ocp.has-ring{position:relative;margin:3px 0;overflow:visible!important}
+#sc-coach .ocmission .ocp.has-ring>.ocm-ring{position:absolute;inset:-3.2px;border-radius:999px;padding:1.35px;overflow:hidden;pointer-events:none;z-index:2;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#sc-coach .ocmission .ocp.has-ring>.ocm-ring::before{content:"";position:absolute;top:50%;left:50%;width:300%;height:0;padding-top:300%;background:conic-gradient(#4C1D95,#7C3AED,#C4B5FD,#F3E8FF,#9F7AEA,#5B21B6,#4C1D95,#8B5CF6,#DDD6FE,#A78BFA,#4C1D95);-webkit-transform:translate(-50%,-50%) rotate(0deg);transform:translate(-50%,-50%) rotate(0deg);-webkit-animation:ocmRingSpin 2.5s linear infinite;animation:ocmRingSpin 2.5s linear infinite;will-change:transform}
+@-webkit-keyframes ocmRingSpin{to{-webkit-transform:translate(-50%,-50%) rotate(360deg);transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ocmRingSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#sc-coach .ocmission .ocp.has-ring>.ocm-ring::before{-webkit-animation:none;animation:none}}
 </style>
 
 <style id="ocFonts">
@@ -8238,8 +8243,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.6.4';
+window.APP_VERSION = '1.6.5';
 window.CHANGELOG = [
+  { v: '1.6.5', d: '2026-12-11', items: [
+    '오달이 일일 코칭 오늘의 메인 성취 미션 알약 버튼 하이라이트 링을 세선(1.35px) 360도 연속 회전 보라색 그라데이션 링으로 업그레이드(PC · 모바일 공통)',
+    '부팅 및 모든 주요 학습 · 교재 · 컨설팅 · 코칭 · 퀴즈 화면 전환과 비동기 네트워크 대기 구간에 무지연(Frame 0) 4컬러 2D 평면 도트 로딩 화면 전면 적용 및 빈 화면 노출 방지'
+  ] },
   { v: '1.6.4', d: '2026-12-11', items: [
     '진단 리포트 섹션 타이틀(오픽 실력 · 평가 영역별 IH · AL 기준 비교 · 등급 추이 · 공부 시간) +1pt 확대 및 육각형 레이더 6대 키워드 -1.5pt 축소 · 유창성/구조·문법 상하 꼭짓점 밀착 조정(모바일 · PC 비율 적용)',
     '오달이 코칭 템플릿에 저장됨 초록 배경 박스 제거 및 텍스트 단독 노출(PC · 모바일 공통)',
@@ -12087,17 +12096,21 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
          (그동안 받은 문장은 팩으로, 나머지는 기기 음성으로 재생) 내려받기는 뒤에서 계속한다. 상한을 끄려면 maxWait: 0 */
       var mw = opts.maxWait === undefined ? 5000 : opts.maxWait;
       var outP = !mw ? all : Promise.race([all, new Promise(function (res) { setTimeout(function () { res(false); }, mw); })]);
-      if (opts.toast !== false && window.ocanLoader && !(typeof navigator !== 'undefined' && navigator.webdriver)) {
-        return window.ocanLoader.wrap('tts-pack', outP, { delayMs: 280, maxMs: Math.max(2500, mw || 6000) });
+      if (opts.toast !== false && window.ocanLoader && !(typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER)) {
+        return window.ocanLoader.wrap('tts-pack', outP, { delayMs: 100, maxMs: Math.max(2500, mw || 6000) });
       }
       return outP;
     },
     installCore: function (onProgress) {   /* onProgress(비율 0~1, 받은 바이트): 79_upgrade 첫 음성 팝업 */
       if (!pkWant() || !pkBase()) return Promise.resolve(false);
       if (PK.packs.core) { pkFollow(); return Promise.resolve(true); }
-      return pkInstall('core', onProgress || function () {})
+      var cp = pkInstall('core', onProgress || function () {})
         .then(function () { if (window.toast) window.toast('고품질 영어 음성 준비 완료'); try { if (window.renderEnvWarn) window.renderEnvWarn(); } catch (e) {} pkFollow(); return true; })
         .catch(function (e) { console.warn('tts core pack', e); throw e; });
+      if (!onProgress && window.ocanLoader && !(typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER)) {
+        return window.ocanLoader.wrap('tts-core', cp, { delayMs: 100, maxMs: 12000 });
+      }
+      return cp;
     },
     wanted: pkWant,
     ready: function () { return PK.ready; },
@@ -15125,6 +15138,14 @@ window.koOf = function (en) {
       window.tell(src === 'wrong' ? '오답 노트가 비어 있습니다. 먼저 문제를 풀어 보세요.' : '이 묶음에는 풀 문항이 없습니다.');
       return;
     }
+    if (!opts.stay && !opts.__flashed && window.ocanLoader && window.ocanLoader.flash && !(typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER)) {
+      var nextOpts = {};
+      Object.keys(opts).forEach(function (k) { nextOpts[k] = opts[k]; });
+      nextOpts.items = items;
+      nextOpts.__flashed = true;
+      window.ocanLoader.flash('nav-quiz', function () { window.startQuiz(src, judge, back, nextOpts); }, { minHold: 240 });
+      return;
+    }
     if (opts.test) shuffle(items);
     Q = {
       test: !!opts.test,
@@ -16554,6 +16575,7 @@ window.koOf = function (en) {
   }
   /* 다른 화면으로 나가면 정리 */
   document.addEventListener('opic:nav', function (e) { if (S && e.detail && e.detail.id && e.detail.id !== 'sc-speed') { var f = S.from; S.tok++; clearInterval(S.timer); try { window.stt.onInterim = null; } catch (x) {} if (window.voice) window.voice.stop(false); S = null; } });
+  window.__ensureSpeedDom = ensureScreen;
 })();
 
 /* ===== 70_store.js ===== */
@@ -17151,6 +17173,13 @@ window.koOf = function (en) {
     else nav(fallback || 'sc-title');
   };
   function nav(id) {
+    if (id === 'sc-speed' && !$(id) && window.__ensureSpeedDom) {
+      try { window.__ensureSpeedDom(); } catch (e) {}
+    }
+    if (!$(id)) return;
+    if (id === 'sc-learn' && !document.getElementById('ocv') && window.renderLearnHub) {
+      try { window.renderLearnHub(); } catch (e) {}
+    }
     if (id !== curScreen) { window.__scPrev = curScreen; curScreen = id; }
     ['sc-first', 'sc-login', 'sc-grading', 'sc-ob', 'sc-coach', 'sc-title', 'sc-survey', 'sc-level', 'sc-check', 'sc-exam', 'sc-result', 'sc-freeres', 'sc-texam', 'sc-tresult', 'sc-thistory', 'sc-history', 'sc-guide', 'sc-learn', 'sc-consult', 'sc-quiz', 'sc-exp', 'sc-custom', 'sc-listen', 'sc-wrong', 'sc-speed', 'sc-tvoc', 'sc-ttrain', 'sc-tdrill', 'sc-focus']
       .forEach(function (x) { var el = $(x); if (el) el.classList.toggle('on', x === id); });
@@ -17957,8 +17986,8 @@ window.koOf = function (en) {
     EX.totalTimer = setInterval(tickTotal, 500);
     /* 2026-12-03 마이크 준비가 멈춰도 1번 문제는 4초 안에 뜬다.
        (GPT P1-1) 다만 답변 녹음은 마이크가 준비된 뒤에만 시작한다: beginAnswer 가 EX.micP 를 기다린다 */
-    if (window.ocanLoader && !(typeof navigator !== 'undefined' && navigator.webdriver)) {
-      window.ocanLoader.show('exam-prep', { delayMs: 260, maxMs: 5200 });
+    if (window.ocanLoader && !(typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER)) {
+      window.ocanLoader.show('exam-prep', { delayMs: 80, maxMs: 5200 });
     }
     var shown = false, exS = EX, go1 = function () { if (!shown && EX === exS && EX.running) { shown = true; showQuestion(); } };
     EX.micReady = false; EX.micFailed = false;
@@ -18658,7 +18687,10 @@ window.koOf = function (en) {
           return;
         }
         var sess = S.get().sessions.find(function (x) { return x.id === b.dataset.id; });
-        if (sess) renderResult(sess, true);
+        if (sess) {
+          if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-result', function () { renderResult(sess, true); });
+          else renderResult(sess, true);
+        }
       };
     });
     if (window.runReportMotion) setTimeout(window.runReportMotion, 30);
@@ -18695,19 +18727,30 @@ window.koOf = function (en) {
     if (window.ResizeObserver) new ResizeObserver(paint).observe(sc);   /* 화면이 보이기 전에 그려지면 폭이 0 이라, 폭이 잡힐 때 다시 그린다 */
   }
 
-  $('btn-history').onclick = function () { window.dday.ensure(function () { renderHistory(); nav('sc-history'); }); };
+  $('btn-history').onclick = function () {
+    window.dday.ensure(function () {
+      var fn = function () { renderHistory(); nav('sc-history'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-history', fn); else fn();
+    });
+  };
   /* 2026-10-30: 홈 개편 버튼들 */
   $('btn-recent').onclick = function () {   /* 최근 모고 분석 = 마지막 응시 결과 화면 */
     window.dday.ensure(function () {
       var ss = S.get().sessions; var sess = ss.length ? ss[ss.length - 1] : null;
       if (!sess) { window.tell('아직 응시 기록이 없어요.'+String.fromCharCode(10)+'오픽 모의고사를 먼저 봐 주세요.'); var dm0 = $('dlgMask'); if (dm0) { dm0.classList.add('nohist'); var t0 = $('dlgTitle'), m0 = $('dlgMsg'); if (t0 && m0) { t0.textContent = '아직 응시 기록이 없어요.'+String.fromCharCode(10)+'오픽 모의고사를 먼저 봐 주세요.'; m0.textContent = ''; m0.style.display = 'none'; } var off0 = function () { if (!dm0.classList.contains('on')) { dm0.classList.remove('nohist'); if (m0) m0.style.display = ''; return; } setTimeout(off0, 300); }; setTimeout(off0, 300); } return; }   /* 2026-12-04 사용자 지시: 한 문장을 «없어요.» 뒤에서 줄만 바꾸고(두 줄 같은 크기) 글자 1pt 작게 */
-      renderResult(sess, true);
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-recent', function () { renderResult(sess, true); });
+      else renderResult(sess, true);
     });
   };
   $('btn-ddmenu').onclick = function () { window.dday.openPicker({ onDone: function () { window.dday.paint(); } }); };   /* ⋮ = 시험 날짜 변경 */
   $('btn-toss').onclick = function () { window.switchHomeMode('toss'); };   /* 2026-10-30: 탭 전환 (93_toss.js) · 당분간 잠금 없음 · 2026-11-02: 처음이면 상담실 온보드 */
   $('btn-opic').onclick = function () { window.switchHomeMode('opic'); };
-  $('btn-learn').onclick = function () { window.dday.ensure(function () { window.renderLearnHub(); nav('sc-learn'); }); };
+  $('btn-learn').onclick = function () {
+    window.dday.ensure(function () {
+      var fn = function () { window.renderLearnHub(); nav('sc-learn'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-learn', fn); else fn();
+    });
+  };
   $('gBack').onclick = function () { window.renderLearnHub(); nav('sc-learn'); };
 
   /* ================= 시작 ================= */
@@ -19874,8 +19917,12 @@ window.koOf = function (en) {
   function goTab(id, how) {
     var lk = tabLock(id);
     if (lk) { lockToast(lk, id); return; }
-    window.renderGuide(id);
-    window.scrollTo({ top: 0, behavior: how || 'smooth' });
+    var fn = function () {
+      window.renderGuide(id);
+      window.scrollTo({ top: 0, behavior: how || 'smooth' });
+    };
+    if (window.ocanLoader && window.ocanLoader.flash && id && id !== cur) window.ocanLoader.flash('guide-tab', fn, { minHold: 220 });
+    else fn();
   }
   window.guideTabLock = tabLock;
   window.guidePurchaseDay = purchaseDay;
@@ -20021,11 +20068,15 @@ window.koOf = function (en) {
       tbBtn.onclick = function () {
         bankOpen = !bankOpen;
         var bw = $('smapBankWrap');
-        if (bw) {
-          bw.hidden = !bankOpen;
-          if (bankOpen) { bw.innerHTML = buildFullBankHTML(); wireBankItems(bw); }
-        }
-        tbBtn.textContent = bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기 ▶';
+        var applyBank = function () {
+          if (bw) {
+            bw.hidden = !bankOpen;
+            if (bankOpen) { bw.innerHTML = buildFullBankHTML(); wireBankItems(bw); }
+          }
+          tbBtn.textContent = bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기 ▶';
+        };
+        if (bankOpen && window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('guide-bank', applyBank, { minHold: 220 });
+        else applyBank();
       };
     }
     var bwInit = $('smapBankWrap');
@@ -20381,9 +20432,18 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (window.quest && !window.quest.obDone()) { var nq = window.quest.rows && window.quest.rows().rows.find(function (r) { return !r.done && !r.lock; }); if (nq) { window.quest.go(nq.go.replace(/^q:/, '')); return; } }
     if (window.goOctcQuest) window.goOctcQuest();
   };
-  $('lc-wrong').onclick = function () { window.renderWrongList('sc-learn'); nav('sc-wrong'); };   /* 2026-11-15 틀린 문제(오답 노트) 카드. 컨설팅은 3번째 글로벌 탭으로 */
-  $('lc-exp').onclick = function () { window.renderExpHub(); nav('sc-exp'); if (window.expGymIntro) setTimeout(window.expGymIntro, 250); };
-  $('lc-guide').onclick = function () { window.renderGuide(); nav('sc-guide'); };
+  $('lc-wrong').onclick = function () {
+    var fn = function () { window.renderWrongList('sc-learn'); nav('sc-wrong'); };
+    if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-wrong', fn); else fn();
+  };   /* 2026-11-15 틀린 문제(오답 노트) 카드. 컨설팅은 3번째 글로벌 탭으로 */
+  $('lc-exp').onclick = function () {
+    var fn = function () { window.renderExpHub(); nav('sc-exp'); if (window.expGymIntro) setTimeout(window.expGymIntro, 250); };
+    if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-exp', fn); else fn();
+  };
+  $('lc-guide').onclick = function () {
+    var fn = function () { window.renderGuide(); nav('sc-guide'); };
+    if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-guide', fn); else fn();
+  };
   $('learnBack').onclick = function () { nav('sc-title'); };
   $('cBack').onclick = function () { window.renderLearnHub(); nav('sc-learn'); };
 
@@ -20748,7 +20808,14 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       return '<button data-t="' + t.id + '" class="' + (t.id === cCur ? 'on' : '') + '">' + t.t + '</button>';
     }).join('');
     $('cTabs').querySelectorAll('button').forEach(function (b) {
-      b.onclick = function () { var g = CTABS.find(function (t) { return t.id === b.dataset.t; }); if (g && g.go) { var o = $(g.go); if (o) o.click(); return; } window.renderConsult(b.dataset.t); };
+      b.onclick = function () {
+        var g = CTABS.find(function (t) { return t.id === b.dataset.t; });
+        if (g && g.go) { var o = $(g.go); if (o) o.click(); return; }
+        var tid = b.dataset.t;
+        var fn = function () { window.renderConsult(tid); };
+        if (window.ocanLoader && window.ocanLoader.flash && tid !== cCur) window.ocanLoader.flash('nav-ctab-' + tid, fn, { minHold: 220 });
+        else fn();
+      };
     });
     $('cBody').innerHTML = (CR[cCur] || CR.diag)(C);
 
@@ -22095,6 +22162,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
   main.addEventListener('scroll', function () { hoverGroup = null; if (!frame) frame = requestAnimationFrame(paint); }, { passive: true });
   if (window.ResizeObserver) { new ResizeObserver(function () { place(); measure(); }).observe(main); var tb = $('tabbar'); if (tb) new ResizeObserver(place).observe(tb); }   /* 탭바 높이(--safe-bottom)가 나중에 바뀌어도 다시 맞춤 */
+  document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-exp') requestAnimationFrame(function () { place(); measure(); }); });
   window.addEventListener('resize', place);
   reduced.addEventListener && reduced.addEventListener('change', paint);
 
@@ -22819,7 +22887,10 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     $('cuAllBtn').onclick = function () { window.startQuiz('custom:all', null, 'sc-custom'); };
     $('cuWrongBtn').onclick = function () { window.renderWrongList('sc-custom'); nav('sc-wrong'); };
     var lc = $('lc-custom');
-    if (lc) lc.onclick = function () { window.renderCustom(); nav('sc-custom'); };
+    if (lc) lc.onclick = function () {
+      var fn = function () { window.renderCustom(); nav('sc-custom'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-custom', fn); else fn();
+    };
   }
   document.addEventListener('DOMContentLoaded', wire);
   if (document.readyState !== 'loading') wire();
@@ -23278,7 +23349,10 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       else if (e.key === 'Enter' || e.code === 'ArrowRight') { var n = $('lsRes').querySelector('[data-next],#lsGo,#lsAgain'); if (n) { e.preventDefault(); n.click(); } }
       else if (/^[1-8]$/.test(e.key) && !L.answered) { var o = $('lsOpt').querySelectorAll('.lsopt')[+e.key - 1]; if (o) o.click(); }
     });
-    var lc = $('lc-listen'); if (lc) lc.onclick = function () { L = null; revealed = false; entrance = true; window.renderListen(); nav('sc-listen'); };
+    var lc = $('lc-listen'); if (lc) lc.onclick = function () {
+      var fn = function () { L = null; revealed = false; entrance = true; window.renderListen(); nav('sc-listen'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-listen', fn); else fn();
+    };
   }
   document.addEventListener('DOMContentLoaded', wire);
   if (document.readyState !== 'loading') wire();
@@ -24609,8 +24683,18 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       document.documentElement.classList.remove('shell');
       setTimeout(function () { nav('sc-title'); }, reduced() ? 0 : 300); return;
     }
-    if (id === 'train') { window.renderLearnHub(); nav('sc-learn'); return; }
-    if (id === 'analysis') { window.renderConsult('diag'); nav('sc-consult'); return; }   /* 2026-11-15 컨설팅부터. 시험 결과는 컨설팅 탭 줄의 «최근 시험 결과 · 시험 결과 모아보기» */
+    if (id === 'train') {
+      var fnTr = function () { window.renderLearnHub(); nav('sc-learn'); };
+      if (window.ocanLoader && window.ocanLoader.flash && !($('sc-learn') && $('sc-learn').classList.contains('on'))) window.ocanLoader.flash('nav-tab-train', fnTr);
+      else fnTr();
+      return;
+    }
+    if (id === 'analysis') {
+      var fnAn = function () { window.renderConsult('diag'); nav('sc-consult'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-tab-consult', fnAn);
+      else fnAn();
+      return;
+    }   /* 2026-11-15 컨설팅부터. 시험 결과는 컨설팅 탭 줄의 «최근 시험 결과 · 시험 결과 모아보기» */
     if (id === 'exam') {
       var md = (window.store && window.store.s && window.store.s().mode) || 'full';
       if (window.startQuickExam) window.startQuickExam(md);
@@ -25158,7 +25242,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     });
   };
   function wire() {
-    var row = $('lc-focus'); if (row && !row.__w) { row.__w = 1; row.onclick = function () { window.renderFocus(); nav('sc-focus'); }; }
+    var row = $('lc-focus'); if (row && !row.__w) { row.__w = 1; row.onclick = function () { var fn = function () { window.renderFocus(); nav('sc-focus'); }; if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-focus', fn); else fn(); }; }
     var bk = $('fcBack'); if (bk && !bk.__w) { bk.__w = 1; bk.onclick = function () { window.renderLearnHub(); nav('sc-learn'); }; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
@@ -25339,6 +25423,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     }
     main.addEventListener('scroll', function () { hoverGroup = null; if (!frame) frame = requestAnimationFrame(function () { paint(); pick(); }); }, { passive: true });
     if (window.ResizeObserver) { new ResizeObserver(function () { place(); measure(); pick(); }).observe(main); var tb = $('tabbar'); if (tb) new ResizeObserver(place).observe(tb); }
+    document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === o.sc) requestAnimationFrame(function () { place(); measure(); pick(); }); });
     window.addEventListener('resize', place);
     reduced.addEventListener && reduced.addEventListener('change', paint);
     q('.xv-back').onclick = function () { var b = $(o.back); if (b) b.click(); };
@@ -25841,8 +25926,11 @@ window.OCV_ART = {
       }
       return;
     }
-    if (act === 'track') { window.renderConsult('track'); window.navScreen('sc-consult'); return; }
-    if (b.parentNode && b.parentNode.classList && b.parentNode.classList.contains('week')) { window.renderConsult('track'); window.navScreen('sc-consult'); return; }   /* 요일 = 학습 추적(공부 달력) */
+    if (act === 'track' || (b.parentNode && b.parentNode.classList && b.parentNode.classList.contains('week'))) {
+      var fnTk = function () { window.renderConsult('track'); window.navScreen('sc-consult'); };
+      if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-track', fnTk); else fnTk();
+      return;
+    }
     if (act === 'survey') { var g2 = window.getSurveySummary ? window.getSurveySummary() : null; if (window.svOpen) window.svOpen(g2 ? 'peek' : 'menu', b); return; }
     if (oc === 'lc-guide') {   /* 시안: 책이 한 바퀴 돈다. 앱: 돌기 시작하고 0.55초 뒤 교재 (93c_book 과 같은 박자) */
       if (spinning) return; spinning = true;
@@ -28096,7 +28184,9 @@ window.OCV_ART = {
       nmk(false);
       if (!ok) return false;
       if (busy) busy(true);
-      return G.save(v, ob).then(function (r) {
+      var svP = G.save(v, ob);
+      if (window.ocanLoader) svP = window.ocanLoader.wrap('nick-save', svP, { delayMs: 120, maxMs: 7000 });
+      return svP.then(function (r) {
         if (busy) busy(false);
         if (!r.ok) { window.tell('이 이름은 쓸 수 없어요\n' + r.msg); return false; }
         if (ob) try { localStorage.removeItem('ocan_qa_ob_force'); } catch (e) {}
@@ -28474,11 +28564,13 @@ window.OCV_ART = {
     url += (url.indexOf('?') >= 0 ? '&' : '?') + 'from=app' + (rs ? '&resume_step=' + encodeURIComponent(rs) : '') + '&app_return=' + encodeURIComponent(back);
     if (!(c && c.enabled && c.sb)) { openExternal(url); return; }
     var w = desk ? null : window.open('', '_blank');   /* 웹: 클릭 순간에 창을 먼저 열어야 팝업 차단에 안 걸린다 */
-    c.sb.auth.getSession().then(function (r) {
+    var sessP = c.sb.auth.getSession().then(function (r) {
       var s = r.data && r.data.session;
       if (s && s.expires_at && s.expires_at * 1000 - Date.now() < 45 * 60000) return c.sb.auth.refreshSession().then(function (x) { return (x.data && x.data.session) || s; }, function () { return s; });
       return s;
-    }).then(null, function () { return null; }).then(function (s) {
+    }).then(null, function () { return null });
+    if (window.ocanLoader) sessP = window.ocanLoader.wrap('buy-session', sessP, { delayMs: 80, maxMs: 5000 });
+    sessP.then(function (s) {
       var u = url + (s && s.access_token ? '#at=' + encodeURIComponent(s.access_token) + (s.refresh_token ? '&rt=' + encodeURIComponent(s.refresh_token) : '') : '');
       if (w) { try { w.opener = null; } catch (e) {} w.location.href = u; } else openExternal(u);
     });
@@ -28535,13 +28627,17 @@ window.OCV_ART = {
     if ($('pwBuy')) $('pwBuy').onclick = function () { window.goBuy(plan || 'dyn'); };
     if ($('pwRestore')) $('pwRestore').onclick = function () {
       var b = $('pwRestore'); b.disabled = true; b.textContent = '확인 중…';
-      window.appleBilling.restore().then(function () { m.classList.remove('on'); window.toast && window.toast(window.isPro() ? '이용권이 확인됐습니다. 모든 기능이 열렸습니다.' : '이 계정에 유효한 이용권이 없습니다. 결제한 Apple ID·계정으로 로그인했는지 확인해 주세요.'); })
+      var pr = window.appleBilling.restore();
+      if (window.ocanLoader) pr = window.ocanLoader.wrap('billing-restore', pr, { delayMs: 80, maxMs: 9000 });
+      pr.then(function () { m.classList.remove('on'); window.toast && window.toast(window.isPro() ? '이용권이 확인됐습니다. 모든 기능이 열렸습니다.' : '이 계정에 유효한 이용권이 없습니다. 결제한 Apple ID·계정으로 로그인했는지 확인해 주세요.'); })
         .catch(function (e) { b.disabled = false; b.textContent = '구매 복원'; if (e && e.cancelled) return; window.tell('복원에 실패했습니다.\n' + (e && e.message || e)); });
     };
     if ($('pwBuyPlay')) $('pwBuyPlay').onclick = function () {
       var b = $('pwBuyPlay'); b.disabled = true; b.textContent = '결제창 여는 중…';
       var sb0 = storeB();
-      sb0.buy().then(function () { m.classList.remove('on'); window.toast && window.toast('이용권이 확인됐습니다. 모든 기능이 열렸습니다.'); return sb0.afterPurchase(); })
+      var bp = sb0.buy();
+      if (window.ocanLoader) bp = window.ocanLoader.wrap('billing-buy', bp, { delayMs: 120, maxMs: 9000 });
+      bp.then(function () { m.classList.remove('on'); window.toast && window.toast('이용권이 확인됐습니다. 모든 기능이 열렸습니다.'); return sb0.afterPurchase(); })
         .catch(function (e) { b.disabled = false; b.textContent = '이용권 구매하기 (' + storeName() + ')'; if (!e.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (e && e.message || e)); });
     };
   }
@@ -28651,7 +28747,9 @@ window.OCV_ART = {
       if ($('pwWeb')) $('pwWeb').onclick = function () { openExternal(C.site || 'https://www.ocanspic.com'); };   /* 홈페이지로 */
       if ($('pwHave')) $('pwHave').onclick = function () {
         var exp = st.s === 'expired'; $('pwHave').textContent = '확인 중…';
-        cloud.refreshLicense().then(function () { m.classList.remove('on'); window.toast && window.toast(window.isPro() ? (exp ? '이용권이 확인됐습니다. 이어서 하세요!' : '이용권이 확인됐습니다. 모든 기능이 열렸습니다.') : (exp ? '아직 연장 내역이 없습니다. 결제한 계정으로 로그인했는지 확인해 주세요.' : '아직 유효한 이용권이 없습니다. 결제한 계정으로 로그인했는지 확인해 주세요.')); });
+        var hp = cloud.refreshLicense();
+        if (window.ocanLoader) hp = window.ocanLoader.wrap('lic-check', hp, { delayMs: 60, maxMs: 7000 });
+        hp.then(function () { m.classList.remove('on'); window.toast && window.toast(window.isPro() ? (exp ? '이용권이 확인됐습니다. 이어서 하세요!' : '이용권이 확인됐습니다. 모든 기능이 열렸습니다.') : (exp ? '아직 연장 내역이 없습니다. 결제한 계정으로 로그인했는지 확인해 주세요.' : '아직 유효한 이용권이 없습니다. 결제한 계정으로 로그인했는지 확인해 주세요.')); });
       };
       if ($('pwResume')) $('pwResume').onclick = function () { $('pwResume').disabled = true; $('pwResume').textContent = '처리 중…'; window.licenseResume().then(function (ok) { m.classList.remove('on'); if (ok) window.toast && window.toast('이용권을 다시 시작했습니다. 이어서 하세요!'); }); };
       $('pwClose').onclick = function () { m.classList.remove('on'); };
@@ -28662,10 +28760,11 @@ window.OCV_ART = {
   /* 무제한 연기 해제: odal-chat 함수가 남은 기간을 오늘부터 다시 붙인다 */
   window.licenseResume = function () {
     if (!sb) return Promise.resolve(false);
-    return sb.functions.invoke('odal-chat', { body: { kind: 'resume' } }).then(function (r) {
+    var p = sb.functions.invoke('odal-chat', { body: { kind: 'resume' } }).then(function (r) {
       var d = r.data || {}; if (r.error || d.error) { window.tell('이어서 시작하지 못했습니다.\n' + (d.error || (r.error && r.error.message) || '')); return false; }
       return cloud.refreshLicense().then(function () { return true; });
     }).catch(function (e) { window.tell('이어서 시작하지 못했습니다.\n' + (e && e.message || e)); return false; });
+    return window.ocanLoader ? window.ocanLoader.wrap('lic-resume', p, { delayMs: 80, maxMs: 8000 }) : p;
   };
   function openExternal(url) { if (window.ocan && window.ocan.openExternal) window.ocan.openExternal(url); else window.open(url, '_blank', 'noopener'); }
 
@@ -28998,10 +29097,14 @@ window.OCV_ART = {
     if (!desktop) try { localStorage.setItem('ocan_auth_return_to', location.pathname + location.search); localStorage.setItem('ocan_auth_return_ts', String(Date.now())); } catch (e) {}   /* 2026-11-26 A-1: 홈(/)의 콜백 구출 라우터가 읽는다 */
     var opts = { redirectTo: redirectTo, skipBrowserRedirect: desktop };
     if (provider === 'google') opts.queryParams = { prompt: 'select_account' };   // 공용 PC 대비: 항상 계정 선택창
+    if (window.ocanLoader) window.ocanLoader.show('oauth-start', { delayMs: 60, maxMs: desktop ? 2400 : 6500 });
     return sb.auth.signInWithOAuth({ provider: provider, options: opts }).then(function (r) {
-      if (r.error) throw r.error;
-      if (desktop && r.data && r.data.url) { openExternal(r.data.url); window.toast && window.toast('브라우저에서 로그인을 마치면 앱으로 자동으로 돌아옵니다.'); }
+      if (r.error) { if (window.ocanLoader) window.ocanLoader.hide('oauth-start'); throw r.error; }
+      if (desktop && r.data && r.data.url) { if (window.ocanLoader) window.ocanLoader.hide('oauth-start'); openExternal(r.data.url); window.toast && window.toast('브라우저에서 로그인을 마치면 앱으로 자동으로 돌아옵니다.'); }
       return new Promise(function () {});   // 콜백(onAuthStateChange)으로 마무리: 여기서는 대기
+    }, function (err) {
+      if (window.ocanLoader) window.ocanLoader.hide('oauth-start');
+      throw err;
     });
   }
   P.google = function () { return oauth('google'); };
@@ -29010,11 +29113,15 @@ window.OCV_ART = {
   if (C.naver) P.naver = function () {
     var u = C.url + '/functions/v1/naver-auth?redirect=' + encodeURIComponent(redirectTo);
     markPending();
-    if (desktop) { openExternal(u); window.toast && window.toast('브라우저에서 네이버 로그인을 마치면 앱으로 돌아옵니다.'); } else location.href = u;
+    if (desktop) { openExternal(u); window.toast && window.toast('브라우저에서 네이버 로그인을 마치면 앱으로 돌아옵니다.'); }
+    else { if (window.ocanLoader) window.ocanLoader.show('oauth-start', { delayMs: 0, maxMs: 6500 }); location.href = u; }
     return new Promise(function () {});
   };
   /* 이메일: 6자리 코드 */
-  cloud.sendEmailCode = function (email) { return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }).then(function (r) { if (r.error) throw r.error; return true; }); };
+  cloud.sendEmailCode = function (email) {
+    var p = sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }).then(function (r) { if (r.error) throw r.error; return true; });
+    return window.ocanLoader ? window.ocanLoader.wrap('auth-otp-send', p, { delayMs: 120, maxMs: 7000 }) : p;
+  };
   cloud.verifyEmailCode = function (email, code) {
     var p = sb.auth.verifyOtp({ email: email, token: code, type: 'email' }).then(function (r) { if (r.error) throw r.error; return r.data.user; });
     return window.ocanLoader ? window.ocanLoader.wrap('auth-login', p, { delayMs: 120, maxMs: 7000 }) : p;
@@ -29022,8 +29129,14 @@ window.OCV_ART = {
 
   /* 2026-11-26 지령서 TASK #002: 이메일은 처음 한 번만 인증번호 → 비밀번호 설정, 다음부터 비밀번호 로그인.
      authMode: 'password'(비밀번호를 정한 계정) · 'otp_setup'(처음 · 아직 안 정함) · null(서버 함수 check_email_auth_mode 가 아직 없음 → 인증번호로) */
-  cloud.authMode = function (email) { return sb.rpc('check_email_auth_mode', { p_email: email }).then(function (r) { return r.error ? null : r.data; }, function () { return null; }); };
-  cloud.setPassword = function (pw) { return sb.auth.updateUser({ password: pw, data: { password_configured: true } }).then(function (r) { if (r.error) throw r.error; return true; }); };
+  cloud.authMode = function (email) {
+    var p = sb.rpc('check_email_auth_mode', { p_email: email }).then(function (r) { return r.error ? null : r.data; }, function () { return null; });
+    return window.ocanLoader ? window.ocanLoader.wrap('auth-mode', p, { delayMs: 120, maxMs: 6500 }) : p;
+  };
+  cloud.setPassword = function (pw) {
+    var p = sb.auth.updateUser({ password: pw, data: { password_configured: true } }).then(function (r) { if (r.error) throw r.error; return true; });
+    return window.ocanLoader ? window.ocanLoader.wrap('auth-pw-set', p, { delayMs: 120, maxMs: 7000 }) : p;
+  };
   /* 비밀번호 로그인 (심사용 계정 · 비밀번호를 정한 계정) */
   cloud.passwordLogin = function (email, pw) {
     var p = sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
@@ -29037,10 +29150,11 @@ window.OCV_ART = {
   };
   /* 계정 삭제: 서버의 계정·이용권·기록 삭제(엣지 함수 delete-account) → 로그아웃 */
   cloud.deleteAccount = function () {
-    return sb.functions.invoke('delete-account', { body: {} }).then(function (r) {
+    var p = sb.functions.invoke('delete-account', { body: {} }).then(function (r) {
       if (r.error) throw r.error; if (r.data && r.data.error) throw new Error(r.data.error);
       stopTimers(); return sb.auth.signOut().catch(function () {});
     });
+    return window.ocanLoader ? window.ocanLoader.wrap('auth-delete', p, { delayMs: 80, maxMs: 9000 }) : p;
   };
 
   /* 딥링크 / 콜백 처리 (데스크톱 · 안드로이드: ocanspic://auth?code=.. 또는 token_hash=..) */
@@ -29345,7 +29459,7 @@ window.OCV_ART = {
     if (!sb || !cur) return Promise.resolve(false);
     var oldTxt = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '연장 처리 중...'; }
-    return sb.rpc('extend_pass14_license').then(function (r) {
+    var p = sb.rpc('extend_pass14_license').then(function (r) {
       var d = r && r.data;
       if (r.error || !d || !d.ok) {
         var code = (d && d.error) || (r.error && r.error.message) || '';
@@ -29364,6 +29478,7 @@ window.OCV_ART = {
       window.tell && window.tell('연장 처리를 완료하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.');
       return false;
     });
+    return window.ocanLoader ? window.ocanLoader.wrap('lic-ext7', p, { delayMs: 80, maxMs: 8000 }) : p;
   };
   function paintLicense() {
     var row = $('setLicRow'); if (row) row.style.display = '';
@@ -29445,7 +29560,27 @@ window.OCV_ART = {
       window.playBilling.buy(C.playSkuUp || 'up_dyn').then(function () { window.toast && window.toast('오캔 다이나믹 플러스로 업그레이드됐어요.'); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); });
     });
   });
-  document.addEventListener('click', function (e) { if (e.target && e.target.id === 'setBuy') { if (playOK()) { $('mask').classList.remove('on'); var sb1 = storeB(); sb1.buy().then(function () { window.toast && window.toast('이용권이 확인됐습니다.'); return sb1.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); }); } else window.goBuy(); } if (e.target && e.target.id === 'setLicRefresh') { if (window.IS_IOS_APP && window.appleBilling) { window.appleBilling.restore().then(function () { window.toast && window.toast(window.isPro() ? '구매를 복원했습니다. 이용권이 확인됐습니다.' : '이 계정에 복원할 이용권이 없습니다.'); }, function (x) { window.tell('복원에 실패했습니다.\n' + (x && x.message || x)); }); return; } (window.IS_ANDROID_APP && window.androidBilling ? window.androidBilling.restore() : cloud.refreshLicense()).then(function () { window.toast && window.toast('이용권 상태를 새로 확인했습니다.'); }); } });   /* 2026-12-03 안드로이드 앱: 승인 대기 · 확인 실패했던 Play 구매를 다시 서버 확인 (ocan-hound 중대 5) */
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'setBuy') {
+      if (playOK()) {
+        $('mask').classList.remove('on');
+        var sb1 = storeB(), bp = sb1.buy();
+        if (window.ocanLoader) bp = window.ocanLoader.wrap('billing-buy', bp, { delayMs: 120, maxMs: 9000 });
+        bp.then(function () { window.toast && window.toast('이용권이 확인됐습니다.'); return sb1.afterPurchase(); }).catch(function (x) { if (!x.cancelled) window.tell('결제를 마치지 못했습니다.\n' + (x && x.message || x)); });
+      } else window.goBuy();
+    }
+    if (e.target && e.target.id === 'setLicRefresh') {
+      if (window.IS_IOS_APP && window.appleBilling) {
+        var rp0 = window.appleBilling.restore();
+        if (window.ocanLoader) rp0 = window.ocanLoader.wrap('billing-restore', rp0, { delayMs: 80, maxMs: 9000 });
+        rp0.then(function () { window.toast && window.toast(window.isPro() ? '구매를 복원했습니다. 이용권이 확인됐습니다.' : '이 계정에 복원할 이용권이 없습니다.'); }, function (x) { window.tell('복원에 실패했습니다.\n' + (x && x.message || x)); });
+        return;
+      }
+      var rp1 = (window.IS_ANDROID_APP && window.androidBilling ? window.androidBilling.restore() : cloud.refreshLicense());
+      if (window.ocanLoader) rp1 = window.ocanLoader.wrap('lic-check', rp1, { delayMs: 60, maxMs: 7500 });
+      rp1.then(function () { window.toast && window.toast('이용권 상태를 새로 확인했습니다.'); });
+    }
+  });   /* 2026-12-03 안드로이드 앱: 승인 대기 · 확인 실패했던 Play 구매를 다시 서버 확인 (ocan-hound 중대 5) */
 
   /* ---------- 기기 제한 ---------- */
   /* 동시 기기 대수: 오캔 다이나믹 플러스(tier dyn) 4대 · 그 밖 3대 (휴대폰 + PC 앱 + 웹 동시 이용 보장) */
@@ -30679,7 +30814,7 @@ window.OCV_ART = {
   window.aiGradeSpecial = function (p) {
     if (!aiEnabled()) return Promise.reject(new Error('로그인 상태에서만 AI 채점을 할 수 있습니다.'));
     if (!aiOK()) return Promise.reject(new Error(AI_NOCONSENT));
-    return window.cloud.sb.functions.invoke('grade', { body: { kind: 'special', session_id: 'sp:' + Date.now(), cat: p.cat, cat_name: p.catName, question: p.question, criteria: p.criteria, transcript: p.transcript,
+    var req = window.cloud.sb.functions.invoke('grade', { body: { kind: 'special', session_id: 'sp:' + Date.now(), cat: p.cat, cat_name: p.catName, question: p.question, criteria: p.criteria, transcript: p.transcript,
       metrics: { seconds: Math.round(p.metrics.sec), words: p.metrics.words, wpm_total: p.metrics.wpmTotal != null ? p.metrics.wpmTotal : null, art_rate: p.metrics.wpm,
         pause_ratio_pct: Math.round(p.metrics.pauseRatio * 100), long_pauses: p.metrics.longPause, lead_in_sec: +(p.metrics.leadIn || 0).toFixed(1),
         pause2_count: p.metrics.pause2Count != null ? p.metrics.pause2Count : null, pause3_count: p.metrics.pause3Count != null ? p.metrics.pause3Count : null,
@@ -30688,6 +30823,7 @@ window.OCV_ART = {
       var d = r.data; if (!d || d.error) throw new Error((d && d.error) || '응답이 비어 있습니다.');
       return d;
     });
+    return window.ocanLoader ? window.ocanLoader.wrap('ai-special', req, { delayMs: 140, maxMs: 14000 }) : req;
   };
 
   /* ================= 확장 온보딩 상태 (Day 2 · Day 3 안내는 삭제됨) ================= */
@@ -30894,7 +31030,9 @@ window.OCV_ART = {
     var go = function () {
       if (!aiOK()) { window.aiConsentPopup(function () { go(); }, function () { var b = $('aiBody'); if (b) b.textContent = AI_NOCONSENT; }); return; }   /* 2026-12-03 동의 없이 누르면 보내지 않고 동의부터 */
       run.disabled = true; run.textContent = 'AI가 읽는 중…'; var st = $('aiState'); if (st) st.textContent = '채점 중';
-      window.aiGrade(sess).then(function () { rerender(); }).catch(function (e) {
+      var gp = window.aiGrade(sess);
+      if (window.ocanLoader && !fromHistory) gp = window.ocanLoader.wrap('ai-grade-manual', gp, { delayMs: 160, maxMs: 15000 });
+      gp.then(function () { rerender(); }).catch(function (e) {
         var msg = String(e && e.message || e), none = msg.indexOf('기록된 정답이 없어') === 0;
         var b = $('aiBody'); if (b) b.innerHTML = (none ? '' : 'AI 채점을 마치지 못했습니다. 기존 지표로 먼저 표시합니다.<br>') + '<span class="sub">' + esc(msg).replace(/\n/g, '<br>') + '</span>';
         if (none) window.tell(msg);
@@ -31064,7 +31202,12 @@ window.OCV_ART = {
   }
   function openGoalPopup(opts) {
     opts = opts || {};
-    if (!me.loaded && sb()) { loadMe().then(function () { me.loaded = true; openGoalPopup(opts); }); return; }
+    if (!me.loaded && sb()) {
+      var lp = loadMe();
+      if (window.ocanLoader) lp = window.ocanLoader.wrap('goal-me', lp, { delayMs: 100, maxMs: 6500 });
+      lp.then(function () { me.loaded = true; openGoalPopup(opts); });
+      return;
+    }
     var n = dayNo(), d = load(), mine = (d.posts || {})[dkey()];
     popup('<button class="gx" id="glX" aria-label="닫기">' + X_SVG + '</button>'
       + '<h3 class="glh">오늘의 다짐 및 목표 한 줄<button class="ginfo" id="glInfo" aria-label="안내">' + INFO_SVG + '</button></h3>'
@@ -31251,8 +31394,14 @@ window.OCV_ART = {
     popup(shellHTML(), { width: 600 });
     $('gfClose').onclick = popupClose;
     paintMine();
-    $('gfWrite').onclick = function () { popupClose(); loadMe().then(function () { openGoalPopup({ fromFeed: true }); }); };
-    loadMe().then(function () { return loadMine(); });
+    $('gfWrite').onclick = function () {
+      popupClose();
+      var lp = loadMe();
+      if (window.ocanLoader) lp = window.ocanLoader.wrap('goal-me', lp, { delayMs: 100, maxMs: 6500 });
+      lp.then(function () { openGoalPopup({ fromFeed: true }); });
+    };
+    var fp = loadMe().then(function () { return loadMine(); });
+    if (window.ocanLoader) fp = window.ocanLoader.wrap('goal-feed', fp, { delayMs: 140, maxMs: 6500 });
   }
   window.openGoalFeed = openFeed;
 
@@ -35417,12 +35566,17 @@ window.DEFAV = [
     return '<div class="ocend v2 oclounge-wrap"><div class="grp"><h4>' + LOUNGE_T + '</h4><p class="g">' + LOUNGE_P + '</p>' + loungeBtns(n) + '</div>' + (P.st(n).main ? stampHTML(just) : '') + '</div>';
   }
   function missionWrapHTML(n) {
-    var D = DAYS[n], st = P.st(n), d = P.load(), h = '<div class="ocend v2 ocmission-wrap"><div class="grp ocmission"><h4>오늘의 메인 성취 미션</h4>';
+    var D = DAYS[n], st = P.st(n), d = P.load();
+    var hasPriOpen = D.mains.some(function (m) { var dn0 = mainDone(n, m), dis0 = m.go === 'next' && (!st.main || d.cur > 0); return !!(m.pri && !dn0 && !dis0); });
+    var ringTag = '<span class="ocm-ring" aria-hidden="true"></span>';
+    var h = '<div class="ocend v2 ocmission-wrap"><div class="grp ocmission"><h4>오늘의 메인 성취 미션</h4>';
     D.mains.forEach(function (m, i) {
       var dn = mainDone(n, m), dis = m.go === 'next' && (!st.main || d.cur > 0);
-      h += '<button type="button" class="ocp ' + (dn && m.go !== 'next' ? 'done' : (m.pri ? 'pri' : '')) + '" data-go="m' + i + '"' + (dis ? ' disabled' : '') + '><span>' + esc(m.label) + '</span>' + (dn && m.go !== 'next' ? IC.chk : '') + '</button>';
+      var isDone = dn && m.go !== 'next';
+      var showRing = !isDone && !dis && (m.pri || (!hasPriOpen && i === 0));
+      h += '<button type="button" class="ocp ' + (isDone ? 'done' : (m.pri ? 'pri' : '')) + (showRing ? ' has-ring' : '') + '" data-go="m' + i + '"' + (dis ? ' disabled' : '') + '>' + (showRing ? ringTag : '') + '<span>' + esc(m.label) + '</span>' + (isDone ? IC.chk : '') + '</button>';
     });
-    if (st.main && n === 1 && d.max > d.cur && n === d.cur) h += '<button type="button" class="ocp acc" data-go="early"><span>기세 몰아서 다음 Day 바로 열기</span></button>';
+    if (st.main && n === 1 && d.max > d.cur && n === d.cur) h += '<button type="button" class="ocp acc has-ring" data-go="early">' + ringTag + '<span>기세 몰아서 다음 Day 바로 열기</span></button>';
     if (P.test()) h += (n < 14 ? '<button type="button" class="ocp" data-go="tskip"><span>테스트: 다음 Day로 넘어가기</span></button>' : '') + '<button type="button" class="ocp" data-go="treset"><span>테스트: Day 0부터 다시</span></button>';
     return h + '</div></div>';
   }
@@ -35880,10 +36034,17 @@ window.DEFAV = [
   function open(from) {
     var n = P.day();
     if (!canUse(n)) { if (window.requirePro) window.requirePro('오달이 일일 코칭', { momentum: !!(window.inTrial && window.inTrial()) }); return; }
-    if (from) backTo = from;
-    opening = true; nav('sc-coach'); opening = false;
-    try { syncSaved(); } catch (e) {}
-    window.scrollTo(0, 0); render();
+    var goCoach = function () {
+      if (from) backTo = from;
+      opening = true; nav('sc-coach'); opening = false;
+      try { syncSaved(); } catch (e) {}
+      window.scrollTo(0, 0); render();
+    };
+    if (window.ocanLoader && window.ocanLoader.flash && !($('sc-coach') && $('sc-coach').classList.contains('on'))) {
+      window.ocanLoader.flash('nav-coach', goCoach);
+      return;
+    }
+    goCoach();
   }
   /* 2026-11-13 테스트 모드(관리자 · localhost): 글자 선택 · 복사 허용 */
   (function () {
@@ -35932,10 +36093,17 @@ window.DEFAV = [
     if (k > mx) { toast('이전 일차 코칭을 마치면 순서대로 열려요'); return false; }
     closeSheet();
     if (!payGate(k)) return false;
-    viewN = k === td ? null : k;
-    if (!($('sc-coach') && $('sc-coach').classList.contains('on'))) nav('sc-coach');
-    window.scrollTo(0, 0);
-    render();
+    var goDay = function () {
+      viewN = k === td ? null : k;
+      if (!($('sc-coach') && $('sc-coach').classList.contains('on'))) { opening = true; nav('sc-coach'); opening = false; }
+      window.scrollTo(0, 0);
+      render();
+    };
+    if (window.ocanLoader && window.ocanLoader.flash) {
+      window.ocanLoader.flash('nav-coach-day', goDay, { minHold: 220 });
+    } else {
+      goDay();
+    }
     return true;
   };
 })();
@@ -36077,11 +36245,11 @@ window.DEFAV = [
 })();
 
 /* ===== 79n_curtain.js ===== */
-/* ===== 부팅 커튼 및 통합 순수 2D 평면 4컬러 브랜드 로딩 화면 (2026-12-11 v1.6.2) =====
+/* ===== 부팅 커튼 및 통합 순수 2D 평면 4컬러 브랜드 로딩 화면 (2026-12-11 v1.6.5) =====
    1) 80_body.html 맨 앞의 #bootCurtain 이 첫 바이트부터 공식 빈 배경 + 2D 평면 4컬러 도트 회전 액션을 그린다.
-      화면 전환(opic:nav) 안정화 + 클라우드 세션/진도 복원(window.cloudBooting)이 끝날 때까지 유지한 뒤 부드럽게 걷는다.
-   2) 모바일 · 데스크톱 실행 중 로그인 동기화 · OAuth/결제 복귀 · 로그아웃/계정 전환 · 음성팩 다운로드 · 시험 준비 · Whisper 변환 · 무료 진단 AI 교정 대기 구간에서
-      window.ocanLoader.show(key, opts) / hide(key) 로 동일한 공식 로딩 화면을 제어한다. */
+      화면 전환(opic:nav) 안정화 + 클라우드 세션/진도 복원(window.cloudBooting · auth.bootWait · auth.syncWait) + 활성 화면 마운트가 끝날 때까지 유지한 뒤 부드럽게 걷는다.
+   2) 모바일 · 데스크톱 실행 중 모든 무거운 화면 전환(ocanLoader.flash) 및 비동기 네트워크/음성팩/AI/결제 대기(ocanLoader.show · wrap) 구간에서
+      빈 화면 노출 없이 즉시(Frame 0) 공식 4컬러 도트 로딩 화면을 제어한다. */
 (function () {
   'use strict';
   var INNER = '<div class="oc-ld-bg"><i class="b1"></i><i class="b2"></i></div>'
@@ -36089,27 +36257,52 @@ window.DEFAV = [
     + '<i class="oc-ld-dot d1"></i><i class="oc-ld-dot d2"></i><i class="oc-ld-dot d3"></i><i class="oc-ld-dot d4"></i>'
     + '</div></div>';
 
+  function ensureActiveScreen() {
+    var on = document.querySelector('section.screen.on');
+    if (!on) {
+      var A = window.auth;
+      var fallbackId = 'sc-title';
+      if (A && typeof A.needsLogin === 'function' && A.needsLogin()) fallbackId = 'sc-first';
+      else if (A && typeof A.needsName === 'function' && A.needsName()) fallbackId = 'sc-ob';
+      if (window.navScreen) window.navScreen(fallbackId);
+      else { var fb = document.getElementById(fallbackId); if (fb) fb.classList.add('on'); }
+      on = document.querySelector('section.screen.on');
+    }
+    if (on && on.id === 'sc-learn' && !document.getElementById('ocv') && window.renderLearnHub) {
+      try { window.renderLearnHub(); } catch (e) {}
+    }
+    return !!on;
+  }
+
   /* ---------- 1. 초기 부팅 커튼 ---------- */
   var c = document.getElementById('bootCurtain');
   if (c) {
     var bootT0 = Date.now();
-    var MIN_BOOT = (typeof navigator !== 'undefined' && navigator.webdriver) ? 0 : 480;
-    var QUIET = 320, CLOUD_MAX = 4800, HARD_MAX = 6800;
-    var t = null, minT = null, cloudCapT = null, done = false, navSettled = false;
+    var MIN_BOOT = (typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER) ? 0 : 480;
+    var QUIET = 280, CLOUD_MAX = 9200, HARD_MAX = 9500;
+    var t = null, minT = null, cloudCapT = null, pollT = null, done = false, navSettled = false;
     var lift = function () {
       if (done) return;
       done = true;
       clearTimeout(t);
       clearTimeout(minT);
       clearTimeout(cloudCapT);
+      clearTimeout(pollT);
       document.removeEventListener('opic:nav', bump);
       document.removeEventListener('app:ready', onCloudReady);
+      ensureActiveScreen();
       c.classList.add('off');
       setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 280);
     };
     var tryLift = function () {
       if (done || !navSettled) return;
-      if (window.cloudBooting) return;
+      var authWait = !!(window.auth && (window.auth.bootWait || window.auth.syncWait));
+      if (window.cloudBooting || authWait || !document.querySelector('section.screen.on')) {
+        clearTimeout(pollT);
+        pollT = setTimeout(tryLift, 140);
+        return;
+      }
+      ensureActiveScreen();
       var rem = MIN_BOOT - (Date.now() - bootT0);
       if (rem > 0) {
         clearTimeout(minT);
@@ -36139,8 +36332,9 @@ window.DEFAV = [
   }
 
   /* ---------- 2. 런타임 통합 로더 (window.ocanLoader) ---------- */
-  var el = null, shownAt = 0, visible = false, hideT = null;
+  var el = null, shownAt = 0, visible = false, hideT = null, curMinHold = 360;
   var tokens = Object.create(null);
+  var flashBusy = Object.create(null);
 
   function ensureEl() {
     if (el && el.parentNode) return el;
@@ -36165,24 +36359,28 @@ window.DEFAV = [
     return false;
   }
 
-  function mountNow() {
+  function mountNow(holdMs) {
     clearTimeout(hideT);
     hideT = null;
+    if (holdMs != null && +holdMs >= 0) {
+      curMinHold = visible ? Math.max(curMinHold, +holdMs) : +holdMs;
+    } else if (!visible) {
+      curMinHold = 360;
+    }
     var node = ensureEl();
     if (!visible) {
       visible = true;
       shownAt = Date.now();
       node.style.display = 'grid';
-      /* 리플로우 후 off 제거하여 부드러운 페이드인 보장 */
-      void node.offsetWidth;
       node.classList.remove('off');
+      void node.offsetWidth;
     }
   }
 
   function unmountIfIdle() {
     if (hasReadyToken()) return;
     if (!visible || !el) return;
-    var minHold = 380;
+    var minHold = curMinHold != null ? curMinHold : 360;
     var elapsed = Date.now() - shownAt;
     var wait = elapsed < minHold ? (minHold - elapsed) : 0;
     clearTimeout(hideT);
@@ -36190,10 +36388,11 @@ window.DEFAV = [
       hideT = null;
       if (hasReadyToken() || !el) return;
       visible = false;
+      curMinHold = 360;
       el.classList.add('off');
       setTimeout(function () {
         if (!visible && el) el.style.display = 'none';
-      }, 270);
+      }, 260);
     }, wait);
   }
 
@@ -36202,6 +36401,7 @@ window.DEFAV = [
     var o = opts || {};
     var delayMs = o.delayMs != null ? +o.delayMs : 0;
     var maxMs = o.maxMs != null ? +o.maxMs : 8000;
+    var holdMs = o.minHold != null ? +o.minHold : null;
     if (tokens[k]) {
       clearTimeout(tokens[k].delayT);
       clearTimeout(tokens[k].maxT);
@@ -36211,10 +36411,10 @@ window.DEFAV = [
       rec.delayT = setTimeout(function () {
         if (tokens[k] !== rec) return;
         rec.ready = true;
-        mountNow();
+        mountNow(holdMs);
       }, delayMs);
     } else {
-      mountNow();
+      mountNow(holdMs);
     }
     if (maxMs > 0) {
       rec.maxT = setTimeout(function () {
@@ -36247,16 +36447,87 @@ window.DEFAV = [
     );
   }
 
+  function waitScreenPaint(doneCb) {
+    var sc = document.querySelector('section.screen.on');
+    var imgs = sc ? [].slice.call(sc.querySelectorAll('img')).filter(function (im) {
+      return im.src && !im.complete && im.offsetParent !== null;
+    }).slice(0, 12) : [];
+    if (!imgs.length) {
+      requestAnimationFrame(function () { doneCb(); });
+      return;
+    }
+    var settled = false;
+    var finish = function () {
+      if (settled) return;
+      settled = true;
+      requestAnimationFrame(function () { doneCb(); });
+    };
+    setTimeout(finish, 420);
+    Promise.all(imgs.map(function (im) {
+      if (im.decode) return im.decode().catch(function () {});
+      return new Promise(function (res) {
+        im.addEventListener('load', res, { once: true });
+        im.addEventListener('error', res, { once: true });
+      });
+    })).then(finish, finish);
+  }
+
+  function flash(key, workFn, opts) {
+    if (typeof workFn !== 'function') return;
+    if (typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER) {
+      return workFn();
+    }
+    var k = String(key || 'nav-transition');
+    if (flashBusy[k]) return;
+    flashBusy[k] = true;
+    var o = opts || {};
+    var minHold = o.minHold != null ? +o.minHold : 260;
+    var maxMs = o.maxMs != null ? +o.maxMs : 4500;
+    show(k, { delayMs: 0, minHold: minHold, maxMs: maxMs });
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        var res;
+        try {
+          res = workFn();
+        } catch (err) {
+          flashBusy[k] = false;
+          hide(k);
+          throw err;
+        }
+        var done = function () {
+          flashBusy[k] = false;
+          waitScreenPaint(function () { hide(k); });
+        };
+        if (res && typeof res.then === 'function') {
+          res.then(done, function () { flashBusy[k] = false; hide(k); });
+        } else {
+          done();
+        }
+      }, 16);
+    });
+  }
+
+  function clearExternalHold() {
+    if (tokens['oauth-start']) hide('oauth-start');
+    if (tokens['buy-session']) hide('buy-session');
+  }
+  window.addEventListener('focus', clearExternalHold);
+  window.addEventListener('pageshow', clearExternalHold);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') clearExternalHold();
+  });
+
   window.ocanLoader = {
     show: show,
     hide: hide,
     wrap: wrap,
+    flash: flash,
     active: function () {
       var bc = document.getElementById('bootCurtain');
       return !!(visible || (bc && !bc.classList.contains('off')));
     }
   };
-  if (window.auth && window.auth.syncWait) show('auth-sync', { maxMs: 7200 });
+  if (window.auth && (window.auth.syncWait || window.auth.bootWait)) show('auth-sync', { maxMs: 7500 });
 })();
 
 </script>
