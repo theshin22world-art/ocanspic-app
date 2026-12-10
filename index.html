@@ -6834,6 +6834,16 @@ html:not([data-theme="light"]) #sc-check .ck-go{background:var(--tx);color:var(-
 html[data-theme="light"] #sc-quiz #qzQuit,html[data-theme="light"] #sc-quiz #qzRes .dctl .btn.ghost,html[data-theme="light"] #sc-quiz [data-retry]{border-color:#DFDDEA}
 .ih-scope-note{margin:5px 0 10px!important;font-size:12.5px!important;line-height:1.55!important;color:#6E62B4!important;font-weight:600;letter-spacing:-0.25px}
 html:not([data-theme="light"]) .ih-scope-note{color:#B2A9F4!important}
+/* 6. 오달이 Day N 템플릿 다음 클릭 시 고투과 프로스트글라스 부유 꿀팁 토스트 & 오늘의 메인 성취 미션 하이라이트 링 테두리 */
+#qzTipFloat{position:fixed;left:50%;bottom:calc(96px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:95;display:none;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(15px) saturate(145%);backdrop-filter:blur(15px) saturate(145%);border:0.5px solid rgba(255,255,255,.84);box-shadow:0 10px 28px -8px rgba(32,33,59,.14),inset 0 1px 0 rgba(255,255,255,.74);color:#20213B;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:-0.25px;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transform:translate3d(-50%,26px,0);will-change:transform,opacity}
+#qzTipFloat.on{display:inline-flex;-webkit-animation:qzTipFloatUp 2.85s cubic-bezier(.22,.88,.32,1) forwards;animation:qzTipFloatUp 2.85s cubic-bezier(.22,.88,.32,1) forwards}
+@-webkit-keyframes qzTipFloatUp{0%{opacity:0;-webkit-transform:translate3d(-50%,26px,0) scale(.97);transform:translate3d(-50%,26px,0) scale(.97)}18%{opacity:1;-webkit-transform:translate3d(-50%,-3px,0) scale(1);transform:translate3d(-50%,-3px,0) scale(1)}30%{opacity:1;-webkit-transform:translate3d(-50%,0,0) scale(1);transform:translate3d(-50%,0,0) scale(1)}78%{opacity:1;-webkit-transform:translate3d(-50%,-5px,0) scale(1);transform:translate3d(-50%,-5px,0) scale(1)}100%{opacity:0;-webkit-transform:translate3d(-50%,-18px,0) scale(.99);transform:translate3d(-50%,-18px,0) scale(.99)}}
+@keyframes qzTipFloatUp{0%{opacity:0;transform:translate3d(-50%,26px,0) scale(.97)}18%{opacity:1;transform:translate3d(-50%,-3px,0) scale(1)}30%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}78%{opacity:1;transform:translate3d(-50%,-5px,0) scale(1)}100%{opacity:0;transform:translate3d(-50%,-18px,0) scale(.99)}}
+@media (min-width:900px){#qzTipFloat{bottom:92px;max-width:520px;padding:11px 22px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){#qzTipFloat.on{-webkit-animation:none;animation:none;opacity:1;transform:translate3d(-50%,0,0)}}
+html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-color:rgba(255,255,255,.18);box-shadow:0 12px 28px -8px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.14);color:#F4F4FA}
+#sc-coach .ocend.v2 .grp.ocmission{gap:12px}
+#sc-coach .ocmission .ocp.pri:not(:disabled),#sc-coach .ocmission .ocp.acc:not(:disabled),#sc-coach .ocmission:not(:has(.ocp.pri:not(:disabled))) .ocp[data-go="m0"]:not(.done):not(:disabled){margin:3px 0;box-shadow:0 0 0 3px #FFFFFF,0 0 0 5.5px #B6A3EF,0 8px 20px -8px rgba(110,98,180,.42)}
 </style>
 
 <style id="ocFonts">
@@ -8222,8 +8232,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.6.2';
+window.APP_VERSION = '1.6.3';
 window.CHANGELOG = [
+  { v: '1.6.3', d: '2026-12-11', items: [
+    '오달이 Day N 템플릿 퀴즈 페이지에서 다음 버튼을 누를 때마다 고투과 프로스트글라스 알약 토스트가 아래에서 위로 부드럽게 떠오르며 8종 스피킹 공부 꿀팁을 순환 안내(PC · 모바일 공통)',
+    '오달이 일일 코칭 하단 오늘의 메인 성취 미션 알약 버튼에 브랜드 라벤더 하이라이트 링 테두리 상시 적용(PC · 모바일 공통)'
+  ] },
   { v: '1.6.2', d: '2026-12-11', items: [
     '오달이 코칭 수업 즉석 녹음을 화면 전환 없는 단일 카드 내 3회 반복 발화(1 / 3 카운터 · 매 회차 효과음 및 즉석 칭찬 말풍선)로 개편하고, 말풍선 고속 타이핑 후 2초 뒤 다음 말풍선이 열리는 전용 모션 적용(직각 설명 카드 제외)',
     '오달이 코칭 상단 D-3 시크릿 선물 대기 알약을 비노출 전환하고 미수령 학습자 대기 목록을 계정에 기록해 추후 일괄 지급 및 D-3 자동 개방과 연동',
@@ -15034,6 +15048,58 @@ window.koOf = function (en) {
   var Q = null;
   var rec = null;
 
+  /* ---------- 오달이 Day N 템플릿 전용 다음 버튼 고투과 프로스트글라스 부유 꿀팁 토스트 ---------- */
+  var ODAL_TPL_TIPS = [
+    '장면을 상상하면서 말하세요!',
+    '속도를 더 빨리 해서 말해보세요.',
+    '헤드셋을 눌러 내 목소리를 들어보세요.',
+    '이미지를 머릿속으로 그리면서 말하세요.',
+    '답만 보고 넘기지 말고 맞출 때까지 다시 푸세요.',
+    '문장을 보고 여러 번 읊조리세요.',
+    '같은 문장을 열 번 더 빠르게 말하세요.',
+    '원어민 음성과 내 음성 녹음을 번갈아 들어보세요.'
+  ];
+  var odalTipBag = [], odalTipLast = -1, odalTipTimer = null;
+  function isOdalTplQuiz() {
+    return !!(Q && !Q.done && /^오달이 Day\s*\d+\s*템플릿/.test(String(Q.name || '')));
+  }
+  function hideOdalTplTipToast() {
+    clearTimeout(odalTipTimer);
+    odalTipTimer = null;
+    var el = $('qzTipFloat');
+    if (el) el.classList.remove('on');
+  }
+  function showOdalTplTipToast() {
+    if (!odalTipBag.length) {
+      odalTipBag = shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+      if (odalTipBag[0] === odalTipLast && odalTipBag.length > 1) {
+        var sw = odalTipBag[0]; odalTipBag[0] = odalTipBag[1]; odalTipBag[1] = sw;
+      }
+    }
+    var idx = odalTipBag.shift();
+    odalTipLast = idx;
+    var el = $('qzTipFloat');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'qzTipFloat';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      (document.body || document.documentElement).appendChild(el);
+    }
+    clearTimeout(odalTipTimer);
+    el.classList.remove('on');
+    el.textContent = ODAL_TPL_TIPS[idx];
+    void el.offsetWidth;
+    el.classList.add('on');
+    odalTipTimer = setTimeout(function () {
+      el.classList.remove('on');
+    }, 2900);
+  }
+  document.addEventListener('opic:nav', function (e) {
+    var id = e && e.detail && e.detail.id;
+    if (id && id !== 'sc-quiz') hideOdalTplTipToast();
+  });
+
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
@@ -15592,10 +15658,19 @@ window.koOf = function (en) {
       paintScore();
     };
     R.querySelectorAll('[data-j]').forEach(function (b) {
-      b.onclick = function () { commit(b.dataset.j === '1'); };
+      b.onclick = function () {
+        if (isOdalTplQuiz() && Q.i < Q.queue.length - 1) showOdalTplTipToast();
+        commit(b.dataset.j === '1');
+      };
     });
     var nx = R.querySelector('[data-next]');
-    if (nx) { nx.onclick = function () { commit(pass); }; nx.focus(); }
+    if (nx) {
+      nx.onclick = function () {
+        if (isOdalTplQuiz() && Q.i < Q.queue.length - 1) showOdalTplTipToast();
+        commit(pass);
+      };
+      nx.focus();
+    }
     var fo = R.querySelector('[data-force]');
     if (fo) fo.onclick = function () { commit(true); };
     var rt = R.querySelector('[data-retry]');
@@ -15706,6 +15781,7 @@ window.koOf = function (en) {
   }
 
   function finish(all) {
+    hideOdalTplTipToast();
     var total = Q.all.length, name = Q.name, src = Q.src;
     /* 맞힘 = 한 번이라도 통과한 문항 수 · 틀림 = 전체 − 맞힘 */
     var ok = Q.all.filter(function (x) { return Q.answered[x.id] === true; }).length;
@@ -15748,6 +15824,7 @@ window.koOf = function (en) {
   }
 
   function leave() {
+    hideOdalTplTipToast();
     haltMic(false);
     try { document.dispatchEvent(new CustomEvent('opic:quiznav', { detail: { kind: 'leave', src: Q ? Q.src : '' } })); } catch (e) {}
     try { window.stt.onState = null; window.stt.onInterim = null; } catch (e) {}
