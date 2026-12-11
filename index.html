@@ -8383,8 +8383,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.6.6';
+window.APP_VERSION = '1.7.1';
 window.CHANGELOG = [
+  { v: '1.7.1', d: '2026-12-12', items: [
+    '오달이 14일 일일 코칭 호흡 및 몰입도 고도화: 말풍선 타이핑 속도를 눈으로 편안히 따라 읽는 템포로 완화하고, 점점점 입력 중 말풍선 제자리 전환(2초 호흡) 및 직사각형 설명 카드 3초 독서 호흡을 전 일차에 적용(PC · 모바일 공통)',
+    '오달이 코칭 Day 5부터 Day 14까지 각 챕터 템플릿 · 체크카드 확인 직후 두 번째 학습자 선택지 대화를 추가해 일방적 설명 대신 학습자 템포에 맞춘 양방향 대화 호흡 제공',
+    '실전 평가 완주 후 오달이 코칭 복귀 시 자율 훈련 라운지 위치로 즉시 포커스 이동 후 눈앞에서 CERTIFIED 스탬프 타격 모션 · 스탬프 획득 토스트 · 실시간 축하 대사가 이어지도록 개선',
+    '오달이 코칭 즉석 녹음을 페이지 흔들림 없는 단일 박스 내 3회 연속 자동 카운팅으로 정돈하고, 기기 내 다중 계정 전환 시 로컬 데이터 완전 격리 및 실시간 발화 중간 자막 표시 강화'
+  ] },
   { v: '1.6.6', d: '2026-12-11', items: [
     '내 오픽 배경 서베이 거주 형태(아파트 · 주택 · 기숙사 · 막사) 및 동거인(혼자 · 가족 · 룸메이트) 선택값을 오달이 Day 1 공간 묘사 4단 템플릿 · Day 0 자기소개 · 오캔오픽 2주스퍼트 02번 문항(장소 · 인물 묘사) 모범답안 및 스피킹퀴즈에 실시간 자동 연동(기존 저장 템플릿 스타일 · 진도 무손실 자동 치환)',
     '오달이 1:1 과외 상담 유료 수강생 무제한 질문 보장 및 서베이 거주 정보 실시간 참조 · 부적절한 자리비움 안내 제거',
@@ -16124,6 +16130,7 @@ window.koOf = function (en) {
     else if (back === 'sc-custom') { window.renderCustom(); window.navScreen('sc-custom'); }
     else if (back === 'sc-wrong') { window.renderWrongList(); window.navScreen('sc-wrong'); }
     else if (back === 'sc-consult') { window.renderConsult(); window.navScreen('sc-consult'); }   /* 2026-12-06 오픽 퀘스트 페이지 숨김: 보던 컨설팅 탭으로 (토스는 renderConsult 가 그대로 quest) */
+    else if (back === 'sc-coach' && window.odalCoach) { window.odalCoach.open(); }
     else if (back === 'sc-learn') { if (window.renderLearnHub) window.renderLearnHub(); window.navScreen('sc-learn'); }
     else { window.renderGuide(); window.navScreen('sc-guide'); }
   }
@@ -31615,7 +31622,7 @@ window.OCV_ART = {
       });
     };
     run.onclick = function () { go(); };
-    if (aiOK() && !sess.ai && !sess.__aiTried && aiEnabled()) { sess.__aiTried = true; go(); }
+    if (aiOK() && !sess.ai && !sess.__aiTried && aiEnabled() && (sess.items || []).some(function (it) { return it.type !== 'intro'; })) { sess.__aiTried = true; go(); }
   };
 
   /* ================= 스타일 ================= */
@@ -33752,6 +33759,9 @@ window.DEFAV = [
       guideAsk: '템플릿 열기 전에 먼저 **교재 06번**에 가서 세부 대상 계기랑 최근 방문기 공식부터 눈으로 꼭 찍고 와야 행!! 교재의 기본 표현들을 어떻게 이어 붙이는지 끝까지 스크롤해서 읽고 와줘!',
       guideDone: '정독 완료 확인했엉 기특행!! 방금 교재에서 본 핵심 표현들을 쏙쏙 넣어서 {닉이} 전용 **입문 계기 & 취향 변화 완전체 템플릿**을 대령했습니당ㅎㅎ',
       bag: { mode: 'v2', key: 'origin', swap: '다른 스타일 템플릿으로 바꾸기' },
+      choices2: ['계기 얘기하다 시제가 또 섞이면 어떡해?', '다른 취미가 나와도 이 틀 그대로 써?'],
+      react2: ['걱정 마ㅎㅎ 앞부분 계기는 과거로 딱 끊고 `Ever since then` 뒤부터만 현재완료랑 현재로 밀면 채점관이 시제 전환 완벽하다고 박수 쳐★',
+        '웅웅!! 음악이든 영화든 운동이든 첫 줄에 취미 이름만 갈아 끼우면 4단 뼈대 그대로 100% 다 먹히니까 외울 게 확 줄어들지 헤헿'],
       recAsk: '과거 계기에서 현재 팬심으로 넘어가는 시제 브릿지가 제일 중요행!! 아래 핵심 두 문장만 리듬 살려서 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Back in the day, I wasn\'t particularly interested in it. Ever since then, I\'ve been a huge fan, and nowadays I make time for it almost every weekend!',   /* AL (IH 는 ODAL_V2_IH.recIH[5]) */
       close: '시제 전환 완전 매끄러웠엉!! 오늘은 음악·영화 여가 2콤보에서 계기 질문까지 한 방에 막아내는 실전 스파링 날이얌! 아래 라운지에서 **배운 문장 연습하기**로 입에 더 붙이고 가도 되구 바로 실전 평가로 직행해도 돼ㅎㅎ',
@@ -33768,6 +33778,9 @@ window.DEFAV = [
       guideAsk: '납치 기술 쓰기 전에 먼저 **교재 08번**을 끝까지 정독하면서 3콤보 첫 단추 묘사 표현들이 어떻게 구성되는지 확인하고 와줘! 정석 뼈대를 알아야 어떤 돌발이 튀어나와도 흔들리지 않거든ㅎㅎ',
       guideDone: '빠르게 정독 클리어했넹 최고얌!! 자 아래 3개 탭을 눌러서 **인물 돌발용 새 템플릿**을 저장하구 은행·재활용 같은 돌발을 어떻게 기존 템플릿으로 납치하는지 눈으로 확인해 봐★',
       bag: { mode: 'v2', key: 'person', swap: '다른 스타일 템플릿으로 바꾸기', tabs: true },
+      choices2: ['인물 묘사할 때 외모 얘기는 안 해도 돼?', '30개 주제 매칭표를 다 외워야 할까?'],
+      react2: ['오히려 외모 나열보다 나랑 자주 연락하고 같이 시간 보낸다는 성격·케미 위주로 말하는 게 훨씬 자연스럽고 돌려쓰기도 최고얌ㅎㅎ',
+        '절대 다 외울 필요 없엉!! 장소인지 생활인지 사람인지만 1초 만에 분류해서 내 템플릿 3개 중 하나로 끌어오면 끝이얌★'],
       recAsk: '실전 3초 순발력 배틀이얌!! 갑자기 에바가 **은행(`banks`)** 이나 **친구** 얘기를 꺼냈다고 생각하구 멈칫하지 말고 아래 도입 스위치 문장을 나한테 힘차게 뱉어줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, speaking of banks, there\'s a really neat branch within walking distance from my apartment, so I drop by whenever necessary.',   /* AL (IH 는 ODAL_V2_IH.recIH[6]) */
       close: '반응 속도 완전 합격이얌!! 돌발은 낯선 주제가 연속으로 나와도 당황하지 않는 맷집이 생명이라 오늘은 **돌발 3콤보 실전 평가를 서로 다른 주제로 딱 2판** 뛰어볼 거얌! 라운지에서 충분히 몸 풀고 부수러 가쟈★',
@@ -33784,6 +33797,9 @@ window.DEFAV = [
       guideAsk: '만능 질문 템플릿 열기 전에 **교재 11번**부터 정독하고 오기!! 매장 문의랑 예약 확인에서 쓰는 정석 의문문 패턴들을 끝까지 읽고 내려와야 다음 단계가 열령ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 교재에서 본 알짜 의문문 표현들을 모아서 어떤 상점·예약 전화가 걸려와도 그대로 읽으면 끝나는 **11번 만능 질문 완전체 템플릿**을 준비했엉★',
       bag: { mode: 'v2', key: 'rp_ask', swap: '다른 스타일 템플릿으로 바꾸기' },
+      choices2: ['질문 4개를 다 못 채우면 감점이 커?', '중간에 말이 꼬이면 다시 질문해도 돼?'],
+      react2: ['최소 3개만 또렷한 의문문으로 던져도 방어되니까 걱정 마ㅎㅎ 우리 템플릿대로 시간·자리·가격·예약 순서만 타면 4개는 저절로 채워졍★',
+        '당연하지!! 실제 전화 통화처럼 `Sorry, let me ask that again` 한 마디 웃으며 덧붙이고 다시 물어보면 오히려 자연스러움 가산점이얌 헤헿'],
       recAsk: '11번은 문장 끝을 살짝 올리는 질문 억양이 생명이얌!! 진짜 직원한테 전화 걸었다고 생각하구 아래 연속 질문 두 개만 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'What are your operating hours this Saturday, and do you still have any slots available? Also, how much does it cost per person?',   /* AL (IH 는 ODAL_V2_IH.recIH[7]) */
       close: '물음표 억양 완전 살아있는데?!ㅎㅎ 이제 어떤 상황극 전화가 와도 당황하지 말고 방금 익힌 질문 4연타를 시원하게 던지고 오면 돼! 라운지에서 연습 더 해도 좋구 바로 **Q11 실전 평가**로 가도 좋아★',
@@ -33801,6 +33817,9 @@ window.DEFAV = [
       guideAsk: '템플릿 열기 전에 먼저 **교재 12번**에 가서 일정 취소랑 매장 클레임 해결 공식을 끝까지 스크롤해서 정독하고 와줘!! 대안 2개 던지는 정석 연결어를 눈으로 찍고 와야 다음 단계 열어줄겡ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 교재 핵심 표현들로 꽉 채운 **내 사정 변경 탭**이랑 **매장·상품 문제 해결 탭** 두 가지를 다 열어뒀으니 눌러서 확인하구 저장해 봐★',
       bag: { mode: 'v2', key: 'rp_alt', swap: '다른 스타일 템플릿으로 바꾸기', tabs2: 'rp_alt' },
+      choices2: ['대안 두 개 중에 뭘 먼저 말하는 게 좋아?', '상대방한테 선택권을 꼭 넘겨야 해?'],
+      react2: ['일정 변경이나 교환처럼 가벼운 대안을 `One option` 으로 먼저 던지구 환불을 `Alternatively` 로 뒤에 붙이면 논리가 훨씬 매끄럽게 들령ㅎㅎ',
+        '웅웅!! 끝에 편한 쪽으로 알려달라고 한 줄만 닫아주면 상황극 역할 수행 점수가 꽉 차서 IH 확률이 확 올라간당★'],
       recAsk: '12번은 미안한 감정 연기랑 대안 연결어(`One option` / `Alternatively`)가 생명이얌!! 아래 핵심 대안 제시 문장만 진짜 전화하듯 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'I sincerely apologize for the short notice. One option would be to reschedule for next weekend instead, or could I get a refund?',   /* AL (IH 는 ODAL_V2_IH.recIH[8]) */
       close: '헐리우드 배우 저리 가라 할 연기력인데?!ㅋㅋ 이제 어떤 돌발 상황극이 걸려도 사과 한 번 하고 대안 두 개 툭 던지면 끝이얌! 라운지에서 **배운 문장 연습하기**로 입 더 풀고 가도 좋구 바로 **Q12 실전 평가**로 직행해도 돼★',
@@ -33817,6 +33836,9 @@ window.DEFAV = [
       guideAsk: '합체 템플릿 확인하기 전에 먼저 **교재 13번**부터 끝까지 정독하고 오기!! 가상 상황극에서 실제 과거 경험으로 빠져나올 때 쓰는 정석 표현들을 꼭 읽고 내려와줘ㅎㅎ',
       guideDone: '정독 클리어 기특행!! 자 {닉이가} Day 3에 직접 저장해 뒀던 **[{내트러블제목}]** 본문이 13번 앞뒤 스위치랑 어떻게 찰떡같이 합체됐는지 눈으로 확인해 봐★',
       bag: { mode: 'v2', key: 'q13' },
+      choices2: ['4콤보 세 문제를 연달아 말하면 숨차지 않아?', '마지막 교훈 한 줄이 그렇게 중요해?'],
+      react2: ['11번이랑 12번은 짧은 전화 통화라 힘 안 빼고 가볍게 주고받으면 돼서 13번 과거 썰에서 에너지 쏟기에 딱 좋앙ㅎㅎ',
+        '그 한 줄이 화룡점정이얌!! 그 일 이후로 미리 확인하는 습관이 생겼다고 닫아주면 에피소드 완결성이 확 살아나거든★'],
       recAsk: '12번 현재시제에 취해 있다가 13번에서 현재시제 쓰면 큰일 나!! 과거 스위치 딱 켜는 도입 두 문장만 힘차게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, something remarkably similar actually happened to me last year! However, things didn\'t go as planned at the very last minute.',   /* AL (IH 는 ODAL_V2_IH.recIH[9]) */
       close: '시제 전환 완벽했엉!! 오늘은 11번 질문부터 12번 수습, 13번 실제 경험까지 한 호흡으로 이어 달리는 **4콤보(Q11~Q13) 롤플레이 통합 스파링** 날이얌! 라운지에서 입 풀고 가도 되구 바로 부수러 가도 돼 파이팅★',
@@ -33833,6 +33855,9 @@ window.DEFAV = [
       guideAsk: '마지막 진도인 만큼 **교재 14번**부터 끝까지 정독하고 오기!! 과거와 현재를 대조하는 연결어 공식이랑 15번 이슈 방어 구조를 눈으로 꼭 찍고 완료 눌러줘ㅎㅎ',
       guideDone: '전 범위 교재 정독 완주 축하행!! 이제 **탭 1(Q14 비교)** 이랑 **탭 2(Q15 이슈 방패)** 두 개를 모두 확인하구 마지막 만능 템플릿 세트를 저장해 줘★',
       bag: { mode: 'v2', key: 'adv', swap: '다른 스타일 템플릿으로 바꾸기', tabs2: 'adv' },
+      choices2: ['14번이랑 15번 둘 다 길게 말해야 해?', '드디어 10대 템플릿을 다 모았네!!'],
+      react2: ['무리해서 길게 끌 필요 전혀 없엉!! 1분 안팎으로 과거·현재 대비랑 내 생각 한 줄만 또렷하게 찍어줘도 IH 방어는 충분행ㅎㅎ',
+        '진짜 대단행 {닉아}!! 오늘 저장한 어드밴스 방패까지 합쳐서 이제 1번부터 15번까지 못 막을 문제가 하나도 없당 헤헿★'],
       recAsk: '어드밴스 점수를 확 끌어올리는 마법의 방패 문장이얌!! 15번 첫 도입이랑 해결책 핵심 줄만 나한테 멋지게 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'I\'m no expert on this matter, but I recently came across an online article about it. In my opinion, one possible solution is to make small changes in daily life!',   /* AL (IH 는 ODAL_V2_IH.recIH[10]) */
       close: '발음부터 여유까지 이제 완전 IH 합격생 포스 난당ㅎㅎ 오늘 **5콤보(Q14~Q15) 2연속 실전 평가**만 클리어하면 대망의 진도 완주얌! 라운지에서 두 템플릿 점검하고 가도 되구 바로 정복하러 가도 돼 내일 실전 풀세트 들고 기다릴겡★',
@@ -33850,6 +33875,9 @@ window.DEFAV = [
       guideAsk: '풀세트 열기 전에 먼저 **교재 서베이 지도(`qmap`)** 탭에 가서 15문항 전체 콤보 흐름이랑 난이도 선택 공식부터 끝까지 정독하고 와줘!! 전체 지도가 머릿속에 있어야 40분 동안 안 헤매거든ㅎㅎ',
       guideDone: '정독 클리어!! 기억해 둬 시험 중간에 **난이도 재조정 화면**이 뜨면 고민하지 말고 무조건 **비슷한 질문 유지**를 누르는 게 IH 국룰이얌!★',
       bag: { mode: 'v2', key: 'gift' },
+      choices2: ['중간에 모르는 문제 나오면 바로 스위치 쓸게!', '40분 동안 시간 배분은 어떻게 해?'],
+      react2: ['완전 정답이얌!! 3초 이상 침묵하지 말고 응급 스위치 문장부터 입 밖으로 꺼내면서 아는 템플릿으로 당당하게 꺾어버령★',
+        '한 문제당 1분에서 1분 30초만 말해도 25분 안팎이면 충분하니까 40분 제한 시간은 절대 모자라지 않아 여유 있게 호흡행ㅎㅎ'],
       recAsk: '첫 풀세트 들어가기 전에 시험장 정적 막아주는 **3초 응급 스위치 문장**부터 입으로 크게 외치고 출발할 거얌! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, that\'s quite a tough question, let me see how to put it. Speaking of that topic, the very first thing that comes to mind is...',   /* AL (IH 는 ODAL_V2_IH.recIH[11]) */
       close: '목소리 힘찬 거 보니까 오늘 첫 풀세트 완전 기대된당ㅎㅎ 라운지에서 **오답노트** 먼저 점검해 봐도 좋구 바로 **15문항 풀세트 1회차**로 출격해도 돼 내가 끝까지 옆에서 응원할겡★',
@@ -33878,6 +33906,9 @@ window.DEFAV = [
           adv_cmp: { lead: '14번 고난도 문항인 **과거와 현재 비교**를 깔끔하게 정리한 대본이얌!|||어려운 단어 안 써도 시제 전환 표현만 또렷하면 논리가 잘 들린당ㅎㅎ', points: ['예전에는 어땠는지 과거 풍경 먼저 깔기', '전환 표현 쓰고 오늘날 달라진 점 말하기', '이 변화에 대한 내 간단한 생각 덧붙이기'] },
           adv_issue: { lead: '15번 **사회 이슈** 문항에서 원인이나 내 생각을 차분히 말하는 대본이얌!|||뉴스처럼 거창할 필요 없이 내 주변 이야기처럼 풀어가면 훨씬 편행★', points: ['요즘 사람들이 많이 겪는 현상 짚어주기', '왜 이런 일이 생기는지 원인 하나 꼽기', '앞으로 어떻게 되면 좋을지 바람 말하기'] } } },
       bag: { mode: 'v2', key: 'weak' },
+      choices2: ['방어 대본 포인트 3개 머리에 딱 넣었어!', '재도전할 때 제일 신경 쓸 게 뭐야?'],
+      react2: ['역쉬 흡수력 최고얌ㅎㅎ 대본을 글자 그대로 암기하려 하지 말구 방금 본 포인트 3개 흐름만 기억하면서 내 말투로 뱉으면 돼★',
+        '첫 문장 떼기 전에 숨 한 번 편하게 들이마시구 문장 끝마다 시제랑 연결어 박자만 차분하게 지키는 거얌 {닉은} 충분히 해낼 수 있엉ㅎㅎ'],
       recAsk: '방금 진단에서 아쉽게 깎였던 포인트를 메꿔주는 **핵심 교정 문장**이얌! 입 근육에 딱 붙게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null, recWeak: true,   /* 최저 세부 지표별 교정 문장 (ODAL_WEAK_REC) · IH / AL 공용 */
       close: '완벽행 방금 그 느낌 그대로만 말하면 약점 콤보도 오늘부로 완전 정복이얌!! 라운지에서 **오답노트**까지 깔끔하게 비우고 **취약 콤보 집중 공략**으로 설욕전 가보쟈★',
@@ -33893,6 +33924,9 @@ window.DEFAV = [
       guideAsk: '히든 카드 열기 전에 먼저 **교재 15번** 탭을 끝까지 스크롤해서 맨 아래 **에바에게 역질문하기(`04번 유형`)** 공식을 꼭 정독하고 와줘!! 모르고 당하면 얼어붙지만 알고 가면 제일 쉬운 보너스 문제거든ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 이제 **15번 에바 역질문 히든 템플릿**이랑 **실전 40분 강약 조절 치트시트**를 한눈에 확인해 봐★',
       bag: { mode: 'v2', key: 'eva' },
+      choices2: ['에바한테 역질문할 때 몇 개나 물어봐?', '강약 조절 치트시트대로만 힘 주면 되지?'],
+      react2: ['딱 두 개면 완벽행!! 에바 나라의 트렌드 하나랑 가장 큰 차이점 하나만 밝게 물어보고 마무리하면 채점관이 여유에 반해버령ㅎㅎ',
+        '웅웅!! 모든 문제에 100% 힘을 다 쓰면 후반에 지치니까 과거 에피소드랑 롤플레이 승부처에서만 감정 텐션을 확 끌어올리쟈★'],
       recAsk: '만약 시험장 마지막 문제에서 에바가 자기한테 질문해 보라고 하면 당황하지 말고 웃으면서 이 두 문장으로 바로 받아치는 거얌! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Sure thing, Eva! I\'d love to ask you a few quick questions. What\'s the general trend like in your country, and what are the biggest differences?',   /* AL (IH 는 ODAL_V2_IH.recIH[13]) */
       close: '여유 넘치는 억양까지 진짜 원어민이랑 수다 떠는 줄 알았엉!! 이제 모든 무기와 변칙 방어까지 끝났으니 라운지에서 **배운 문장 연습하기**로 예열하구 **15문항 최종 리허설 모의고사**에서 IH 쐐기를 박고 오쟈★',
@@ -33909,6 +33943,9 @@ window.DEFAV = [
       guideAsk: '마지막 점검은 우리 첫날 읽었던 **교재 첫 장(`IM3탈출하기`)** 으로 다시 돌아갈 거얌! 맨 아래에 있는 **실전 답변 4대 체크리스트** 네 칸을 하나씩 직접 눌러 체크하면서 초심을 딱 잠그고 와줘ㅎㅎ',
       guideDone: '첫날 봤던 교재를 모든 무기를 다 갖춘 오늘 다시 보니까 느낌이 완전 다르지? 이제 {닉은} 진짜 준비가 다 끝났뎌어어어★',
       bag: { mode: 'v2', key: 'eve' },
+      choices2: ['전야제 체크카드 5개 다 점검했어!', '내일 시험장 가서 떨리면 오달이 생각할게ㅎㅎ'],
+      react2: ['완벽행 {닉아}!! 신분증이랑 컨디션까지 다 챙겼으니 내일은 그동안 나랑 수다 떨던 그대로 편하게 보여주고 오기만 하면 돼★',
+        '헤헿 내가 에바 뒤에서 {닉이} 편 들어주고 있을 테니까 1도 떨지 마!! 첫인사만 밝게 터뜨리면 입이 저절로 술술 풀릴 거얌★'],
       recAsk: '시험장 들어가서 1번 문제 시작할 때 첫인상이 자기 멘탈을 좌우하거든! 입꼬리 싹 올리구 세상에서 제일 밝고 여유로운 목소리로 에바한테 첫인사 건네볼까! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Hi there, Eva! Hope you\'re having a wonderful day. Well, let me tell you a little bit about myself!',   /* AL (IH 는 ODAL_V2_IH.recIH[14]) */
       close: '목소리에 자신감이 꽉 찼엉 진짜 멋있당!! 자 이제 마지막으로 15문항 말고 **가벼운 7문항 워밍업 모의고사** 딱 한 판만 부담 없이 돌려서 입 근육 예열하구 돌아와! 갔다 오면 내가 {닉이}한테 꼭 해주고 싶었던 마지막 이야기 해쥬고시퍼★',
@@ -35523,12 +35560,14 @@ window.DEFAV = [
   }
   var Q = [], busy = false, paceTimer = null, syncBuild = false, lastLive = { kind: null, at: 0 };
   function clearPaceTimer() { if (paceTimer) { clearTimeout(paceTimer); paceTimer = null; } }
-  function add(html) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); scrollEnd(); return el; }
-  function mine(t) {
+  function add(html, noScroll) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); if (!syncBuild && !noScroll) scrollEnd(); return el; }
+  function mine(t, instant) {
     lastWho = 'm';
-    lastLive = { kind: 'mine', at: nowMs() };
-    tracePace('mine_appear', 'mine', t);
-    return add('<div class="obme"><div class="obmbub">' + esc(t) + '</div></div>');
+    if (!syncBuild && !instant) {
+      lastLive = { kind: 'mine', at: nowMs() };
+      tracePace('mine_appear', 'mine', t);
+    }
+    return add('<div class="obme"><div class="obmbub">' + esc(t) + '</div></div>', !!instant);
   }
   /* 2026-12-12 오달이 수업 순차 호흡 고정(PC · 모바일 공통):
      1) 오달이 말풍선: [말풍선 등장] -> [글자 타이핑] -> [타이핑 완료 직후부터 정확히 2,000ms 대기] -> [다음 말풍선 등장]
@@ -35572,9 +35611,9 @@ window.DEFAV = [
     bub.innerHTML = '';
     walk(tmp, function () { return bub; });
     if (!totalChars) { bub.innerHTML = htmlStr; scrollEnd(anchorEl); onTyped(); return; }
-    var stepChars = totalChars > 65 ? 2 : 1;
+    var stepChars = totalChars > 95 ? 2 : 1;
     var totalSteps = Math.max(1, Math.ceil(totalChars / stepChars));
-    var stepMs = Math.max(12, Math.min(24, Math.floor(1250 / totalSteps)));
+    var stepMs = Math.max(18, Math.min(33, Math.floor(1720 / totalSteps)));
     var oi = 0, ci = 0, curTextNode = null, ticks = 0;
     function tick() {
       if (myTok !== tok) return;
@@ -35780,6 +35819,14 @@ window.DEFAV = [
       say(D.react[i], cb);
     });
   }
+  function choice2(n, D, cb) {
+    var row = block('<div class="occh">' + D.choices2.map(function (c, i) { return '<button type="button" class="ocp" data-i="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>');
+    row.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]'); if (!b) return;
+      var i = +b.dataset.i; row.remove(); mine(D.choices2[i]); P.set(n, { pick2: i });
+      say(D.react2[i], cb);
+    });
+  }
 
   /* ---------- 위젯 B: 만능 템플릿 ---------- */
   function bagCard(k, extra) {
@@ -35915,7 +35962,7 @@ window.DEFAV = [
         var pk = P.st(n).lp2;
         say(s.q, function () {
           if (t !== tok) return;
-          if (pk != null && s.choices[pk] != null) { mine(s.choices[pk]); say(s.react[pk], next, inst); return; }
+          if (pk != null && s.choices[pk] != null) { mine(s.choices[pk], inst); say(s.react[pk], next, inst); return; }
           if (inst) { next(); return; } /* 이전 버전에서 이미 지나간 날: 두 번째 고르기 기록이 없으면 건너뛰고 뒤 단계를 그린다 */
           var r2 = block('<div class="occh">' + s.choices.map(function (c, k) { return '<button type="button" class="ocp" data-i="' + k + '">' + esc(c) + '</button>'; }).join('') + '</div>');
           r2.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b || t !== tok) return; var k = +b.dataset.i; r2.remove(); mine(s.choices[k]); P.set(n, { lp2: k }); say(s.react[k], next); });
@@ -35949,7 +35996,7 @@ window.DEFAV = [
     paint();
     card.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
-      if (e.target.closest('[data-save]')) { var V = window.odalV2().eva_ask; P.saveBag('eva_ask', { title: V.title, en: V.en, ko: V.ko, lv: P.lv() }); saved = true; plantKey('eva_ask', evaPairs()); paint(); P.set(n, { bagOk: Date.now() }); if (cb) cb(); }
+      if (e.target.closest('[data-save]')) { var V = window.odalV2().eva_ask; P.saveBag('eva_ask', { title: V.title, en: V.en, ko: V.ko, lv: P.lv() }); saved = true; plantKey('eva_ask', evaPairs()); paint(); P.set(n, { bagOk: Date.now() }); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
     });
     if (instant && cb) cb();
   }
@@ -36222,7 +36269,7 @@ window.DEFAV = [
       cb();
     };
     if (st.bagOk) {   /* 다시 열기: 고른 말풍선 · 답장 · 상자 두 개를 바로 */
-      if (pk != null) { mine(C.chips[pk]); if (pk === 1) say(C.reply, null, true); }
+      if (pk != null) { mine(C.chips[pk], true); if (pk === 1) say(C.reply, null, true); }
       boxes(true); return;
     }
     var row = block('<div class="occh">' + C.chips.map(function (c, i) { return '<button type="button" class="ocp" data-i="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>');
@@ -36254,7 +36301,7 @@ window.DEFAV = [
         if (saved) { var rc = log.querySelector('.ocrec .en'); if (rc && P.st(n).brief) rc.textContent = recTarget(n, D); }
         return;
       }
-      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap); P.set(n, { bagOk: Date.now() }); plant(n, D); if (cb) cb(); }   /* 저장하면 자율학습 “오달이 만능 템플릿”에도 담긴다 */
+      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }   /* 저장하면 자율학습 “오달이 만능 템플릿”에도 담긴다 */
     });
     if (instant && cb) cb();
   }
@@ -36283,7 +36330,7 @@ window.DEFAV = [
     card.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
       if (e.target.closest('[data-swap]')) { var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); return; }
-      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; paint(); P.set(n, { bagOk: Date.now() }); plant(n, D); if (cb) cb(); }
+      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; paint(); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
     });
     if (instant && cb) cb();
   }
@@ -36305,7 +36352,7 @@ window.DEFAV = [
       if (e.target.closest('[data-swap]') && cur[tab]) { var c = cur[tab], i = (c.o.idx + 1) % 5; P.setAssigned(tab, i); c.o = P.v2Bag(tab, i); if (c.saved) { P.saveBag(tab, c.o); plantKey(tab, v2Pairs(tab), true); } paint(); return; }
       if (e.target.closest('[data-save]')) {
         keys.forEach(function (k) { P.saveBag(k, cur[k].o); cur[k].saved = true; plantKey(k, v2Pairs(k), true); });
-        toast('내 대본 말하기 › 오달이 만능 템플릿에 담아뒀어요!'); paint(); P.set(n, { bagOk: Date.now() }); if (cb) cb();
+        toast('내 대본 말하기 › 오달이 만능 템플릿에 담아뒀어요!'); paint(); P.set(n, { bagOk: Date.now() }); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb();
       }
     });
     if (instant && cb) cb();
@@ -36334,9 +36381,9 @@ window.DEFAV = [
     P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb();
   }
   /* 완주생 전용 실전 파이널 라운지 (2026-11-15: «무제한» 표현 삭제. 오캔플러스는 여기서 연 풀세트도 7회에 센다) */
-  function gradLounge(stamp) {
+  function gradLounge(stamp, instant) {
     var gBtns = window.ODAL_SECRET_GIFT_LIVE ? '<button type="button" class="ocp" data-go="l:radio"><span>내 만능 템플릿 마스터북 & 라디오</span></button><button type="button" class="ocp" data-go="l:sim"><span>3초 뇌정지 시뮬레이터</span></button>' : '';
-    return block('<div class="occard ocgate' + (stamp ? ' ocgrad' : '') + '">' + (stamp ? stampHTML(false) : '') + '<h4>완주생 전용 실전 파이널 라운지</h4><button type="button" class="ocp pri" data-go="g:full"><span>15문항 풀세트 모의고사</span></button><button type="button" class="ocp" data-go="g:short"><span>7문항 워밍업 모의고사</span></button>' + gBtns + '<button type="button" class="ocp" data-go="g:days"><span>지난 Day 0~14 복습 책갈피</span></button></div>');
+    return block('<div class="occard ocgate' + (stamp ? ' ocgrad' : '') + '">' + (stamp ? stampHTML(false) : '') + '<h4>완주생 전용 실전 파이널 라운지</h4><button type="button" class="ocp pri" data-go="g:full"><span>15문항 풀세트 모의고사</span></button><button type="button" class="ocp" data-go="g:short"><span>7문항 워밍업 모의고사</span></button>' + gBtns + '<button type="button" class="ocp" data-go="g:days"><span>지난 Day 0~14 복습 책갈피</span></button></div>', !!instant);
   }
   /* Day 14 완주 엔딩: 눈 뜨고 · 골드 배지 · 900ms 편지 · 졸업 칩 1회 · 눈웃음 마지막 한 줄 · 라운지 */
   function finishSeq(n, cb) {
@@ -36344,8 +36391,8 @@ window.DEFAV = [
     eye(true);
     say(F.letter, function () {
       if (!seen) P.set(n, { letter: Date.now() });
-      var end = function (instant) { eye(false); say(F.last, function () { gradLounge(true); if (cb) cb(); }, instant); };
-      if (P.st(n).gradPick != null) { mine(F.chips[P.st(n).gradPick]); end(true); return; }
+      var end = function (instant) { eye(false); say(F.last, function () { gradLounge(true, instant); if (cb) cb(); }, instant); };
+      if (P.st(n).gradPick != null) { mine(F.chips[P.st(n).gradPick], true); end(true); return; }
       var row = block('<div class="occh">' + F.chips.map(function (c, i) { return '<button type="button" class="ocp" data-i="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>');
       row.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var i = +b.dataset.i; row.remove(); P.set(n, { gradPick: i }); mine(F.chips[i]); end(false); });
     }, seen, 900);
@@ -36534,18 +36581,44 @@ window.DEFAV = [
   /* 대화 차례로 늦게 나타나는 블록(.ocpend)이 실제로 보일 때 fn */
   function whenShown(el, fn) { var t = tok, k = 0; (function w() { if (t !== tok) return; if (el.classList.contains('ocpend') && k++ < 60) { setTimeout(w, 120); return; } fn(); })(); }
   function stampToast(n) { if (P.st(n).stampToast) return; P.set(n, { stampToast: Date.now() }); toast('스탬프를 받았어요!'); }
+  function scrollFocusIntoView(targetEl) {
+    if (!targetEl || !targetEl.isConnected) return;
+    var de = document.scrollingElement || document.documentElement;
+    var topBar = sc ? sc.querySelector('.obtop') : null;
+    var safeTop = (topBar ? Math.max(58, Math.round(topBar.getBoundingClientRect().bottom)) : 58) + 28;
+    var elDocTop = targetEl.getBoundingClientRect().top + window.scrollY;
+    var maxScroll = Math.max(0, de.scrollHeight - window.innerHeight);
+    var targetY = Math.max(0, Math.min(maxScroll, Math.floor(elDocTop - safeTop)));
+    window.scrollTo(0, targetY);
+  }
   function loungeBarV2(n, just, instant) {
     log.querySelectorAll('.oclounge-wrap').forEach(function (e) { e.remove(); });
     sc.querySelectorAll('.oclpop').forEach(function (e) { e.remove(); });
     var el = block(loungeWrapHTML(n, false), instant, function (shownEl) {
       paintHead(n);
-      if (just) {
+      if (just && !instant) {
         var s = shownEl.querySelector('.ocstampc');
         if (s) { s.classList.remove('wait'); s.classList.add('slam'); }
         stampToast(n);
       }
     });
-    if (!instant && just) { var s0 = el.querySelector('.ocstampc'); if (s0) s0.classList.add('wait'); }
+    if (just) {
+      var s0 = el.querySelector('.ocstampc');
+      if (s0) s0.classList.add('wait');
+      if (instant) {
+        var myT = tok;
+        setTimeout(function () {
+          if (myT !== tok || !el.isConnected) return;
+          scrollFocusIntoView(el);
+          setTimeout(function () {
+            if (myT !== tok || !el.isConnected) return;
+            var s1 = el.querySelector('.ocstampc');
+            if (s1) { s1.classList.remove('wait'); s1.classList.add('slam'); }
+            stampToast(n);
+          }, fastAuto() ? 20 : 320);
+        }, fastAuto() ? 10 : 80);
+      }
+    }
     return el;
   }
   function missionBarV2(n, instant) {
@@ -36639,8 +36712,9 @@ window.DEFAV = [
 
   function renderV2(n, D, st0, steps) {
     var inst = function (f) { return !!st0[f]; };
+    var freshClear = !!(P.st(n).main && !st0.stampSeen && viewN == null);
     steps.push(function (nx) { say(D.open, nx, st0.pick != null); });
-    steps.push(function (nx) { if (st0.pick != null) { mine(D.choices[st0.pick]); say(D.react[st0.pick], nx, true); } else choice(n, D, nx); });
+    steps.push(function (nx) { if (st0.pick != null) { mine(D.choices[st0.pick], true); say(D.react[st0.pick], nx, true); } else choice(n, D, nx); });
     steps.push(function (nx) {
       var read = !!P.st(n).guideRead, pastGate = st0.pick != null;
       say(D.guideAsk, function () { gateCard(n, D, read, pastGate); if (read) nx(); }, pastGate);
@@ -36649,6 +36723,19 @@ window.DEFAV = [
     if (D.lesson) steps.push(function (nx) { lessonRun(n, D, nx, inst('bagOk')); });   /* 2026-12-06 빌드업 단계 (Day 4) */
     if (D.preBag) steps.push(function (nx) { say(D.preBag, nx, inst('bagOk')); });   /* 2026-11-26 템플릿 문단이 나오기 바로 전 단독 말풍선 (Day 1) */
     steps.push(function (nx) { if (D.introConfirm) introConfirm(n, D, nx); else bagV2(n, D, nx, inst('bagOk')); });   /* 2026-11-26 Day 0: 자기소개는 새로 만들지 않고 온보딩 것을 불러온다 */
+    if (D.choices2 && D.react2) {
+      steps.push(function (nx) {
+        var pk2 = P.st(n).pick2 != null ? P.st(n).pick2 : st0.pick2;
+        if (pk2 != null && D.choices2[pk2] != null) {
+          mine(D.choices2[pk2], true);
+          say(D.react2[pk2], nx, true);
+        } else if (st0.brief) {
+          nx();
+        } else {
+          choice2(n, D, nx);
+        }
+      });
+    }
     steps.push(function (nx) { say(D.recAsk, nx, inst('brief')); });
     steps.push(function (nx) {
       var tg = recTarget(n, D);
@@ -36659,7 +36746,53 @@ window.DEFAV = [
         say(praise(w) + '|||' + D.close, function () { endsAfterClose(n, false); nx(); });
       });
     });
-    steps.push(function (nx) { var s = P.st(n); if (n === 14 && s.main) finishSeq(n, function () { missionBarV2(n); nx(); }); else if (s.rescue && !s.main) rescue(n, nx); else if (n === 0 && !st0.brief && s.main) stampLine(0, false, nx); else if (st0.brief) stampLine(n, true, nx); else nx(); });   /* Day 14 완주: 졸업 편지 */
+    steps.push(function (nx) {
+      var s = P.st(n), myT = tok;
+      if (n === 14 && s.main) {
+        var freshGrad = !st0.letter && viewN == null;
+        var runGrad = function () {
+          if (myT !== tok) return;
+          if (freshGrad) lastLive = { kind: null, at: 0 };
+          finishSeq(n, function () { missionBarV2(n, !freshGrad); nx(); });
+        };
+        if (freshClear || freshGrad) {
+          if (!freshClear) {
+            setTimeout(function () { if (myT === tok) scrollFocusIntoView(log.querySelector('.oclounge-wrap')); }, fastAuto() ? 10 : 80);
+          }
+          setTimeout(runGrad, fastAuto() ? 40 : 900);
+        } else {
+          runGrad();
+        }
+      } else if (s.rescue && !s.main) {
+        if (st0.brief) {
+          setTimeout(function () { if (myT === tok) scrollFocusIntoView(log.querySelector('.oclounge-wrap')); }, fastAuto() ? 10 : 60);
+        }
+        lastLive = { kind: null, at: 0 };
+        rescue(n, nx);
+      } else if (n === 0 && !st0.brief && s.main) {
+        stampLine(0, false, nx);
+      } else if (st0.brief && freshClear) {
+        setTimeout(function () {
+          if (myT !== tok) return;
+          lastLive = { kind: null, at: 0 };
+          stampLine(n, false, nx);
+        }, fastAuto() ? 40 : 850);
+      } else if (st0.brief) {
+        stampLine(n, true, function () {
+          var ddNow = window.dday && window.dday.get() ? window.dday.days() : null;
+          if (viewN == null && !(ddNow != null && ddNow <= 0)) {
+            setTimeout(function () {
+              if (myT !== tok) return;
+              var focus = log.querySelector('.oclounge-wrap') || log.querySelector('.ocmission-wrap');
+              if (focus) scrollFocusIntoView(focus);
+            }, fastAuto() ? 10 : 60);
+          }
+          nx();
+        });
+      } else {
+        nx();
+      }
+    });   /* Day 14 완주: 졸업 편지 */
   }
 
   /* ---------- 진행 ---------- */
@@ -36870,7 +37003,7 @@ window.DEFAV = [
     el.innerHTML = '<b style="font-size:14px;flex:1;min-width:200px">' + esc(msg) + '</b><button type="button" class="btn pill pill sm">' + (p.gold || p.more || p.trial ? '오달이한테 돌아가기' : '오달이 패자부활 찬스 받기') + '</button>';
     el.querySelector('button').onclick = function () { pend = null; el.remove(); open(); };
     top.parentNode.insertBefore(el, top);
-    if (p.gold && p.n != null) stampToast(p.n);   /* 2026-11-26 「스탬프를 받았어요!」 (일차별 1회) */
+    if (p.gold && p.n != null && !(DAYS[p.n] && DAYS[p.n].v2)) stampToast(p.n);   /* v2 일차는 #sc-coach 복귀 후 CERTIFIED 도장이 찍히는 순간 토스트 노출 */
   }
   document.addEventListener('opic:nav', function (e) {
     var id = e.detail && e.detail.id;
