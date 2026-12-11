@@ -35497,16 +35497,36 @@ window.DEFAV = [
     if (maxTop <= window.scrollY + 1) return;
     try { window.scrollTo({ top: maxTop, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, maxTop); }
   }
+  function nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+  function fastAuto() {
+    try { return !!(typeof navigator !== 'undefined' && navigator.webdriver && !window.__odalRealPacing); } catch (e) { return false; }
+  }
+  window.__odalPacingLog = [];
+  function tracePace(ev, kind, label) {
+    try {
+      if (!window.__odalPacingLog) window.__odalPacingLog = [];
+      window.__odalPacingLog.push({ at: Math.round(nowMs()), ev: ev, kind: kind, text: String(label || '').replace(/\s+/g, ' ').trim().slice(0, 44) });
+      if (window.__odalPacingLog.length > 100) window.__odalPacingLog.shift();
+    } catch (e) {}
+  }
+  var Q = [], busy = false, paceTimer = null, syncBuild = false, lastLive = { kind: null, at: 0 };
+  function clearPaceTimer() { if (paceTimer) { clearTimeout(paceTimer); paceTimer = null; } }
   function add(html) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); scrollEnd(); return el; }
-  function mine(t) { lastWho = 'm'; return add('<div class="obme"><div class="obmbub">' + esc(t) + '</div></div>'); }
-  /* 2026-12-11 오달이 수업 채팅 말풍선 전용 빠른 타이핑 모션 + 타이핑 종료 후 2초 카운팅 뒤 다음 말풍선 출현.
-     직각 사각형 설명 박스(.occard)는 타이핑 모션 없이 그대로 등장한다. 지난 기록 재생(instant)은 즉시 표시. */
-  var lastSayInstant = true, Q = [], busy = false;
+  function mine(t) {
+    lastWho = 'm';
+    lastLive = { kind: 'mine', at: nowMs() };
+    tracePace('mine_appear', 'mine', t);
+    return add('<div class="obme"><div class="obmbub">' + esc(t) + '</div></div>');
+  }
+  /* 2026-12-12 오달이 수업 순차 호흡 고정(PC · 모바일 공통):
+     1) 오달이 말풍선: [말풍선 등장] -> [글자 타이핑] -> [타이핑 완료 직후부터 정확히 2,000ms 대기] -> [다음 말풍선 등장]
+     2) 직사각형 설명 박스(.occard · .oclounge-wrap · .ocmission-wrap · .ocend): 타이핑 모션 없이 박스째 등장하되,
+        직전 단계(말풍선 타이핑 완료 또는 직전 설명 박스 등장) 종료 시점부터 정확히 3,000ms 대기 후 1개씩 순차 등장하며,
+        설명 박스 등장 뒤 이어지는 다음 말풍선/선택 버튼/녹음 박스도 학습자 독서 시간을 위해 정확히 3,000ms 대기 후 등장한다.
+     3) 지난 기록 복원(instant / syncBuild)은 대기 없이 즉시 그린다. */
   function pendAnchor() { return log.querySelector('.ocpend'); }   /* 아직 안 열린 상자 앞에 끼워 넣어 순서를 지킨다 */
   function typeHtmlInto(bub, htmlStr, myTok, onTyped) {
-    var fastEnv = false;
-    try { fastEnv = !window.__demoRealMotion && !!(navigator.webdriver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch (e) {}
-    if (fastEnv) { bub.innerHTML = htmlStr; scrollEnd(); onTyped(); return; }
+    if (fastAuto()) { bub.innerHTML = htmlStr; scrollEnd(); onTyped(); return; }
     var tmp = document.createElement('div'); tmp.innerHTML = htmlStr;
     var ops = [], totalChars = 0;
     function walk(srcParent, getDestParent) {
@@ -35562,64 +35582,104 @@ window.DEFAV = [
     }
     tick();
   }
+  function requiredGapMs(prevKind, nextKind) {
+    if (!prevKind) return 0;
+    if (fastAuto()) return 30;
+    if (nextKind === 'exp') {
+      if (prevKind === 'say' || prevKind === 'exp' || prevKind === 'mine') return 3000;
+      return 0;
+    }
+    if (nextKind === 'say') {
+      if (prevKind === 'say') return 2000;
+      if (prevKind === 'exp') return 3000;
+      return 0;
+    }
+    if (nextKind === 'act') {
+      if (prevKind === 'exp') return 3000;
+      if (prevKind === 'say') return 2000;
+      return 0;
+    }
+    return 0;
+  }
+  function dropIn(b) {
+    if (!b.classList.contains('occard')) return;   /* 말풍선 · 선택 칩 · 라운지는 제외 */
+    b.classList.add('ocdrop');
+    var off = function () { b.classList.remove('ocdrop'); };
+    b.addEventListener('animationend', function f(e) { if (e.target !== b) return; b.removeEventListener('animationend', f); off(); });
+    setTimeout(off, 1200);
+  }
   function pump() {
     if (busy) return;
     var it = Q.shift(); if (!it) return;
     if (it.t !== tok) { pump(); return; }
     busy = true;
     var done = function () { busy = false; if (it.cb) it.cb(); pump(); };
-    if (it.kind === 'say') {
-      var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
-      if (first) greetNext = false;
-      var w = document.createElement('div'); w.innerHTML = '<div class="obask' + (first ? '' : ' cont') + '">' + (first ? avatar(smile) : '') + '<div class="obbub">' + (it.instant ? fmt(it.text) : '') + '</div></div>';
-      var el = w.firstChild; if (anchor) log.insertBefore(el, anchor); else log.appendChild(el); scrollEnd();
+    if (it.kind === 'say' && it.instant) {
+      var first0 = lastWho !== 'o', anchor0 = pendAnchor(), smile0 = first0 && (greetNext || SMILE_RE.test(it.text));
+      if (first0) greetNext = false;
+      var w0 = document.createElement('div'); w0.innerHTML = '<div class="obask' + (first0 ? '' : ' cont') + '">' + (first0 ? avatar(smile0) : '') + '<div class="obbub">' + fmt(it.text) + '</div></div>';
+      var el0 = w0.firstChild; if (anchor0) log.insertBefore(el0, anchor0); else log.appendChild(el0);
       lastWho = 'o';
-      if (it.instant) { done(); return; }
-      var bub = el.querySelector('.obbub');
-      typeHtmlInto(bub, fmt(it.text), it.t, function () {
-        if (it.t !== tok) { busy = false; return; }
-        var waitMs = (typeof navigator !== 'undefined' && navigator.webdriver && !window.__demoRealMotion) ? 40 : (window.__demoRealMotion ? Math.min(it.gap || 850, 850) : (it.gap || 2000));
-        setTimeout(function () {
-          if (it.t !== tok) { busy = false; return; }
-          done();
-        }, waitMs);
-      });
-    } else {
-      if (it.t !== tok) { busy = false; return; }
-      it.els.forEach(function (b, i) { setTimeout(function () { if (it.t !== tok) return; b.classList.remove('ocpend'); dropIn(b); scrollEnd(); }, i * 300); });
-      setTimeout(done, (it.els.length - 1) * 300 + 50);
+      done();
+      return;
     }
+    var need = requiredGapMs(lastLive.kind, it.kind);
+    var wait = need > 0 ? Math.max(0, Math.round(need - (nowMs() - lastLive.at))) : 0;
+    var reveal = function () {
+      paceTimer = null;
+      if (it.t !== tok) { busy = false; return; }
+      if (it.kind === 'say') {
+        var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
+        if (first) greetNext = false;
+        var w = document.createElement('div'); w.innerHTML = '<div class="obask' + (first ? '' : ' cont') + '">' + (first ? avatar(smile) : '') + '<div class="obbub"></div></div>';
+        var el = w.firstChild; if (anchor) log.insertBefore(el, anchor); else log.appendChild(el); scrollEnd();
+        lastWho = 'o';
+        var bub = el.querySelector('.obbub');
+        tracePace('bubble_appear', 'say', it.text);
+        typeHtmlInto(bub, fmt(it.text), it.t, function () {
+          if (it.t !== tok) { busy = false; return; }
+          lastLive = { kind: 'say', at: nowMs() };
+          tracePace('bubble_typed_done', 'say', bub.textContent || it.text);
+          done();
+        });
+      } else {
+        var b = it.el;
+        if (!b || !b.parentNode) { done(); return; }
+        b.classList.remove('ocpend');
+        dropIn(b);
+        scrollEnd();
+        lastLive = { kind: it.kind, at: nowMs() };
+        tracePace(it.kind === 'exp' ? 'box_appear' : 'action_appear', it.kind, b.textContent || '');
+        if (it.onShown) it.onShown(b);
+        done();
+      }
+    };
+    if (wait > 0) paceTimer = setTimeout(reveal, wait);
+    else reveal();
   }
-  /* 2026-11-26 설명 상자(곡률 적은 박스)는 말풍선처럼 툭 나오지 않고, 차례대로 위에서 아래로 내려오며 등장 */
-  var syncBuild = false, dropAt = 0, dropN = 0;   /* syncBuild: 화면을 처음 그리는 동기 구간(지난 기록 복원)은 모션 없이 */
-  function dropIn(b, delay) {
-    if (!b.classList.contains('occard')) return;   /* 말풍선 · 선택 칩 · 라운지는 제외 */
-    delay = delay || 0;
-    b.style.animationDelay = b.style.webkitAnimationDelay = delay ? delay + 's' : '';
-    b.classList.add('ocdrop');
-    var off = function () { b.classList.remove('ocdrop'); b.style.animationDelay = b.style.webkitAnimationDelay = ''; };
-    b.addEventListener('animationend', function f(e) { if (e.target !== b) return; b.removeEventListener('animationend', f); off(); });
-    setTimeout(off, 1200 + delay * 1000);
+  function isExplainBoxEl(el) {
+    if (!el || !el.classList) return false;
+    return el.classList.contains('occard') || el.classList.contains('oclounge-wrap') || el.classList.contains('ocmission-wrap') || el.classList.contains('ocend');
   }
-  function block(html) {
+  function block(html, instant, onShown) {
     lastWho = null;
-    var el = add(html);
-    if (lastSayInstant && !busy && !Q.length) {
-      if (!syncBuild) { var now = Date.now(); if (now - dropAt > 60) dropN = 0; dropAt = now; dropIn(el, dropN++ * 0.3); }   /* 같은 순간에 여러 상자가 나오면 0.3초 간격으로 위에서부터 차례로 */
+    var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild;
+    if (syncBuild || instant) {
+      log.appendChild(el);
+      if (!syncBuild) scrollEnd();
+      if (onShown) onShown(el);
       return el;
     }
     el.classList.add('ocpend');
-    var last = Q[Q.length - 1];
-    if (last && last.kind === 'block' && last.t === tok) last.els.push(el);
-    else Q.push({ kind: 'block', els: [el], t: tok });
+    log.appendChild(el);
+    Q.push({ kind: isExplainBoxEl(el) ? 'exp' : 'act', el: el, onShown: onShown || null, t: tok });
     pump();
     return el;
   }
-  /* 말풍선을 ||| 로 쪼개 하나씩: 사이마다 2초 입력 중 점 (2026-11-17 550ms → 2000ms: 기계처럼 쏟아지지 않게) */
-  function say(text, cb, instant, gap) {   /* gap: 말풍선 간격 ms (기본 2000, 졸업 편지 900) */
+  /* 말풍선을 ||| 로 쪼개 하나씩 직렬 큐에 등록 */
+  function say(text, cb, instant) {
     var parts = String(text).split('|||').map(function (p) { return p.trim(); }), t = tok;
-    lastSayInstant = !!instant;
-    parts.forEach(function (p, i) { Q.push({ kind: 'say', text: p, instant: !!instant, gap: gap || 2000, t: t, cb: i === parts.length - 1 ? cb : null }); });
+    parts.forEach(function (p, i) { Q.push({ kind: 'say', text: p, instant: !!instant, t: t, cb: i === parts.length - 1 ? cb : null }); });
     pump();
   }
   /* 2026-11-19 오달이 상담실은 다크 모드여도 라이트로 (화면에 있는 동안만 html data-theme 을 light 로, 나가면 설정값 복원) */
@@ -35680,7 +35740,7 @@ window.DEFAV = [
   }
   function bagBuild(n, D, cb, instant) {
     var k = D.bag.key, saved = P.bag(k);
-    if (instant || saved) { block('<div class="occard">' + bagCard(k) + '<div class="row"><span class="ocstamp pass bare" style="margin:0">템플릿에 저장됨</span></div></div>'); if (cb) cb(); return; }
+    if (instant || saved) { block('<div class="occard">' + bagCard(k) + '<div class="row"><span class="ocstamp pass bare" style="margin:0">템플릿에 저장됨</span></div></div>', instant); if (cb) cb(); return; }
     var card;
     if (k === 'intro') {
       var C = P.lv() === 'IH' ? window.ODAL_INTRO_CHIPS_IH : window.ODAL_INTRO_CHIPS, pick = window.odalIntroDefaultPick ? window.odalIntroDefaultPick() : { role: 0, home: 0, hobby: 0 };
@@ -35714,9 +35774,9 @@ window.DEFAV = [
     var br = window.ODAL_BRIDGE[n] || {};
     D.bag.keys.forEach(function (k) {
       var b = br[k];
-      block('<div class="occard">' + bagCard(k, b ? '<span class="lab">오늘 첫 문장만 바꿔 끼우기</span><p class="en"><span class="hl">' + esc(b.en) + '</span></p><p class="ko">' + esc(b.ko) + '</p><span class="lab">그 뒤는 내 템플릿 그대로</span>' : '') + '</div>');
+      block('<div class="occard">' + bagCard(k, b ? '<span class="lab">오늘 첫 문장만 바꿔 끼우기</span><p class="en"><span class="hl">' + esc(b.en) + '</span></p><p class="ko">' + esc(b.ko) + '</p><span class="lab">그 뒤는 내 템플릿 그대로</span>' : '') + '</div>', instant);
     });
-    if (D.bag.map) block('<div class="occard"><h4>돌발 5분류 매칭표</h4><h3>돌발 주제는 내 템플릿 3개로 납치</h3><table class="ocmap">' + window.ODAL_SURVIVE_MAP.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(P.bagOr(r[2]).title) + '</td></tr>'; }).join('') + '</table></div>');
+    if (D.bag.map) block('<div class="occard"><h4>돌발 5분류 매칭표</h4><h3>돌발 주제는 내 템플릿 3개로 납치</h3><table class="ocmap">' + window.ODAL_SURVIVE_MAP.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(P.bagOr(r[2]).title) + '</td></tr>'; }).join('') + '</table></div>', instant);
     if (instant) { if (cb) cb(); return; }
     var row = block('<div class="occh"><button type="button" class="ocp pri">확인했어</button></div>');
     row.querySelector('button').onclick = function () { row.remove(); mine('확인했어'); cb(); };
@@ -35749,20 +35809,20 @@ window.DEFAV = [
     P.set(n, { weak: I.k });
     block('<div class="occard">' + cardHead('1:1 모의고사 핀셋 처방전') + '<h3>' + esc(CNAME[I.k] + ' (' + r[0] + '~' + r[1] + '번)' + (I.avg != null ? ' · 평균 ' + I.avg + '점' : '')) + '</h3>'
       + '<p class="ko" style="margin:0">' + esc(I.has ? '최저 세부 지표: ' + (SUBNAME[I.metric] || I.metric) + (I.metricScore != null ? ' ' + I.metricScore + '점' : '') : '아직 풀세트 기록이 없어서 3콤보 돌발 · 유창성으로 잡았어요') + '</p>'
-      + I.keys.map(function (k) { var o = P.v2Cur(k); return '<div class="ocstep"><span class="lab">' + esc('방어용 내 템플릿 · ' + o.title) + '</span><p class="en">' + esc(o.en) + '</p><p class="ko">' + esc(o.ko) + '</p></div>'; }).join('') + '</div>');
+      + I.keys.map(function (k) { var o = P.v2Cur(k); return '<div class="ocstep"><span class="lab">' + esc('방어용 내 템플릿 · ' + o.title) + '</span><p class="en">' + esc(o.en) + '</p><p class="ko">' + esc(o.ko) + '</p></div>'; }).join('') + '</div>', instant);
     P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb();
   }
   /* 2026-12-06 Day 12 개편(사용자 지시 · Gemini 초안): 처방전 머리 카드 → 대본마다 «빌드업 말 → 핵심 포인트 3개 → 버튼 → 대본 하나» → 다음 대본 → 녹음 단계.
      다시 열면(이미 다 봤으면) 버튼 없이 전부 바로 보여 준다 */
   function weakCard12(n, cb, D, instant) {
-    var I = weakInfo(), r = (window.FOCUS_COMBOS || {})[I.k] || [8, 10], X = D.rx12, seen = !!P.st(n).bagOk;
+    var I = weakInfo(), r = (window.FOCUS_COMBOS || {})[I.k] || [8, 10], X = D.rx12, seen = !!P.st(n).bagOk || !!instant;
     P.set(n, { weak: I.k });
     block('<div class="occard">' + cardHead('1:1 모의고사 핀셋 처방전') + '<h3>' + esc(CNAME[I.k] + ' (' + r[0] + '~' + r[1] + '번)' + (I.avg != null ? ' · 평균 ' + I.avg + '점' : '')) + '</h3>'
-      + '<p class="ko" style="margin:0">' + esc(I.has ? '최저 세부 지표: ' + (SUBNAME[I.metric] || I.metric) + (I.metricScore != null ? ' ' + I.metricScore + '점' : '') : '아직 풀세트 기록이 없어서 3콤보 돌발 · 유창성으로 잡았어요') + '</p></div>');
+      + '<p class="ko" style="margin:0">' + esc(I.has ? '최저 세부 지표: ' + (SUBNAME[I.metric] || I.metric) + (I.metricScore != null ? ' ' + I.metricScore + '점' : '') : '아직 풀세트 기록이 없어서 3콤보 돌발 · 유창성으로 잡았어요') + '</p></div>', seen);
     var ptsHTML = function (k) { var T = (X.tpl || {})[k], o = P.v2Cur(k); return '<div class="occard">' + cardHead('핵심 포인트 먼저') + '<h3>' + esc(o.title) + '</h3>' + ((T && T.points) || []).map(function (p, i) { return '<div class="ocstep"><span class="lab">' + esc('포인트 ' + (i + 1)) + '</span><p class="ko" style="color:#20213B;font-size:13.5px">' + esc(p) + '</p></div>'; }).join('') + '</div>'; };
     var scrHTML = function (k) { var o = P.v2Cur(k); return '<div class="occard"><div class="ocstep"><span class="lab">' + esc('방어용 내 템플릿 · ' + o.title) + '</span><p class="en">' + esc(o.en) + '</p><p class="ko">' + esc(o.ko) + '</p></div></div>'; };
     var finish = function () { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); };
-    if (seen) { I.keys.forEach(function (k) { block(ptsHTML(k)); block(scrHTML(k)); }); finish(); return; }
+    if (seen) { I.keys.forEach(function (k) { block(ptsHTML(k), true); block(scrHTML(k), true); }); finish(); return; }
     var t = tok;
     var btn = function (label, go) {
       var row = block('<div class="row"><button type="button" class="ocp pri" data-go12>' + esc(label) + '</button></div>');
@@ -35794,7 +35854,7 @@ window.DEFAV = [
       if (s.t === 'say') { say(s.text, next, inst); return; }
       if (s.t === 'card') {
         /* 오달이 2회전: 제목 위 서브타이틀 · 나열 항목 번호 없음 */
-        block('<div class="occard"><h3>' + esc(s.title || '') + '</h3>' + (s.items || []).map(function (p) { return '<div class="ocstep"><p class="ko" style="color:#20213B;font-size:13.5px">' + fmt(p) + '</p></div>'; }).join('') + '</div>');
+        block('<div class="occard"><h3>' + esc(s.title || '') + '</h3>' + (s.items || []).map(function (p) { return '<div class="ocstep"><p class="ko" style="color:#20213B;font-size:13.5px">' + fmt(p) + '</p></div>'; }).join('') + '</div>', inst);
         if (inst) { next(); return; }
         var row = block('<div class="row"><button type="button" class="ocp pri" data-ls>' + esc(s.btn || '다음') + '</button></div>');
         row.querySelector('[data-ls]').onclick = function () { if (t !== tok) return; row.remove(); mine(s.btn || '다음'); next(); };
@@ -35827,7 +35887,7 @@ window.DEFAV = [
   function evaPairs() { var V = window.odalV2().eva_ask; return sentPairs(V.en, V.ko); }
   function evaCard(n, cb, instant) {
     var tab = 'eva', saved = !!P.bag('eva_ask');
-    var card = block('<div class="occard"><div class="octabs"><button type="button" class="on" data-tab="eva">15번 에바 역질문 히든 템플릿</button><button type="button" data-tab="pace">실전 40분 강약 조절 & 난이도 선택 치트시트</button></div><div data-body></div></div>');
+    var card = block('<div class="occard"><div class="octabs"><button type="button" class="on" data-tab="eva">15번 에바 역질문 히든 템플릿</button><button type="button" data-tab="pace">실전 40분 강약 조절 & 난이도 선택 치트시트</button></div><div data-body></div></div>', instant);
     var paint = function () {
       var b = card.querySelector('[data-body]'), V = window.odalV2().eva_ask;
       if (tab === 'eva') b.innerHTML = cardHead('내 만능 템플릿' + (saved ? ' · 저장됨' : '')) + '<h3>' + esc(V.title) + '</h3>' + stepHTML('15번 변칙 · 에바에게 역질문하기 완전체', V.en, V.ko)
@@ -35850,15 +35910,15 @@ window.DEFAV = [
     if (m === 'weak') {
       var w = weakCombo(), r = (window.FOCUS_COMBOS || {})[w.k] || [8, 10];
       P.set(n, { weak: w.k });
-      block('<div class="occard"><h4>오늘의 약점 진단</h4><h3>' + CNAME[w.k] + ' (' + r[0] + '~' + r[1] + '번)</h3><p class="ko" style="margin:0">' + (w.avg != null ? '최근 풀세트에서 이 콤보가 평균 ' + w.avg + '점으로 제일 낮았어. 오늘은 요놈만 패주쟈' : '아직 풀세트 기록이 없어서 다들 제일 어려워하는 3콤보로 잡았어') + '</p></div>');
+      block('<div class="occard"><h4>오늘의 약점 진단</h4><h3>' + CNAME[w.k] + ' (' + r[0] + '~' + r[1] + '번)</h3><p class="ko" style="margin:0">' + (w.avg != null ? '최근 풀세트에서 이 콤보가 평균 ' + w.avg + '점으로 제일 낮았어. 오늘은 요놈만 패주쟈' : '아직 풀세트 기록이 없어서 다들 제일 어려워하는 3콤보로 잡았어') + '</p></div>', instant);
       if (cb) cb(); return;
     }
     if (m === 'overview') {
-      block('<div class="occard"><h4>템플릿 총점검</h4><h3>6대 만능 첫 문장 스위치</h3>' + window.ODAL_BAG_ORDER.map(function (k) { var v = P.bagOr(k); return '<span class="lab">' + esc(v.title) + '</span><p class="en">' + esc((v.en.match(/^[^.!?]*[.!?]/) || [v.en])[0]) + '</p>'; }).join('') + '</div>');
+      block('<div class="occard"><h4>템플릿 총점검</h4><h3>6대 만능 첫 문장 스위치</h3>' + window.ODAL_BAG_ORDER.map(function (k) { var v = P.bagOr(k); return '<span class="lab">' + esc(v.title) + '</span><p class="en">' + esc((v.en.match(/^[^.!?]*[.!?]/) || [v.en])[0]) + '</p>'; }).join('') + '</div>', instant);
       if (cb) cb(); return;
     }
     if (m === 'eve') {
-      block('<div class="occard"><h4>전야제 체크카드</h4><h3>내일 시험장 가기 전에</h3>' + window.ODAL_EVE_CHECK.map(function (t) { return '<p class="ko" style="color:#20213B;font-size:13.5px">' + esc(t) + '</p>'; }).join('') + '<div class="row"><button type="button" class="ocp acc" data-gs>내 템플릿 라디오 바로 재생</button></div></div>');
+      block('<div class="occard"><h4>전야제 체크카드</h4><h3>내일 시험장 가기 전에</h3>' + window.ODAL_EVE_CHECK.map(function (t) { return '<p class="ko" style="color:#20213B;font-size:13.5px">' + esc(t) + '</p>'; }).join('') + '<div class="row"><button type="button" class="ocp acc" data-gs>내 템플릿 라디오 바로 재생</button></div></div>', instant);
       if (cb) cb(); return;
     }
     if (cb) cb();
@@ -35871,7 +35931,7 @@ window.DEFAV = [
   function recCard(target, onPass, done, tag) {
     var TOTAL = 3, rep = done ? TOTAL : 0, myCoachTok = tok;
     var card = block('<div class="occard ocrec' + (done ? ' ok' : '') + '"><div class="ocrec-hd"><h4>즉석 녹음' + (tag ? ' · ' + esc(tag) : '') + '</h4><span class="ocrec-cnt" data-cnt>' + (done ? '3 / 3 · 통과' : '0 / 3') + '</span></div><p class="en">' + esc(target) + '</p>'
-      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + (sttOK() ? '마이크를 눌러 3번 소리 내어 말해 줘 (0 / 3)' : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼') + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + '</div>');
+      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + (sttOK() ? '마이크를 눌러 3번 소리 내어 말해 줘 (0 / 3)' : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼') + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + '</div>', !!done);
     if (done) return card;
     var st = card.querySelector('[data-st]'), mic = card.querySelector('[data-mic]'), alt = card.querySelector('[data-alt]'), cnt = card.querySelector('[data-cnt]'), listening = false;
     function bumpCnt(txt) {
@@ -35889,6 +35949,8 @@ window.DEFAV = [
       var bar = card.querySelector('.bar'); if (bar) bar.remove();
       if (st) st.remove();
       if (alt) alt.remove();
+      lastLive = { kind: 'pass', at: nowMs() };
+      tracePace('rec_pass_3of3', 'pass', target);
       onPass(word, how);
     }
     function startTurn() {
@@ -35961,20 +36023,22 @@ window.DEFAV = [
   function praise(w) { return w ? L.recPass.replace('{w}', w) : '웅웅 잘했엉ㅎㅎ 입으로 한 번 꺼낸 게 제일 중요하거든!'; }
 
   /* ---------- 위젯 D: 양자택일 마무리 ---------- */
-  function endBar(n) {
+  function endBar(n, instant) {
+    log.querySelectorAll('.ocend:not(.v2)').forEach(function (e) { e.remove(); });
     var D = DAYS[n], st = P.st(n), d = P.load(), subDone = syncSub(n), mainDone = !!st.main;
     var runs = D.main.runs ? ' (' + Math.min(st.runs || 0, D.main.runs) + '/' + D.main.runs + ')' : '';
     var h = '<div class="ocend"><button type="button" class="ocp' + (subDone ? ' done' : '') + '" data-go="sub"><span>' + esc(D.sub.label) + '</span>' + (subDone ? IC.chk : '') + '</button>'
       + '<button type="button" class="ocp ' + (mainDone ? 'done' : 'pri') + '" data-go="main"' + (n === 0 && mainDone && d.cur > 0 ? ' disabled' : '') + '><span>' + esc(D.main.label) + runs + '</span>' + (mainDone ? IC.chk : '') + '</button>';
     if (mainDone && n <= 1 && d.max > d.cur && n === d.cur && n !== 0) h += '<button type="button" class="ocp acc" data-go="early"><span>기세 몰아서 다음 Day 바로 열기</span></button>';
     if (P.test()) h += (n < 14 ? '<button type="button" class="ocp" data-go="tskip"><span>테스트: 다음 Day로 넘어가기</span></button>' : '') + '<button type="button" class="ocp" data-go="treset"><span>테스트: Day 0부터 다시</span></button>';
-    var el = block(h + '</div>'); paintHead(n); return el;
+    var el = block(h + '</div>', instant, function () { paintHead(n); });
+    return el;
   }
   /* 2026-11-26 지령서 TASK #011 과제 5: 라운지 · 미션은 각자 제자리에서만 갈아 끼운다 (예전 placeMission: 그린 뒤 잘라 옮기던 땜질 → 삭제) */
   function mkEl(html) { var w = document.createElement('div'); w.innerHTML = html; return w.firstChild; }
   function refreshEnd() {
     if (cur == null) return;
-    if (!DAYS[cur].v2) { var e = log.querySelector('.ocend'); if (!e) return; var nx = anyEnd(cur); e.parentNode.replaceChild(nx, e); paintHead(cur); return; }
+    if (!DAYS[cur].v2) { var e = log.querySelector('.ocend'); if (!e) return; var nx = anyEnd(cur, true); if (e.parentNode) e.parentNode.replaceChild(nx, e); paintHead(cur); return; }
     var lw = log.querySelector('.oclounge-wrap'), mw = log.querySelector('.ocmission-wrap');
     if (lw) lw.parentNode.replaceChild(mkEl(loungeWrapHTML(cur, false)), lw);
     if (mw) mw.parentNode.replaceChild(mkEl(missionWrapHTML(cur)), mw);
@@ -35986,7 +36050,7 @@ window.DEFAV = [
     if (!st.main) { if (cb) cb(); return; }
     log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });   /* 패자부활 등으로 미완료 미션이 떠 있었으면 마무리 멘트 전에 뺀다 */
     var next = n >= 14 ? L.finish : (n <= 1 && d.max > d.cur ? L.early : L.doneToday);
-    say((st.main === 'gold' ? L.gold : L.pass) + '|||' + next, function () { missionBarV2(n); if (cb) cb(); }, instant);
+    say((st.main === 'gold' ? L.gold : L.pass) + '|||' + next, function () { missionBarV2(n, instant); if (cb) cb(); }, instant);
   }
 
   /* ================= 2026-11-13 리빌딩: Day 0 ~ 4 (교재 필수 정독 잠금 · 4단 완전체 템플릿 · 자율 훈련 라운지) ================= */
@@ -36056,7 +36120,7 @@ window.DEFAV = [
   }
   function switchCard(n, cb, instant) {
     var S = window.odalV2().sw, parts = switchParts(), tab = 'indoor';
-    var card = block('<div class="occard">' + cardHead('실내 vs 야외 스위치 합체') + '<h3>내 템플릿으로 카페 · 공원 다 막기</h3><div class="octabs"><button type="button" class="on" data-tab="indoor">' + esc(S.indoor.tab) + '</button><button type="button" data-tab="outdoor">' + esc(S.outdoor.tab) + '</button></div><div data-body></div><span class="lab" style="margin-top:14px">꼬인 질문 1초 납치 공식 2종</span>' + tipsHTML(S.tips) + (instant ? '' : '<div class="row"><button type="button" class="ocp pri" data-ok>확인했어</button></div>') + '</div>');
+    var card = block('<div class="occard">' + cardHead('실내 vs 야외 스위치 합체') + '<h3>내 템플릿으로 카페 · 공원 다 막기</h3><div class="octabs"><button type="button" class="on" data-tab="indoor">' + esc(S.indoor.tab) + '</button><button type="button" data-tab="outdoor">' + esc(S.outdoor.tab) + '</button></div><div data-body></div><span class="lab" style="margin-top:14px">꼬인 질문 1초 납치 공식 2종</span>' + tipsHTML(S.tips) + (instant ? '' : '<div class="row"><button type="button" class="ocp pri" data-ok>확인했어</button></div>') + '</div>', instant);
     var paint = function () { card.querySelector('[data-body]').innerHTML = parts[tab].map(function (p) { return stepHTML(p[0], p[1], p[2]); }).join(''); card.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); }); };
     paint();
     card.addEventListener('click', function (e) {
@@ -36074,7 +36138,7 @@ window.DEFAV = [
       ? '<div class="occard"><h4>국룰 서베이</h4><h3>이미 국룰 서베이로 세팅돼 있어요 ✓</h3>' + LIST + '<div class="row"><button type="button" class="ocp" data-peek>내 설문 보기 · 고치기</button></div></div>'
       : has
       ? '<div class="occard"><h4>내 배경 설문</h4><h3>첫날 고른 설문이 저장돼 있어요 ✓</h3><p class="ko" style="margin:0">그대로 써도 되고, 아래 국룰 조합으로 바꿀 수도 있어요.</p>' + LIST + '<div class="row"><button type="button" class="ocp pri" data-easy>국룰 서베이로 바꾸기</button><button type="button" class="ocp" data-peek>내 설문 보기 · 고치기</button></div></div>'
-      : '<div class="occard"><h4>국룰 서베이</h4><h3>시험 문제가 제일 쉽게 뽑히는 설문</h3>' + LIST + '<div class="row"><button type="button" class="ocp pri" data-easy>국룰 서베이 원클릭 자동 세팅</button><button type="button" class="ocp" data-pick>직접 설문 고르기</button></div></div>');
+      : '<div class="occard"><h4>국룰 서베이</h4><h3>시험 문제가 제일 쉽게 뽑히는 설문</h3>' + LIST + '<div class="row"><button type="button" class="ocp pri" data-easy>국룰 서베이 원클릭 자동 세팅</button><button type="button" class="ocp" data-pick>직접 설문 고르기</button></div></div>', instant);
     card.addEventListener('click', function (e) {
       if (e.target.closest('[data-peek]')) { if (window.openSurveyPeek) window.openSurveyPeek(); return; }
       if (e.target.closest('[data-easy]')) { window.applyEasySurvey(); P.set(n, { survey: Date.now() }); toast('국룰 서베이를 적용했어요'); e.target.closest('[data-easy]').textContent = '국룰 서베이 적용됨'; }
@@ -36101,11 +36165,10 @@ window.DEFAV = [
   function introConfirm(n, D, cb) {
     var C = D.introConfirm, st = P.st(n), pk = st.introConfirmPick;
     var boxes = function (instant) {
-      lastSayInstant = true;   /* 상자는 «…» 가 끝난 그 자리에서 바로 */
-      surveyCard(n, true);
-      var next = function () { block(introCardHTML()); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); cb(); };
-      var t = tok;
-      if (instant) next(); else setTimeout(function () { if (t === tok) next(); }, 300);
+      surveyCard(n, instant);
+      block(introCardHTML(), instant);
+      P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+      cb();
     };
     if (st.bagOk) {   /* 다시 열기: 고른 말풍선 · 답장 · 상자 두 개를 바로 */
       if (pk != null) { mine(C.chips[pk]); if (pk === 1) say(C.reply, null, true); }
@@ -36115,9 +36178,8 @@ window.DEFAV = [
     row.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]'); if (!b) return;
       var i = +b.dataset.i; row.remove(); mine(C.chips[i]); P.set(n, { introConfirmPick: i });
-      var waitDots = window.__demoRealMotion ? 900 : 3000;
-      if (i === 0) typing(waitDots, function () { boxes(false); });
-      else say(C.reply, function () { typing(waitDots, function () { boxes(false); }); }, false, waitDots);
+      if (i === 0) boxes(false);
+      else say(C.reply, function () { boxes(false); });
     });
   }
   function bagV2(n, D, cb, instant) {
@@ -36128,11 +36190,11 @@ window.DEFAV = [
     if (k === 'gift') { if (window.ODAL_SECRET_GIFT_LIVE) { P.giftOpen(); giftCard(); paintGift(); } else if (P.markGiftWait) P.markGiftWait(); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); return; }   /* Day 11 */
     if (k === 'weak') return weakCard(n, cb, D, instant);
     if (k === 'eva') return evaCard(n, cb, instant);
-    if (k === 'eve') return eveCard(n, cb);
+    if (k === 'eve') return eveCard(n, cb, instant);
     if (k === 'q13') return q13Card(n, cb, instant);
     var saved = P.bag(k) && P.bag(k).coreEn ? P.bag(k) : null, o = saved || P.v2Bag(k, P.assigned()[k]);
     if (D.bag.tabs) return personTabs(n, D, cb, instant, saved, o);
-    var card = block('<div class="occard">' + v2Card(k, o, !!saved, D.bag.swap) + '</div>');
+    var card = block('<div class="occard">' + v2Card(k, o, !!saved, D.bag.swap) + '</div>', instant);
     card.addEventListener('click', function (e) {
       if (e.target.closest('[data-swap]')) {
         var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i);
@@ -36159,7 +36221,7 @@ window.DEFAV = [
   function personTabs(n, D, cb, instant, saved, o) {
     var k = 'person', H = window.ODAL_HIJACK, tab = 'person', hp = hijackParts();
     var map = '<span class="lab" style="margin-top:16px">돌발 30종 5분류 매칭표</span><table class="ocmap">' + window.ODAL_SURVIVE_MAP.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(P.bagOr(r[2]).title) + '</td></tr>'; }).join('') + '</table>';
-    var card = block('<div class="occard"><div class="octabs"><button type="button" class="on" data-tab="person">만능 인물 템플릿(저장용)</button><button type="button" data-tab="place">' + esc(H.place.tab) + '</button><button type="button" data-tab="life">' + esc(H.life.tab) + '</button></div><div data-body></div>' + map + '</div>');
+    var card = block('<div class="occard"><div class="octabs"><button type="button" class="on" data-tab="person">만능 인물 템플릿(저장용)</button><button type="button" data-tab="place">' + esc(H.place.tab) + '</button><button type="button" data-tab="life">' + esc(H.life.tab) + '</button></div><div data-body></div>' + map + '</div>', instant);
     var paint = function () {
       var b = card.querySelector('[data-body]');
       if (tab === 'person') b.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
@@ -36179,7 +36241,7 @@ window.DEFAV = [
     var adv = D.bag.tabs2 === 'adv', tabs = adv ? [['adv_cmp', 'Q14 비교·변화 템플릿'], ['adv_issue', 'Q15 사회 이슈 방패 템플릿']] : [['rp_alt', '내 사정 변경·취소'], ['claim', '매장·상품 문제 해결']];
     var keys = adv ? ['adv_cmp', 'adv_issue'] : ['rp_alt'], cur = {}, tab = tabs[0][0];
     keys.forEach(function (k) { var sv = P.bag(k) && P.bag(k).coreEn ? P.bag(k) : null; cur[k] = { saved: !!sv, o: sv || P.v2Bag(k, P.assigned()[k]) }; });
-    var card = block('<div class="occard"><div class="octabs">' + tabs.map(function (t, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div data-body></div></div>');
+    var card = block('<div class="occard"><div class="octabs">' + tabs.map(function (t, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div data-body></div></div>', instant);
     var paint = function () {
       var b = card.querySelector('[data-body]');
       if (tab === 'claim') { var V = window.odalV2().rp_alt.claim; b.innerHTML = cardHead('내 만능 템플릿') + '<h3>' + esc(V.title) + '</h3>' + stepHTML('도착했는데 예약 누락 · 상품 하자 · 오배송일 때 전문', V.en, V.ko); }
@@ -36201,7 +36263,7 @@ window.DEFAV = [
   function q13Parts() { var lv = P.lv(), V = window.odalV2(lv).q13, tr = P.v2Cur('trouble'); return { idx: tr.idx, title: V.title, parts: [[V.step1[0], V.step1[1]], [tr.coreEn, tr.coreKo], [V.close[0], V.close[1]]] }; }
   function q13Card(n, cb, instant) {
     var q = q13Parts(), L2 = STEPLAB.q13;
-    var card = block('<div class="occard">' + cardHead('내 만능 템플릿') + '<h3>' + esc(q.title) + '</h3><span class="ocsty">' + esc(window.odalFill('Day 3에 내가 저장한 [{내트러블제목}] 템플릿 그대로 재활용!')) + '</span>' + q.parts.map(function (p, i) { return stepHTML(L2[i], p[0], p[1]); }).join('') + (instant ? '' : '<div class="row"><button type="button" class="ocp pri" data-ok>확인했어</button></div>') + '</div>');
+    var card = block('<div class="occard">' + cardHead('내 만능 템플릿') + '<h3>' + esc(q.title) + '</h3><span class="ocsty">' + esc(window.odalFill('Day 3에 내가 저장한 [{내트러블제목}] 템플릿 그대로 재활용!')) + '</span>' + q.parts.map(function (p, i) { return stepHTML(L2[i], p[0], p[1]); }).join('') + (instant ? '' : '<div class="row"><button type="button" class="ocp pri" data-ok>확인했어</button></div>') + '</div>', instant);
     card.addEventListener('click', function (e) { if (e.target.closest('[data-ok]')) { e.target.closest('.row').remove(); P.set(n, { bagOk: Date.now() }); mine('확인했어'); cb(); } });
     if (instant && cb) cb();
   }
@@ -36209,9 +36271,9 @@ window.DEFAV = [
   var EVEK = 'opic_odal_eve_chk';
   function eveChk() { try { return JSON.parse(localStorage.getItem(EVEK) || '{}'); } catch (e) { return {}; } }
   var CHKSVG = '<svg viewBox="0 0 12 10" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.2 4.5 8.2 10.5 1.8"/></svg>';
-  function eveCard(n, cb) {   /* Day 14 전야제 실전 체크카드 5항목 (체크 상태 저장) + 마스터북 바로가기 */
+  function eveCard(n, cb, instant) {   /* Day 14 전야제 실전 체크카드 5항목 (체크 상태 저장) + 마스터북 바로가기 */
     var c = eveChk(), gRow = window.ODAL_SECRET_GIFT_LIVE ? '<div class="row"><button type="button" class="ocp acc" data-gs>내 만능 템플릿 마스터북 & 라디오 바로 켜기</button></div>' : '';
-    var card = block('<div class="occard"><h4>전야제 실전 체크카드</h4><h3>내일 시험장 가기 전에 하나씩 점검</h3>' + window.ODAL_EVE_CHECK.map(function (t, i) { return '<button type="button" class="occhk' + (c[i] ? ' on' : '') + '" data-ck="' + i + '" aria-pressed="' + !!c[i] + '"><i>' + CHKSVG + '</i><span>' + esc(t) + '</span></button>'; }).join('') + gRow + '</div>');
+    var card = block('<div class="occard"><h4>전야제 실전 체크카드</h4><h3>내일 시험장 가기 전에 하나씩 점검</h3>' + window.ODAL_EVE_CHECK.map(function (t, i) { return '<button type="button" class="occhk' + (c[i] ? ' on' : '') + '" data-ck="' + i + '" aria-pressed="' + !!c[i] + '"><i>' + CHKSVG + '</i><span>' + esc(t) + '</span></button>'; }).join('') + gRow + '</div>', instant);
     card.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ck]'); if (!b) return;
       var st = eveChk(), i = b.dataset.ck; if (st[i]) delete st[i]; else st[i] = 1;
@@ -36287,9 +36349,9 @@ window.DEFAV = [
   /* ---------- 교재 필수 정독 잠금 (sc-guide 아래 고정 바) ---------- */
   var gate = null, gateIv = null, gbar = document.createElement('div');
   gbar.id = 'ocGuideGateBar'; gbar.hidden = true; document.body.appendChild(gbar);
-  function gateCard(n, D, done) {
+  function gateCard(n, D, done, instant) {
     return block('<div class="occard ocgate"><h4>필수 관문</h4>' + (done ? '<span class="ocstamp pass bare" style="margin-top:0">' + IC.chk + '정독 완료 · ' + esc(D.guide.label.replace(/^필수 1단계: /, '')) + '</span>'
-      : '<button type="button" class="ocp pri" data-go="gate">' + IC.lock + '<span>' + esc(D.guide.label) + '</span></button>') + '</div>');   /* 2026-11-26 「15초 이상 읽고…」 안내 줄 삭제 (모든 Day) */
+      : '<button type="button" class="ocp pri" data-go="gate">' + IC.lock + '<span>' + esc(D.guide.label) + '</span></button>') + '</div>', instant);   /* 2026-11-26 「15초 이상 읽고…」 안내 줄 삭제 (모든 Day) */
   }
   function openGate(n, mode, tab, chk4) {
     gate = { n: n, mode: mode, t0: Date.now(), scrolled: false, chk4: !!chk4 };
@@ -36421,34 +36483,29 @@ window.DEFAV = [
   /* 대화 차례로 늦게 나타나는 블록(.ocpend)이 실제로 보일 때 fn */
   function whenShown(el, fn) { var t = tok, k = 0; (function w() { if (t !== tok) return; if (el.classList.contains('ocpend') && k++ < 60) { setTimeout(w, 120); return; } fn(); })(); }
   function stampToast(n) { if (P.st(n).stampToast) return; P.set(n, { stampToast: Date.now() }); toast('스탬프를 받았어요!'); }
-  function loungeBarV2(n, just) { var el = block(loungeWrapHTML(n, just)); paintHead(n); return el; }
-  function missionBarV2(n) { var el = block(missionWrapHTML(n)); paintHead(n); return el; }
-  /* D.close 다음: 미완수면 라운지 → 미션, 완수면 라운지까지만 (마지막 멘트 뒤에 stampLine 이 미션을 그린다) */
-  function endsAfterClose(n, instant) {
-    var just = justStamp(n), pop = !instant && !P.st(n).loungePopShown, lw = loungeBarV2(n, just && !pop);
-    var slam = function () { var s = lw.querySelector('.ocstampc'); if (s) { s.classList.remove('wait'); s.classList.add('slam'); } stampToast(n); };
-    if (just && pop) { var s0 = lw.querySelector('.ocstampc'); if (s0) s0.classList.add('wait'); }   /* 팝업이 뜨면 도장은 숨겨 두었다가 팝업을 닫는 순간 쾅 */
-    else if (just) whenShown(lw, function () { stampToast(n); });   /* 도장이 쾅 찍히는 순간 「스탬프를 받았어요!」 */
-    if (pop) loungePop(n, lw, just ? slam : null);
-    if (!P.st(n).main) missionBarV2(n);
-  }
-  /* 라운지에 처음 닿을 때 1회: 같은 내용 · 같은 버튼의 흰 팝업 (아래 대화 속 라운지는 그대로) */
-  function loungePop(n, lw, onClose) {
-    if (P.st(n).loungePopShown) return;
-    P.set(n, { loungePopShown: Date.now() });
-    whenShown(lw, function () {   /* 라운지가 대화 차례로 나타난 뒤에 */
-      var m = document.createElement('div'); m.className = 'oclpop';
-      m.innerHTML = '<div class="oclpop-in" role="dialog" aria-modal="true" aria-label="' + LOUNGE_T + '"><button type="button" class="oclpop-x" aria-label="닫기">' + IC.x + '</button><h4>' + LOUNGE_T + '</h4><p class="g">' + LOUNGE_P + '</p>' + loungeBtns(n) + '</div>';
-      sc.appendChild(m);
-      requestAnimationFrame(function () { m.classList.add('on'); });
-      var close = function () { m.remove(); if (onClose) { var f = onClose; onClose = null; f(); } };
-      m.addEventListener('click', function (e) {
-        if (e.target === m || e.target.closest('.oclpop-x')) { close(); return; }
-        var b = e.target.closest('[data-go]'); if (!b) return;
-        close();
-        var same = log.querySelector('.oclounge-wrap [data-go="' + b.dataset.go + '"]'); if (same) same.click();   /* 아래 라운지 버튼과 같은 동작 */
-      });
+  function loungeBarV2(n, just, instant) {
+    log.querySelectorAll('.oclounge-wrap').forEach(function (e) { e.remove(); });
+    sc.querySelectorAll('.oclpop').forEach(function (e) { e.remove(); });
+    var el = block(loungeWrapHTML(n, false), instant, function (shownEl) {
+      paintHead(n);
+      if (just) {
+        var s = shownEl.querySelector('.ocstampc');
+        if (s) { s.classList.remove('wait'); s.classList.add('slam'); }
+        stampToast(n);
+      }
     });
+    if (!instant && just) { var s0 = el.querySelector('.ocstampc'); if (s0) s0.classList.add('wait'); }
+    return el;
+  }
+  function missionBarV2(n, instant) {
+    log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });
+    return block(missionWrapHTML(n), instant, function () { paintHead(n); });
+  }
+  /* D.close 다음: 중복 라운지 팝업(.oclpop) 없이 대화 내 단일 자율 훈련 라운지 박스만 3초 호흡으로 노출 (미완수면 라운지 3초 뒤 미션) */
+  function endsAfterClose(n, instant) {
+    var just = justStamp(n);
+    loungeBarV2(n, just, instant);
+    if (!P.st(n).main) missionBarV2(n, instant);
   }
 
   /* ---------- 출제 고정 실전 평가 ---------- */
@@ -36534,8 +36591,8 @@ window.DEFAV = [
     steps.push(function (nx) { say(D.open, nx, st0.pick != null); });
     steps.push(function (nx) { if (st0.pick != null) { mine(D.choices[st0.pick]); say(D.react[st0.pick], nx, true); } else choice(n, D, nx); });
     steps.push(function (nx) {
-      var read = !!P.st(n).guideRead;
-      say(D.guideAsk, function () { gateCard(n, D, read); if (read) nx(); }, st0.pick != null);
+      var read = !!P.st(n).guideRead, pastGate = st0.pick != null;
+      say(D.guideAsk, function () { gateCard(n, D, read, pastGate); if (read) nx(); }, pastGate);
     });
     steps.push(function (nx) { say(D.guideDone, nx, inst('bagOk')); });
     if (D.lesson) steps.push(function (nx) { lessonRun(n, D, nx, inst('bagOk')); });   /* 2026-12-06 빌드업 단계 (Day 4) */
@@ -36580,10 +36637,10 @@ window.DEFAV = [
     g.disabled = !open;
   }
   function render() {
-    tok++; stopRec(); if (log) log.style.minHeight = ''; log.innerHTML = ''; lastWho = null; lastSayInstant = true; Q = []; busy = false; greetNext = true;
+    tok++; clearPaceTimer(); stopRec(); var scEl = $('sc-coach'); if (scEl) scEl.querySelectorAll('.oclpop').forEach(function (e) { e.remove(); }); if (log) log.style.minHeight = ''; log.innerHTML = ''; lastWho = null; Q = []; busy = false; greetNext = true; lastLive = { kind: null, at: 0 }; window.__odalPacingLog = [];
     syncBuild = true; setTimeout(function () { syncBuild = false; }, 0);
     var today = P.day(), n = viewN != null ? viewN : today, D = DAYS[n], st = P.st(n); cur = n;
-    if (!canUse(n)) { log.innerHTML = ''; viewN = null; var sc = $('sc-coach'); if (sc && sc.classList.contains('on')) { nav(backTo || 'sc-learn'); payGate(n); } return; }   /* 이용권 없이 Day 1+ 본문을 그리지 않는다 */
+    if (!canUse(n)) { log.innerHTML = ''; viewN = null; if (scEl && scEl.classList.contains('on')) { nav(backTo || 'sc-learn'); payGate(n); } return; }   /* 이용권 없이 Day 1+ 본문을 그리지 않는다 */
     paintHead(n);
     var giftNew = P.giftOpen() && n < 11 && !P.load().giftSeen && viewN == null;
     var steps = [];
@@ -36631,7 +36688,7 @@ window.DEFAV = [
     (function run() { if (t !== tok || !steps.length) return; var f = steps.shift(); f(run); })();
   }
   function retryCard() { block('<div class="occard ocgate"><h4>다음 시험 준비</h4><button type="button" class="ocp pri" data-go="g:dday"><span>다음 시험 D-day 새로 설정하기</span></button></div>'); gradLounge(); }
-  function anyEnd(n) { return endBar(n); }   /* 2026-11-26 v2 일차는 loungeBarV2 · missionBarV2 (refreshEnd 가 제자리 갱신) */
+  function anyEnd(n, instant) { return endBar(n, instant); }   /* 2026-11-26 v2 일차는 loungeBarV2 · missionBarV2 (refreshEnd 가 제자리 갱신) */
   function rescue(n, cb) {
     var R = RESCUE[P.st(n).cause || 'D'] || RESCUE.D;   /* 2026-11-13 직전 평가의 감점 원인 1순위에 맞춘 처방 */
     say(R[0], function () {
