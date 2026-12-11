@@ -2256,7 +2256,7 @@ html .mynote .npager .btn,html .mynote .npager .btn:hover:not(:disabled){border:
 /* 마이크 점검: 예문 박스 각진 모서리, 인식 문장 박스 테두리 없음 */
 #sc-check .tr{border-radius:0}
 #sc-check .live{border:0}
-#sc-check #ckBack,#sc-check #ckNext{min-width:102px}
+#sc-check #ckNext{min-width:102px}
 /* 나만의 답안: 내 서베이 한 줄 */
 .mysv{color:#000;font-size:14px;line-height:1.7;margin:-6px 0 18px;word-break:keep-all}
 html:not([data-theme="light"]) .mysv{color:var(--tx)}
@@ -3290,7 +3290,7 @@ html body .chip.pick{border-radius:999px!important;padding:8px 16px}
 #mask .st-lic-tx{font-size:14.5px;line-height:1.55;color:#17171B}
 #mask .st-lic-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 #mask .st-lic-btns .btn{border-radius:9999px!important;height:36px;padding:0 16px;font-size:13.5px;font-weight:700}
-#mask .st-lic-btns #setLicRefresh{height:30px;padding:0 11px;font-size:12.5px;font-weight:600;border-width:0.5px!important;border-color:#D5D8E2}
+#mask .st-lic-btns #setLicRefresh{flex:none;height:32px;padding:0 14px;border:0!important;border-radius:9999px!important;background:#F2F3F6;color:#17171B;font:inherit;font-size:13px;font-weight:700;box-shadow:none!important;cursor:pointer}
 #mask #setMasterbook{display:none!important}
 #mask .st-pillbtn{flex:none;height:32px;padding:0 14px;border:0;border-radius:9999px;background:#F2F3F6;color:#17171B;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 /* 스위치: 사진12 산타 스타일 깔끔한 토글 */
@@ -3309,7 +3309,7 @@ html:not([data-theme="light"]) #mask .st-card{background:var(--panel);box-shadow
 html:not([data-theme="light"]) #mask .st-row:not(.st-static):active{background:var(--panel2)}
 html:not([data-theme="light"]) #mask .st-pass{background:#1F232D}
 html:not([data-theme="light"]) #mask :is(.st-rangebox,.st-seg.seg.half button,.st-pillbtn){background:var(--panel2);color:var(--tx)}
-html:not([data-theme="light"]) #mask .st-lic-btns #setLicRefresh{border-color:var(--line)}
+html:not([data-theme="light"]) #mask .st-lic-btns #setLicRefresh{background:var(--panel2);color:var(--tx);border:0!important}
 html:not([data-theme="light"]) #mask .st-seg.seg.half button.on{background:#FFFFFF;color:#17171B}
 html:not([data-theme="light"]) #mask .st-seg.seg.half button.on small{color:#4B4E63}
 html:not([data-theme="light"]) #mask .st-ic.c-dark{color:var(--tx)}
@@ -3458,21 +3458,21 @@ html[data-theme="light"] body,html[data-theme="light"] body:has(#sc-guide.on),ht
 .appbg{position:fixed;inset:0;z-index:-1;display:none}
 html[data-theme="light"] .appbg{display:block}
 .appbg,#sc-first .fbg{overflow:hidden;background:#FFFFFF;pointer-events:none}
-/* 기본 = 버전 A (클린 중확장: 좌상단 보라 · 우하단 라임 확산 + 중앙 순백색 완충 코어로 보색 혼탁 0%) */
-:is(.appbg,#sc-first .fbg) i{position:absolute;display:block;width:68%;height:56%;overflow:hidden;contain:paint;filter:none;opacity:1;animation:none;border-radius:0;will-change:auto}
+/* 기본 = 은은한 중확장 상향 고정(구 버전 A와 버전 B의 약 48% 지점: 좌상단 보라 · 우하단 라임 확산 확대 + 중앙 순백색 완충 코어로 보색 혼탁 0%) */
+:is(.appbg,#sc-first .fbg) i{position:absolute;display:block;width:77%;height:62%;overflow:hidden;contain:paint;filter:none;opacity:1;animation:none;border-radius:0;will-change:auto}
 :is(.appbg,#sc-first .fbg) .b1{left:0;top:0;right:auto;bottom:auto;background:none;
- -webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%);
- mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%)}
+ -webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 40%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 40%,transparent 96%)}
 :is(.appbg,#sc-first .fbg) .b2{right:0;bottom:0;left:auto;top:auto;background:none;
- -webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%);
- mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%)}
+ -webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 40%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 40%,transparent 96%)}
 :is(.appbg,#sc-first .fbg) .b3{display:none}
 :is(.appbg,#sc-first .fbg) i::before{content:"";position:absolute;width:200%;height:200%;border-radius:50%;will-change:transform}
 :is(.appbg,#sc-first .fbg) .b1::before{left:-100%;top:-100%;transform-origin:50% 50%;
- background:radial-gradient(50% 50% at 50% 50%,rgba(146,130,220,0.25) 0%,rgba(151,136,222,0.16) 34%,rgba(158,144,226,0.065) 64%,transparent 92%);
+ background:radial-gradient(50% 50% at 50% 50%,rgba(143,126,223,0.31) 0%,rgba(149,134,224,0.20) 35%,rgba(157,143,228,0.082) 65%,transparent 93%);
  animation:oc-tide-lavender 6s cubic-bezier(.45,0,.55,1) infinite}
 :is(.appbg,#sc-first .fbg) .b2::before{right:-100%;bottom:-100%;transform-origin:50% 50%;
- background:radial-gradient(50% 50% at 50% 50%,rgba(196,236,144,0.45) 0%,rgba(208,240,164,0.275) 34%,rgba(218,243,184,0.10) 64%,transparent 92%);
+ background:radial-gradient(50% 50% at 50% 50%,rgba(191,235,136,0.53) 0%,rgba(204,239,158,0.33) 35%,rgba(216,243,181,0.122) 65%,transparent 93%);
  animation:oc-tide-lime 8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:-2s}
 /* 버전 B (html[data-bg-ver="b"] · ?bg=b : 화사한 광확장 + 중앙 순백색 코어 유지, 보색 겹침 및 경계선 절단 0%) */
 html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) i{width:86%;height:68%}
@@ -5223,7 +5223,8 @@ html #dlgMask.svnote .pop-title{line-height:1.3}html #dlgMask.svnote .pop-suppor
 /* 목표 날짜 창: 확인 버튼은 늘 흰 카드 안 아래쪽에 붙어 있다 */
 html #ddMask{padding:16px}
 html #ddMask .modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding-bottom:0}
-html #ddMask .dctl{position:sticky;bottom:0;z-index:2;margin:10px -24px 0!important;padding:10px 24px 20px;background:var(--panel)}
+html #ddMask .dctl{position:sticky;bottom:0;z-index:2;display:flex;justify-content:center;align-items:center;margin:10px -24px 0!important;padding:10px 24px 20px;background:var(--panel)}
+html #ddMask :is(#ddSkip,#ddCancel,#ddClear){display:none!important}
 html #ddMask .chevbtn,html #ddMask .chevbtn:hover{border:0;background:none;box-shadow:none}
 html #ddGrid .dd{gap:0;line-height:1.05}
 html #ddGrid .dd small{margin-top:-1px}
@@ -6131,11 +6132,11 @@ html:not([data-theme="light"]) body #sc-exam .studio-dock{background:none!import
 #sc-login .lgv2 .lg-list{display:flex;flex-direction:column;gap:12px}
 #sc-login .lgv2 .lgcap .lgrec{position:absolute;right:14px;top:-10px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;background:#000000;border:0;box-shadow:0 4px 12px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);font-size:10.33px;font-weight:600;line-height:1;color:#FFFFFF;letter-spacing:-.03em;white-space:nowrap}
 #sc-login .lgv2 .lgcap .lgrec::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;margin-left:-4px;background:#000000;border:0;transform:rotate(45deg)}
-#sc-login .lgv2 .lg-email{flex-direction:column;gap:14px;margin:0;padding-top:4px;text-align:left}
+#sc-login .lgv2 .lg-email{flex-direction:column;gap:20px;margin:0;padding-top:6px;text-align:left}
 #sc-login .lgv2 .lg-field{position:relative;width:100%}
-#sc-login .lgv2 .lg-field.lg-f2{margin-top:14px}
-#sc-login .lgv2 .lg-second{padding:8px 6px 6px;margin:-8px -6px -6px}
-#sc-login .lgv2 .lg-elabel,#sc-login .lgv2 .lg-second .lg-elabel{position:absolute;left:20px;top:0;transform:translateY(-50%);z-index:2;display:inline-block;padding:0 6px;margin:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 43%,#FFFFFF 45%,#FFFFFF 100%);font-size:12px;line-height:1.15;color:#4B5563;font-weight:600;letter-spacing:0;pointer-events:none}
+#sc-login .lgv2 .lg-field.lg-f2{margin-top:20px}
+#sc-login .lgv2 .lg-second{padding:10px 6px 6px;margin:-10px -6px -6px}
+#sc-login .lgv2 .lg-elabel,#sc-login .lgv2 .lg-second .lg-elabel{position:absolute;left:28px;top:0;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;height:18px;padding:0 7px;margin:0;border-radius:4px;background:#FFFFFF;font-size:12px;line-height:1;color:#4B5563;font-weight:600;letter-spacing:0;pointer-events:none}
 #sc-login .lgv2 .lg-field:focus-within .lg-elabel{color:#20213B}
 #sc-login .lgv2 .lg-email input{width:100%;height:52px;min-height:52px;border-radius:9999px;border:1px solid #CBD5E1;background:#FFFFFF;padding:0 22px;font:inherit;font-size:15px;line-height:normal;color:#111827;box-shadow:none;box-sizing:border-box}
 #sc-login .lgv2 .lg-email input:focus{outline:none;border-color:#20213B;box-shadow:0 0 0 3px rgba(32,33,59,.12)}
@@ -6306,8 +6307,8 @@ html:not([data-theme="light"]) #ocv h1.octt{color:var(--tx)}
 #ocv .ocv-hd{height:auto;padding:5.4cqw 0 2.6cqw}   /* 2026-12-06 사용자: 제목 위 여백 조금 더 (2.2 → 5.4cqw) */
 .wrap:has(#sc-learn.on.ocv-on){padding-top:0!important}
 /* OCTC 배경도 클린 파스텔 감쇠 곡선 통일 + 버전 B 광확장 연동 */
-body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(50% 50% at 50% 50%,rgba(146,130,220,0.235) 0%,rgba(151,136,222,0.15) 34%,rgba(158,144,226,0.062) 64%,transparent 92%)}
-body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(50% 50% at 50% 50%,rgba(196,236,144,0.425) 0%,rgba(208,240,164,0.26) 34%,rgba(218,243,184,0.096) 64%,transparent 92%)}
+body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(50% 50% at 50% 50%,rgba(143,126,223,0.295) 0%,rgba(149,134,224,0.19) 35%,rgba(157,143,228,0.078) 65%,transparent 93%)}
+body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(50% 50% at 50% 50%,rgba(191,235,136,0.505) 0%,rgba(204,239,158,0.315) 35%,rgba(216,243,181,0.116) 65%,transparent 93%)}
 html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(50% 50% at 50% 50%,rgba(140,122,226,0.36) 0%,rgba(147,132,226,0.235) 36%,rgba(156,142,230,0.095) 66%,transparent 94%)}
 html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(50% 50% at 50% 50%,rgba(186,234,128,0.59) 0%,rgba(200,238,152,0.375) 36%,rgba(214,243,178,0.14) 66%,transparent 94%)}
 /* ===== 2026-12-05 49차 2 (사용자 지시) 오캔오픽 2주스퍼트 교재: 글 전체를 담던 큰 흰 상자(테두리) 삭제 · 바탕 흰색 · 상자 밖 여백 없앰 (글자 · 요소 크기와 상자 안쪽 여백은 그대로) ===== */
@@ -6367,9 +6368,9 @@ html .note:not(.blue):not(.red),html #sc-guide #gBody .note:not(.blue):not(.red)
 html .note:not(.blue):not(.red) b{color:inherit!important}
 html:not([data-theme="light"]) .note:not(.blue):not(.red){color:#ffb4b4!important}
 /* 2026-12-05 OCTC 배경: 움직임이 잘 안 보여 보라(왼쪽 위) · 초록(오른쪽 아래) 범위를 넓힘. 두 색은 가운데에서 닿지 않게 (사용자 지시) */
-body:has(#sc-learn.on) .appbg i{width:70%;height:57%}
-body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%);mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%)}
-body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%);mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%)}
+body:has(#sc-learn.on) .appbg i{width:77%;height:62%}
+body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 40%,transparent 96%);mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 40%,transparent 96%)}
+body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 40%,transparent 96%);mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 40%,transparent 96%)}
 html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg i{width:86%;height:68%}
 html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%);mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%)}
 html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%);mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%)}
@@ -6811,7 +6812,7 @@ html[data-theme="light"] body:has(#sc-check.on){background:#FFFFFF!important;bac
 html[data-theme="light"] body:has(#sc-check.on) .appbg{display:none!important}
 #sc-check .ck-in{box-sizing:border-box;max-width:560px;margin:0 auto;min-height:calc(100dvh - 100px);padding:8px 8px 28px;display:flex;flex-direction:column;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;color:#1C1C1E}
 #sc-check .ck-top{height:44px;display:flex;align-items:center}
-#sc-check .ck-back{width:40px;height:40px;margin-left:-10px;border:0;background:transparent!important;box-shadow:none!important;color:#1C1C1E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+#sc-check #ckBack.ck-back{width:36px;min-width:0!important;height:40px;margin-left:-12px;border:0;background:transparent!important;box-shadow:none!important;color:#1C1C1E;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 #sc-check .ck-back svg{width:26px;height:26px}
 #sc-check .ck-in h1{margin:20px 0 0;font-size:29px;line-height:1.25;letter-spacing:-1px;font-weight:800;color:#1C1C1E}
 #sc-check .ck-lead{margin:16px 0 0;font-size:16.5px;line-height:1.55;letter-spacing:-0.4px;color:#2C2C2E}
@@ -7544,9 +7545,9 @@ html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-
     <div class="ddgoal"><span>하루 자습 목표</span><input type="range" id="ddGoal" min="5" max="13" step="1" value="5"><span id="ddGoalV"></span></div>
     <div class="dctl" style="margin-top:14px;justify-content:center">
       <button class="btn" id="ddOk" disabled>확인</button>
-      <button class="btn ghost sm" id="ddSkip">나중에 정할게요</button>
-      <button class="btn ghost sm" id="ddCancel">취소</button>
-      <button class="btn ghost sm" id="ddClear">날짜 지우기</button>
+      <button class="btn ghost sm" id="ddSkip" style="display:none!important" hidden>나중에 정할게요</button>
+      <button class="btn ghost sm" id="ddCancel" style="display:none!important" hidden>취소</button>
+      <button class="btn ghost sm" id="ddClear" style="display:none!important" hidden>날짜 지우기</button>
     </div>
   </div>
 </div>
@@ -7784,7 +7785,7 @@ html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-
           <div class="st-lic-btns">
             <button class="btn sm" id="setBuy">이용권 구매</button>
             <button class="btn sm" id="setUpgrade" style="display:none">다이나믹 플러스로 업그레이드</button>
-            <button class="btn ghost sm" id="setLicRefresh">상태 새로고침</button>
+            <button type="button" class="st-pillbtn" id="setLicRefresh">상태 새로고침</button>
           </div>
         </div>
       </div>
@@ -17160,12 +17161,11 @@ window.koOf = function (en) {
     if (!P.sel) { var f = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + Math.max(0, lim + 1)); P.y = f.getFullYear(); P.m = f.getMonth(); }
     var m = $('ddMask');
     m.classList.add('on');
-    /* 2026-12-06 사용자 지시: 취소 · 날짜 지우기 버튼 삭제, 확인 하나를 가운데에 두고 우상단 X (바탕 없음) 로 닫는다.
-       처음 정하는 창(first)은 예전처럼 «나중에 정할게요» 만 둔다 */
-    $('ddSkip').style.display = P.first && !P.ob ? '' : 'none';
+    /* 취소 · 날짜 지우기 · 나중에 정할게요 버튼은 모든 경로에서 노출하지 않고 확인 버튼 하나만 하단 정중앙에 배치 */
+    $('ddSkip').style.display = 'none';
     $('ddCancel').style.display = 'none';
     $('ddClear').style.display = 'none';
-    var x = $('ddX'); if (x) x.style.display = P.first && !P.ob ? 'none' : '';
+    var x = $('ddX'); if (x) x.style.display = P.first ? 'none' : '';
     $('ddTitle').textContent = '목표 날짜 정하기';
     var g = $('ddGoal'); if (g) { var cur = +S.s()[window.MODE_KEYS.hKey()]; g.value = cur >= 5 && cur <= 13 ? cur : 5; paintGoal(); g.oninput = paintGoal; }
     drawCal();
@@ -28574,7 +28574,10 @@ window.OCV_ART = {
     var lk = ob ? null : G.lockUntil(); if (lk) { window.tell('이름은 ' + G.fmtD(lk) + '부터 바꿀 수 있어요\n다른 사람에게 보이는 이름이라 한 번 정하면 2주 동안 바꿀 수 없어요.'); return Promise.resolve(false); }
     /* 2026-11-25 이름 안내창 전용 모양(nmask): 작은 제목 · 본문 줄바꿈 고정 · 같은 폭 버튼 · 진한 배경 */
     var nmk = function (on) { var dm = document.getElementById('dlgMask'); if (dm) dm.classList.toggle('nmask', on); };
-    var asked = window.ask(G.ask.replace('다짐을 올리면 ', '다짐을 올리면\n'), '이 이름으로 할게요', '다시 고를게요'); nmk(true);
+    var asked = window.ask(G.ask, '이 이름으로 할게요', '다시 고를게요', { titleLines: 2 });
+    var dt = document.getElementById('dlgTitle');
+    if (dt) dt.innerHTML = '정말로 이 닉네임으로<br>하시겠습니까?';
+    nmk(true);
     return asked.then(function (ok) {
       nmk(false);
       if (!ok) return false;
@@ -31721,7 +31724,7 @@ window.OCV_ART = {
       me.nickname = x.nickname; me.changed_at = x.changed_at; cacheNick(); return { ok: true };
     }, function () { return { ok: false, msg: '저장하지 못했어요. 잠시 후 다시 시도해 주세요' }; });
   }
-  var NAME_ASK = '정말로 이 닉네임으로 하시겠습니까?\n한 번 정하면 2주 동안 바꿀 수 없어요.';
+  var NAME_ASK = '정말로 이 닉네임으로\n하시겠습니까?\n한 번 정하면 2주 동안 바꿀 수 없어요.';
   function syncLocalNick(n) {
     me.nickname = n ? String(n).trim() : null;
     me.uid = uid() || me.uid;
@@ -33652,7 +33655,7 @@ window.DEFAV = [
       guideDone: '오 끝까지 꼼꼼하게 다 읽고 왔구낭 기특행!! 채점관이 외운 로봇 말투 싫어한다는 거 봤지? 국룰 서베이 적용하구, 우리가 처음에 만든 자연스러운 자기소개를 다시 한 번 확인해보쟈★',
       introConfirm: { chips: ['응 알겠어!', '처음에 만든 자기소개?'], reply: '웅! 너가 처음에 같이 만든게 있는데 지금 언눙 가져올껨!! 기다려봐아아' },   /* 2026-11-26 TASK #011: 자기소개는 기능 온보드에서 만든 것을 불러온다 */
       bag: { mode: 'v2', key: 'intro' },
-      recAsk: '다시 봐도 자연스럽고 딱 좋당ㅎㅎ 눈으로만 보면 시험장에서 입이 얼어붙으니까, 우리가 만든 자기소개 첫 두 문장만 나한테 가볍게 소리 내서 들려줘바! 나밖에 안 들어ㅎㅎ',
+      recAsk: '다시 봐도 자연스럽고 딱 좋당ㅎㅎ 눈으로만 보면 시험장에서 입이 얼어붙으니까, 우리가 만든 자기소개 첫 두 문장만 나한테 가볍게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Hi Eva! Well, let me tell you a little bit about myself. Right now, I live alone in a cozy apartment.',
       close: '완벽행 입 풀기 끝!! 첫날 워밍업으로 1번 실전 녹음 한번 체험해 봐도 되구 바로 **Day 1 본격 코칭**으로 점프해도 돼 네 맘대로 골라봐ㅎㅎ',
       lounge: { split: '배운 문장 연습하기', guide: { tab: 'q0', label: '교재 다시읽기' } },
@@ -33669,7 +33672,7 @@ window.DEFAV = [
       guideDone: '정독 완료 도장 쾅!! 교재에서 본 **위치 → 외관 → 내부 특징 → 좋아하는 이유** 4단 뼈대에 내 비밀 치트키를 합체해서 딱 IH 1분 분량으로 조립해 뒀엉★',
       preBag: '잠깐!! 이렇게 모아놓고 보면 문장이 꽤 길어 보이지? 겁먹지 마! 우리는 실전처럼 자연스럽게 숨 고르는 **필러워드(Well, You know, Actually 등)를 의도적으로 대본에 넣었기 때문에** 눈으로 볼 때만 길어 보이는 거얌. 실제로 **오픽 공식 모범답안이나 다른 오픽 학습 교재들과 비교했을 때 절대 길지 않은 분량**이니까 안심하고 따라와ㅎㅎ',   /* 2026-11-26 템플릿 문단 바로 위 단독 말풍선 */
       bag: { mode: 'v2', key: 'space', swap: '다른 스타일 템플릿으로 바꾸기' },
-      recAsk: '4단으로 이어지니까 엄청 든든하지?! 제일 핵심인 3단 치트키 문장만 나한테 먼저 소리 내서 들려줘바~',
+      recAsk: '4단으로 이어지니까 엄청 든든하지?! 제일 핵심인 3단 치트키 문장만 나한테 먼저 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null,   /* 배정된 space 3단 코어에서 첫 문장을 뺀 핵심 문장 */
       close: '좋았어 발음 완전 안정적이얌!! 이미 감 잡혔으면 바로 **Q2 실전 평가**로 가도 되구 입에 좀 더 붙이고 싶으면 아래 **자율 훈련 라운지**에서 문장 쪼개기나 **장소 · 공간 묘사 2**부터 편하게 연습하고 도전해도 돼! 다들 1번부터 먼저 열어 보니까 **장소 · 공간 묘사 1**은 필수표현 탭에서 자습으로 가볍게 돌리구 여기선 2번부터 같이 챙기쟈ㅎㅎ',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'desc_place2', label: '필수표현 · 장소 · 공간 묘사 2' }, guide: { tab: 'q2', label: '교재 다시읽기' } },
@@ -33685,7 +33688,7 @@ window.DEFAV = [
       guideAsk: '루틴 템플릿 열기 전에 오늘도 **교재 03번**부터 정독하고 오기 약속!! 빈도부사랑 시간 순서 연결어를 어떻게 징검다리처럼 놓는지 눈으로 꼭 찍고 와야 다음 단계 열어줄겡ㅎㅎ',
       guideDone: '기특행 오늘도 정독 클리어!! 방금 교재에서 본 순서 연결어 공식에 맞춰서 입에 착 붙는 주말 루틴 완전체 템플릿을 대령했습니당ㅎㅎ',
       bag: { mode: 'v2', key: 'routine', swap: '다른 루틴 스타일로 바꾸기' },
-      recAsk: '루틴의 생명인 연결어 박자만 입으로 먼저 맞춰보쟈! 아래 두 줄만 리듬 살려서 나한테 들려줘바~',
+      recAsk: '루틴의 생명인 연결어 박자만 입으로 먼저 맞춰볼까?! 아래 두 줄만 리듬 살려서 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Honestly, I\'m pretty swamped on weekdays, so on weekends I wake up naturally and make myself a big cup of iced coffee first.',
       close: '리듬감 완전 살아있엉ㅎㅎ 바로 **Q3 실전 평가**로 부수러 가도 좋구 아래 **자율 훈련 라운지**에서 입이랑 귀 더 달구고 도전해도 좋아 네 페이스대로 가쟈!',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'connect', label: '필수표현 › 문장 연결·전개 더 캐기' }, guide: { tab: 'q3', label: '교재 다시읽기' } },
@@ -33701,7 +33704,7 @@ window.DEFAV = [
       guideAsk: '4번은 IH 당락이 걸린 제일 중요한 자리니까 **교재 04번** 안 읽고 가면 절대 안 돼!! 과거 진행형 배경 깔고 감정 변화 터뜨리는 정석 구조부터 끝까지 읽고 완료 눌러줘!',
       guideDone: '역쉬 성실함 일등이얌!! 교재에서 본 **배경 → 돌발 사건 → 해결 → 감정 변화** 공식 그대로 어떤 주제에나 돌려쓸 수 있는 만능 해프닝 템플릿을 열었엉★',
       bag: { mode: 'v2', key: 'trouble', swap: '다른 에피소드 치트키로 바꾸기' },
-      recAsk: '과거 에피소드는 감정 연기가 반이얌!! 진짜 당황했다가 다행이었다는 느낌 살려서 아래 핵심 줄만 나한테 들려줘바ㅎㅎ',
+      recAsk: '과거 에피소드는 감정 연기가 반이얌!! 진짜 당황했다가 다행이었다는 느낌 살려서 아래 핵심 줄만 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null,   /* 배정된 trouble 의 핵심 돌발+감정 2문장 (ODAL_V2.troubleRec) */
       close: '헐 감정 연기 완전 찰떡인데?! 오늘은 3문제 연속 말고 **과거 에피소드 단문항** 하나만 집중해서 확실히 깨볼 거얌! 자율 훈련 라운지에서 과거 동사 입에 붙이고 가도 되구 바로 실전으로 직행해도 돼ㅎㅎ',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'past_tell', label: '필수표현 › 과거 사건 서술 더 캐기' }, guide: { tab: 'q4', label: '교재 다시읽기' } },
@@ -33720,15 +33723,15 @@ window.DEFAV = [
       lesson: [{"t":"say","text":"2콤보(5·6·7번)는 한 주제로 3문제가 연달아 나와! 그래서 **첫 문제 올인 금지**가 철칙이얌!|||답변 길이는 문제당 **1분~1분 20초**면 충분행! 5번 묘사 · 6번 루틴 · 7번 경험 순서로 나눠 쓰쟈ㅎㅎ","src":"EPPMo6Tkr1c@02:18, EPPMo6Tkr1c@04:52, ayxFq45CK8E@00:25"},
         {"t":"card","title":"왜 대본 하나로 실내·야외가 다 될까?","items":["여가 서베이 묶음에선 시험당 1주제만 나온다는 게 정설","카페 · 공원 · 산책은 단어만 바꾸면 뼈대가 같아","팩트 체크 안 해! 공원 속 작은 카페 지어내도 OK"],"btn":"오 안심된다!","src":"3ZCLkcG7bIg@00:00, 3ZCLkcG7bIg@01:10, AJGaIdf09mI@11:01, 1bKHC-fV4ak@09:48"},
         {"t":"say","text":"그럼 **실내(카페·영화관)**랑 **야외(공원·산책로)**는 어디만 바꿀까? 딱 **풍경 1~2줄**이얌!|||실내는 문 열고 들어갈 때 보이는 **심플하고 모던한 인테리어**랑 아늑한 분위기를 말해주면 되구!|||야외는 집에서 **도보 15분 거리**라 한 뒤 강아지 산책하는 사람들과 **작은 카페**를 슬쩍 넣는 거즤★","src":"1bKHC-fV4ak@08:40, 1bKHC-fV4ak@09:24, 1bKHC-fV4ak@09:48, 1bKHC-fV4ak@11:58, 1bKHC-fV4ak@12:34"},
-        {"t":"rec","lead":"카페·식당·영화관 어디든 문 열고 들어갈 때 쓰는 **실내 만능 첫인상**부터 입에 붙여보쟈!|||또박또박 끊지 말구 두세 단어씩 부드럽게 **연음**으로 이어 읽어야 유창하게 들령 헤헿","en":"When you walk in, you can see a simple and modern interior. It is the perfect place to hang out with my friends.","ko":"들어가면 심플하고 모던한 인테리어가 보여요. 친구들과 어울리기에 완벽한 곳이죠.","tag":"실내 만능 첫인상","src":"1bKHC-fV4ak@11:58, 1bKHC-fV4ak@13:22, ayxFq45CK8E@05:12"},
+        {"t":"rec","lead":"카페·식당·영화관 어디든 문 열고 들어갈 때 쓰는 **실내 만능 첫인상**부터 입에 붙여볼까!|||또박또박 끊지 말구 두세 단어씩 부드럽게 **연음**으로 이어 읽어야 유창하게 들령! 이걸 똑같이 3번 말해보쟈ㅎㅎ","en":"When you walk in, you can see a simple and modern interior. It is the perfect place to hang out with my friends.","ko":"들어가면 심플하고 모던한 인테리어가 보여요. 친구들과 어울리기에 완벽한 곳이죠.","tag":"실내 만능 첫인상","src":"1bKHC-fV4ak@11:58, 1bKHC-fV4ak@13:22, ayxFq45CK8E@05:12"},
         {"t":"say","text":"이번엔 야외 스위치얌! 공원이나 여행지 묘사할 때 `sunny` · `clean`만 쓰면 점수가 아쉽거든!|||짧은 단답 느낌을 벗으려면 원어민이 쓰는 **고급 어휘 한 스푼**을 얹어줘야 IH가 활짝 열령★","src":"EPPMo6Tkr1c@13:39, 0vNFdxU6pU0@00:00, 0vNFdxU6pU0@00:04"},
         {"t":"card","title":"공원 · 여행지에 꽂는 고득점 단어 4종","items":["`sunny` 대신 햇살 가득한 `sun-drenched`","`clean` 대신 관리가 잘 된 `well-maintained`","`quiet` 대신 고요하고 평화로운 `serene`","`rest` 대신 긴장을 사르르 푸는 `unwind`"],"btn":"단어 고급지다★","src":"0vNFdxU6pU0@00:00, 0vNFdxU6pU0@00:04, 0vNFdxU6pU0@00:10, 0vNFdxU6pU0@00:14"},
         {"t":"ask","q":"실내·야외 풍경은 챙겼구! 그럼 **6번 루틴이나 꼬아서 내는 질문** 중엔 뭐가 제일 막막행?","choices":["누구랑 언제 가냐고 물으면?","준비물이나 기준을 물어보면?","문장 사이가 자꾸 뚝뚝 끊겨!"],"react":["6번 단골 질문이즤!! 어떤 장소든 동행자는 **`I normally go with my family or friends.`** 한 줄이면 끝이얌!|||날씨 좋을 때 챙겨 간다구 덧붙인 뒤 **`as often as possible`**로 마무리하면 루틴도 올클리어★","당황 금지얌!! 산책이나 가벼운 여가는 **`It doesn't require any special equipment.`** 한 줄로 넘겨버령!|||고르는 기준을 물어도 **분위기(`atmosphere`)가 중요하다**고 운만 떼고 우리 공간 템플릿을 붙이면 돼 헤헿","외운 문장 떠올리느라 침묵이 길어지면 로봇처럼 들려서 감점되기 쉽거든!!|||그럴 땐 **`Actually`** · **`Basically`** · **`Frankly speaking`** 같은 짧은 추임새로 공백을 메워봐!|||긴 필러 안 외워도 이 기본 추임새만 문장 앞에 툭 던져주면 훨씬 자연스럽게 이어진당★"],"src":"EPPMo6Tkr1c@13:39, EPPMo6Tkr1c@19:07, EPPMo6Tkr1c@21:55, 1bKHC-fV4ak@09:12, ayxFq45CK8E@03:22, ayxFq45CK8E@04:45, AJGaIdf09mI@12:34"},
         {"t":"say","text":"마지막 퍼즐은 **만능 감정 마침표**얌! 실내든 야외든 끝부분 결론은 새로 외울 필요가 전혀 없엉!|||스트레스가 풀린다는 말이나 **`It couldn't have been better`** 같은 감정 문장을 통째로 챙겨두쟈!|||이 감정 한 줄은 5번 묘사뿐만 아니라 **6번 루틴 · 7번 과거 경험** 끝에도 다 돌려쓸 수 있거든 헤헿","src":"ayxFq45CK8E@01:15, ayxFq45CK8E@01:26, 1bKHC-fV4ak@06:37"},
-        {"t":"rec","lead":"카페든 공원이든 묘사 끝에 무조건 붙이는 **실내·야외 공통 마무리 스위치**도 소리 내서 연습해보쟈!|||앞에 짧은 추임새 `Actually`를 톡 얹어서 감정을 실어 말하면 전달력이 확 살아난당★","en":"Actually, it's easier for me to unwind there. I always have a good time there, so I try to visit it as often as possible.","ko":"사실 거기 가면 긴장이 훨씬 잘 풀려요. 늘 좋은 시간을 보내서 가능한 한 자주 가려고 해요.","tag":"만능 마무리 스위치","src":"ayxFq45CK8E@03:22, 0vNFdxU6pU0@00:14, 0vNFdxU6pU0@00:20, 1bKHC-fV4ak@10:22, EPPMo6Tkr1c@13:39"},
+        {"t":"rec","lead":"카페든 공원이든 묘사 끝에 무조건 붙이는 **실내·야외 공통 마무리 스위치**도 소리 내서 연습해볼까!|||앞에 짧은 추임새 `Actually`를 톡 얹어서 감정을 실어 말하면 전달력이 확 살아난당★ 이걸 똑같이 3번 말해보쟈ㅎㅎ","en":"Actually, it's easier for me to unwind there. I always have a good time there, so I try to visit it as often as possible.","ko":"사실 거기 가면 긴장이 훨씬 잘 풀려요. 늘 좋은 시간을 보내서 가능한 한 자주 가려고 해요.","tag":"만능 마무리 스위치","src":"ayxFq45CK8E@03:22, 0vNFdxU6pU0@00:14, 0vNFdxU6pU0@00:20, 1bKHC-fV4ak@10:22, EPPMo6Tkr1c@13:39"},
         {"t":"card","title":"2콤보(Q5 · 6 · 7) 3단 합체 공식","items":["Q5 묘사 : 실내(인테리어) · 야외(산책로)만 교체","Q6 루틴 · 최근 : 동행자 · 빈도 만능 문장으로 방어","Q7 경험 : Day 3 과거 트러블 + 감정 문장 합체"],"btn":"스위치 카드 열기","src":"EPPMo6Tkr1c@03:23, EPPMo6Tkr1c@04:52, ayxFq45CK8E@01:26, 1bKHC-fV4ak@10:22"}],
       bag: { mode: 'v2', key: 'switch' },
-      recAsk: "실내 vs 야외 스위치 카드 눈에 확 들어오즤?! 이제 갑자기 **야외 공원 묘사**가 튀어나왔다고 상상해 봐!|||창문·조명 대신 넣는 **야외 전용 1줄 스위치**를 감정 실어서 입 밖으로 시원하게 뱉어보쟈★",
+      recAsk: "실내 vs 야외 스위치 카드 눈에 확 들어오즤?! 이제 갑자기 **야외 공원 묘사**가 튀어나왔다고 상상해 봐!|||창문·조명 대신 넣는 **야외 전용 1줄 스위치**를 감정 실어서 시원하게 뱉어볼 거얌★ 이걸 똑같이 3번 말해보쟈ㅎㅎ",
       rec: 'There are lots of tall green trees and wide walking paths everywhere, and the fresh breeze makes the whole park feel super peaceful.',
       close: "완전 무적이얌 {닉아}!! 이제 카페가 나오든 공원이 나오든 **3단 콤보 스위치**로 싹 다 방어할 수 있엉 헤헿|||오늘은 모은 무기 3개를 처음으로 이어 쏘는 **2콤보(Q5~Q7) 연속 실전 스파링** 날이얌! 내가 응원할겡★",
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'filler', label: '필수표현 › 시간 벌기 추임새 더 캐기' }, guide: { tab: 'q5', label: '교재 다시읽기' } },
@@ -33745,7 +33748,7 @@ window.DEFAV = [
       guideAsk: '템플릿 열기 전에 먼저 **교재 06번**에 가서 세부 대상 계기랑 최근 방문기 공식부터 눈으로 꼭 찍고 와야 행!! 교재의 기본 표현들을 어떻게 이어 붙이는지 끝까지 스크롤해서 읽고 와줘!',
       guideDone: '정독 완료 확인했엉 기특행!! 방금 교재에서 본 핵심 표현들을 쏙쏙 넣어서 {닉이} 전용 **입문 계기 & 취향 변화 완전체 템플릿**을 대령했습니당ㅎㅎ',
       bag: { mode: 'v2', key: 'origin', swap: '다른 스타일 템플릿으로 바꾸기' },
-      recAsk: '과거 계기에서 현재 팬심으로 넘어가는 시제 브릿지가 제일 중요행!! 아래 핵심 두 문장만 리듬 살려서 나한테 들려줘바~',
+      recAsk: '과거 계기에서 현재 팬심으로 넘어가는 시제 브릿지가 제일 중요행!! 아래 핵심 두 문장만 리듬 살려서 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Back in the day, I wasn\'t particularly interested in it. Ever since then, I\'ve been a huge fan, and nowadays I make time for it almost every weekend!',   /* AL (IH 는 ODAL_V2_IH.recIH[5]) */
       close: '시제 전환 완전 매끄러웠엉!! 오늘은 음악·영화 여가 2콤보에서 계기 질문까지 한 방에 막아내는 실전 스파링 날이얌! 아래 라운지에서 **배운 문장 연습하기**로 입에 더 붙이고 가도 되구 바로 실전 평가로 직행해도 돼ㅎㅎ',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'past_tell', label: '필수표현 › 과거 사건 서술 더 캐기' }, guide: { tab: 'q6', label: '교재 다시읽기' } },
@@ -33761,7 +33764,7 @@ window.DEFAV = [
       guideAsk: '납치 기술 쓰기 전에 먼저 **교재 08번**을 끝까지 정독하면서 3콤보 첫 단추 묘사 표현들이 어떻게 구성되는지 확인하고 와줘! 정석 뼈대를 알아야 어떤 돌발이 튀어나와도 흔들리지 않거든ㅎㅎ',
       guideDone: '빠르게 정독 클리어했넹 최고얌!! 자 아래 3개 탭을 눌러서 **인물 돌발용 새 템플릿**을 저장하구 은행·재활용 같은 돌발을 어떻게 기존 템플릿으로 납치하는지 눈으로 확인해 봐★',
       bag: { mode: 'v2', key: 'person', swap: '다른 스타일 템플릿으로 바꾸기', tabs: true },
-      recAsk: '실전 3초 순발력 배틀이얌!! 갑자기 에바가 **은행(`banks`)** 이나 **친구** 얘기를 꺼냈다고 생각하구 멈칫하지 말고 아래 도입 스위치 문장을 나한테 힘차게 뱉어줘바!',
+      recAsk: '실전 3초 순발력 배틀이얌!! 갑자기 에바가 **은행(`banks`)** 이나 **친구** 얘기를 꺼냈다고 생각하구 멈칫하지 말고 아래 도입 스위치 문장을 나한테 힘차게 뱉어줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, speaking of banks, there\'s a really neat branch within walking distance from my apartment, so I drop by whenever necessary.',   /* AL (IH 는 ODAL_V2_IH.recIH[6]) */
       close: '반응 속도 완전 합격이얌!! 돌발은 낯선 주제가 연속으로 나와도 당황하지 않는 맷집이 생명이라 오늘은 **돌발 3콤보 실전 평가를 서로 다른 주제로 딱 2판** 뛰어볼 거얌! 라운지에서 충분히 몸 풀고 부수러 가쟈★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'survive', label: '필수표현 › 돌발 대응 만능 더 캐기' }, guide: { tab: 'q8', label: '교재 다시읽기' } },
@@ -33777,7 +33780,7 @@ window.DEFAV = [
       guideAsk: '만능 질문 템플릿 열기 전에 **교재 11번**부터 정독하고 오기!! 매장 문의랑 예약 확인에서 쓰는 정석 의문문 패턴들을 끝까지 읽고 내려와야 다음 단계가 열령ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 교재에서 본 알짜 의문문 표현들을 모아서 어떤 상점·예약 전화가 걸려와도 그대로 읽으면 끝나는 **11번 만능 질문 완전체 템플릿**을 준비했엉★',
       bag: { mode: 'v2', key: 'rp_ask', swap: '다른 스타일 템플릿으로 바꾸기' },
-      recAsk: '11번은 문장 끝을 살짝 올리는 질문 억양이 생명이얌!! 진짜 직원한테 전화 걸었다고 생각하구 아래 연속 질문 두 개만 나한테 들려줘바ㅎㅎ',
+      recAsk: '11번은 문장 끝을 살짝 올리는 질문 억양이 생명이얌!! 진짜 직원한테 전화 걸었다고 생각하구 아래 연속 질문 두 개만 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'What are your operating hours this Saturday, and do you still have any slots available? Also, how much does it cost per person?',   /* AL (IH 는 ODAL_V2_IH.recIH[7]) */
       close: '물음표 억양 완전 살아있는데?!ㅎㅎ 이제 어떤 상황극 전화가 와도 당황하지 말고 방금 익힌 질문 4연타를 시원하게 던지고 오면 돼! 라운지에서 연습 더 해도 좋구 바로 **Q11 실전 평가**로 가도 좋아★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'rp_ask', label: '필수표현 › 롤플레이 질문하기 더 캐기' }, guide: { tab: 'q11', label: '교재 다시읽기' } },
@@ -33794,7 +33797,7 @@ window.DEFAV = [
       guideAsk: '템플릿 열기 전에 먼저 **교재 12번**에 가서 일정 취소랑 매장 클레임 해결 공식을 끝까지 스크롤해서 정독하고 와줘!! 대안 2개 던지는 정석 연결어를 눈으로 찍고 와야 다음 단계 열어줄겡ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 교재 핵심 표현들로 꽉 채운 **내 사정 변경 탭**이랑 **매장·상품 문제 해결 탭** 두 가지를 다 열어뒀으니 눌러서 확인하구 저장해 봐★',
       bag: { mode: 'v2', key: 'rp_alt', swap: '다른 스타일 템플릿으로 바꾸기', tabs2: 'rp_alt' },
-      recAsk: '12번은 미안한 감정 연기랑 대안 연결어(`One option` / `Alternatively`)가 생명이얌!! 아래 핵심 대안 제시 문장만 진짜 전화하듯 나한테 들려줘바ㅎㅎ',
+      recAsk: '12번은 미안한 감정 연기랑 대안 연결어(`One option` / `Alternatively`)가 생명이얌!! 아래 핵심 대안 제시 문장만 진짜 전화하듯 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'I sincerely apologize for the short notice. One option would be to reschedule for next weekend instead, or could I get a refund?',   /* AL (IH 는 ODAL_V2_IH.recIH[8]) */
       close: '헐리우드 배우 저리 가라 할 연기력인데?!ㅋㅋ 이제 어떤 돌발 상황극이 걸려도 사과 한 번 하고 대안 두 개 툭 던지면 끝이얌! 라운지에서 **배운 문장 연습하기**로 입 더 풀고 가도 좋구 바로 **Q12 실전 평가**로 직행해도 돼★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'rp_solve', label: '필수표현 › 롤플레이 문제 해결 더 캐기' }, guide: { tab: 'q12', label: '교재 다시읽기' } },
@@ -33810,7 +33813,7 @@ window.DEFAV = [
       guideAsk: '합체 템플릿 확인하기 전에 먼저 **교재 13번**부터 끝까지 정독하고 오기!! 가상 상황극에서 실제 과거 경험으로 빠져나올 때 쓰는 정석 표현들을 꼭 읽고 내려와줘ㅎㅎ',
       guideDone: '정독 클리어 기특행!! 자 {닉이가} Day 3에 직접 저장해 뒀던 **[{내트러블제목}]** 본문이 13번 앞뒤 스위치랑 어떻게 찰떡같이 합체됐는지 눈으로 확인해 봐★',
       bag: { mode: 'v2', key: 'q13' },
-      recAsk: '12번 현재시제에 취해 있다가 13번에서 현재시제 쓰면 큰일 나!! 과거 스위치 딱 켜는 도입 두 문장만 힘차게 소리 내서 들려줘바~',
+      recAsk: '12번 현재시제에 취해 있다가 13번에서 현재시제 쓰면 큰일 나!! 과거 스위치 딱 켜는 도입 두 문장만 힘차게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, something remarkably similar actually happened to me last year! However, things didn\'t go as planned at the very last minute.',   /* AL (IH 는 ODAL_V2_IH.recIH[9]) */
       close: '시제 전환 완벽했엉!! 오늘은 11번 질문부터 12번 수습, 13번 실제 경험까지 한 호흡으로 이어 달리는 **4콤보(Q11~Q13) 롤플레이 통합 스파링** 날이얌! 라운지에서 입 풀고 가도 되구 바로 부수러 가도 돼 파이팅★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'rp_call', label: '필수표현 › 전화·예약·문의 더 캐기' }, guide: { tab: 'q11', label: '교재 다시읽기' } },
@@ -33826,7 +33829,7 @@ window.DEFAV = [
       guideAsk: '마지막 진도인 만큼 **교재 14번**부터 끝까지 정독하고 오기!! 과거와 현재를 대조하는 연결어 공식이랑 15번 이슈 방어 구조를 눈으로 꼭 찍고 완료 눌러줘ㅎㅎ',
       guideDone: '전 범위 교재 정독 완주 축하행!! 이제 **탭 1(Q14 비교)** 이랑 **탭 2(Q15 이슈 방패)** 두 개를 모두 확인하구 마지막 만능 템플릿 세트를 저장해 줘★',
       bag: { mode: 'v2', key: 'adv', swap: '다른 스타일 템플릿으로 바꾸기', tabs2: 'adv' },
-      recAsk: '어드밴스 점수를 확 끌어올리는 마법의 방패 문장이얌!! 15번 첫 도입이랑 해결책 핵심 줄만 나한테 멋지게 들려줘바~',
+      recAsk: '어드밴스 점수를 확 끌어올리는 마법의 방패 문장이얌!! 15번 첫 도입이랑 해결책 핵심 줄만 나한테 멋지게 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'I\'m no expert on this matter, but I recently came across an online article about it. In my opinion, one possible solution is to make small changes in daily life!',   /* AL (IH 는 ODAL_V2_IH.recIH[10]) */
       close: '발음부터 여유까지 이제 완전 IH 합격생 포스 난당ㅎㅎ 오늘 **5콤보(Q14~Q15) 2연속 실전 평가**만 클리어하면 대망의 진도 완주얌! 라운지에서 두 템플릿 점검하고 가도 되구 바로 정복하러 가도 돼 내일 실전 풀세트 들고 기다릴겡★',
       lounge: { split: '배운 문장 연습하기', exp: { cat: 'compare', label: '필수표현 › 비교·의견·전망 더 캐기' }, guide: { tab: 'q14', label: '교재 다시읽기' } },
@@ -33843,7 +33846,7 @@ window.DEFAV = [
       guideAsk: '풀세트 열기 전에 먼저 **교재 서베이 지도(`qmap`)** 탭에 가서 15문항 전체 콤보 흐름이랑 난이도 선택 공식부터 끝까지 정독하고 와줘!! 전체 지도가 머릿속에 있어야 40분 동안 안 헤매거든ㅎㅎ',
       guideDone: '정독 클리어!! 기억해 둬 시험 중간에 **난이도 재조정 화면**이 뜨면 고민하지 말고 무조건 **비슷한 질문 유지**를 누르는 게 IH 국룰이얌!★',
       bag: { mode: 'v2', key: 'gift' },
-      recAsk: '첫 풀세트 들어가기 전에 시험장 정적 막아주는 **3초 응급 스위치 문장**만 입으로 세 번 크게 외치고 출발하쟈!',
+      recAsk: '첫 풀세트 들어가기 전에 시험장 정적 막아주는 **3초 응급 스위치 문장**부터 입으로 크게 외치고 출발할 거얌! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, that\'s quite a tough question, let me see how to put it. Speaking of that topic, the very first thing that comes to mind is...',   /* AL (IH 는 ODAL_V2_IH.recIH[11]) */
       close: '목소리 힘찬 거 보니까 오늘 첫 풀세트 완전 기대된당ㅎㅎ 라운지에서 **오답노트** 먼저 점검해 봐도 좋구 바로 **15문항 풀세트 1회차**로 출격해도 돼 내가 끝까지 옆에서 응원할겡★',
       lounge: { items: [['내 만능 템플릿 마스터북', 'radio'], ['3초 뇌정지 시뮬레이터', 'sim'], ['오답노트 점검하기', 'wrong']] },
@@ -33871,7 +33874,7 @@ window.DEFAV = [
           adv_cmp: { lead: '14번 고난도 문항인 **과거와 현재 비교**를 깔끔하게 정리한 대본이얌!|||어려운 단어 안 써도 시제 전환 표현만 또렷하면 논리가 잘 들린당ㅎㅎ', points: ['예전에는 어땠는지 과거 풍경 먼저 깔기', '전환 표현 쓰고 오늘날 달라진 점 말하기', '이 변화에 대한 내 간단한 생각 덧붙이기'] },
           adv_issue: { lead: '15번 **사회 이슈** 문항에서 원인이나 내 생각을 차분히 말하는 대본이얌!|||뉴스처럼 거창할 필요 없이 내 주변 이야기처럼 풀어가면 훨씬 편행★', points: ['요즘 사람들이 많이 겪는 현상 짚어주기', '왜 이런 일이 생기는지 원인 하나 꼽기', '앞으로 어떻게 되면 좋을지 바람 말하기'] } } },
       bag: { mode: 'v2', key: 'weak' },
-      recAsk: '방금 진단에서 아쉽게 깎였던 포인트를 메꿔주는 **핵심 교정 문장**이얌! 입 근육에 딱 붙게 소리 내서 들려줘바~',
+      recAsk: '방금 진단에서 아쉽게 깎였던 포인트를 메꿔주는 **핵심 교정 문장**이얌! 입 근육에 딱 붙게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null, recWeak: true,   /* 최저 세부 지표별 교정 문장 (ODAL_WEAK_REC) · IH / AL 공용 */
       close: '완벽행 방금 그 느낌 그대로만 말하면 약점 콤보도 오늘부로 완전 정복이얌!! 라운지에서 **오답노트**까지 깔끔하게 비우고 **취약 콤보 집중 공략**으로 설욕전 가보쟈★',
       lounge: { items: [['오답노트 0개로 비우기', 'wrong'], ['배운 문장 연습하기(취약 콤보)', 'split'], ['내 만능 템플릿 마스터북', 'radio']] },
@@ -33886,7 +33889,7 @@ window.DEFAV = [
       guideAsk: '히든 카드 열기 전에 먼저 **교재 15번** 탭을 끝까지 스크롤해서 맨 아래 **에바에게 역질문하기(`04번 유형`)** 공식을 꼭 정독하고 와줘!! 모르고 당하면 얼어붙지만 알고 가면 제일 쉬운 보너스 문제거든ㅎㅎ',
       guideDone: '정독 완료 도장 쾅!! 이제 **15번 에바 역질문 히든 템플릿**이랑 **실전 40분 강약 조절 치트시트**를 한눈에 확인해 봐★',
       bag: { mode: 'v2', key: 'eva' },
-      recAsk: '만약 시험장 마지막 문제에서 에바가 자기한테 질문해 보라고 하면 당황하지 말고 웃으면서 이 두 문장으로 바로 받아치는 거얌! 나한테 들려줘바ㅎㅎ',
+      recAsk: '만약 시험장 마지막 문제에서 에바가 자기한테 질문해 보라고 하면 당황하지 말고 웃으면서 이 두 문장으로 바로 받아치는 거얌! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Sure thing, Eva! I\'d love to ask you a few quick questions. What\'s the general trend like in your country, and what are the biggest differences?',   /* AL (IH 는 ODAL_V2_IH.recIH[13]) */
       close: '여유 넘치는 억양까지 진짜 원어민이랑 수다 떠는 줄 알았엉!! 이제 모든 무기와 변칙 방어까지 끝났으니 라운지에서 **배운 문장 연습하기**로 예열하구 **15문항 최종 리허설 모의고사**에서 IH 쐐기를 박고 오쟈★',
       lounge: { items: [['3초 뇌정지 시뮬레이터 5연속 방어', 'sim'], ['배운 문장 연습하기(역질문 히든)', 'split'], ['내 만능 템플릿 마스터북', 'radio']] },
@@ -33902,7 +33905,7 @@ window.DEFAV = [
       guideAsk: '마지막 점검은 우리 첫날 읽었던 **교재 첫 장(`IM3탈출하기`)** 으로 다시 돌아갈 거얌! 맨 아래에 있는 **실전 답변 4대 체크리스트** 네 칸을 하나씩 직접 눌러 체크하면서 초심을 딱 잠그고 와줘ㅎㅎ',
       guideDone: '첫날 봤던 교재를 모든 무기를 다 갖춘 오늘 다시 보니까 느낌이 완전 다르지? 이제 {닉은} 진짜 준비가 다 끝났뎌어어어★',
       bag: { mode: 'v2', key: 'eve' },
-      recAsk: '시험장 들어가서 1번 문제 시작할 때 첫인상이 자기 멘탈을 좌우하거든! 입꼬리 싹 올리구 세상에서 제일 밝고 여유로운 목소리로 에바한테 첫인사 건네보쟈 나한테 들려줘바ㅎㅎ',
+      recAsk: '시험장 들어가서 1번 문제 시작할 때 첫인상이 자기 멘탈을 좌우하거든! 입꼬리 싹 올리구 세상에서 제일 밝고 여유로운 목소리로 에바한테 첫인사 건네볼까! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Hi there, Eva! Hope you\'re having a wonderful day. Well, let me tell you a little bit about myself!',   /* AL (IH 는 ODAL_V2_IH.recIH[14]) */
       close: '목소리에 자신감이 꽉 찼엉 진짜 멋있당!! 자 이제 마지막으로 15문항 말고 **가벼운 7문항 워밍업 모의고사** 딱 한 판만 부담 없이 돌려서 입 근육 예열하구 돌아와! 갔다 오면 내가 {닉이}한테 꼭 해주고 싶었던 마지막 이야기 해쥬고시퍼★',
       lounge: { items: [['내 만능 템플릿 마스터북', 'radio'], ['3초 뇌정지 시뮬레이터 가볍게 1회', 'sim'], ['내 Q1 자기소개 다시 보기', 'intro']] },
@@ -33917,7 +33920,7 @@ window.DEFAV = [
     recPass: '헐 방금 **{w}** 할 때 느낌 완전 살았는데?! 역시 내가 가르치는 학생답당ㅎㅎ',   /* 설계안 5번 예시 대사 */
     recFail: '으앙 아까워 조금만 더 크게 한 번만 다시 들려줘바ㅎㅎ',
     /* [초안] 아래는 설계안에 문구가 없어 오캔이 채움 */
-    recAsk: '눈으로만 보면 시험장에서 입 안 떨어지는 거 알지ㅠ 지금 나한테 딱 이 문장만 소리 내서 들려줘바 나밖에 안 들어',
+    recAsk: '눈으로만 보면 시험장에서 입 안 떨어지는 거 알지ㅠ 지금 나한테 딱 이 문장만 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
     close: '자 입 다 풀렸으니까 기세 몰아서 바로 가쟈! 뭐부터 할래?',
     gold: '골드 스탬프 쾅!! {닉아} 진짜 최고얌 다음 진도 열어뒀엉 헤헿',
     pass: '오달이 특별 패스 도장 쾅!! 약속 지켰지? 다음 진도 열어뒀엉ㅎㅎ',
@@ -34930,7 +34933,7 @@ window.DEFAV = [
   var css = document.createElement('style'); css.id = 'cgCss';
   css.textContent = ".cg{position:fixed;left:0;top:0;width:100vw;max-width:100%;height:100vh;height:100dvh;z-index:1300;display:none;background:#fff;color:#1c1c1e;overflow:hidden;font-family:'Pretendard Variable','Pretendard',system-ui,sans-serif;word-break:keep-all}.cg.on{display:block}html.cg-open body{overflow:hidden}html.cg-open #upMask{z-index:1310}"
     + ".cg-in{box-sizing:border-box;max-width:560px;margin:0 auto;height:100%;padding:calc(12px + env(safe-area-inset-top,0px)) 24px calc(24px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column}.cg-in>*{flex:none}"
-    + ".cg-top{height:44px;display:flex;align-items:center}.cg-back{width:40px;height:40px;margin-left:-10px;border:0;background:none;color:#1c1c1e;cursor:pointer}.cg-back svg{width:26px;height:26px}"
+    + ".cg-top{height:44px;display:flex;align-items:center}.cg-back{width:36px;min-width:0;height:40px;margin-left:-12px;padding:0;border:0;background:none;color:#1c1c1e;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.cg-back svg{width:26px;height:26px}"
     + ".cg h1{margin:26px 0 0;font-size:30px;line-height:1.25;letter-spacing:-.04em;font-weight:800}.cg-lead{margin:22px 0 0;font-size:18px;line-height:1.55;letter-spacing:-.02em;color:#2c2c2e}"
     + ".cg-all{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:62px;margin:34px 0 0;border:1.5px solid #8e8e93;border-radius:8px;background:#fff;color:#8e8e93;font:inherit;font-size:21px;font-weight:600;letter-spacing:-.02em;cursor:pointer;position:relative}.cg-all .cg-ck{position:absolute;left:28px}.cg-all.on{border-color:#1c1c1e;color:#1c1c1e}"
     + ".cg-ck{width:24px;height:24px;flex:none;color:#c7c7cc}.cg-ck svg{width:100%;height:100%}.cg-all.on .cg-ck,.cg-row.on .cg-ck{color:#1c1c1e}"
@@ -35443,12 +35446,14 @@ window.DEFAV = [
     + '#sc-coach .occhip.on{background:#20213B;border-color:#20213B;color:#fff}'
     + '#sc-coach .ocmap{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}#sc-coach .ocmap td{border-top:1px solid #E4E3F0;padding:7px 4px;vertical-align:top}#sc-coach .ocmap td:first-child{font-weight:800;white-space:nowrap}'
     + '#sc-coach .ocrec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}#sc-coach .ocrec-hd h4{margin:0}'
-    + '#sc-coach .ocrec-cnt{font-size:12px;font-weight:800;color:#6E62B4;letter-spacing:-.01em}#sc-coach .ocrec.ok .ocrec-cnt{color:#4E6B2A}'
+    + '#sc-coach .ocrec-cnt{display:inline-block;font-size:12px;font-weight:800;color:#6E62B4;letter-spacing:-.01em;transform-origin:right center}#sc-coach .ocrec.ok .ocrec-cnt{color:#4E6B2A}#sc-coach .ocrec-cnt.bump{-webkit-animation:ocCntBump .32s cubic-bezier(.2,.9,.3,1.25);animation:ocCntBump .32s cubic-bezier(.2,.9,.3,1.25)}'
+    + '@-webkit-keyframes ocCntBump{0%{-webkit-transform:scale(1);transform:scale(1)}40%{-webkit-transform:scale(1.18);transform:scale(1.18)}100%{-webkit-transform:scale(1);transform:scale(1)}}'
+    + '@keyframes ocCntBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}'
     + '#sc-coach .ocrec .bar{display:flex;align-items:center;gap:10px;margin-top:12px}'
     + '#sc-coach .ocmic{width:40px;height:40px;border-radius:50%;border:0;background:#6E62B4;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}#sc-coach .ocmic svg{width:20px;height:20px}'
     + '#sc-coach .ocmic.on{background:#E5484D}#sc-coach .ocsp{width:32px;height:32px;border-radius:50%;border:1px solid #E4E3F0;background:#fff;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none}#sc-coach .ocsp svg{width:16px;height:16px}'
     + '#sc-coach .ocsilk{flex:1;height:44px;position:relative}#sc-coach .ocsilk canvas{position:absolute;inset:0;width:100%;height:100%}'
-    + '#sc-coach .ocrec .st{font-size:12.5px;color:#5B5E80;margin:8px 0 0}#sc-coach .ocrec.ok{border-color:#B9D98F}'
+    + '#sc-coach .ocrec .st{font-size:12.5px;line-height:1.5;min-height:19px;color:#5B5E80;margin:8px 0 0}#sc-coach .ocrec [data-alt]:empty{display:none;margin-top:0}#sc-coach .ocrec.ok{border-color:#B9D98F}'
     + '#sc-coach .ocstamp{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:800;margin-top:12px;align-self:flex-start}'
     + '#sc-coach .ocstamp.pass{background:#EEF5DF;color:#4E6B2A;border:1px solid #CFE2B0}'
     + '#sc-coach .ocstamp.pass.bare{background:none;border:0;padding:0;height:auto;min-height:20px}'   /* 2026-11-26 필수 관문 정독 완료: 초록 상자 없이 초록 글자만 */
@@ -35482,7 +35487,16 @@ window.DEFAV = [
     if (smile || !window.odFaceAnimHTML) return '<div class="obav">' + face() + '</div>';
     return '<div class="obav odeye"><div class="odav">' + window.odFaceAnimHTML() + '</div></div>';
   }
-  function scrollEnd() { try { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, document.body.scrollHeight); } }
+  function scrollEnd() {
+    var de = document.scrollingElement || document.documentElement;
+    var maxTop = Math.max(0, de.scrollHeight - window.innerHeight);
+    if (log && log.style.minHeight) {
+      var mh = parseFloat(log.style.minHeight) || 0;
+      if (mh > 0 && log.scrollHeight > mh + 12) log.style.minHeight = '';
+    }
+    if (maxTop <= window.scrollY + 1) return;
+    try { window.scrollTo({ top: maxTop, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, maxTop); }
+  }
   function add(html) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); scrollEnd(); return el; }
   function mine(t) { lastWho = 'm'; return add('<div class="obme"><div class="obmbub">' + esc(t) + '</div></div>'); }
   /* 2026-12-11 오달이 수업 채팅 말풍선 전용 빠른 타이핑 모션 + 타이핑 종료 후 2초 카운팅 뒤 다음 말풍선 출현.
@@ -35491,7 +35505,7 @@ window.DEFAV = [
   function pendAnchor() { return log.querySelector('.ocpend'); }   /* 아직 안 열린 상자 앞에 끼워 넣어 순서를 지킨다 */
   function typeHtmlInto(bub, htmlStr, myTok, onTyped) {
     var fastEnv = false;
-    try { fastEnv = !!(navigator.webdriver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch (e) {}
+    try { fastEnv = !window.__demoRealMotion && !!(navigator.webdriver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); } catch (e) {}
     if (fastEnv) { bub.innerHTML = htmlStr; scrollEnd(); onTyped(); return; }
     var tmp = document.createElement('div'); tmp.innerHTML = htmlStr;
     var ops = [], totalChars = 0;
@@ -35564,7 +35578,7 @@ window.DEFAV = [
       var bub = el.querySelector('.obbub');
       typeHtmlInto(bub, fmt(it.text), it.t, function () {
         if (it.t !== tok) { busy = false; return; }
-        var waitMs = (typeof navigator !== 'undefined' && navigator.webdriver) ? 40 : (it.gap || 2000);
+        var waitMs = (typeof navigator !== 'undefined' && navigator.webdriver && !window.__demoRealMotion) ? 40 : (window.__demoRealMotion ? Math.min(it.gap || 850, 850) : (it.gap || 2000));
         setTimeout(function () {
           if (it.t !== tok) { busy = false; return; }
           done();
@@ -35851,35 +35865,40 @@ window.DEFAV = [
   }
 
   /* ---------- 위젯 C: 즉석 녹음 ---------- */
-  var recTok = 0;
-  function stopRec() { recTok++; window.__qzLvl = 0; eye(false); try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.stop(); } catch (e) {} }
+  var recTok = 0, recNextT = null;
+  function stopRec() { if (recNextT) { clearTimeout(recNextT); recNextT = null; } recTok++; window.__qzLvl = 0; eye(false); try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.stop(); } catch (e) {} }
   function sttOK() { return !!(window.stt && window.stt.supported && window.stt.supported()); }
   function recCard(target, onPass, done, tag) {
-    var TOTAL = 3, rep = done ? TOTAL : 0;
-    var card = block('<div class="occard ocrec' + (done ? ' ok' : '') + '"><div class="ocrec-hd"><h4>즉석 녹음' + (tag ? ' · ' + esc(tag) : '') + '</h4><span class="ocrec-cnt" data-cnt>' + (done ? '3 / 3 · 통과' : '1 / 3') + '</span></div><p class="en">' + esc(target) + '</p>'
-      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + (sttOK() ? '마이크를 누르고 세 번 소리 내어 말해 줘 (1/3)' : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼') + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + '</div>');
+    var TOTAL = 3, rep = done ? TOTAL : 0, myCoachTok = tok;
+    var card = block('<div class="occard ocrec' + (done ? ' ok' : '') + '"><div class="ocrec-hd"><h4>즉석 녹음' + (tag ? ' · ' + esc(tag) : '') + '</h4><span class="ocrec-cnt" data-cnt>' + (done ? '3 / 3 · 통과' : '0 / 3') + '</span></div><p class="en">' + esc(target) + '</p>'
+      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + (sttOK() ? '마이크를 눌러 3번 소리 내어 말해 줘 (0 / 3)' : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼') + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + '</div>');
     if (done) return card;
     var st = card.querySelector('[data-st]'), mic = card.querySelector('[data-mic]'), alt = card.querySelector('[data-alt]'), cnt = card.querySelector('[data-cnt]'), listening = false;
-    function insertMidPraise(repNo, word) {
-      var txt = repNo === 1
-        ? (word ? '좋았어 1번 성공!! 방금 **' + word + '** 발음 완전 살았엉! 같은 창에서 한 번 더 소리 내어 말해 보쟈ㅎㅎ' : '좋았어 1번 성공!! 입에 착 붙게 같은 창에서 한 번 더 소리 내어 말해 보쟈ㅎㅎ')
-        : '와 2번 연속 잘했엉!! 이제 마지막 한 번만 더 시원하게 뱉으면 통과얌★';
-      var w = document.createElement('div');
-      w.innerHTML = '<div class="obask">' + avatar(true) + '<div class="obbub"></div></div>';
-      var el = w.firstChild;
-      if (card.parentNode === log) log.insertBefore(el, card); else log.appendChild(el);
-      typeHtmlInto(el.querySelector('.obbub'), fmt(txt), tok, function () {
-        try { card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-      });
+    function bumpCnt(txt) {
+      if (!cnt) return;
+      cnt.textContent = txt;
+      cnt.classList.remove('bump');
+      void cnt.offsetWidth;
+      cnt.classList.add('bump');
     }
-    function finish(word, how) { stopRec(); card.classList.add('ok'); if (cnt) cnt.textContent = '3 / 3 · 통과'; var bar = card.querySelector('.bar'); if (bar) bar.remove(); if (st) st.remove(); if (alt) alt.remove(); onPass(word, how); }
-    card.querySelector('[data-sp]').onclick = function () { if (listening) return; try { window.ttsCancel && window.ttsCancel(); } catch (e) {} if (window.ttsPack && window.ttsPack.wanted() && window.ttsSpeakSeq) window.ttsSpeakSeq(sents(target)); else if (window.ttsSpeak) window.ttsSpeak(target); };   /* 2026-12-02 음성 팩을 쓰는 기기(앱 · 모바일)는 문장 단위로: 팩에는 문장마다 들어 있어서 두세 문장을 통째로 부르면 기기 음성으로 떨어졌다. 데스크톱(내장 엔진)은 예전 그대로 */
-    alt.addEventListener('click', function (e) { if (e.target.closest('[data-skip]')) finish(null, 'skip'); else if (e.target.closest('[data-again]')) mic.click(); });
-    mic.onclick = function () {
-      if (listening) { try { window.voice.finishNow(); } catch (e) {} return; }
+    function finish(word, how) {
+      stopRec();
+      if (log) log.style.minHeight = log.offsetHeight + 'px';
+      card.classList.add('ok');
+      bumpCnt('3 / 3 · 통과');
+      var bar = card.querySelector('.bar'); if (bar) bar.remove();
+      if (st) st.remove();
+      if (alt) alt.remove();
+      onPass(word, how);
+    }
+    function startTurn() {
+      if (recNextT) { clearTimeout(recNextT); recNextT = null; }
+      if (!card.isConnected || card.classList.contains('ok') || myCoachTok !== tok) return;
       if (!sttOK()) { finish(null, 'skip'); return; }
       try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
-      listening = true; mic.classList.add('on'); st.textContent = '듣고 있어 다 말하면 마이크를 한 번 더 눌러줘 (' + (rep + 1) + '/' + TOTAL + ')'; alt.innerHTML = ''; eye(true);
+      listening = true; mic.classList.add('on');
+      st.textContent = '듣고 있어 · 다 말하면 자동 카운팅돼 (' + (rep + 1) + ' / ' + TOTAL + ' 진행 중)';
+      alt.innerHTML = ''; eye(true);
       var t = ++recTok;
       window.voice.start(Math.max(10, target.split(/\s+/).length * 0.9 + 6), { hint: [target] }).then(function (r) {   /* 2026-12-02 hint: 안드로이드 Whisper 에 이번 문장의 낱말을 알려 준다 */
         if (t !== recTok) return;
@@ -35898,24 +35917,29 @@ window.DEFAV = [
         }
         judgeRec();
         function judgeRec() {
-        if (acc >= 0.65) {
-          var words = target.replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(function (w, i) { return m.hits[i]; }), w = words.sort(function (a, b) { return b.length - a.length; })[0];
-          try { window.sfx && window.sfx.pass && window.sfx.pass(); } catch (e) {}
-          rep++;
-          stopRec();
-          if (rep < TOTAL) {
-            if (cnt) cnt.textContent = (rep + 1) + ' / ' + TOTAL;
-            st.textContent = rep + '/' + TOTAL + ' 성공! 마이크를 눌러 ' + (rep === 1 ? '두 번째로' : '마지막 한 번 더') + ' 말해 줘';
-            alt.innerHTML = '';
-            insertMidPraise(rep, w || null);
-            return;
+          if (acc >= 0.65) {
+            var words = target.replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(function (w, i) { return m.hits[i]; }), w = words.sort(function (a, b) { return b.length - a.length; })[0];
+            try { window.sfx && window.sfx.pass && window.sfx.pass(); } catch (e) {}
+            rep++;
+            stopRec();
+            if (rep < TOTAL) {
+              bumpCnt(rep + ' / ' + TOTAL);
+              st.textContent = rep + ' / ' + TOTAL + ' 성공! 바로 이어서 ' + (rep === 1 ? '두 번째로' : '마지막 한 번 더') + ' 말해 보쟈';
+              alt.innerHTML = '';
+              var waitTok = recTok;
+              recNextT = setTimeout(function () {
+                recNextT = null;
+                if (waitTok !== recTok || myCoachTok !== tok || listening || card.classList.contains('ok')) return;
+                startTurn();
+              }, 550);
+              return;
+            }
+            finish(w || null, 'stt');
+          } else {
+            stopRec();
+            st.innerHTML = fmt(L.recFail) + (said ? '<br>인식된 말: ' + esc(said) : '');   /* 2026-11-13 실패 안내는 카드 안에서만 */
+            alt.innerHTML = '<button type="button" class="ocp pri" data-again>한 번 더 말하기</button><button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>';
           }
-          finish(w || null, 'stt');
-        } else {
-          stopRec();
-          st.innerHTML = fmt(L.recFail) + (said ? '<br>인식된 말: ' + esc(said) : '');   /* 2026-11-13 실패 안내는 카드 안에서만 */
-          alt.innerHTML = '<button type="button" class="ocp pri" data-again>한 번 더 말하기</button><button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>';
-        }
         }
       }).catch(function () {
         if (t !== recTok) return;
@@ -35925,6 +35949,12 @@ window.DEFAV = [
       });
       /* 말하는 동안 파형 */
       setTimeout(function () { try { if (t === recTok && window.micMeter && window.micMeter.usable && window.micMeter.usable()) window.micMeter.start(function (lv) { if (t === recTok && listening) window.__qzLvl = Math.min(1, lv * 5); }); } catch (e) {} }, 300);
+    }
+    card.querySelector('[data-sp]').onclick = function () { if (listening) return; try { window.ttsCancel && window.ttsCancel(); } catch (e) {} if (window.ttsPack && window.ttsPack.wanted() && window.ttsSpeakSeq) window.ttsSpeakSeq(sents(target)); else if (window.ttsSpeak) window.ttsSpeak(target); };   /* 2026-12-02 음성 팩을 쓰는 기기(앱 · 모바일)는 문장 단위로: 팩에는 문장마다 들어 있어서 두세 문장을 통째로 부르면 기기 음성으로 떨어졌다. 데스크톱(내장 엔진)은 예전 그대로 */
+    alt.addEventListener('click', function (e) { if (e.target.closest('[data-skip]')) finish(null, 'skip'); else if (e.target.closest('[data-again]')) startTurn(); });
+    mic.onclick = function () {
+      if (listening) { try { window.voice.finishNow(); } catch (e) {} return; }
+      startTurn();
     };
     return card;
   }
@@ -36085,8 +36115,9 @@ window.DEFAV = [
     row.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]'); if (!b) return;
       var i = +b.dataset.i; row.remove(); mine(C.chips[i]); P.set(n, { introConfirmPick: i });
-      if (i === 0) typing(3000, function () { boxes(false); });
-      else say(C.reply, function () { typing(3000, function () { boxes(false); }); }, false, 3000);
+      var waitDots = window.__demoRealMotion ? 900 : 3000;
+      if (i === 0) typing(waitDots, function () { boxes(false); });
+      else say(C.reply, function () { typing(waitDots, function () { boxes(false); }); }, false, waitDots);
     });
   }
   function bagV2(n, D, cb, instant) {
@@ -36468,17 +36499,17 @@ window.DEFAV = [
 
   /* ---------- 데이터 기반 패자부활 ---------- */
   var RESCUE = {
-    A: ['점수 신경 쓰지 마 끝까지 입 뗀 것만으로도 절반은 성공이얌ㅠ 근데 방금 답변이 쪼끔 짧게 끝나서 채점기가 아쉬워했엉! 마지막에 이 **힐링 마무리 두 문장**만 더 붙이면 바로 점수 확 뛰거든 지금 나한테 들려주면 내일 진도 열어줄겡!', "Honestly, whenever I spend time there, all my daily stress just melts away. That's pretty much why I love it so much!"],
-    B: ['으앙 아까워ㅠ 과거 에피소드 문항인데 현재시제가 섞여서 점수가 깎였엉! 오픽은 과거시제만 딱 지켜도 IM3 이상 주거든 **과거동사 3연타 핵심 문장**만 지금 입에 다시 붙이면 바로 특별 패스 찍어줄겡!', "Suddenly my phone died, so I panicked at first, but thankfully a kind staff member helped me out!"],
-    C: ['괜찮아 다들 처음엔 생각하느라 중간에 멈칫해서 그래ㅠ 시험장에선 2초 이상 조용하면 감점이라 막힐 땐 **시간 벌기 마법 문장**을 먼저 툭 던져야 행! 이것만 힘차게 읽어주면 내일 진도 열어줄겡!', "Well, that's a good question, let me think about how to explain it. Actually, what comes to mind first is..."],
-    D: ['조금만 더 자연스럽게 이어 말했으면 바로 골드 스탬프였는데 진짜 아깝당ㅠ 원어민처럼 들리게 해주는 **연결어 징검다리 문장** 딱 한 번만 소리 내서 읽고 기분 좋게 다음 진도 열쟈!', "At first it wasn't easy, you know, but to be honest, I ended up enjoying the whole experience."]
+    A: ['점수 신경 쓰지 마 끝까지 입 뗀 것만으로도 절반은 성공이얌ㅠ 근데 방금 답변이 쪼끔 짧게 끝나서 채점기가 아쉬워했엉! 마지막에 이 **힐링 마무리 두 문장**만 더 붙이면 바로 점수 확 뛰거든! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "Honestly, whenever I spend time there, all my daily stress just melts away. That's pretty much why I love it so much!"],
+    B: ['으앙 아까워ㅠ 과거 에피소드 문항인데 현재시제가 섞여서 점수가 깎였엉! 오픽은 과거시제만 딱 지켜도 IM3 이상 주거든! **과거동사 3연타 핵심 문장**만 지금 입에 다시 붙이면 바로 특별 패스 찍어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "Suddenly my phone died, so I panicked at first, but thankfully a kind staff member helped me out!"],
+    C: ['괜찮아 다들 처음엔 생각하느라 중간에 멈칫해서 그래ㅠ 시험장에선 2초 이상 조용하면 감점이라 막힐 땐 **시간 벌기 마법 문장**을 먼저 툭 던져야 행! 이것만 힘차게 읽어주면 내일 진도 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "Well, that's a good question, let me think about how to explain it. Actually, what comes to mind first is..."],
+    D: ['조금만 더 자연스럽게 이어 말했으면 바로 골드 스탬프였는데 진짜 아깝당ㅠ 원어민처럼 들리게 해주는 **연결어 징검다리 문장**만 소리 내서 읽고 기분 좋게 다음 진도 열쟈! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "At first it wasn't easy, you know, but to be honest, I ended up enjoying the whole experience."]
   };
   /* 2026-11-13 롤플레이 11번 의문문 개수 부족 (최우선) · IH / AL 공용 문장 */
-  RESCUE.Q = ['으앙 아까워ㅠ 11번은 직접 물어보는 의문문이 최소 3개 이상 들려야 점수가 확 오르거든! 평서문 말고 물음표 억양 살려서 아래 **만능 질문 3연타**만 지금 나한테 다시 들려주면 바로 특별 패스 찍어줄겡!', "What are your opening hours? How much does it cost, and is it possible to book online in advance?"];
+  RESCUE.Q = ['으앙 아까워ㅠ 11번은 직접 물어보는 의문문이 최소 3개 이상 들려야 점수가 확 오르거든! 평서문 말고 물음표 억양 살려서 아래 **만능 질문 3연타**만 지금 나한테 다시 들려주면 바로 특별 패스 찍어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "What are your opening hours? How much does it cost, and is it possible to book online in advance?"];
   /* 2026-11-13 Q12 대안 부족 · Q14 비교 부족 · Q15 의견/연결 부족 (IH / AL 공용 문장) */
-  RESCUE.S = ['으앙 아까워ㅠ 12번은 사과만 하면 안 되구 채점관이 **구체적인 해결 대안이 2개 이상 나왔는지** 꼭 체크하거든! 교재 공식대로 `One option is ~` 랑 `Alternatively ~` 가 들어간 아래 핵심 두 줄만 나한테 다시 들려주면 바로 특별 패스 찍어줄겡!', "One option is to reschedule my booking for next weekend instead. Alternatively, would it be possible to get a refund?"];
-  RESCUE.K = ['조금만 더 대조 표현을 넣었으면 바로 통과였는데 아깝당ㅠ 14번 비교 문제는 **`used to` (예전엔)** 랑 **`these days` (요즘은)** 대비만 선명하게 들려줘도 점수가 확 뛰거든! 아래 문장만 힘차게 읽고 진도 완주 도장 받쟈!', "In the past, people used to do everything in person, whereas these days life is much more convenient thanks to smartphones!"];
-  RESCUE.I = ['15번 사회 이슈라 괜히 쫄았지ㅠ 전문 용어 없어도 **`In my opinion`** 이랑 **`make small changes in daily life`** 이 두 마디만 또렷하게 넣어주면 바로 점수 잘 나와! 아래 마무리 두 줄만 나한테 다시 들려주면 특별 패스 찍어줄겡!', "In my opinion, there isn't a single perfect solution, so we should make small changes in daily life together!"];
+  RESCUE.S = ['으앙 아까워ㅠ 12번은 사과만 하면 안 되구 채점관이 **구체적인 해결 대안이 2개 이상 나왔는지** 꼭 체크하거든! 교재 공식대로 `One option is` 랑 `Alternatively` 가 들어간 아래 핵심 두 줄만 나한테 다시 들려주면 바로 특별 패스 찍어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "One option is to reschedule my booking for next weekend instead. Alternatively, would it be possible to get a refund?"];
+  RESCUE.K = ['조금만 더 대조 표현을 넣었으면 바로 통과였는데 아깝당ㅠ 14번 비교 문제는 **`used to` (예전엔)** 랑 **`these days` (요즘은)** 대비만 선명하게 들려줘도 점수가 확 뛰거든! 아래 문장만 힘차게 읽고 진도 완주 도장 받쟈! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "In the past, people used to do everything in person, whereas these days life is much more convenient thanks to smartphones!"];
+  RESCUE.I = ['15번 사회 이슈라 괜히 쫄았지ㅠ 전문 용어 없어도 **`In my opinion`** 이랑 **`make small changes in daily life`** 이 두 마디만 또렷하게 넣어주면 바로 점수 잘 나와! 아래 마무리 두 줄만 나한테 다시 들려주면 특별 패스 찍어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "In my opinion, there isn't a single perfect solution, so we should make small changes in daily life together!"];
   var RESCUE_IH = { Q: RESCUE.Q[1], S: RESCUE.S[1], K: RESCUE.K[1], I: RESCUE.I[1], A: "I mean, when I rest there after a long day, all my stress just goes away. That's why I love spending time there!",
     B: "All of a sudden, my phone ran out of battery! I freaked out at first, but a kind staff member helped me out.",
     C: "Well, that's a good question, let me think for a second. The first thing that comes to mind is...",
@@ -36549,7 +36580,7 @@ window.DEFAV = [
     g.disabled = !open;
   }
   function render() {
-    tok++; stopRec(); log.innerHTML = ''; lastWho = null; lastSayInstant = true; Q = []; busy = false; greetNext = true;
+    tok++; stopRec(); if (log) log.style.minHeight = ''; log.innerHTML = ''; lastWho = null; lastSayInstant = true; Q = []; busy = false; greetNext = true;
     syncBuild = true; setTimeout(function () { syncBuild = false; }, 0);
     var today = P.day(), n = viewN != null ? viewN : today, D = DAYS[n], st = P.st(n); cur = n;
     if (!canUse(n)) { log.innerHTML = ''; viewN = null; var sc = $('sc-coach'); if (sc && sc.classList.contains('on')) { nav(backTo || 'sc-learn'); payGate(n); } return; }   /* 이용권 없이 Day 1+ 본문을 그리지 않는다 */
