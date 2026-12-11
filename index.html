@@ -3288,8 +3288,10 @@ html body .chip.pick{border-radius:999px!important;padding:8px 16px}
 #mask .st-seg.seg.half button small{display:block;margin-top:4px;font-size:12px;color:#8A8E99;font-weight:400}
 #mask .st-seg.seg.half button.on small{color:#C8CCD8}
 #mask .st-lic-tx{font-size:14.5px;line-height:1.55;color:#17171B}
-#mask .st-lic-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#mask .st-lic-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 #mask .st-lic-btns .btn{border-radius:9999px!important;height:36px;padding:0 16px;font-size:13.5px;font-weight:700}
+#mask .st-lic-btns #setLicRefresh{height:30px;padding:0 11px;font-size:12.5px;font-weight:600;border-width:0.5px!important;border-color:#D5D8E2}
+#mask #setMasterbook{display:none!important}
 #mask .st-pillbtn{flex:none;height:32px;padding:0 14px;border:0;border-radius:9999px;background:#F2F3F6;color:#17171B;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 /* 스위치: 사진12 산타 스타일 깔끔한 토글 */
 #mask .switch{width:48px;height:28px;flex:none}
@@ -3307,6 +3309,7 @@ html:not([data-theme="light"]) #mask .st-card{background:var(--panel);box-shadow
 html:not([data-theme="light"]) #mask .st-row:not(.st-static):active{background:var(--panel2)}
 html:not([data-theme="light"]) #mask .st-pass{background:#1F232D}
 html:not([data-theme="light"]) #mask :is(.st-rangebox,.st-seg.seg.half button,.st-pillbtn){background:var(--panel2);color:var(--tx)}
+html:not([data-theme="light"]) #mask .st-lic-btns #setLicRefresh{border-color:var(--line)}
 html:not([data-theme="light"]) #mask .st-seg.seg.half button.on{background:#FFFFFF;color:#17171B}
 html:not([data-theme="light"]) #mask .st-seg.seg.half button.on small{color:#4B4E63}
 html:not([data-theme="light"]) #mask .st-ic.c-dark{color:var(--tx)}
@@ -3454,28 +3457,41 @@ html.storeapp .fab.goalfab{bottom:calc(26px + max(var(--safe-bottom,0px),env(saf
 html[data-theme="light"] body,html[data-theme="light"] body:has(#sc-guide.on),html[data-theme="light"] body:has(#sc-title.on),html.ob-on body{background:#fff!important;background-image:none!important}
 .appbg{position:fixed;inset:0;z-index:-1;display:none}
 html[data-theme="light"] .appbg{display:block}
-.appbg,#sc-first .fbg{overflow:hidden;background:#fff;pointer-events:none}
-:is(.appbg,#sc-first .fbg) i{position:absolute;display:block;width:50.606082%;height:49.401176%;overflow:hidden;contain:paint;filter:none;opacity:1;animation:none;border-radius:0;will-change:auto}
+.appbg,#sc-first .fbg{overflow:hidden;background:#FFFFFF;pointer-events:none}
+/* 기본 = 버전 A (클린 중확장: 좌상단 보라 · 우하단 라임 확산 + 중앙 순백색 완충 코어로 보색 혼탁 0%) */
+:is(.appbg,#sc-first .fbg) i{position:absolute;display:block;width:68%;height:56%;overflow:hidden;contain:paint;filter:none;opacity:1;animation:none;border-radius:0;will-change:auto}
 :is(.appbg,#sc-first .fbg) .b1{left:0;top:0;right:auto;bottom:auto;background:none;
- -webkit-mask-image:radial-gradient(ellipse at top left,#000 10%,#000 35%,transparent 72%);
- mask-image:radial-gradient(ellipse at top left,#000 10%,#000 35%,transparent 72%)}
+ -webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%)}
 :is(.appbg,#sc-first .fbg) .b2{right:0;bottom:0;left:auto;top:auto;background:none;
- -webkit-mask-image:radial-gradient(ellipse at bottom right,#000 10%,#000 35%,transparent 72%);
- mask-image:radial-gradient(ellipse at bottom right,#000 10%,#000 35%,transparent 72%)}
+ -webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%)}
 :is(.appbg,#sc-first .fbg) .b3{display:none}
 :is(.appbg,#sc-first .fbg) i::before{content:"";position:absolute;width:200%;height:200%;border-radius:50%;will-change:transform}
 :is(.appbg,#sc-first .fbg) .b1::before{left:-100%;top:-100%;transform-origin:50% 50%;
- background:radial-gradient(ellipse,rgba(143,130,202,0.1814400) 0%,rgba(143,130,202,0.1111320) 24%,rgba(143,130,202,0.0328860) 48%,transparent 70%);
+ background:radial-gradient(50% 50% at 50% 50%,rgba(146,130,220,0.25) 0%,rgba(151,136,222,0.16) 34%,rgba(158,144,226,0.065) 64%,transparent 92%);
  animation:oc-tide-lavender 6s cubic-bezier(.45,0,.55,1) infinite}
 :is(.appbg,#sc-first .fbg) .b2::before{right:-100%;bottom:-100%;transform-origin:50% 50%;
- background:radial-gradient(ellipse,rgba(217,237,182,0.3855600) 0%,rgba(217,237,182,0.2211300) 24%,rgba(217,237,182,0.0589680) 48%,transparent 70%);
+ background:radial-gradient(50% 50% at 50% 50%,rgba(196,236,144,0.45) 0%,rgba(208,240,164,0.275) 34%,rgba(218,243,184,0.10) 64%,transparent 92%);
  animation:oc-tide-lime 8s cubic-bezier(.45,0,.55,1) infinite;animation-delay:-2s}
+/* 버전 B (html[data-bg-ver="b"] · ?bg=b : 화사한 광확장 + 중앙 순백색 코어 유지, 보색 겹침 및 경계선 절단 0%) */
+html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) i{width:86%;height:68%}
+html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) .b1{
+ -webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%)}
+html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) .b2{
+ -webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%);
+ mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%)}
+html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) .b1::before{
+ background:radial-gradient(50% 50% at 50% 50%,rgba(140,122,226,0.38) 0%,rgba(147,132,226,0.245) 36%,rgba(156,142,230,0.098) 66%,transparent 94%)}
+html[data-bg-ver="b"] :is(.appbg,#sc-first .fbg) .b2::before{
+ background:radial-gradient(50% 50% at 50% 50%,rgba(186,234,128,0.62) 0%,rgba(200,238,152,0.39) 36%,rgba(214,243,178,0.145) 66%,transparent 94%)}
 @keyframes oc-tide-lavender{
- 0%,100%{transform:scale(.82,.88)}
- 50%{transform:scale(1.24,1.12)}}
+ 0%,100%{transform:scale(.86,.90)}
+ 50%{transform:scale(1.18,1.10)}}
 @keyframes oc-tide-lime{
- 0%,100%{transform:scale(.85,.90)}
- 50%{transform:scale(1.16,1.26)}}
+ 0%,100%{transform:scale(.88,.90)}
+ 50%{transform:scale(1.12,1.18)}}
 @media(prefers-reduced-motion:reduce){:is(.appbg,#sc-first .fbg) i::before{animation:none;will-change:auto}}
 /* ===== 2026-11-08 작은 ? 아이콘 + 미니 팝업 (94_toss_exam qtipHTML) ===== */
 .qtip{display:inline-grid;place-items:center;width:18px;height:18px;padding:0;margin:0 0 0 4px;border:1px solid var(--line);border-radius:50%!important;background:var(--panel);color:var(--mut);font:inherit;font-size:11px;font-weight:700;line-height:1;vertical-align:2px;cursor:pointer;box-shadow:none}
@@ -5211,7 +5227,8 @@ html #ddMask .dctl{position:sticky;bottom:0;z-index:2;margin:10px -24px 0!import
 html #ddMask .chevbtn,html #ddMask .chevbtn:hover{border:0;background:none;box-shadow:none}
 html #ddGrid .dd{gap:0;line-height:1.05}
 html #ddGrid .dd small{margin-top:-1px}
-html #ddMask .ddgoal{row-gap:0}
+html #ddMask #ddPick{display:none!important}
+html #ddMask .ddgoal{row-gap:0;margin-top:8px}
 html #ddMask #ddGoalV{flex:0 0 100%;text-align:center;white-space:nowrap;margin-top:-2px}
 html #ddGoal{-webkit-appearance:none;appearance:none;height:24px;margin:0;padding:0;background:none;border:0;cursor:pointer;--p:0;--ddg:linear-gradient(90deg,#3E8BFF,#7B4DF5);--ddc:linear-gradient(#E4E3F0,#E4E3F0)}
 html:not([data-theme="light"]) #ddGoal{--ddc:linear-gradient(#3a3b52,#3a3b52)}
@@ -5224,8 +5241,8 @@ html #ddGoal::-moz-range-thumb{width:14px;height:14px;border-radius:50%;backgrou
   html #ddMask .calhd{margin-top:6px}
   html #ddMask .calgrid{margin-top:4px;gap:2px}
   html #ddGrid .dd{aspect-ratio:auto;height:33px}
-  html #ddMask #ddPick{margin-top:8px!important}
-  html #ddMask .ddgoal{margin-top:8px}
+  html #ddMask #ddPick{display:none!important}
+  html #ddMask .ddgoal{margin-top:6px}
 }
 /* ===== 2026-11-26 홈(타이틀) 모바일: 데스크톱 배치 · 정렬 그대로, 크기만 폰 폭에 맞게 축소 (560px 이하에서만. PC · 태블릿은 그대로) ===== */
 @media (max-width:560px){
@@ -6110,16 +6127,17 @@ html:not([data-theme="light"]) body #sc-exam .studio-dock{background:none!import
 #sc-login .lgv2 .lg-or button[aria-expanded="true"] svg{transform:rotate(180deg)}
 #sc-login .lgv2 .lg-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:0}
 #sc-login .lgv2 .lg-more.open{grid-template-rows:1fr;opacity:1}
-#sc-login .lgv2 .lg-more-in{overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:12px 0 1px}
+#sc-login .lgv2 .lg-more-in{overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:14px 6px 6px;margin:0 -6px}
 #sc-login .lgv2 .lg-list{display:flex;flex-direction:column;gap:12px}
 #sc-login .lgv2 .lgcap .lgrec{position:absolute;right:14px;top:-10px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;background:#000000;border:0;box-shadow:0 4px 12px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);font-size:10.33px;font-weight:600;line-height:1;color:#FFFFFF;letter-spacing:-.03em;white-space:nowrap}
 #sc-login .lgv2 .lgcap .lgrec::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;margin-left:-4px;background:#000000;border:0;transform:rotate(45deg)}
-#sc-login .lgv2 .lg-email{flex-direction:column;gap:12px;margin:0;text-align:left}
-#sc-login .lgv2 .lg-second{margin:0}
-#sc-login .lgv2 .lg-second .lg-elabel{display:block;margin:0 0 12px}
-#sc-login .lgv2 .lg-second .lg-l2{margin-top:12px}
-#sc-login .lgv2 .lg-elabel{font-size:12px;color:#4B5563;font-weight:600;padding-left:20px;margin:0 0 -4px;letter-spacing:0}
-#sc-login .lgv2 .lg-email input{width:100%;height:52px;min-height:52px;border-radius:9999px;border:1px solid #CBD5E1;background:#fff;padding:0 22px;font:inherit;font-size:15px;line-height:normal;color:#111827;box-shadow:none;box-sizing:border-box}
+#sc-login .lgv2 .lg-email{flex-direction:column;gap:14px;margin:0;padding-top:4px;text-align:left}
+#sc-login .lgv2 .lg-field{position:relative;width:100%}
+#sc-login .lgv2 .lg-field.lg-f2{margin-top:14px}
+#sc-login .lgv2 .lg-second{padding:8px 6px 6px;margin:-8px -6px -6px}
+#sc-login .lgv2 .lg-elabel,#sc-login .lgv2 .lg-second .lg-elabel{position:absolute;left:20px;top:0;transform:translateY(-50%);z-index:2;display:inline-block;padding:0 6px;margin:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 43%,#FFFFFF 45%,#FFFFFF 100%);font-size:12px;line-height:1.15;color:#4B5563;font-weight:600;letter-spacing:0;pointer-events:none}
+#sc-login .lgv2 .lg-field:focus-within .lg-elabel{color:#20213B}
+#sc-login .lgv2 .lg-email input{width:100%;height:52px;min-height:52px;border-radius:9999px;border:1px solid #CBD5E1;background:#FFFFFF;padding:0 22px;font:inherit;font-size:15px;line-height:normal;color:#111827;box-shadow:none;box-sizing:border-box}
 #sc-login .lgv2 .lg-email input:focus{outline:none;border-color:#20213B;box-shadow:0 0 0 3px rgba(32,33,59,.12)}
 #sc-login .lgv2 .lg-email input:disabled{background:#F5F7FA;color:#8B95A1}
 #sc-login .lgv2 .lg-pwr input{padding-right:72px!important}
@@ -6127,8 +6145,8 @@ html:not([data-theme="light"]) body #sc-exam .studio-dock{background:none!import
 #sc-login .lgv2 .lg-email .lgbtn{width:100%;height:52px;min-height:52px;margin:0;padding:0;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:15px;font-weight:700;box-shadow:none;align-self:stretch}
 #sc-login .lgv2 .lg-email .lgbtn:hover{background:#15162B}
 #sc-login .lgv2 .lg-email .lgbtn:disabled{opacity:.5}
-#sc-login .lgv2 .lg-forgot{align-self:center;margin:0;font-size:13px;color:#4B5563;text-decoration:underline;text-underline-offset:3px;padding:4px}
-#sc-login .lgv2 .lg-pwmsg{padding-left:20px}
+#sc-login .lgv2 .lg-forgot{align-self:center;margin:-2px 0 0;font-size:13px;color:#4B5563;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+#sc-login .lgv2 .lg-pwmsg{padding-left:20px;margin:8px 0 0}
 #sc-login .lgv2 .lg-sw{margin:28px 0 0;font-size:14px;color:#4B5563}
 #sc-login .lgv2 .lg-swb{background:none;border:0;padding:0;font:inherit;color:#20213B;text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer}
 @media (max-width:600px){#sc-login .lgv2 .lg-head{font-size:26px}#sc-login .lgv2 .lg-title{top:20px;left:20px}#sc-login .lgv2 .lg-title img.wm,html[data-theme="light"] #sc-login .lgv2 .lg-title img.wm{height:18px}}
@@ -6139,7 +6157,9 @@ html:not([data-theme="light"]) #sc-login .lgv2 .lgcap.sub .ic svg[stroke="#11182
 html:not([data-theme="light"]) #sc-login .lgv2 .lgcap.sub .ic svg path[fill="#000"]{fill:var(--tx)}
 html:not([data-theme="light"]) #sc-login .lgv2 .lg-or i{border-top-color:var(--line)}
 html:not([data-theme="light"]) #sc-login .lgv2 :is(.lg-or button,.lg-elabel,.lg-eye,.lg-forgot,.lg-sw){color:var(--mut)}
-html:not([data-theme="light"]) #sc-login .lgv2 .lg-email input{background:var(--input);border-color:var(--line2);color:var(--tx)}
+html:not([data-theme="light"]) #sc-login .lgv2 .lg-field .lg-elabel{background:var(--bg);color:var(--mut)}
+html:not([data-theme="light"]) #sc-login .lgv2 .lg-field:focus-within .lg-elabel{color:var(--tx)}
+html:not([data-theme="light"]) #sc-login .lgv2 .lg-email input{background:var(--bg);border-color:var(--line2);color:var(--tx)}
 html:not([data-theme="light"]) #sc-login .lgv2 .lg-swb{color:var(--tx)}
 html:not([data-theme="light"]) #sc-login .lgv2 .lg-email .lgbtn{background:#ECEAF8;color:#20213B}
 /* ===== 2026-12-05 시험을 마치면: 오달이 정밀 채점 안내 (sc-grading, 79q_gradewait.js · 사용자 지시)
@@ -6285,9 +6305,11 @@ html .ocp .aicf.ios .ocp-tg{display:none}
 html:not([data-theme="light"]) #ocv h1.octt{color:var(--tx)}
 #ocv .ocv-hd{height:auto;padding:5.4cqw 0 2.6cqw}   /* 2026-12-06 사용자: 제목 위 여백 조금 더 (2.2 → 5.4cqw) */
 .wrap:has(#sc-learn.on.ocv-on){padding-top:0!important}
-/* OCTC 배경 농도 조금 짙게 (보라 · 연두 1.3배) */
-body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(ellipse,rgba(143,130,202,0.1651) 0%,rgba(143,130,202,0.1011) 24%,rgba(143,130,202,0.0299) 48%,transparent 70%)}
-body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(ellipse,rgba(217,237,182,0.3509) 0%,rgba(217,237,182,0.2012) 24%,rgba(217,237,182,0.0537) 48%,transparent 70%)}
+/* OCTC 배경도 클린 파스텔 감쇠 곡선 통일 + 버전 B 광확장 연동 */
+body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(50% 50% at 50% 50%,rgba(146,130,220,0.235) 0%,rgba(151,136,222,0.15) 34%,rgba(158,144,226,0.062) 64%,transparent 92%)}
+body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(50% 50% at 50% 50%,rgba(196,236,144,0.425) 0%,rgba(208,240,164,0.26) 34%,rgba(218,243,184,0.096) 64%,transparent 92%)}
+html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b1::before{background:radial-gradient(50% 50% at 50% 50%,rgba(140,122,226,0.36) 0%,rgba(147,132,226,0.235) 36%,rgba(156,142,230,0.095) 66%,transparent 94%)}
+html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b2::before{background:radial-gradient(50% 50% at 50% 50%,rgba(186,234,128,0.59) 0%,rgba(200,238,152,0.375) 36%,rgba(214,243,178,0.14) 66%,transparent 94%)}
 /* ===== 2026-12-05 49차 2 (사용자 지시) 오캔오픽 2주스퍼트 교재: 글 전체를 담던 큰 흰 상자(테두리) 삭제 · 바탕 흰색 · 상자 밖 여백 없앰 (글자 · 요소 크기와 상자 안쪽 여백은 그대로) ===== */
 html[data-theme="light"] body:has(#sc-guide.on[data-mode="opic"]) .appbg{display:none!important}
 #sc-guide[data-mode="opic"] #gBody .ih-sheet{border:0!important;background:transparent!important}
@@ -6345,9 +6367,12 @@ html .note:not(.blue):not(.red),html #sc-guide #gBody .note:not(.blue):not(.red)
 html .note:not(.blue):not(.red) b{color:inherit!important}
 html:not([data-theme="light"]) .note:not(.blue):not(.red){color:#ffb4b4!important}
 /* 2026-12-05 OCTC 배경: 움직임이 잘 안 보여 보라(왼쪽 위) · 초록(오른쪽 아래) 범위를 넓힘. 두 색은 가운데에서 닿지 않게 (사용자 지시) */
-body:has(#sc-learn.on) .appbg i{width:72%;height:58%}
-body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(ellipse at top left,#000 20%,#000 52%,transparent 96%);mask-image:radial-gradient(ellipse at top left,#000 20%,#000 52%,transparent 96%)}
-body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(ellipse at bottom right,#000 20%,#000 52%,transparent 96%);mask-image:radial-gradient(ellipse at bottom right,#000 20%,#000 52%,transparent 96%)}
+body:has(#sc-learn.on) .appbg i{width:70%;height:57%}
+body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%);mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 38%,transparent 96%)}
+body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%);mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 38%,transparent 96%)}
+html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg i{width:86%;height:68%}
+html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b1{-webkit-mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%);mask-image:radial-gradient(100% 100% at top left,#000 0%,#000 42%,transparent 96%)}
+html[data-bg-ver="b"] body:has(#sc-learn.on) .appbg .b2{-webkit-mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%);mask-image:radial-gradient(100% 100% at bottom right,#000 0%,#000 42%,transparent 96%)}
 /* ===== 2026-12-05 오픽 내 노트 = 사용자 시안(사진1) 메모 앱 한 장 (79h_note nvHTML). 폭: 노션 페이지 본문과 같은 708px (+ 좌우 여백 20px = 748px, 사용자 지시). 값은 시안 실측(폭 358px 기준) · 저장됨은 초록 (사용자 지시) ===== */
 html.nv-on #sc-consult>.ghead,html.nv-on .appbg,html.nv-on :is(.fab,#goalFab,#misFab){display:none!important}
 html.nv-on body{background:#fff!important;background-image:none!important}
@@ -6900,11 +6925,13 @@ html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-
           <button type="button" class="lgcap sub" data-fwd="email"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>이메일 주소로 계속하기</button>
         </div>
           <div class="lg-email" id="lgEmailBox" style="display:none">
-            <label class="lg-elabel" for="lgEmail">이메일 주소</label>
-            <input type="email" id="lgEmail" placeholder="example@email.com" autocomplete="email">
-            <div class="lg-second" id="lgSecondWrap" style="display:none"><label class="lg-elabel" for="lgSecond" id="lgSecondLb">비밀번호</label><div class="lg-pwr"><input type="password" id="lgSecond" placeholder="비밀번호" autocomplete="current-password"><button type="button" class="lg-eye" data-eye="lgSecond" aria-pressed="false">보기</button></div></div>
-            <div class="lg-second" id="lgThirdWrap" style="display:none"><label class="lg-elabel" for="lgThird" id="lgThirdLb">비밀번호 (6자 이상)</label><div class="lg-pwr"><input type="password" id="lgThird" placeholder="6자 이상" autocomplete="new-password"><button type="button" class="lg-eye" data-eye="lgThird" aria-pressed="false">보기</button></div><label class="lg-elabel lg-l2" for="lgFourth" id="lgFourthLb">비밀번호 확인</label><div class="lg-pwr"><input type="password" id="lgFourth" placeholder="비밀번호를 한 번 더 입력" autocomplete="new-password"><button type="button" class="lg-eye" data-eye="lgFourth" aria-pressed="false">보기</button></div><p class="lg-pwmsg" id="lgPwMsg"></p></div>
-            <button type="button" class="lg-forgot" id="lgForgot" style="display:none">비밀번호를 잊으셨나요? (이메일 인증으로 재설정)</button>
+            <div class="lg-field">
+              <label class="lg-elabel" for="lgEmail">이메일 주소</label>
+              <input type="email" id="lgEmail" placeholder="example@email.com" autocomplete="email">
+            </div>
+            <div class="lg-second" id="lgSecondWrap" style="display:none"><div class="lg-field"><label class="lg-elabel" for="lgSecond" id="lgSecondLb">비밀번호</label><div class="lg-pwr"><input type="password" id="lgSecond" placeholder="비밀번호" autocomplete="current-password"><button type="button" class="lg-eye" data-eye="lgSecond" aria-pressed="false">보기</button></div></div></div>
+            <div class="lg-second" id="lgThirdWrap" style="display:none"><div class="lg-field"><label class="lg-elabel" for="lgThird" id="lgThirdLb">비밀번호 (6자 이상)</label><div class="lg-pwr"><input type="password" id="lgThird" placeholder="6자 이상" autocomplete="new-password"><button type="button" class="lg-eye" data-eye="lgThird" aria-pressed="false">보기</button></div></div><div class="lg-field lg-f2"><label class="lg-elabel" for="lgFourth" id="lgFourthLb">비밀번호 확인</label><div class="lg-pwr"><input type="password" id="lgFourth" placeholder="비밀번호를 한 번 더 입력" autocomplete="new-password"><button type="button" class="lg-eye" data-eye="lgFourth" aria-pressed="false">보기</button></div></div><p class="lg-pwmsg" id="lgPwMsg"></p></div>
+            <button type="button" class="lg-forgot" id="lgForgot" style="display:none">비밀번호를 잊으셨나요?</button>
             <button class="btn lgbtn" id="lgEmailGo">계속</button>
           </div>
       </div></div>
@@ -7513,7 +7540,7 @@ html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-
     <p class="sub" style="margin-top:-12px">당장 시험을 치르지 않더라도 목표하는 D-DAY를 정해주세요. 마음이 명확해야 몸이 따라옵니다.</p>
     <div class="calhd"><button class="btn ghost sm chevbtn" id="ddPrev" aria-label="이전 달"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5L8 12l7.5 7.5"/></svg></button><b id="ddMon"></b><button class="btn ghost sm chevbtn" id="ddNext" aria-label="다음 달"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5l7.5 7.5-7.5 7.5"/></svg></button></div>
     <div class="calgrid" id="ddGrid"></div>
-    <div class="sub" id="ddPick" style="margin-top:12px;text-align:center"></div>
+    <div class="sub" id="ddPick" style="display:none!important" hidden></div>
     <div class="ddgoal"><span>하루 자습 목표</span><input type="range" id="ddGoal" min="5" max="13" step="1" value="5"><span id="ddGoalV"></span></div>
     <div class="dctl" style="margin-top:14px;justify-content:center">
       <button class="btn" id="ddOk" disabled>확인</button>
@@ -8009,44 +8036,152 @@ html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-
 })();
 
 /* ===== 04_boot.js ===== */
-/* ===== 부팅 첫 단계: 예약된 기기 데이터 삭제 =====
-   계정 삭제 · 계정 전환 뒤 새로고침하기 직전에, 메모리에 남은 옛 상태가 저장소에 다시 써지는 일이 있다.
-   그래서 “지울 것”을 표시만 해 두고 새로고침하고, 다른 스크립트가 저장소를 읽기 전에 여기서 한 번 더 지운다. */
+/* ===== 부팅 첫 단계: 예약된 기기 데이터 삭제 및 계정 소유자(opic_last_uid) 격리 =====
+   계정 삭제 · 로그아웃 · 계정 전환 뒤 새로고침하기 직전이나 SPA 전환 시, 메모리에 남은 옛 계정 상태가
+   새 계정의 로컬 스토리지나 sync.push() 로 섞여 들어가는 일을 원천 차단한다. */
 (function () {
   'use strict';
-  var DEVICE = ['opic_platform', 'opic_device_id', 'opic_autologin', 'opic_oauth_pending', 'opic_seen_version'];
-  function wipe(mode) {
-    var R = window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); };
-    R(function () { try {
-      /* 'out' = 로그아웃(2026-11-26 TASK #007): 계정 흔적은 지우고 기기 키 · 동의/마이크 기록만 남긴다 (ocan_* 키는 원래 안 지움) */
-      var keep = mode === 'all' ? DEVICE : mode === 'out' ? DEVICE.concat(['opic_consent_v1']) : DEVICE.concat(['opic_auth_v1', 'opic_owner']);
-      var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('opic_') === 0 && keep.indexOf(k) < 0) ks.push(k); }
-      ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-      if (mode === 'all') try { localStorage.removeItem('ocan_mic_ok'); } catch (e) {}
-    } catch (e) {} });
-    try { indexedDB.deleteDatabase('opic_audio'); indexedDB.deleteDatabase('ocan_toss_rec'); } catch (e) {}
+  /* 배경 그라데이션 버전 스위치(?bg=b 또는 data-bg-ver="b" 광확장 / 기본 버전 A 중확장) */
+  function applyBgVer(v) {
+    var root = document.documentElement;
+    if (!root) return;
+    if (v === 'b' || v === 'B') root.setAttribute('data-bg-ver', 'b');
+    else root.removeAttribute('data-bg-ver');
   }
+  try {
+    var bgM = /[?&]bg=([abAB])(?:&|$)/.exec(location.search || '');
+    if (bgM) applyBgVer(bgM[1]);
+  } catch (e) {}
+  window.setBgVersion = applyBgVer;
+
+  var OWNER_KEY = 'opic_owner';
+  var LAST_UID_KEY = 'opic_last_uid';
+  /* 계정과 무관하게 이 기기에만 귀속되는 순수 기기 설정 키 목록 */
+  var DEVICE_KEEP = [
+    'opic_platform', 'opic_device_id', 'opic_autologin', 'opic_oauth_pending', 'opic_seen_version',
+    'opic_push_asked', 'opic_push_on', 'opic_pc_qz_guide_hide',
+    'ocan_pw_emails', 'ocan_last_login_provider', 'ocan_glossary_cache_v1', 'ocan_tts'
+  ];
+
+  function rawRun(fn) {
+    var R = window.MODE_KEYS && window.MODE_KEYS.raw ? window.MODE_KEYS.raw : function (f) { return f(); };
+    return R(fn);
+  }
+
+  /* 계정 종속 로컬 스토리지 · 세션 스냅샷 · 녹음 IndexedDB · 인메모리 캐시 일괄 초기화 */
+  function wipeAccountLocal(opts) {
+    opts = opts || {};
+    var keep = DEVICE_KEEP.slice();
+    if (opts.keepConsent !== false) keep.push('opic_consent_v1');
+    if (opts.keepAuth) keep.push('opic_auth_v1');
+    if (opts.keepFree7) { keep.push('opic_pending_grading'); keep.push('opic_free7_used'); }
+    if (opts.nextUid) { keep.push(OWNER_KEY); keep.push(LAST_UID_KEY); }
+    rawRun(function () {
+      try {
+        var ks = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!k || k === 'opic__wipe') continue;
+          if ((k.indexOf('opic_') === 0 || k.indexOf('ocan_') === 0) && keep.indexOf(k) < 0) ks.push(k);
+        }
+        ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e2) {} });
+        if (opts.nextUid) {
+          try { localStorage.setItem(OWNER_KEY, opts.nextUid); localStorage.setItem(LAST_UID_KEY, opts.nextUid); } catch (e3) {}
+        } else {
+          try { localStorage.removeItem(OWNER_KEY); localStorage.removeItem(LAST_UID_KEY); } catch (e4) {}
+        }
+      } catch (e) {}
+    });
+    if (!opts.keepSnap) {
+      try {
+        sessionStorage.removeItem('ocan_ob_snap');
+        if (!opts.keepFree7) sessionStorage.removeItem('ocan_f7_snap');
+        sessionStorage.removeItem('opic__apply');
+        sessionStorage.removeItem('ocan_login_try');
+      } catch (e) {}
+    }
+    try { indexedDB.deleteDatabase('opic_audio'); indexedDB.deleteDatabase('ocan_toss_rec'); } catch (e) {}
+    if (!opts.bootOnly) {
+      window.__preObJustSignedIn = false;
+      try { if (window.store && window.store.reload) window.store.reload(); } catch (e) {}
+      try { if (window.studyTime && window.studyTime.reload) window.studyTime.reload(); } catch (e) {}
+      try { if (window.trainStore && window.trainStore.reload) window.trainStore.reload(); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('opic:acctreset', { detail: { nextUid: opts.nextUid || '' } })); } catch (e) {}
+    }
+  }
+  window.wipeAccountLocal = wipeAccountLocal;
+
+  function wipe(mode) {
+    var m = String(mode || '');
+    if (m === 'all') {
+      wipeAccountLocal({ keepConsent: false, keepAuth: false, nextUid: '', bootOnly: true });
+      return;
+    }
+    if (m === 'out') {
+      wipeAccountLocal({ keepConsent: true, keepAuth: false, nextUid: '', bootOnly: true });
+      return;
+    }
+    var swUid = m.indexOf('switch:') === 0 ? m.slice(7) : '';
+    if (!swUid) {
+      rawRun(function () {
+        try { swUid = localStorage.getItem(LAST_UID_KEY) || localStorage.getItem(OWNER_KEY) || ''; } catch (e) {}
+      });
+    }
+    wipeAccountLocal({ keepConsent: true, keepAuth: true, nextUid: swUid, keepSnap: true, bootOnly: true });
+  }
+
   /* 서버에서 받은 학습 기록을 새로고침 뒤 가장 먼저 다시 쓴다 (76_cloud apply) */
   try {
     var ap = sessionStorage.getItem('opic__apply');
-    if (ap) { var o = JSON.parse(ap); (window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); })(function () { Object.keys(o).forEach(function (k) { try { localStorage.setItem(k, o[k]); } catch (e) {} }); }); sessionStorage.removeItem('opic__apply'); }
+    if (ap) {
+      var o = JSON.parse(ap);
+      rawRun(function () { Object.keys(o).forEach(function (k) { try { localStorage.setItem(k, o[k]); } catch (e) {} }); });
+      sessionStorage.removeItem('opic__apply');
+    }
   } catch (e) {}
+
   var mode = null;
-  try { mode = localStorage.getItem('opic__wipe'); } catch (e) {}
-  if (mode) { wipe(mode); try { localStorage.removeItem('opic__wipe'); } catch (e) {} }
-  /* 2026-11-26 TASK #007 저장 포인트 2: 로그인 전 상담실(오달이 인터뷰)을 마치고 다른 계정으로 로그인 → 기기 정리 뒤에도 방금 정한 인터뷰 결과를 되살린다 (76_cloud claimDevice 가 남김) */
+  try { mode = rawRun(function () { return localStorage.getItem('opic__wipe'); }); } catch (e) {}
+  if (mode) {
+    wipe(mode);
+    try { rawRun(function () { localStorage.removeItem('opic__wipe'); }); } catch (e) {}
+  }
+
+  /* 구버전 opic_owner 와 신규 opic_last_uid 양방향 정합성 유지 */
+  rawRun(function () {
+    try {
+      var lastU = localStorage.getItem(LAST_UID_KEY) || '';
+      var ownU = localStorage.getItem(OWNER_KEY) || '';
+      var u = lastU || ownU;
+      if (u) {
+        if (lastU !== u) localStorage.setItem(LAST_UID_KEY, u);
+        if (ownU !== u) localStorage.setItem(OWNER_KEY, u);
+      }
+    } catch (e) {}
+  });
+
+  /* 둘러보기 중 무료 7문항 보관 답변 복원 (비로그인 사전 온보딩 스냅샷 ocan_ob_snap 은 기존 계정 오염을 막기 위해
+     여기서 로컬 스토리지에 바로 덮어쓰지 않고 76_cloud 로그인 동기화 판정 단계에서 신규 계정임이 확인될 때만 승계한다) */
   try {
-    var snap = sessionStorage.getItem('ocan_ob_snap');
-    var f7s = sessionStorage.getItem('ocan_f7_snap');   /* 2026-12-04 둘러보기 중 무료 7문항 보관 답변 (76_cloud obSnapshot) */
-    if (f7s) { sessionStorage.removeItem('ocan_f7_snap'); var fo = JSON.parse(f7s); Object.keys(fo).forEach(function (k) { if (k === 'opic_pending_grading' || k === 'opic_free7_used') try { localStorage.setItem(k, fo[k]); } catch (e) {} }); }
-    if (snap) { sessionStorage.removeItem('ocan_ob_snap'); var so = JSON.parse(snap); (window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); })(function () { Object.keys(so).forEach(function (k) { try { localStorage.setItem(k, so[k]); } catch (e) {} }); }); }
+    var f7s = sessionStorage.getItem('ocan_f7_snap');
+    if (f7s) {
+      sessionStorage.removeItem('ocan_f7_snap');
+      var fo = JSON.parse(f7s);
+      rawRun(function () {
+        Object.keys(fo).forEach(function (k) {
+          if (k === 'opic_pending_grading' || k === 'opic_free7_used') try { localStorage.setItem(k, fo[k]); } catch (e) {}
+        });
+      });
+    }
   } catch (e) {}
-  /* mode: 'all' = 계정 삭제(로그인 기록까지) · 'acct' = 계정 전환(기기 설정 유지) · 'out' = 로그아웃 */
+
+  /* mode: 'all' = 계정 삭제 · 'acct' 또는 'switch:<uid>' = 계정 전환 · 'out' = 로그아웃 */
   window.wipeAndReload = function (mode) {
     window.__acctSwitch = true;                 // 새로고침 직전 동기화(push)를 막는다
     if (window.ocanLoader) window.ocanLoader.show('reload', { maxMs: 5000 });
     wipe(mode);
-    try { localStorage.setItem('opic__wipe', mode); } catch (e) {}
+    try { rawRun(function () { localStorage.setItem('opic__wipe', mode); }); } catch (e) {}
+    if (window.__noReloadOnWipe) return;
     location.reload();
   };
 })();
@@ -10252,6 +10387,30 @@ window.surpriseTopics = function () {
   /* 데스크톱 온라인 음성 모드(오프라인 sherpa-onnx 비활성 PC)도 안드로이드와 동일하게 단일 마이크(andMic) + VAD + 서버 Whisper 파이프라인을 쓴다 */
   function isWhisperOnly() { return !!(window.IS_ANDROID || window.DESKTOP_ONLINE_VOICE); }
   window.isWhisperOnly = isWhisperOnly;
+  function allowLiveInterim() {
+    if (typeof navigator !== 'undefined' && navigator.webdriver && !window.__allowLiveInterim) return false;
+    return true;
+  }
+  window.allowLiveInterim = allowLiveInterim;
+  var activeRecorder = null;
+  /* 데스크톱 내장 엔진이 실시간 부분 전사(stt-partial)를 보내는 경우 즉시 현재 활성 화면 입력칸으로 전달 */
+  try {
+    if (window.ocan && window.ocan.stt && typeof window.ocan.stt.on === 'function') {
+      window.ocan.stt.on(function (m) {
+        if (!m || (m.type !== 'stt-partial' && m.type !== 'partial') || !m.text) return;
+        var tx = String(m.text || '').trim();
+        if (!tx) return;
+        if (activeRecorder && activeRecorder.onText) {
+          activeRecorder._wInterim = tx;
+          activeRecorder.onText(activeRecorder.text() || tx, activeRecorder.text() ? tx : '');
+        }
+        if (window.stt && window.stt.onInterim) {
+          var sofar = (window.stt.active && window.stt.active.parts) ? window.stt.active.parts.join(' ') : '';
+          window.stt.onInterim((sofar + ' ' + tx).trim(), tx);
+        }
+      });
+    }
+  } catch (e) {}
   /* 2026-12-03 getUserMedia 시간 제한: 권한 창을 띄운 채 앱을 내렸다 오거나 웹뷰가 다시 만들어지면 약속이 끝나지 않을 수 있다.
      끝나지 않은 요청을 계속 재사용하면 모든 마이크 요청이 같이 멈추므로, 시간이 지나면 실패(TimeoutError)로 끝낸다.
      권한이 이미 허용(granted)이면 8초, 권한 창이 뜰 수 있는 상태면 사용자가 고를 시간을 주려고 30초. 늦게 도착한 스트림은 바로 끈다 */
@@ -10336,6 +10495,8 @@ window.surpriseTopics = function () {
     this.recog = null; this.finals = []; this.interim = '';
     this.confs = []; this.wantRecog = false; this.level = 0;
     this.onLevel = null; this.onText = null; this.err = null;
+    this.wMode = 'mic_check'; this.wHint = null;
+    this._wIv = null; this._wBusy = false; this._wGen = 0; this._wLastSz = 0; this._wInterim = ''; this._recMime = '';
   }
 
   Recorder.prototype.init = function () {
@@ -10431,22 +10592,25 @@ window.surpriseTopics = function () {
       self.finals = []; self.confs = []; self.interim = '';
     }
     self.peak = 0; self.clip = 0; self.frames = 0; self.err = null;
+    self._wGen++; self._wBusy = false; self._wLastSz = 0; self._wInterim = ''; self._stopWhisperInterim();
+    activeRecorder = self;
     /* 2026-11-19 트랙 소프트 뮤트 해제 + «interrupted»(iOS TTS 직후)에서도 깨운다 */
     try { if (self.stream) self.stream.getAudioTracks().forEach(function (t) { t.enabled = true; }); } catch (e) {}
     if (self.ctx && self.ctx.state !== 'running' && self.ctx.state !== 'closed') { try { self.ctx.resume().catch(function () {}); } catch (e) {} }
 
-    // --- MediaRecorder (재생용 오디오) ---
+    // --- MediaRecorder (재생용 오디오 + 실시간 Whisper 누적 청크) ---
     try {
       var mime = '';
       ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].some(function (m) {
         if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; return true; }
         return false;
       });
+      self._recMime = mime || '';
       /* 2026-12-02 안드로이드: 녹음을 서버 Whisper 로 올리므로 32kbps(말소리에 충분)로 줄여 전송을 빠르게 한다 */
       var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;
       self.rec = new MediaRecorder(self.stream, (mime || isWhisperOnly()) ? ro : undefined);
       self.rec.ondataavailable = function (e) { if (e.data && e.data.size) self.chunks.push(e.data); };
-      self.rec.start(1000);
+      self.rec.start(450);
     } catch (e) { self.rec = null; }
 
     // --- 음향 엔벨로프 샘플링 (20ms) ---
@@ -10454,12 +10618,52 @@ window.surpriseTopics = function () {
     self.pausedMs = 0; self._paused = false;
     self._startSampling();
 
-    // --- 음성 인식 ---
+    // --- 음성 인식 (Whisper 전용 환경에서는 SpeechRecognition 을 절대 열지 않고 1.1초 주기 비동기 중간 Whisper 전사로 실시간 표시) ---
     self.wantRecog = true;
-    if (!self.persist) {
+    if (isWhisperOnly() || !SR) {
+      self._startWhisperInterim();
+    } else if (!self.persist) {
       self.sttDead = false;
       if (SR && !self.recog) self._startRecog();
     } else if (SR && !self.recog && !self.sttDead) self._startRecog();
+  };
+
+  Recorder.prototype._startWhisperInterim = function () {
+    var self = this;
+    self._stopWhisperInterim();
+    if (!(isWhisperOnly() || !SR) || !allowLiveInterim()) return;
+    var myGen = self._wGen;
+    self._wIv = setInterval(function () {
+      if (self._paused || self._wBusy || self._wGen !== myGen) return;
+      if (!self.onText || !self.rec || self.rec.state !== 'recording' || !self.chunks || !self.chunks.length) return;
+      if (!window.whisperReady || !window.whisperReady() || navigator.onLine === false) return;
+      var sz = 0;
+      for (var ci = 0; ci < self.chunks.length; ci++) sz += self.chunks[ci].size || 0;
+      if (sz < 600 || sz === self._wLastSz) return;
+      if (!window.__allowLiveInterim && self.frames > 15 && self.peak > 0 && self.peak < 0.008) return;
+      var blob = new Blob(self.chunks, { type: self._recMime || (self.chunks[0] && self.chunks[0].type) || 'audio/webm' });
+      self._wBusy = true;
+      self._wLastSz = sz;
+      window.whisperTranscribe(blob, {
+        mode: self.wMode || 'mic_check',
+        hint: self.wHint,
+        once: true,
+        cap: 4500,
+        bg: true,
+        interim: true
+      }).then(function (w) {
+        self._wBusy = false;
+        if (self._wGen !== myGen || self._paused || !self.rec || self.rec.state !== 'recording') return;
+        if (w && w.text) {
+          self._wInterim = w.text;
+          if (self.onText) self.onText(w.text, '');
+        }
+      }, function () { self._wBusy = false; });
+    }, 1100);
+  };
+  Recorder.prototype._stopWhisperInterim = function () {
+    if (this._wIv) { clearInterval(this._wIv); this._wIv = null; }
+    this._wBusy = false;
   };
 
   Recorder.prototype._startSampling = function () {
@@ -10489,6 +10693,7 @@ window.surpriseTopics = function () {
     this._paused = true;
     this._pauseStart = performance.now();
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this._stopWhisperInterim();
     this.wantRecog = false;
     if (this.recog) { try { this.recog.stop(); } catch (e) {} this.recog = null; }
     if (this.rec && this.rec.state === 'recording') { try { this.rec.pause(); } catch (e) {} }
@@ -10499,7 +10704,8 @@ window.surpriseTopics = function () {
     this.pausedMs = (this.pausedMs || 0) + (performance.now() - this._pauseStart);
     this._startSampling();
     this.wantRecog = true;
-    if (SR) this._startRecog();
+    if (isWhisperOnly() || !SR) this._startWhisperInterim();
+    else if (SR) this._startRecog();
     if (this.rec && this.rec.state === 'paused') { try { this.rec.resume(); } catch (e) {} }
   };
   Recorder.prototype.elapsed = function () {
@@ -10568,11 +10774,15 @@ window.surpriseTopics = function () {
   Recorder.prototype.stop = function () {
     var self = this;
     if (!self.persist) self.wantRecog = false;
+    self._wGen++;
+    self._stopWhisperInterim();
+    if (activeRecorder === self) activeRecorder = null;
+    var lastInterim = self._wInterim || '';
     var dur = self.elapsed();
     if (self.timer) { clearInterval(self.timer); self.timer = null; }
     return new Promise(function (resolve) {
       var done = function () {
-        var blob = self.chunks.length ? new Blob(self.chunks, { type: self.chunks[0].type || 'audio/webm' }) : null;
+        var blob = self.chunks.length ? new Blob(self.chunks, { type: self._recMime || self.chunks[0].type || 'audio/webm' }) : null;
         resolve({
           blob: blob,
           duration: dur,
@@ -10581,6 +10791,7 @@ window.surpriseTopics = function () {
           peak: self.peak,
           clipRatio: self.frames ? self.clip / self.frames : 0,
           transcript: self.text(),
+          partialTranscript: lastInterim,
           confidence: (function () {
             var c = self.persist ? self.confs.slice(self._cmark || 0) : self.confs;
             return c.length ? c.reduce(function (a, b) { return a + b; }, 0) / c.length : null;
@@ -10609,6 +10820,9 @@ window.surpriseTopics = function () {
   Recorder.prototype.release = function () {
     this.persist = false;
     this.wantRecog = false;
+    this._wGen++;
+    this._stopWhisperInterim();
+    if (activeRecorder === this) activeRecorder = null;
     if (this.timer) clearInterval(this.timer);
     if (this.recog) { try { this.recog.abort(); } catch (e) {} this.recog = null; }
     this._dropGraph();   /* 2026-11-19 iOS 공용 컨텍스트는 닫지 않는다 */
@@ -11368,6 +11582,15 @@ window.surpriseTopics = function () {
       },
       has: function () { return !!lastUrl; },
       blob: function () { return lastUrl ? lastBlob : null; },   /* 2026-11-08 토스 모의고사: 문항별 녹음 저장용 */
+      peek: function () {
+        if (!mr || mr.state !== 'recording' || !chunks.length) return null;
+        return new Blob(chunks, { type: (chunks[0] && chunks[0].type) || mr.mimeType || (window.IS_IOS_APP ? 'audio/mp4' : 'audio/webm') });
+      },
+      chunkBytes: function () {
+        var s = 0;
+        for (var i = 0; i < chunks.length; i++) s += chunks[i].size || 0;
+        return s;
+      },
       recording: function () { return !!(mr && mr.state === 'recording'); },
       play: function () {
         if (!lastUrl) return Promise.resolve(false);
@@ -11419,9 +11642,9 @@ window.surpriseTopics = function () {
   var wLast = { blob: null, p: null };   /* 같은 녹음을 두 번 보내지 않는다 (1차에서 이미 받아 적었으면 2차 구제는 그 결과를 그대로 쓴다) */
   window.whisperTranscribe = function (blob, opts) {
     opts = opts || {};
-    if (!window.whisperReady()) { try { window.whisperLastFail = { code: 'consent', at: Date.now() }; } catch (e) {} return Promise.resolve(null); }   /* hound 경미-3: 예전 서버 오류 문구가 남지 않게 */
-    if (!blob || blob.size < 1200) return Promise.resolve(null);
-    if (blob === wLast.blob && wLast.p) return wLast.p;
+    if (!window.whisperReady()) { if (!opts.interim) { try { window.whisperLastFail = { code: 'consent', at: Date.now() }; } catch (e) {} } return Promise.resolve(null); }   /* hound 경미-3: 예전 서버 오류 문구가 남지 않게 */
+    if (!blob || blob.size < (opts.interim ? 600 : 1200)) return Promise.resolve(null);
+    if (!opts.interim && blob === wLast.blob && wLast.p) return wLast.p;
     var mode = opts.mode || 'exam', t = String(blob.type || '').toLowerCase();
     var name = /mp4|m4a|aac/.test(t) ? 'speech.m4a' : (/ogg/.test(t) ? 'speech.ogg' : (/wav/.test(t) ? 'speech.wav' : 'speech.webm'));
     var fd = new FormData();
@@ -11454,13 +11677,15 @@ window.surpriseTopics = function () {
         var wait = Math.min(5000, x.after > 0 ? x.after * 1000 : 700 * Math.pow(2, n - 1)) + Math.random() * 500;
         var left2 = cap - (Date.now() - t0);
         if (!x.hard && n < tries && left2 - wait >= 3000 && navigator.onLine !== false) return new Promise(function (r) { setTimeout(r, wait); }).then(run);
-        wFail(x.fail);
+        if (!opts.interim) wFail(x.fail);
         return null;
       });
     };
     var p = run();
-    wLast = { blob: blob, p: p };
-    p.then(function (w) { if (!w && wLast.p === p) wLast = { blob: null, p: null }; });   /* 실패 결과는 기억하지 않는다: 같은 녹음을 다시 보낼 수 있게 */
+    if (!opts.interim) {
+      wLast = { blob: blob, p: p };
+      p.then(function (w) { if (!w && wLast.p === p) wLast = { blob: null, p: null }; });   /* 실패 결과는 기억하지 않는다: 같은 녹음을 다시 보낼 수 있게 */
+    }
     return p;
   };
   /* 서버 상태: 바쁨(429) · 시간 초과 · 끊김 · 서버 오류 뒤에는 잠시 «바쁨»으로 표시. 성공하면 바로 풀린다 */
@@ -11522,6 +11747,7 @@ window.surpriseTopics = function () {
     if (r.peak > 0 && (ac.tooQuiet || ac.speechSec < 0.35)) return Promise.resolve(r);
     return window.whisperTranscribe(r.blob, opts).then(function (w) {
       if (w && w.text) { r.transcript = w.text; if (w.confidence) r.confidence = w.confidence; }
+      else if (r.partialTranscript) { r.transcript = r.partialTranscript; }
       else if (!w) { r.sttError = r.sttError || window.whisperFailMsg(); r.whisperFail = true; }   /* 2026-12-03 빈 답 대신 이유를 남긴다. 녹음(r.blob)은 그대로라 다시 보낼 수 있다 */
       return r;
     });
@@ -11535,6 +11761,7 @@ window.surpriseTopics = function () {
   function andSay(msg) { try { if (window.toast) window.toast(msg); } catch (e) {} }
   function andQuiet(a) {
     if (a.iv) { clearInterval(a.iv); a.iv = null; }
+    if (a.wIv) { clearInterval(a.wIv); a.wIv = null; }
     if (a.srT) { clearTimeout(a.srT); a.srT = null; }
     if (a.srIv) { clearInterval(a.srIv); a.srIv = null; }
     if (a.endT) { clearTimeout(a.endT); a.endT = null; }   /* (codex UI 감리 P3-3) 취소 때도 2초 안전 타이머를 지운다 */
@@ -11650,6 +11877,7 @@ window.surpriseTopics = function () {
   /* 녹음 마감 → Whisper */
   function andSeal(a, manual) {
     if (a.sealed || a.over) return; a.sealed = true;
+    if (a.wIv) { clearInterval(a.wIv); a.wIv = null; }
     if (a.sr) { var r1 = a.sr; try { r1.stop(); } catch (e) {} a.endT = setTimeout(function () { a.endT = null; if (r1.onend) r1.onend(); }, 2000); return; }          /* 폴백 인식 중이면 지금까지 들은 것으로 끝낸다 · (codex 재감리 P2) onend 가 안 와도 2초 뒤 */
     if (a.iv) { clearInterval(a.iv); a.iv = null; }
     /* 말했는가: VAD 가 말소리를 들었거나, 사용자가 직접 멈췄거나, 음량을 한 번도 못 재서(오디오 컨텍스트가 잠듦) 판단할 수 없는 경우 */
@@ -11735,6 +11963,25 @@ window.surpriseTopics = function () {
         if (window.micRec && window.micRec.usable()) window.micRec.start();
         a.t0 = Date.now(); var prev = a.t0;
         try { window.stt._set('live'); } catch (e) {}
+        /* Whisper 전용 발화 중에도 stt.onInterim 수신처(스피드 퀴즈 · 토스 실시간 창 등)가 있으면 1.1초 주기로 누적 오디오 청크 중간 전사 */
+        if (window.allowLiveInterim && window.allowLiveInterim() && window.whisperReady && window.whisperReady()) {
+          a.wBusy = false; a.wLastSz = 0;
+          a.wIv = setInterval(function () {
+            if (a.over || a.sealed || a.wBusy || !(window.stt && window.stt.onInterim)) return;
+            if (!window.micRec || !window.micRec.recording || !window.micRec.recording()) return;
+            var sz = window.micRec.chunkBytes ? window.micRec.chunkBytes() : 0;
+            if (sz < 600 || sz === a.wLastSz) return;
+            if (!window.__allowLiveInterim && a.vad && a.vad.ran && !a.vad.got) return;
+            var b = window.micRec.peek ? window.micRec.peek() : null;
+            if (!b) return;
+            a.wBusy = true; a.wLastSz = sz;
+            window.whisperTranscribe(b, { mode: a.mode, hint: a.hint, once: true, cap: 4500, bg: true, interim: true }).then(function (w) {
+              a.wBusy = false;
+              if (a.over || a.sealed || !(window.stt && window.stt.onInterim)) return;
+              if (w && w.text) { try { window.stt.onInterim(w.text, w.text); } catch (e2) {} }
+            }, function () { a.wBusy = false; });
+          }, 1100);
+        }
         a.iv = setInterval(function () {
           var now = Date.now(), raw = now - prev, dt = Math.min(200, raw), rms = 0; prev = now;
           if (an) {
@@ -16679,6 +16926,7 @@ window.koOf = function (en) {
     }
   };
   document.addEventListener('opic:sync', function () { window.store.reload(); });
+  document.addEventListener('opic:acctreset', function () { window.store.reload(); });
   window.addEventListener('storage', function (e) {
     if (e && e.key === KEY && !window.__acctSwitch) window.store.reload();
   });
@@ -16965,8 +17213,8 @@ window.koOf = function (en) {
     $('ddGrid').querySelectorAll('.dd.short').forEach(function (b) {
       b.onclick = function () { if (window.toast) window.toast('너무 기간이 짧아!'); };
     });
-    var s = P.sel ? parse(P.sel) : null;
-    $('ddPick').innerHTML = s ? '<b>' + fmt(s) + '</b> · ' + D.tier(Math.round((s - t0) / 86400000)).t : '<span style="color:var(--dim)">날짜를 누르세요</span>';
+    var pk = $('ddPick');
+    if (pk) { pk.innerHTML = ''; pk.style.display = 'none'; }
     $('ddOk').disabled = !P.sel;
   }
 
@@ -17881,6 +18129,8 @@ window.koOf = function (en) {
       $('ckStatus').textContent = '말해 보세요…';
       $('ckWarn').innerHTML = window.STT_SUPPORTED ? '' :
         '<div class="note red" style="margin-top:12px">이 브라우저는 음성 인식(Web Speech API)을 지원하지 않습니다. <b>Chrome 또는 Edge</b>에서 열면 전사와 발음 분석이 활성화됩니다. 지금 상태에서는 녹음과 음향 기반 유창성 분석만 가능하며, 답변을 직접 타이핑해 분석할 수 있습니다.</div>';
+      rec.wMode = 'mic_check';
+      rec.wHint = [($('ckSent') && $('ckSent').textContent) || ''];
       rec.onLevel = function (v) { window.__qzLvl = Math.min(1, v * 5); $('ckMeter').style.width = Math.min(100, v * 110) + '%'; };
       rec.onText = function (t, i) { $('ckLive').innerHTML = '<b>' + esc(window.liveOne ? window.liveOne(t, i) : t + ' ' + i) + '</b>'; };   /* 2026-11-26 TASK #007: 확정 · 임시 글 겹침 없이 한 줄 */
       rec.start();
@@ -18123,6 +18373,8 @@ window.koOf = function (en) {
     EX.lenToast = false;
     if (EX.onboard && window.toast) window.toast('충분한 분량까지 차분히 이어가세요');
     try {
+      rec.wMode = 'exam';
+      rec.wHint = (it && it.en) ? [it.en] : null;
       rec.onLevel = function (v) { $('exMeter').style.width = Math.min(100, v * 110) + '%'; window.__qzLvl = Math.min(1, v * 5); };
       rec.onText = function (t, i) {
         var n = (t || '').split(/\s+/).filter(Boolean).length;
@@ -27877,20 +28129,33 @@ window.OCV_ART = {
   }
   A.paintResume = paintResume;
   A.name = function () { var s = S.s(); return (s && s.userName) || ''; };
-  A.setName = function (n) { S.s().userName = String(n || '').trim().slice(0, 12); S.save(); paintHello(); };
-  /* 2026-11-26 지령서 TASK #007 과제 4 버그 B: 로그아웃하면 이 기기에서 그 계정 흔적을 전부 비운다 (닉네임 · 이용권 흔적 · 퀘스트 · 온보딩 플래그 · 목표 · 오달이 계획 · 동기화 표시 · 데이터 주인).
-     학습 기록은 로그아웃 직전에 계정으로 올리고(76_cloud signOut) 다시 로그인하면 돌아온다. 남기는 것: 기기 키(opic_device_id · opic_platform · 동의/마이크 opic_consent_v1 …), ocan_last_login_provider, ocan_pw_emails.
-     메모리에 남은 옛 상태가 다시 저장되지 않도록 지우고 새로고침한다 (04_boot 'out'). to: 새로고침 뒤 열 화면 (기본 로그인 화면) */
+  A.setName = function (n) {
+    var clean = String(n || '').trim().slice(0, 12);
+    S.s().userName = clean;
+    S.save();
+    paintHello();
+    try { document.dispatchEvent(new CustomEvent('opic:nick', { detail: { name: clean } })); } catch (e) {}
+  };
+  /* 로그아웃: 서버에 마지막 진도를 먼저 올린 뒤(76_cloud signOut), 계정 종속 로컬 스토리지 · 메모리 상태를 완전 소거하고 전환한다.
+     c.signOut() 이 끝나기 전에 S.s().userName 을 빈 문자열로 먼저 지우면 빈 닉네임이 서버에 덮어써질 수 있으므로 절대 먼저 변형하지 않는다. */
   A.signOut = function (to) {
     if (window.ocanLoader) window.ocanLoader.show('signout', { maxMs: 6000 });
-    save(null); S.s().userName = '';
+    var target = to || 'sc-login';
     var c = window.cloud && window.cloud.enabled ? window.cloud : null;
-    nav(to || 'sc-login');
     var done = function () {
-      try { sessionStorage.setItem('ocan_after_out', to || 'sc-login'); } catch (e) {}
-      if (window.wipeAndReload) window.wipeAndReload('out'); else { if (window.ocanLoader) window.ocanLoader.hide('signout'); S.save(); }
+      save(null);
+      if (window.wipeAccountLocal) window.wipeAccountLocal({ keepConsent: true, keepAuth: false, nextUid: '' });
+      try { sessionStorage.setItem('ocan_after_out', target); } catch (e) {}
+      if (window.wipeAndReload && !window.__noReloadOnWipe) {
+        window.wipeAndReload('out');
+      } else {
+        window.__acctSwitch = false;
+        if (window.ocanLoader) window.ocanLoader.hide('signout');
+        paintHello();
+        nav(target);
+      }
     };
-    if (c) c.signOut().then(done, done); else done();
+    if (c && c.signOut) c.signOut().then(done, done); else done();
   };
   /* 클라우드 세션이 확인되면(76_cloud) 여기로 들어온다 */
   var syncHoldT = null;
@@ -27924,11 +28189,18 @@ window.OCV_ART = {
     if (!silent) setAutoLogin(autoBox());
     else { try { if (localStorage.getItem(AUTOK) == null) setAutoLogin(true); } catch (e) {} }
     var waited = A.bootWait; A.bootWait = false;   /* 2026-11-06: 부팅 때 화면을 비워 두고 기다렸으면 여기서 처음 연다 */
-    /* 2026-11-06: 로그인 전에 상담실을 끝낸 사람(첫 화면 “시작하기” · 상담실 · 로그인). 이 기기에서 정한 닉네임을 계정에 올리고 홈으로 */
-    var pre = preDone();
+    var pre = preDone() || !!window.__hasGuestPreOb;
     if (pre) {
       window.__preObJustSignedIn = true;
-      preClear(); A.preOb = false; setSyncHold(false); afterPreLogin();
+      preClear();
+      A.preOb = false;
+      /* 클라우드 활성 상태에서는 서버에 기존 계정(닉네임 · obDone)이 있는지 sync.pull() 로 먼저 확인해야
+         비로그인 게스트 닉네임(예: 땅다람쥐)이 기존 계정(예: 댄싱인더) 약관 인사말이나 화면에 섞이지 않는다 */
+      if (window.cloud && window.cloud.enabled) {
+        setSyncHold(true);
+        return;
+      }
+      setSyncHold(false); afterPreLogin();
       if (!A.needsName()) { window.refreshTitleBar && window.refreshTitleBar(); nav('sc-title'); return; }
     } else {
       A.preOb = false;
@@ -27941,6 +28213,10 @@ window.OCV_ART = {
       }
       if (onLogin || !silent || waited) nav('sc-ob');
     } else if (onLogin || onFirst || !had || waited || !silent) {
+      if (window.cloud && window.cloud.enabled && window.cloudBooting && (onLogin || onFirst)) {
+        setSyncHold(true);
+        return;
+      }
       setSyncHold(false);
       window.refreshTitleBar && window.refreshTitleBar(); nav('sc-title');
     }
@@ -27959,11 +28235,14 @@ window.OCV_ART = {
      상담 완료 = 계정에 확정된 닉네임이 있음. 지난 테스트 flags(consultDone · obStep)는 보지 않는다.
      닉네임이 없으면(상담을 안 끝냈거나 온보딩을 건너뛰고 결제한 계정) 무조건 sc-ob. 구버전 이름 화면(sc-name)은 삭제됨 */
   function consentDone() { try { return !!localStorage.getItem('opic_consent_v1'); } catch (e) { return true; } }
-  /* 서버 프로필(my_profile)에 확정된 닉네임이 있으면 먼저 이 기기에 채운다 */
+  /* 서버 프로필(my_profile)에 확정된 닉네임이 있으면 항상 로컬 userName 과 일치시킨다 (게스트 잔재 덮어쓰기 방지) */
   function fillName() {
     var G = window.goalsNick;
-    if (qaObForce() || A.name() || !G || !G.load || !(window.cloud && window.cloud.enabled && window.cloud.user && window.cloud.user())) return Promise.resolve();
-    return G.load().then(function () { var n = G.current(); if (n && !A.name()) A.setName(n); }, function () {});
+    if (qaObForce() || !G || !G.load || !(window.cloud && window.cloud.enabled && window.cloud.user && window.cloud.user())) return Promise.resolve();
+    return G.load({ skipClaim: true }).then(function () {
+      var n = G.current();
+      if (n && A.name() !== n) A.setName(n);
+    }, function () {});
   }
   A.nextStep = function () {
     if (!consentDone()) return 'consent';
@@ -29355,84 +29634,257 @@ window.OCV_ART = {
 
   /* Apple 로그인은 이름을 첫 로그인 때 한 번만 주므로 사용자 메타데이터에 저장해 둔다 (iOS 브리지에서 호출) */
   cloud.saveDisplayName = function (nm) { return sb.auth.updateUser({ data: { name: nm } }).catch(function () {}); };
-  /* ---------- 계정별 데이터 분리 ----------
-     같은 기기라도 계정마다 학습 기록·디데이·설정(테마 포함)·온보딩·이용권 흔적을 따로 가진다.
-     이 기기의 데이터 주인(opic_owner)과 다른 계정으로 로그인하면 → 기기 데이터를 비우고 새로 불러온다(주인 계정 것은 이미 서버에 동기화됨). */
+  /* ---------- 계정별 데이터 분리 및 게스트 사전온보딩 충돌 격리 ----------
+     같은 기기라도 계정마다 학습 기록 · 디데이 · 설정 · 온보딩 · 이용권 · 다짐 프로필을 완전 분리한다.
+     1) 직전 로그인 소유자(opic_last_uid / opic_owner)와 다른 UID로 로그인하면 계정 종속 로컬 스토리지와 메모리를 즉시 초기화한다.
+     2) 비로그인 사전온보딩(opic_preob === 'done') 상태에서 로그인할 때는 게스트 입력값을 먼저 임시 격리한 뒤 로컬을 비우고 서버를 조회한다.
+        - 서버에 이미 닉네임 · 진도 · obDone 이 있는 기존 계정이면 게스트 입력값을 100% 폐기하고 서버 확정 데이터만 반영한다.
+        - 서버 기록이 전혀 없는 완전 신규 계정일 때만 격리해 둔 게스트 사전온보딩 값을 승계하고 서버에 등록한다. */
   var OWNER = 'opic_owner';
-  var DEVICE_KEYS = ['opic_platform', 'opic_device_id', 'opic_autologin', 'opic_oauth_pending', 'opic_auth_v1', 'opic_seen_version', OWNER, 'ocan_pw_emails', 'ocan_last_login_provider'];   /* 2026-11-26 TASK #007: 이메일 비밀번호 기록 · 마지막 로그인 수단은 기기 것 (지우지 않음) */
+  var LAST_UID = 'opic_last_uid';
+  var pendingGuestSnap = null;
+  function rawStorage(fn) {
+    var R = window.MODE_KEYS && window.MODE_KEYS.raw ? window.MODE_KEYS.raw : function (f) { return f(); };
+    return R(fn);
+  }
   function ownerOf() {
-    try { var o = localStorage.getItem(OWNER); if (o) return o; } catch (e) {}
-    return '';
+    return rawStorage(function () {
+      try { return localStorage.getItem(LAST_UID) || localStorage.getItem(OWNER) || ''; } catch (e) { return ''; }
+    });
   }
-  function wipeAccountData() {
+  function setOwner(uid) {
+    rawStorage(function () {
+      try {
+        if (uid) { localStorage.setItem(OWNER, uid); localStorage.setItem(LAST_UID, uid); }
+        else { localStorage.removeItem(OWNER); localStorage.removeItem(LAST_UID); }
+      } catch (e) {}
+    });
+  }
+  function wipeAccountData(nextUid, keepFree7, keepSnap) {
+    if (window.wipeAccountLocal) {
+      window.wipeAccountLocal({ keepConsent: true, keepAuth: !!nextUid, keepFree7: !!keepFree7, keepSnap: !!keepSnap, nextUid: nextUid || '' });
+      return;
+    }
+    rawStorage(function () {
+      try {
+        var keep = ['opic_platform', 'opic_device_id', 'opic_autologin', 'opic_oauth_pending', 'opic_seen_version', 'opic_consent_v1', 'ocan_pw_emails', 'ocan_last_login_provider'];
+        if (nextUid) { keep.push('opic_auth_v1'); keep.push(OWNER); keep.push(LAST_UID); }
+        var ks = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && (k.indexOf('opic_') === 0 || k.indexOf('ocan_') === 0) && keep.indexOf(k) < 0) ks.push(k);
+        }
+        ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e2) {} });
+      } catch (e) {}
+    });
+    setOwner(nextUid || '');
+    try { indexedDB.deleteDatabase('opic_audio'); indexedDB.deleteDatabase('ocan_toss_rec'); } catch (e) {}
+  }
+
+  /* 비로그인 게스트 사전온보딩 스냅샷 추출 (로컬 스토리지에 남겨 두지 않고 메모리/세션으로만 격리) */
+  function extractGuestPreOb(saveToSession) {
+    var out = null;
     try {
-      var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('opic_') === 0 && DEVICE_KEYS.indexOf(k) < 0) ks.push(k); }
-      ks.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      var savedSnap = sessionStorage.getItem('ocan_ob_snap');
+      if (savedSnap) {
+        sessionStorage.removeItem('ocan_ob_snap');
+        out = JSON.parse(savedSnap);
+      }
     } catch (e) {}
-    try { indexedDB.deleteDatabase('opic_audio'); indexedDB.deleteDatabase('ocan_toss_rec'); } catch (e) {}   // 녹음도 계정 것
-  }
-  /* true = 계정이 바뀌어 기기 데이터를 비웠고 새로고침 중 */
-  /* 2026-11-26 TASK #007 저장 포인트 2: 로그인 전 상담실(preOb)을 마친 사람의 인터뷰 결과(닉네임 · 시험 날짜 · 하루 공부 시간 · 목표 등급 · 상담 완료)만 따로 담아 둔다.
-     기기 정리 → 새로고침 → 04_boot 가 정리 직후 되살린다 → 74_auth 가 계정에 올리고 상담을 다시 시키지 않는다 */
-  function obSnapshot(guest) {
-    try {
-      /* 2026-12-04 (hound 7차 중대-2) 로그인 전(둘러보기)에 본 무료 7문항 보관 답변 · 사용 표시는 처음 로그인하는 계정으로 옮긴다. 다른 계정에서 바꿔 들어올 때는 옮기지 않는다 */
-      if (guest) { var f7 = {}; ['opic_pending_grading', 'opic_free7_used'].forEach(function (k) { var v = localStorage.getItem(k); if (v != null) f7[k] = v; }); if (Object.keys(f7).length) sessionStorage.setItem('ocan_f7_snap', JSON.stringify(f7)); }
-      if (localStorage.getItem('opic_preob') !== 'done') return;
-      var R = window.MODE_KEYS ? window.MODE_KEYS.raw : function (fn) { return fn(); };
-      R(function () {
-        var o = {}, st = (window.store && window.store.s()) || {}, keep = {};
-        ['userName', 'examDate', 'examDateSetAt', 'goalH', 'tossExamDate', 'tossExamDateSetAt', 'tossGoalH'].forEach(function (k) { if (st[k] != null && st[k] !== '') keep[k] = st[k]; });
-        o.opic_sim_v1 = JSON.stringify({ settings: keep, survey: null, sessions: [] });
-        var f = {}; try { f = JSON.parse(localStorage.getItem('opic_ob_v1') || '{}'); } catch (e) {}
-        var fk = {}; ['consultDone', 'goalLevel', 'examFirst', 'obStep'].forEach(function (k) { if (f[k] != null) fk[k] = f[k]; });
-        o.opic_ob_v1 = JSON.stringify(fk);
-        ['opic_goal_level', 'opic_exam_first', 'opic_preob', 'opic_goal_v1'].forEach(function (k) { var v = localStorage.getItem(k); if (v != null) o[k] = v; });
-        sessionStorage.setItem('ocan_ob_snap', JSON.stringify(o));
+    if (!out) {
+      var isPre = false;
+      try { isPre = rawStorage(function () { return localStorage.getItem('opic_preob') === 'done'; }); } catch (e2) {}
+      if (!isPre) return null;
+      rawStorage(function () {
+        try {
+          var o = {}, st = (window.store && window.store.s && window.store.s()) || {}, keep = {};
+          ['userName', 'examDate', 'examDateSetAt', 'goalH', 'tossExamDate', 'tossExamDateSetAt', 'tossGoalH'].forEach(function (k) {
+            if (st[k] != null && st[k] !== '') keep[k] = st[k];
+          });
+          var gn = '';
+          try { var gd = JSON.parse(localStorage.getItem('opic_goal_v1') || '{}'); gn = gd.nick || ''; } catch (eg) {}
+          if (!keep.userName && gn) keep.userName = gn;
+          o.settings = keep;
+          var f = {}; try { f = JSON.parse(localStorage.getItem('opic_ob_v1') || '{}'); } catch (ef) {}
+          var fk = {};
+          ['consultDone', 'goalLevel', 'examFirst', 'obStep'].forEach(function (k) { if (f[k] != null) fk[k] = f[k]; });
+          o.obFlags = fk;
+          o.goalLevel = localStorage.getItem('opic_goal_level') || fk.goalLevel || '';
+          o.examFirst = localStorage.getItem('opic_exam_first') || fk.examFirst || '';
+          out = o;
+        } catch (e3) {}
       });
+    }
+    if (out && saveToSession) {
+      try { sessionStorage.setItem('ocan_ob_snap', JSON.stringify(out)); } catch (e4) {}
+    }
+    return out;
+  }
+
+  function preserveGuestFree7() {
+    try {
+      var f7 = {};
+      rawStorage(function () {
+        ['opic_pending_grading', 'opic_free7_used'].forEach(function (k) {
+          var v = localStorage.getItem(k);
+          if (v != null) f7[k] = v;
+        });
+      });
+      if (Object.keys(f7).length) sessionStorage.setItem('ocan_f7_snap', JSON.stringify(f7));
     } catch (e) {}
   }
-  /* 2026-11-26 TASK #007 버그 B: 주인 기록(opic_owner) 없이 남은 계정 흔적(닉네임 · 퀘스트 · 이용권 종료일 · 로그인 전 상담)도 다른 계정 것으로 보고 비운다.
-     로그인 전 상담실(preOb) 결과는 obSnapshot 으로 새 계정에 옮긴다 */
+
   function ownerless() {
-    try { var st = (window.store && window.store.s()) || {}; return !!(st.userName || localStorage.getItem('opic_quest_v1') || localStorage.getItem('opic_lic_last') || localStorage.getItem('opic_preob')); } catch (e) { return false; }
+    return rawStorage(function () {
+      try {
+        var st = (window.store && window.store.s && window.store.s()) || {};
+        return !!(st.userName || localStorage.getItem('opic_quest_v1') || localStorage.getItem('opic_lic_last') || localStorage.getItem('opic_preob') || localStorage.getItem('opic_goal_v1'));
+      } catch (e) { return false; }
+    });
   }
+
   function claimDevice(u) {
     var prev = ownerOf();
-    /* 첫 설치 기기(!prev · !meta().at · !opic_lic_last)에서 신규 가입자가 로그인 전 상담실(opic_preob = done)을 마치고 처음 로그인한 경우:
-       타인 계정 전환이 아니라 방금 본인이 작성한 온보딩이므로 새로고침 없이 그대로 이 계정에 귀속시켜 재로그인 요구를 원천 차단한다 */
-    if (!prev && !meta().at && !localStorage.getItem('opic_lic_last') && localStorage.getItem('opic_preob') === 'done') {
-      try { localStorage.setItem(OWNER, u.id); } catch (e) {}
+    /* 1. 비로그인 상태에서 사전 온보딩(opic_preob=done 또는 ocan_ob_snap)을 마치고 처음 로그인한 경우:
+          게스트 입력값을 메모리(pendingGuestSnap)로만 격리 추출한 뒤 로컬 스토리지를 즉시 깨끗하게 비우고 소유자를 u.id 로 지정한다.
+          그래야 sync.pull() 병합 시 게스트 값(예: 땅다람쥐)이 기존 계정(예: 댄싱인더)을 오염시키지 않는다. */
+    if (!prev && !meta().at && !rawStorage(function () { return localStorage.getItem('opic_lic_last'); })) {
+      var gSnap = extractGuestPreOb(false);
+      if (gSnap) {
+        pendingGuestSnap = gSnap;
+        window.__hasGuestPreOb = true;
+        wipeAccountData(u.id, true, false);
+        return false;
+      }
+    }
+    /* 2. 직전 소유자(prev)와 다른 UID이거나 주인 없는 옛 흔적이 남은 경우:
+          이전 계정의 모든 로컬 데이터 · 메모리를 완전히 소거하고 새 UID 소유자로 전환한다. */
+    var foreign = prev ? prev !== u.id : (!!meta().at || ownerless());
+    if (foreign) {
+      window.__acctSwitch = true;
+      if (!prev) {
+        preserveGuestFree7();
+        extractGuestPreOb(true);
+      }
+      wipeAccountData(u.id, false, !prev);
+      if (window.wipeAndReload && !window.__noReloadOnWipe) {
+        window.wipeAndReload('switch:' + u.id);
+        return true;
+      }
+      window.__acctSwitch = false;
       return false;
     }
-    var foreign = prev ? prev !== u.id : (!!meta().at || ownerless());   // 주인 기록이 없는 옛 기기: 동기화한 적 있으면 다른 계정 데이터로 본다(서버에 남아 있음)
-    if (foreign) {
-      window.__acctSwitch = true;   /* 2026-11-26 TASK #007 버그 B: 가장 먼저. 새로고침 전 beforeunload · pagehide · 자동 올리기가 옛 계정 기록을 다시 쓰지 못하게 */
-      obSnapshot(!prev);
-      wipeAccountData();
-      try { localStorage.setItem(OWNER, u.id); } catch (e) {}
-      if (window.wipeAndReload) window.wipeAndReload('acct'); else { window.__acctSwitch = true; location.reload(); }
-      return true;
-    }
-    if (!prev) try { localStorage.setItem(OWNER, u.id); } catch (e) {}
+    setOwner(u.id);
     return false;
+  }
+
+  /* 서버에서 받아 온 데이터가 이미 사용 이력이 있는 기존 계정인지 판별 */
+  function isExistingRemoteAccount(prof) {
+    if (prof && prof.nickname) return true;
+    try {
+      var st = (window.store && window.store.s && window.store.s()) || {};
+      var db = (window.store && window.store.get && window.store.get()) || {};
+      if (st.userName) return true;
+      if (db.survey || (db.sessions && db.sessions.length > 0) || (db.tossSessions && db.tossSessions.length > 0)) return true;
+      if (window.quest && window.quest.obDone && window.quest.obDone()) return true;
+      var f = window.obFlags;
+      if (f && (f.get('obDone') || f.get('consultDone') || (+f.get('obStep') || 0) >= 2)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  /* 완전 신규 계정임이 확인된 경우에만 격리해 둔 게스트 사전온보딩 값을 복원 · 서버 등록 */
+  function applyGuestPreObIfNew(prof) {
+    var snap = pendingGuestSnap;
+    pendingGuestSnap = null;
+    window.__hasGuestPreOb = false;
+    if (!snap) {
+      var remoteNick0 = (prof && prof.nickname) || (window.store && window.store.s && window.store.s().userName) || '';
+      if (remoteNick0) {
+        if (window.auth && window.auth.setName) window.auth.setName(remoteNick0);
+        if (window.goalsNick && window.goalsNick.syncLocalNick) window.goalsNick.syncLocalNick(remoteNick0);
+      }
+      return Promise.resolve();
+    }
+    if (isExistingRemoteAccount(prof)) {
+      /* 기존 계정: 게스트 사전온보딩 값(땅다람쥐 등) 완전 폐기, 서버 확정 닉네임 즉시 반영 */
+      var remoteNick = (prof && prof.nickname) || (window.store && window.store.s && window.store.s().userName) || '';
+      if (remoteNick) {
+        if (window.auth && window.auth.setName) window.auth.setName(remoteNick);
+        if (window.goalsNick && window.goalsNick.syncLocalNick) window.goalsNick.syncLocalNick(remoteNick);
+      }
+      return Promise.resolve();
+    }
+    /* 완전 신규 계정: 게스트 사전온보딩 값 승계 */
+    rawStorage(function () {
+      try {
+        var s = window.store && window.store.s && window.store.s();
+        var ks = snap.settings || {};
+        if (s) {
+          ['examDate', 'examDateSetAt', 'goalH', 'tossExamDate', 'tossExamDateSetAt', 'tossGoalH'].forEach(function (k) {
+            if (ks[k] != null && ks[k] !== '') s[k] = ks[k];
+          });
+          window.store.save();
+        }
+        if (snap.goalLevel) localStorage.setItem('opic_goal_level', snap.goalLevel);
+        if (snap.examFirst) localStorage.setItem('opic_exam_first', snap.examFirst);
+        if (snap.obFlags && Object.keys(snap.obFlags).length) {
+          localStorage.setItem('opic_ob_v1', JSON.stringify(snap.obFlags));
+          if (window.obFlags && window.obFlags.merge) window.obFlags.merge(snap.obFlags);
+        }
+      } catch (e) {}
+    });
+    var gNick = (snap.settings && snap.settings.userName) ? String(snap.settings.userName).trim() : '';
+    if (!gNick) return sync.push(true).catch(function () {});
+    if (window.goalsNick && window.goalsNick.save) {
+      return window.goalsNick.save(gNick, true).then(function (res) {
+        if (res && res.ok) {
+          var finalNick = (window.goalsNick.current && window.goalsNick.current()) || gNick;
+          if (window.auth && window.auth.setName) window.auth.setName(finalNick);
+        } else {
+          /* 타인이 이미 선점한 닉네임이면 비워 두어 상담실 닉네임 단계에서 새 이름을 고르게 안내 */
+          if (window.auth && window.auth.setName) window.auth.setName('');
+          if (window.tell && res && res.msg) window.tell('닉네임을 다시 정해 주세요\n"' + gNick + '"은(는) ' + res.msg);
+        }
+        return sync.push(true).catch(function () {});
+      });
+    }
+    if (window.auth && window.auth.setName) window.auth.setName(gNick);
+    return sync.push(true).catch(function () {});
   }
 
   function onSignedIn(u, silent) {
     if (claimDevice(u)) return;
+    bootHold();
     var name = (u.user_metadata && (u.user_metadata.name || u.user_metadata.full_name)) || '';
     window.auth && window.auth.cloudSignedIn && window.auth.cloudSignedIn({ id: u.id, email: u.email, provider: (u.app_metadata && u.app_metadata.provider) || 'email', name: name }, silent);
     try { document.dispatchEvent(new CustomEvent('app:signedin', { detail: { id: u.id } })); } catch (e) {}
-    bootHold();
     cloud.refreshLicense().then(function () { return cloud.registerDevice(); }).then(function () { return sync.pull(); })   /* 2026-11-05: 이용권(등급)을 먼저 읽어야 기기 대수(플러스 2 · 다이나믹 플러스 3)를 안다 */
       .then(function () { return window.pullFlags ? window.pullFlags() : null; })
-      .then(function () { if (window.auth && window.auth.afterSync) window.auth.afterSync(); if (payBack != null) { payBack = null; payDone(); } })   /* 2026-11-26 A-4 · A-3 */
+      .then(function () { return (window.goalsNick && window.goalsNick.load) ? window.goalsNick.load({ skipClaim: true }) : null; })
+      .then(function (prof) { return applyGuestPreObIfNew(prof); })
+      .then(function () { if (window.auth && window.auth.afterSync) return window.auth.afterSync(); })
+      .then(function () { if (payBack != null) { payBack = null; payDone(); } })   /* 2026-11-26 A-4 · A-3 */
       .then(function () { syncReady = true; startTimers(); window.metric && window.metric(silent ? 'session_restore' : 'signin', { p: (u.app_metadata && u.app_metadata.provider) || 'email' }); })
       .catch(function (e) { console.warn('cloud init', e); if (window.auth && window.auth.afterSync) return window.auth.afterSync(); })
       .then(bootDone);
   }
-  /* 2026-12-03: 로그아웃 직전 올리기는 «이번 실행에서 받기 성공 + 밀려난 기기 아님»일 때만, 조건부(병합)로. 끝나면 받기 상태를 지운다 */
-  cloud.signOut = function () { stopTimers(); var p = (cur && !cloud.kicked) ? sync.push(true).catch(function () {}) : Promise.resolve(); return p.then(function () { pulled = false; syncReady = false; return sb.auth.signOut(); }).catch(function () {}); };
+  /* 2026-12-03: 로그아웃 직전 올리기는 «이번 실행에서 받기 성공 + 밀려난 기기 아님»일 때만 먼저 마치고, 이어서 세션을 닫고 로컬 계정 흔적을 소거한다 */
+  cloud.signOut = function () {
+    stopTimers();
+    var p = (cur && pulled && !cloud.kicked && !window.__acctSwitch) ? sync.push(true).catch(function () {}) : Promise.resolve();
+    return p.then(function () {
+      window.__acctSwitch = true;
+      pulled = false;
+      syncReady = false;
+      cur = null;
+      cloud.lic = null;
+      cloud.plusExam = null;
+      return sb.auth.signOut({ scope: 'local' }).catch(function () {});
+    }).then(function () {
+      wipeAccountData('', false, false);
+    }).catch(function () {});
+  };
   cloud.user = function () { return cur; };
 
   /* ---------- 이용권 ---------- */
@@ -31191,26 +31643,45 @@ window.OCV_ART = {
   /* ---------- 서버 ---------- */
   function sb() { if (window.__goalsMock) return window.__goalsMock; var c = window.cloud; return c && c.enabled && c.sb && c.user && c.user() ? c.sb : null; }
   function uid() { if (window.__goalsMock) return window.__goalsMock.uid; var c = window.cloud; return c && c.user && c.user() ? c.user().id : null; }
-  var me = { nickname: null, changed_at: null, avatar_url: null, banned_until: null, admin: false, loaded: false };
+  var me = { nickname: null, changed_at: null, avatar_url: null, banned_until: null, admin: false, loaded: false, uid: null };
+  function resetMe() {
+    me = { nickname: null, changed_at: null, avatar_url: null, banned_until: null, admin: false, loaded: false, uid: null };
+  }
   /* 닉네임·변경 시각은 이 기기에도 남긴다: 앱을 갱신하거나 서버 응답이 늦어도 2주 잠금이 풀리지 않는다 */
   (function () { var d0 = load(); if (d0.nick) { me.nickname = d0.nick; me.changed_at = d0.nickAt || null; } })();
   function cacheNick() { var d0 = load(); d0.nick = me.nickname || null; d0.nickAt = me.changed_at || null; save(d0); }
-  function loadMe() {
+  function syncAuthNick(n) {
+    if (!n) return;
+    var qaForce = false;
+    try { qaForce = localStorage.getItem('ocan_qa_ob_force') === '1'; } catch (e) {}
+    if (!qaForce && window.auth && window.auth.setName && window.auth.name && window.auth.name() !== n) {
+      window.auth.setName(n);
+    }
+  }
+  function loadMe(opts) {
+    opts = opts || {};
+    var curUid = uid();
+    if (me.uid && curUid && me.uid !== curUid) resetMe();
     var s = sb(); if (!s) return Promise.resolve(me);
     return s.rpc('my_profile').then(function (r) {
       if (r.error || !r.data) return me;
-      var local = me.nickname || authName(), localAt = me.changed_at;
-      Object.assign(me, r.data); me.loaded = true;
-      if (me.nickname) { cacheNick(); return me; }
+      var local = opts.skipClaim ? '' : (me.nickname || authName()), localAt = me.changed_at;
+      resetMe();
+      Object.assign(me, r.data);
+      me.loaded = true;
+      me.uid = curUid;
+      if (me.nickname) { cacheNick(); syncAuthNick(me.nickname); return me; }
+      if (opts.skipClaim) { cacheNick(); return me; }
       /* 계정에는 아직 없고 이 기기에서 먼저 정한 닉네임이 있으면 계정에 올린다(잠금 시각도 그대로) */
       if (local) {
         return s.rpc('set_nickname', { p_nick: local }).then(function (r2) {
           var x = r2.data || {};
-          if (!r2.error && x.ok) { me.nickname = x.nickname; me.changed_at = localAt || x.changed_at; cacheNick(); }
+          if (!r2.error && x.ok) { me.nickname = x.nickname; me.changed_at = localAt || x.changed_at; cacheNick(); syncAuthNick(me.nickname); }
           else { me.nickname = null; me.changed_at = null; cacheNick(); }   // 이미 다른 사람이 쓰는 이름 등: 새로 정하게 한다
           return me;
         }, function () { return me; });
       }
+      cacheNick();
       return me;
     }).catch(function () { return me; });
   }
@@ -31250,8 +31721,26 @@ window.OCV_ART = {
       me.nickname = x.nickname; me.changed_at = x.changed_at; cacheNick(); return { ok: true };
     }, function () { return { ok: false, msg: '저장하지 못했어요. 잠시 후 다시 시도해 주세요' }; });
   }
-  var NAME_ASK = '이 이름은 다른 사람에게도 보여요\n목표 피드에 다짐을 올리면 이 이름이 함께 표시됩니다.\n한 번 정하면 2주 동안 바꿀 수 없어요.';
-  window.goalsNick = { check: nickCheck, save: saveCore, lockUntil: lockUntil, fmtD: fmtD, current: function () { return me.nickname; }, ask: NAME_ASK, load: function () { return sb() ? loadMe() : Promise.resolve(me); } };
+  var NAME_ASK = '정말로 이 닉네임으로 하시겠습니까?\n한 번 정하면 2주 동안 바꿀 수 없어요.';
+  function syncLocalNick(n) {
+    me.nickname = n ? String(n).trim() : null;
+    me.uid = uid() || me.uid;
+    cacheNick();
+  }
+  window.goalsNick = {
+    check: nickCheck, save: saveCore, lockUntil: lockUntil, fmtD: fmtD,
+    current: function () { return me.nickname; },
+    me: function () { return me; },
+    reset: resetMe,
+    syncLocalNick: syncLocalNick,
+    ask: NAME_ASK,
+    load: function (opts) { return sb() ? loadMe(opts) : Promise.resolve(me); }
+  };
+  document.addEventListener('opic:acctreset', function () {
+    resetMe();
+    try { if (typeof window.upPopupClose === 'function' && document.querySelector('#upMask.on .gpop')) window.upPopupClose(); } catch (e) {}
+    try { var gs = $('goalSheet'); if (gs) gs.classList.remove('on'); } catch (e2) {}
+  });
   function authName() { try { return (window.auth && window.auth.name && window.auth.name()) || ''; } catch (e) { return ''; } }
   function saveNick(n, msgEl) {
     var err = nickCheck(n); if (err) { msgEl.innerHTML = '<span style="color:var(--danl)">' + esc(err) + '</span>'; return Promise.resolve(false); }
@@ -31375,22 +31864,40 @@ window.OCV_ART = {
     openGoalPopup({ onClose: after });
   };
 
-  /* 하루 한 번: 온보딩(Day 1) 이후, 다른 팝업이 없을 때 */
+  /* 하루 한 번: 약관 동의 완료 + 첫날 온보딩(obDone) 완료 + 홈(#sc-title) 또는 학습 허브(#sc-learn) 활성 상태일 때만 노출 */
+  function canShowDailyGoal(expectedSc) {
+    if (window.cloudBooting || (window.auth && window.auth.syncWait) || window.__acctSwitch) return false;
+    var consentDone = false;
+    try { consentDone = !!localStorage.getItem('opic_consent_v1'); } catch (e) {}
+    if (!consentDone) return false;
+    if (document.documentElement.classList.contains('cg-open') || document.documentElement.classList.contains('ob-on')) return false;
+    var cg = $('cgGate'), scConsent = $('sc-consent');
+    if ((cg && cg.classList.contains('on')) || (scConsent && scConsent.classList.contains('on'))) return false;
+    if (!window.quest || !window.quest.obDone || !window.quest.obDone()) return false;
+    var act = document.querySelector('section.screen.on');
+    var cur = act ? act.id : '';
+    if (cur !== 'sc-title' && cur !== 'sc-learn') return false;
+    if (expectedSc && expectedSc !== cur) return false;
+    if (window.__obStep || document.querySelector('.mask.on') || document.querySelector('.gsheet.on') || document.querySelector('.obspot')) return false;
+    if (!(window.store && window.store.s && window.store.s().userName)) return false;
+    return true;
+  }
+  var dailyLoading = false;
   function maybeDaily(sc) {
-    if (window.cloudBooting) return;   // 계정 데이터를 받기 전엔 아무것도 띄우지 않는다
-    if (['sc-title', 'sc-learn', 'sc-consult'].indexOf(sc) < 0) return;
-    if (!window.quest || !window.quest.obDone()) return;
+    if (dailyLoading || !canShowDailyGoal(sc)) return;
     if (window.isPro && !window.isPro()) return;   // 이용권 없으면 매일 다짐 팝업 없음
     var obAt = window.quest.data().obDoneAt; if (!obAt || dkey(new Date(obAt)) === dkey()) return;
     var d = load(); if (d.shown === dkey()) return;
-    if (window.__obStep || document.querySelector('.mask.on')) return;
-    if (!(window.store && window.store.s && window.store.s().userName)) return;
-    d.shown = dkey(); save(d);
-    loadMe().then(function () {
-      if (document.querySelector('.mask.on')) { d.shown = null; save(d); return; }
+    dailyLoading = true;
+    loadMe({ skipClaim: true }).then(function () {
+      dailyLoading = false;
+      if (!canShowDailyGoal()) return;
+      var d2 = load(); if (d2.shown === dkey()) return;
+      d2.shown = dkey(); save(d2);
       var prev = lastUnrated();
-      if (prev) openRateSheet(prev, function () { openGoalPopup({}); }); else openGoalPopup({});
-    });
+      if (prev) openRateSheet(prev, function () { if (canShowDailyGoal()) openGoalPopup({}); });
+      else openGoalPopup({});
+    }, function () { dailyLoading = false; });
   }
   /* 어제(또는 그 전) 쓴 다짐 중 아직 별점 안 준 가장 최근 글: 이 기기 기록 기준, 7일 이내 */
   function lastUnrated() {
@@ -34082,16 +34589,12 @@ window.DEFAV = [
   };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mb.close(); });
 
-  /* ---------- 설정 · 이용권 버튼 ---------- */
+  /* ---------- 설정 · 이용권 버튼 (2026-12-12 계정 설정 화면 간소화: 마스터북 열람 · 저장 버튼 미노출) ---------- */
   function paintBtn() {
-    var row = $('setLicRow'); if (!row) return;
     var b = $('setMasterbook');
-    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost sm'; b.id = 'setMasterbook'; row.appendChild(b); b.onclick = function () { var m = $('mask'); if (m) m.classList.remove('on'); mb.open(); }; }
-    b.textContent = '영어면접 변환 마스터북 열람 · 저장';
-    b.style.display = (window.isPro && window.isPro()) ? '' : 'none';
+    if (b) b.remove();
   }
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#btn-settings')) setTimeout(paintBtn, 60); });
-  document.addEventListener('opic:license', function () { setTimeout(paintBtn, 0); });
+  paintBtn();
 
   /* ---------- 스타일 (리더 + 인쇄) ---------- */
   var css = document.createElement('style'); css.id = 'mbCss';
@@ -34167,8 +34670,25 @@ window.DEFAV = [
     var a = $('cgAll'); if (a) a.classList.toggle('on', allAny());
     var n = $('cgNext'); if (n) n.disabled = !allReq();
   }
+  function resolvedNick() {
+    var gn = (window.goalsNick && window.goalsNick.current && window.goalsNick.current()) || '';
+    if (gn) return gn;
+    var A = window.auth;
+    if (A && A.name && !(A.needsName && A.needsName())) return A.name() || '';
+    return (A && A.name && A.name()) || '';
+  }
+  function refreshConsentNick() {
+    if (!el || !el.classList.contains('on')) return;
+    if (step === 1) {
+      var h1 = el.querySelector('.cg-p1 h1');
+      if (h1) h1.textContent = '안녕하세요, ' + (resolvedNick() || '학습자') + '님!';
+    } else if (step === 2) {
+      var sent = el.querySelector('.cg-sent');
+      if (sent) sent.innerHTML = readLine();
+    }
+  }
   function page1() {
-    var nm = (window.auth && window.auth.name && window.auth.name()) || '';
+    var nm = resolvedNick();
     el.innerHTML = '<div class="cg-in cg-p1"><div class="cg-top"></div>'
       + '<h1>안녕하세요, ' + esc(nm || '학습자') + '님!</h1>'
       + '<p class="cg-lead">먼저, 오캔스픽 이용을 위한<br>약관동의가 필요합니다.</p>'
@@ -34203,8 +34723,9 @@ window.DEFAV = [
   /* ---------- 2단계: 마이크 · 음성 인식 켜기 ---------- */
   /* 2026-11-26 TASK #007 과제 3: 읽기 예문. 이 계정에 확정된 내 닉네임이 있을 때만 이름을 넣는다 (아직 오달이 인터뷰 전이면 이름 없는 문장 · 밑줄 없음) */
   function readLine() {
-    var A = window.auth, nm = (A && A.name && A.name()) || '';
-    if (nm && !(A.needsName && A.needsName())) return 'Hi, my name is <b>' + esc(nm) + '</b>. I\'m getting ready for the OPIc test, and I\'d like to check my microphone.';
+    var nm = resolvedNick();
+    var A = window.auth;
+    if (nm && !(A && A.needsName && A.needsName() && !nm)) return 'Hi, my name is <b>' + esc(nm) + '</b>. I\'m getting ready for the OPIc test, and I\'d like to check my microphone.';
     return 'Hi! I\'m getting ready for the OPIc test, and I\'d like to check my microphone.';
   }
   /* 실시간 받아쓰기 한 줄: 확정 글(t)과 임시 글(i)이 겹치면 한 번만 (i 가 t 를 이미 담고 있거나 같으면 이어 붙이지 않는다 · 끝과 앞이 겹치면 겹친 낱말은 한 번) */
@@ -34284,6 +34805,8 @@ window.DEFAV = [
         if (r1.ctx && r1.ctx.state === 'running') vad.ran = true;
         if (!endT && vad.feed(r1.env[r1.env.length - 1] || 0, Date.now(), 20) === 'end') endT = setTimeout(endTest, 0);
       };   /* 2026-11-26 직선 게이지 대신 앱 공통 파형(69_quiz 의 #cgWvc)에 음량만 넘긴다 */
+      rec.wMode = 'mic_check';
+      rec.wHint = [(el && el.querySelector('.cg-sent') ? el.querySelector('.cg-sent').textContent : '') || ''];
       rec.onText = function (t, i) { var l = $('cgLive'); if (l) l.innerHTML = '<b>' + esc(window.liveOne(t, i)) + '</b>'; if (t && /microphone/i.test(t) && !endT) endT = setTimeout(endTest, 900); };   /* 2026-11-26 TASK #007: 회색 임시 글 2중 표시 삭제 · 진한 한 줄 */   /* 2026-11-17 마지막 낱말(microphone)까지 들은 뒤 0.9초 여유를 두고 종료. 아니면 20초 타이머 */
       rec.start();
       lastCode = '';
@@ -34373,10 +34896,11 @@ window.DEFAV = [
   var shown = false;
   function maybeShow(id) {
     if (shown || done()) return;
-    if (!id || id === 'sc-first' || id === 'sc-login') return;
+    var force = /[?&]consent/.test(location.search) || !!window.__allowConsentGate;
+    if (!id || id === 'sc-first' || id === 'sc-login' || (!force && id === 'sc-ob')) return;
     if (!signedIn()) return;
-    if (navigator.webdriver && !/[?&]consent/.test(location.search)) return;   /* 자동 테스트는 건너뜀 (?consent 로 강제) */
-    if ((window.cloudBooting || (window.auth && window.auth.syncWait)) && !/[?&]consent/.test(location.search)) return;   /* 계정 동기화가 끝난 뒤에만 온보딩 관문 노출 여부를 판정 */
+    if (navigator.webdriver && !force) return;   /* 자동 테스트는 건너뜀 (?consent 또는 __allowConsentGate 로 강제) */
+    if ((window.cloudBooting || (window.auth && window.auth.syncWait)) && !force) return;   /* 계정 동기화가 끝난 뒤에만 온보딩 관문 노출 여부를 판정 */
     if (alreadyOnboardedAccount()) {
       try { localStorage.setItem(KEY, JSON.stringify({ at: new Date().toISOString(), rows: ['terms', 'priv', 'mic', 'voice'], restored: true })); } catch (e) {}
       try { startDownload(); } catch (e2) {}
@@ -34389,7 +34913,15 @@ window.DEFAV = [
   }
   document.addEventListener('opic:nav', function (e) { maybeShow(e.detail && e.detail.id); });
   document.addEventListener('app:signedin', function () { setTimeout(function () { var on = document.querySelector('section.screen.on'); maybeShow(on ? on.id : ''); }, 300); });
-  document.addEventListener('app:ready', function () { setTimeout(function () { var on = document.querySelector('section.screen.on'); maybeShow(on ? on.id : ''); }, 80); });
+  document.addEventListener('app:ready', function () { refreshConsentNick(); setTimeout(function () { var on = document.querySelector('section.screen.on'); maybeShow(on ? on.id : ''); }, 80); });
+  document.addEventListener('opic:sync', refreshConsentNick);
+  document.addEventListener('opic:nick', refreshConsentNick);
+  document.addEventListener('opic:acctreset', function () {
+    stopTest();
+    shown = false; chk = {}; step = 1;
+    if (el) el.classList.remove('on');
+    document.documentElement.classList.remove('cg-open');
+  });
   setTimeout(function () { var on = document.querySelector('section.screen.on'); maybeShow(on ? on.id : ''); }, 1200);
 
   var CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
