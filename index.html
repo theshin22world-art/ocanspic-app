@@ -6874,6 +6874,10 @@ html:not([data-theme="light"]) .ih-scope-note{color:#B2A9F4!important}
 @media (min-width:900px){#qzTipFloat{bottom:92px;max-width:520px;padding:11px 22px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){#qzTipFloat.on{-webkit-animation:none;animation:none;opacity:1;transform:translate3d(-50%,0,0)}}
 html:not([data-theme="light"]) #qzTipFloat{background:rgba(28,30,46,.46);border-color:rgba(255,255,255,.18);box-shadow:0 12px 28px -8px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.14);color:#F4F4FA}
+#sc-coach .obbub.octyping{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:41px;box-sizing:border-box;padding:8px 16px}
+#sc-coach .obbub.octyping i{display:block;width:6px;height:6px;border-radius:50%;background:#6E62B4;-webkit-animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite;animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite}
+#sc-coach .obbub.octyping i:nth-child(2){-webkit-animation-delay:.16s;animation-delay:.16s}
+#sc-coach .obbub.octyping i:nth-child(3){-webkit-animation-delay:.32s;animation-delay:.32s}
 #sc-coach .ocend.v2 .grp.ocmission{gap:12px}
 #sc-coach .ocmission .ocp.has-ring{position:relative;margin:3px 0;overflow:visible!important}
 #sc-coach .ocmission .ocp.has-ring>.ocm-ring{position:absolute;inset:-3.2px;border-radius:999px;padding:1.35px;overflow:hidden;pointer-events:none;z-index:2;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -35427,9 +35431,10 @@ window.DEFAV = [
     + '@-webkit-keyframes ocDropIn{from{opacity:0;-webkit-transform:translate3d(0,-18px,0);transform:translate3d(0,-18px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}'
     + '@keyframes ocDropIn{from{opacity:0;-webkit-transform:translate3d(0,-18px,0);transform:translate3d(0,-18px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}}'
     + '@media (prefers-reduced-motion:reduce){#sc-coach .ocdrop{-webkit-animation:none;animation:none}}'
-    + '#sc-coach .octyping{display:flex;gap:4px;padding:12px 14px}#sc-coach .octyping i{width:6px;height:6px;border-radius:50%;background:#B9B7CC;animation:ocdot 1s infinite}'
-    + '#sc-coach .octyping i:nth-child(2){animation-delay:.15s}#sc-coach .octyping i:nth-child(3){animation-delay:.3s}'
-    + '@keyframes ocdot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}'
+    + '#sc-coach .obbub.octyping{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:41px;box-sizing:border-box;padding:8px 16px}#sc-coach .obbub.octyping i{display:block;width:6px;height:6px;border-radius:50%;background:#6E62B4;-webkit-animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite;animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite}'
+    + '#sc-coach .obbub.octyping i:nth-child(2){-webkit-animation-delay:.16s;animation-delay:.16s}#sc-coach .obbub.octyping i:nth-child(3){-webkit-animation-delay:.32s;animation-delay:.32s}'
+    + '@-webkit-keyframes ocdot{0%,65%,100%{opacity:.28;-webkit-transform:translateY(0);transform:translateY(0)}32%{opacity:.96;-webkit-transform:translateY(-3.5px);transform:translateY(-3.5px)}}'
+    + '@keyframes ocdot{0%,65%,100%{opacity:.28;transform:translateY(0)}32%{opacity:.96;transform:translateY(-3.5px)}}'
     + '#sc-coach .obme{display:flex;justify-content:flex-end;margin-top:14px}'
     + '#sc-coach .obmbub{max-width:84%;background:#20213B;color:#fff;border:1px solid #20213B;border-radius:18px;border-top-right-radius:8px;padding:8px 14px;font-size:15px;line-height:1.5}'
     + '#sc-coach .occh{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:14px}'
@@ -35487,15 +35492,22 @@ window.DEFAV = [
     if (smile || !window.odFaceAnimHTML) return '<div class="obav">' + face() + '</div>';
     return '<div class="obav odeye"><div class="odav">' + window.odFaceAnimHTML() + '</div></div>';
   }
-  function scrollEnd() {
+  function scrollEnd(focusEl) {
     var de = document.scrollingElement || document.documentElement;
-    var maxTop = Math.max(0, de.scrollHeight - window.innerHeight);
     if (log && log.style.minHeight) {
       var mh = parseFloat(log.style.minHeight) || 0;
       if (mh > 0 && log.scrollHeight > mh + 12) log.style.minHeight = '';
     }
-    if (maxTop <= window.scrollY + 1) return;
-    try { window.scrollTo({ top: maxTop, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, maxTop); }
+    var target = Math.max(0, de.scrollHeight - window.innerHeight);
+    if (focusEl && focusEl.getBoundingClientRect) {
+      var topBar = sc ? sc.querySelector('.obtop') : null;
+      var safeTop = (topBar ? Math.max(58, Math.round(topBar.getBoundingClientRect().bottom)) : 58) + 14;
+      var elDocTop = focusEl.getBoundingClientRect().top + window.scrollY;
+      var maxForTop = Math.max(0, Math.floor(elDocTop - safeTop));
+      if (target > maxForTop) target = maxForTop;
+    }
+    if (target <= window.scrollY + 1) return;
+    try { window.scrollTo({ top: target, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, target); }
   }
   function nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function fastAuto() {
@@ -35525,8 +35537,9 @@ window.DEFAV = [
         설명 박스 등장 뒤 이어지는 다음 말풍선/선택 버튼/녹음 박스도 학습자 독서 시간을 위해 정확히 3,000ms 대기 후 등장한다.
      3) 지난 기록 복원(instant / syncBuild)은 대기 없이 즉시 그린다. */
   function pendAnchor() { return log.querySelector('.ocpend'); }   /* 아직 안 열린 상자 앞에 끼워 넣어 순서를 지킨다 */
-  function typeHtmlInto(bub, htmlStr, myTok, onTyped) {
-    if (fastAuto()) { bub.innerHTML = htmlStr; scrollEnd(); onTyped(); return; }
+  function typeHtmlInto(bub, htmlStr, myTok, onTyped, focusEl) {
+    var anchorEl = focusEl || (bub && bub.closest ? bub.closest('.obask') : bub);
+    if (fastAuto()) { bub.innerHTML = htmlStr; scrollEnd(anchorEl); onTyped(); return; }
     var tmp = document.createElement('div'); tmp.innerHTML = htmlStr;
     var ops = [], totalChars = 0;
     function walk(srcParent, getDestParent) {
@@ -35558,7 +35571,7 @@ window.DEFAV = [
     }
     bub.innerHTML = '';
     walk(tmp, function () { return bub; });
-    if (!totalChars) { bub.innerHTML = htmlStr; scrollEnd(); onTyped(); return; }
+    if (!totalChars) { bub.innerHTML = htmlStr; scrollEnd(anchorEl); onTyped(); return; }
     var stepChars = totalChars > 65 ? 2 : 1;
     var totalSteps = Math.max(1, Math.ceil(totalChars / stepChars));
     var stepMs = Math.max(12, Math.min(24, Math.floor(1250 / totalSteps)));
@@ -35576,8 +35589,8 @@ window.DEFAV = [
         ci += take; rem -= take;
         if (ci >= op.text.length) { oi++; curTextNode = null; ci = 0; }
       }
-      if ((++ticks % 4) === 0) scrollEnd();
-      if (oi >= ops.length) { scrollEnd(); onTyped(); return; }
+      if ((++ticks % 4) === 0) scrollEnd(anchorEl);
+      if (oi >= ops.length) { scrollEnd(anchorEl); onTyped(); return; }
       setTimeout(tick, stepMs);
     }
     tick();
@@ -35623,6 +35636,44 @@ window.DEFAV = [
       done();
       return;
     }
+    if (it.kind === 'say' && !fastAuto() && (lastLive.kind === 'say' || lastLive.kind === 'exp')) {
+      var baseAt = lastLive.at || nowMs();
+      var totalNeed = lastLive.kind === 'exp' ? 3000 : 2000;
+      var preSilent = lastLive.kind === 'exp' ? 1800 : 250;
+      var waitToDots = Math.max(0, Math.round((baseAt + preSilent) - nowMs()));
+      var showDots = function () {
+        paceTimer = null;
+        if (it.t !== tok) { busy = false; return; }
+        var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
+        if (first) greetNext = false;
+        var w = document.createElement('div');
+        w.innerHTML = '<div class="obask' + (first ? '' : ' cont') + '">' + (first ? avatar(smile) : '') + '<div class="obbub octyping" aria-label="오달이 입력 중"><i></i><i></i><i></i></div></div>';
+        var el = w.firstChild;
+        if (anchor) log.insertBefore(el, anchor); else log.appendChild(el);
+        lastWho = 'o';
+        var bub = el.querySelector('.obbub');
+        scrollEnd(el);
+        tracePace('dots_appear', 'dots', it.text);
+        var waitToMorph = Math.max(0, Math.round((baseAt + totalNeed) - nowMs()));
+        paceTimer = setTimeout(function () {
+          paceTimer = null;
+          if (it.t !== tok) { busy = false; return; }
+          bub.classList.remove('octyping');
+          bub.removeAttribute('aria-label');
+          bub.innerHTML = '';
+          tracePace('bubble_appear', 'say', it.text);
+          typeHtmlInto(bub, fmt(it.text), it.t, function () {
+            if (it.t !== tok) { busy = false; return; }
+            lastLive = { kind: 'say', at: nowMs() };
+            tracePace('bubble_typed_done', 'say', bub.textContent || it.text);
+            done();
+          }, el);
+        }, waitToMorph);
+      };
+      if (waitToDots > 0) paceTimer = setTimeout(showDots, waitToDots);
+      else showDots();
+      return;
+    }
     var need = requiredGapMs(lastLive.kind, it.kind);
     var wait = need > 0 ? Math.max(0, Math.round(need - (nowMs() - lastLive.at))) : 0;
     var reveal = function () {
@@ -35632,7 +35683,7 @@ window.DEFAV = [
         var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
         if (first) greetNext = false;
         var w = document.createElement('div'); w.innerHTML = '<div class="obask' + (first ? '' : ' cont') + '">' + (first ? avatar(smile) : '') + '<div class="obbub"></div></div>';
-        var el = w.firstChild; if (anchor) log.insertBefore(el, anchor); else log.appendChild(el); scrollEnd();
+        var el = w.firstChild; if (anchor) log.insertBefore(el, anchor); else log.appendChild(el); scrollEnd(el);
         lastWho = 'o';
         var bub = el.querySelector('.obbub');
         tracePace('bubble_appear', 'say', it.text);
@@ -35641,13 +35692,13 @@ window.DEFAV = [
           lastLive = { kind: 'say', at: nowMs() };
           tracePace('bubble_typed_done', 'say', bub.textContent || it.text);
           done();
-        });
+        }, el);
       } else {
         var b = it.el;
         if (!b || !b.parentNode) { done(); return; }
         b.classList.remove('ocpend');
+        scrollEnd(b);
         dropIn(b);
-        scrollEnd();
         lastLive = { kind: it.kind, at: nowMs() };
         tracePace(it.kind === 'exp' ? 'box_appear' : 'action_appear', it.kind, b.textContent || '');
         if (it.onShown) it.onShown(b);
