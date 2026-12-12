@@ -35440,7 +35440,7 @@ window.DEFAV = [
   /* ---------- 모양 (상담실 온보드 틀을 그대로 옮기고, 카톡 말풍선 · 위젯만 더함) ---------- */
   var css = document.createElement('style');
   css.textContent = ''
-    + '#sc-coach{color:#1E2033;word-break:keep-all;user-select:none}#sc-coach.on{display:block;animation:none}'
+    + '#sc-coach{color:#1E2033;word-break:keep-all;-webkit-user-select:none;-webkit-touch-callout:none;user-select:none}#sc-coach.on{display:block;animation:none}'
     + '#sc-coach .obph{max-width:430px;min-height:calc(100dvh - 108px);margin:0 auto;display:flex;flex-direction:column;padding:16px 22px 28px}'
     + '#sc-coach .obtop{display:flex;align-items:center;gap:16px;height:58px;flex:none;background:#fff;margin:-16px -22px 0;padding:0 20px;border-bottom:1px solid #e8e9f1;box-shadow:0 2px 8px rgba(20,22,32,.04);position:sticky;top:0;z-index:5}html.storeapp #sc-coach .obtop{top:env(safe-area-inset-top,0px)}'   /* 2026-11-16 아이패드 · 아이폰 앱: 상태 표시줄 아래에 붙게 */
     + '#sc-coach .obx{width:40px;height:40px;border-radius:0;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;color:#1E2033;flex:none;padding:0}#sc-coach .obx svg{width:20px;height:20px}'
@@ -35470,6 +35470,7 @@ window.DEFAV = [
     + '@media (prefers-reduced-motion:reduce){#sc-coach .ocdrop{-webkit-animation:none;animation:none}}'
     + '#sc-coach .obbub.octyping{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:41px;box-sizing:border-box;padding:8px 16px}#sc-coach .obbub.octyping i{display:block;width:6px;height:6px;border-radius:50%;background:#6E62B4;-webkit-animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite;animation:ocdot 1.05s cubic-bezier(.4,0,.2,1) infinite}'
     + '#sc-coach .obbub.octyping i:nth-child(2){-webkit-animation-delay:.16s;animation-delay:.16s}#sc-coach .obbub.octyping i:nth-child(3){-webkit-animation-delay:.32s;animation-delay:.32s}'
+    + '#sc-coach.is-held .obbub.octyping i{-webkit-animation-play-state:paused;animation-play-state:paused}'
     + '@-webkit-keyframes ocdot{0%,65%,100%{opacity:.28;-webkit-transform:translateY(0);transform:translateY(0)}32%{opacity:.96;-webkit-transform:translateY(-3.5px);transform:translateY(-3.5px)}}'
     + '@keyframes ocdot{0%,65%,100%{opacity:.28;transform:translateY(0)}32%{opacity:.96;transform:translateY(-3.5px)}}'
     + '#sc-coach .obme{display:flex;justify-content:flex-end;margin-top:14px}'
@@ -35582,8 +35583,78 @@ window.DEFAV = [
       if (window.__odalPacingLog.length > 100) window.__odalPacingLog.shift();
     } catch (e) {}
   }
-  var Q = [], busy = false, paceTimer = null, syncBuild = false, lastLive = { kind: null, at: 0 };
-  function clearPaceTimer() { if (paceTimer) { clearTimeout(paceTimer); paceTimer = null; } }
+  var Q = [], busy = false, paceJob = null, activeTyper = null, coachPaused = false, holdTimer = null, ptrDown = null, lastSkipAt = 0, syncBuild = false, lastLive = { kind: null, at: 0 };
+  var HOLD_THRESHOLD_MS = 210, MOVE_SLOP_PX = 10;
+  var IGNORE_TAP_SEL = 'button, a, input, textarea, select, label, summary, [role="button"], .ocp, .occhip, .occhk, .ocmic, .ocsp, .ocsheet, .oclpop, #ocGuideGateBar, .obtop, .ocseg, .ocrow0';
+  function clearPaceTimer() {
+    if (paceJob && paceJob.timer) clearTimeout(paceJob.timer);
+    paceJob = null;
+    if (activeTyper && activeTyper.cancel) activeTyper.cancel();
+    activeTyper = null;
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    ptrDown = null; coachPaused = false;
+    if (sc) sc.classList.remove('is-held');
+  }
+  function schedulePace(delayMs, fn, skipFn) {
+    if (paceJob && paceJob.timer) clearTimeout(paceJob.timer);
+    var ms = Math.max(0, Math.round(delayMs || 0));
+    var job = { fn: fn, skipFn: skipFn || fn, remainMs: ms, startedAt: nowMs(), timer: null };
+    paceJob = job;
+    if (!coachPaused) {
+      job.timer = setTimeout(function () { if (paceJob === job) { paceJob = null; job.fn(); } }, ms);
+    }
+  }
+  function pauseCoach(downAt) {
+    if (coachPaused) return;
+    coachPaused = true;
+    if (sc) sc.classList.add('is-held');
+    tracePace('hold_pause', 'hold', '');
+    if (activeTyper && activeTyper.pause) activeTyper.pause();
+    if (paceJob && paceJob.timer) {
+      clearTimeout(paceJob.timer); paceJob.timer = null;
+      var effAt = (downAt && downAt >= paceJob.startedAt) ? downAt : nowMs();
+      paceJob.remainMs = Math.max(40, Math.round(paceJob.remainMs - (effAt - paceJob.startedAt)));
+    }
+  }
+  function resumeCoach() {
+    if (!coachPaused) return;
+    coachPaused = false;
+    if (sc) sc.classList.remove('is-held');
+    tracePace('hold_resume', 'hold', '');
+    if (activeTyper && activeTyper.resume) activeTyper.resume();
+    if (paceJob && !paceJob.timer) {
+      var job = paceJob; job.startedAt = nowMs();
+      job.timer = setTimeout(function () { if (paceJob === job) { paceJob = null; job.fn(); } }, job.remainMs);
+    }
+  }
+  function skipStep() {
+    var tNow = nowMs(); if (tNow - lastSkipAt < 120) return;
+    if (activeTyper && activeTyper.finishNow) { lastSkipAt = tNow; tracePace('tap_skip_typing', 'skip', ''); activeTyper.finishNow(); return; }
+    if (paceJob) { lastSkipAt = tNow; var job = paceJob; if (job.timer) clearTimeout(job.timer); paceJob = null; tracePace('tap_skip_wait', 'skip', ''); (job.skipFn || job.fn)(); }
+  }
+  sc.addEventListener('pointerdown', function (e) {
+    if ((e.button != null && e.button !== 0) || !sc.classList.contains('on') || document.querySelector('.mask.on, #cgGate.on')) return;
+    if (e.target && e.target.closest && e.target.closest(IGNORE_TAP_SEL)) return;
+    if (holdTimer) clearTimeout(holdTimer);
+    var d = ptrDown = { id: e.pointerId, x: e.clientX, y: e.clientY, at: nowMs(), moved: false, held: false };
+    holdTimer = setTimeout(function () { holdTimer = null; if (ptrDown === d) { d.held = true; pauseCoach(d.at); } }, HOLD_THRESHOLD_MS);
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (!ptrDown || (e.pointerId != null && e.pointerId !== ptrDown.id) || ptrDown.moved) return;
+    if (Math.abs(e.clientX - ptrDown.x) > MOVE_SLOP_PX || Math.abs(e.clientY - ptrDown.y) > MOVE_SLOP_PX) ptrDown.moved = true;
+  });
+  function endPointer(e) {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    var d = ptrDown; if (!d) { if (coachPaused) resumeCoach(); return; }
+    if (e && e.pointerId != null && e.pointerId !== d.id && e.type !== 'blur' && e.type !== 'visibilitychange') return;
+    ptrDown = null;
+    if (d.held || coachPaused) { resumeCoach(); return; }
+    if (e && e.type === 'pointerup' && !d.moved && (nowMs() - d.at) < HOLD_THRESHOLD_MS) skipStep();
+  }
+  sc.addEventListener('pointerup', endPointer);
+  sc.addEventListener('pointercancel', endPointer);
+  window.addEventListener('blur', endPointer);
+  document.addEventListener('visibilitychange', function (e) { if (document.hidden) endPointer(e); });
   function add(html, noScroll) { var w = document.createElement('div'); w.innerHTML = html; var el = w.firstChild; log.appendChild(el); if (!syncBuild && !noScroll) scrollEnd(); return el; }
   function mine(t, instant) {
     lastWho = 'm';
@@ -35638,9 +35709,23 @@ window.DEFAV = [
     var stepChars = totalChars > 95 ? 2 : 1;
     var totalSteps = Math.max(1, Math.ceil(totalChars / stepChars));
     var stepMs = Math.max(18, Math.min(33, Math.floor(1720 / totalSteps)));
-    var oi = 0, ci = 0, curTextNode = null, ticks = 0;
+    var oi = 0, ci = 0, curTextNode = null, ticks = 0, typeT = null, finished = false;
+    var typer = {
+      pause: function () { if (typeT) { clearTimeout(typeT); typeT = null; } },
+      resume: function () { if (!finished && myTok === tok && !typeT && !coachPaused) typeT = setTimeout(tick, Math.min(18, stepMs)); },
+      cancel: function () { finished = true; if (typeT) { clearTimeout(typeT); typeT = null; } },
+      finishNow: function () {
+        if (finished || myTok !== tok) return;
+        finished = true; if (typeT) { clearTimeout(typeT); typeT = null; }
+        if (activeTyper === typer) activeTyper = null;
+        bub.innerHTML = htmlStr; scrollEnd(anchorEl); onTyped();
+      }
+    };
+    activeTyper = typer;
     function tick() {
-      if (myTok !== tok) return;
+      typeT = null;
+      if (finished || myTok !== tok) { if (activeTyper === typer) activeTyper = null; return; }
+      if (coachPaused) return;
       var rem = stepChars;
       while (oi < ops.length && rem > 0) {
         var op = ops[oi];
@@ -35653,10 +35738,10 @@ window.DEFAV = [
         if (ci >= op.text.length) { oi++; curTextNode = null; ci = 0; }
       }
       if ((++ticks % 4) === 0) scrollEnd(anchorEl);
-      if (oi >= ops.length) { scrollEnd(anchorEl); onTyped(); return; }
-      setTimeout(tick, stepMs);
+      if (oi >= ops.length) { finished = true; if (activeTyper === typer) activeTyper = null; scrollEnd(anchorEl); onTyped(); return; }
+      if (!coachPaused) typeT = setTimeout(tick, stepMs);
     }
-    tick();
+    if (!coachPaused) tick();
   }
   function requiredGapMs(prevKind, nextKind) {
     if (!prevKind) return 0;
@@ -35703,9 +35788,26 @@ window.DEFAV = [
       var baseAt = lastLive.at || nowMs();
       var totalNeed = lastLive.kind === 'exp' ? 3000 : 2000;
       var preSilent = lastLive.kind === 'exp' ? 1800 : 250;
+      var dotsSpan = Math.max(0, totalNeed - preSilent);
       var waitToDots = Math.max(0, Math.round((baseAt + preSilent) - nowMs()));
-      var showDots = function () {
-        paceTimer = null;
+      var startBubbleDirect = function () {
+        if (it.t !== tok) { busy = false; return; }
+        var firstD = lastWho !== 'o', anchorD = pendAnchor(), smileD = firstD && (greetNext || SMILE_RE.test(it.text));
+        if (firstD) greetNext = false;
+        var wD = document.createElement('div'); wD.innerHTML = '<div class="obask' + (firstD ? '' : ' cont') + '">' + (firstD ? avatar(smileD) : '') + '<div class="obbub"></div></div>';
+        var elD = wD.firstChild; if (anchorD) log.insertBefore(elD, anchorD); else log.appendChild(elD);
+        lastWho = 'o';
+        var bubD = elD.querySelector('.obbub');
+        scrollEnd(elD);
+        tracePace('bubble_appear', 'say', it.text);
+        typeHtmlInto(bubD, fmt(it.text), it.t, function () {
+          if (it.t !== tok) { busy = false; return; }
+          lastLive = { kind: 'say', at: nowMs() };
+          tracePace('bubble_typed_done', 'say', bubD.textContent || it.text);
+          done();
+        }, elD);
+      };
+      var showDots = function (morphMs) {
         if (it.t !== tok) { busy = false; return; }
         var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
         if (first) greetNext = false;
@@ -35717,9 +35819,7 @@ window.DEFAV = [
         var bub = el.querySelector('.obbub');
         scrollEnd(el);
         tracePace('dots_appear', 'dots', it.text);
-        var waitToMorph = Math.max(0, Math.round((baseAt + totalNeed) - nowMs()));
-        paceTimer = setTimeout(function () {
-          paceTimer = null;
+        var morphToType = function () {
           if (it.t !== tok) { busy = false; return; }
           bub.classList.remove('octyping');
           bub.removeAttribute('aria-label');
@@ -35731,16 +35831,16 @@ window.DEFAV = [
             tracePace('bubble_typed_done', 'say', bub.textContent || it.text);
             done();
           }, el);
-        }, waitToMorph);
+        };
+        schedulePace(morphMs, morphToType, morphToType);
       };
-      if (waitToDots > 0) paceTimer = setTimeout(showDots, waitToDots);
-      else showDots();
+      if (waitToDots > 0) schedulePace(waitToDots, function () { showDots(dotsSpan); }, startBubbleDirect);
+      else showDots(Math.max(0, Math.round((baseAt + totalNeed) - nowMs())));
       return;
     }
     var need = requiredGapMs(lastLive.kind, it.kind);
     var wait = need > 0 ? Math.max(0, Math.round(need - (nowMs() - lastLive.at))) : 0;
     var reveal = function () {
-      paceTimer = null;
       if (it.t !== tok) { busy = false; return; }
       if (it.kind === 'say') {
         var first = lastWho !== 'o', anchor = pendAnchor(), smile = first && (greetNext || SMILE_RE.test(it.text));
@@ -35768,7 +35868,7 @@ window.DEFAV = [
         done();
       }
     };
-    if (wait > 0) paceTimer = setTimeout(reveal, wait);
+    if (wait > 0) schedulePace(wait, reveal, reveal);
     else reveal();
   }
   function isExplainBoxEl(el) {
@@ -35802,7 +35902,7 @@ window.DEFAV = [
     try {
       if (window.odEyesKeep) window.odEyesKeep(id === 'sc-coach');   /* 2026-11-26 상담실에 있는 동안 눈 동그란 오달이 눈동자 모션 유지 */
       if (id === 'sc-coach') { if (document.documentElement.getAttribute('data-theme') !== 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.__coachLight = 1; } }
-      else if (document.documentElement.__coachLight) { document.documentElement.__coachLight = 0; if (window.applyTheme) window.applyTheme(); }
+      else { endPointer({ type: 'blur' }); if (document.documentElement.__coachLight) { document.documentElement.__coachLight = 0; if (window.applyTheme) window.applyTheme(); } }
     } catch (x) {}
   });
   function eye(open) { try { document.dispatchEvent(new CustomEvent('opic:odaleye', { detail: { open: !!open } })); } catch (e) {} }
