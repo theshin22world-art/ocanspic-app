@@ -18,4 +18,6 @@ html = html.replace(/<meta name="viewport"[^>]*>\s*/i, '');
 html = html.replace('<title>', inject + '\n<title>');
 html = html.replace(/<title>[^<]*<\/title>/, '<title>오캔스픽</title>');
 fs.writeFileSync(path.join(__dirname, 'index.html'), html);
+const mediaSrc = path.join(__dirname, '..', 'src', 'media');
+if (fs.existsSync(mediaSrc)) fs.cpSync(mediaSrc, path.join(__dirname, 'media'), { recursive: true, force: true });
 console.log('app/index.html', (html.length / 1024 | 0) + 'KB');
