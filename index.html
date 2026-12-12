@@ -8383,8 +8383,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.7.1';
+window.APP_VERSION = '1.7.2';
 window.CHANGELOG = [
+  { v: '1.7.2', d: '2026-12-12', items: [
+    '오달이 일일 코칭 자율 훈련 라운지 풀블리드 60fps 라이브 바텀 슬라이드 적용: 즉석 녹음 완주 직후 오달이 서재 애니메이션과 순백색 디졸브 타이틀 및 1열 구분선 액션 리스트(타이틀 · 한 줄 설명)로 직관적 자율 다지기 동선 제공(4-OS 공통)',
+    '오달이 코칭 대화창 탭 즉시 넘기기 및 손가락 홀드 읽기 일시정지 제스처 지원: 빠른 탭으로 말풍선 타이핑 완성 · 대기 단축이 가능하며 화면을 누르고 읽는 동안 자동 스크롤과 다음 말풍선 전환을 일시 멈춤'
+  ] },
   { v: '1.7.1', d: '2026-12-12', items: [
     '오달이 14일 일일 코칭 호흡 및 몰입도 고도화: 말풍선 타이핑 속도를 눈으로 편안히 따라 읽는 템포로 완화하고, 점점점 입력 중 말풍선 제자리 전환(2초 호흡) 및 직사각형 설명 카드 3초 독서 호흡을 전 일차에 적용(PC · 모바일 공통)',
     '오달이 코칭 Day 5부터 Day 14까지 각 챕터 템플릿 · 체크카드 확인 직후 두 번째 학습자 선택지 대화를 추가해 일방적 설명 대신 학습자 템포에 맞춘 양방향 대화 호흡 제공',
@@ -35434,6 +35438,7 @@ window.DEFAV = [
     chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 12 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 12 9 12 9z"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
@@ -36319,10 +36324,27 @@ window.DEFAV = [
     + '#sc-coach .ocstampc{position:absolute;right:4px;top:-6px;width:72px;height:72px;-webkit-transform:rotate(15deg);transform:rotate(15deg);pointer-events:none;z-index:2}#sc-coach .ocstampc.wait{opacity:0;-webkit-animation:none;animation:none}#sc-coach .ocstampc.slam{-webkit-animation:ocslam .24s cubic-bezier(.2,.9,.3,1.2) both;animation:ocslam .24s cubic-bezier(.2,.9,.3,1.2) both}'
     + '@-webkit-keyframes ocslam{from{-webkit-transform:scale(1.6) rotate(15deg);transform:scale(1.6) rotate(15deg);opacity:0}to{-webkit-transform:scale(1) rotate(15deg);transform:scale(1) rotate(15deg);opacity:1}}'
     + '@keyframes ocslam{from{-webkit-transform:scale(1.6) rotate(15deg);transform:scale(1.6) rotate(15deg);opacity:0}to{-webkit-transform:scale(1) rotate(15deg);transform:scale(1) rotate(15deg);opacity:1}}#sc-coach .ocgrad{position:relative}'
-    + '#sc-coach .oclpop{position:fixed;inset:0;z-index:80;background:rgba(20,22,32,.38);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s}#sc-coach .oclpop.on{opacity:1}'
-    + '#sc-coach .oclpop-in{position:relative;width:100%;max-width:420px;background:#fff;border:none;border-radius:12px;box-shadow:0 18px 48px rgba(20,22,32,.22),0 3px 10px rgba(20,22,32,.08);padding:24px 18px 18px;display:flex;flex-direction:column;gap:10px}'
-    + '#sc-coach .oclpop-in h4{margin:0 28px 0 0;font-size:15px;font-weight:800;color:#20213B;line-height:1.4}#sc-coach .oclpop-in p.g{margin:0 0 4px;font-size:13px;line-height:1.6;color:#363636}'
-    + '#sc-coach .oclpop-x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#20213B}#sc-coach .oclpop-x svg{width:16px;height:16px}'
+    + '#sc-coach .oclpop{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}#sc-coach .oclpop.on{pointer-events:auto}'
+    + '@media(min-width:900px){html.shell.shell-coach #sc-coach .oclpop{padding-left:252px}}'
+    + '#sc-coach .oclpop-dim{position:fixed;inset:0;background:rgba(20,22,32,.42);opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}#sc-coach .oclpop.on .oclpop-dim{opacity:1}'
+    + '#sc-coach .oclpop-card{position:relative;z-index:1;width:100%;max-width:430px;max-height:90dvh;overflow-x:hidden;overflow-y:auto;background:#FFFFFF;border:0;border-radius:24px 24px 0 0;padding:0 0 calc(14px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));box-shadow:0 -14px 44px rgba(20,22,32,.20);-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0);transition:transform .38s cubic-bezier(.22,1,.36,1),-webkit-transform .38s cubic-bezier(.22,1,.36,1);will-change:transform}#sc-coach .oclpop.on .oclpop-card{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}'
+    + '#sc-coach .ocls-hero{position:relative;width:100%;height:316px;margin:0;padding:0;overflow:hidden;background:#FFFFFF}#sc-coach .oclpop-card[data-rows="4"] .ocls-hero{height:304px}'
+    + '#sc-coach .ocls-vid{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;object-position:62% 20%;-webkit-transform:translate3d(17px,-64px,0) scale(1.27);transform:translate3d(17px,-64px,0) scale(1.27);-webkit-transform-origin:62% 44%;transform-origin:62% 44%}'
+    + '#sc-coach .oclpop-x{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;padding:0;margin:0;border:0;border-radius:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#FFFFFF}#sc-coach .oclpop-x svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 2px rgba(20,22,32,.62)) drop-shadow(0 2px 6px rgba(20,22,32,.34))}'
+    + '#sc-coach .ocls-bub-wrap{position:absolute;left:14px;top:40px;z-index:4;display:flex;align-items:center;filter:drop-shadow(0 8px 22px rgba(20,22,32,.18));opacity:0;-webkit-transform:translate3d(0,8px,0) scale(.95);transform:translate3d(0,8px,0) scale(.95);transition:opacity .3s cubic-bezier(.22,1,.36,1) .22s,transform .34s cubic-bezier(.22,1.16,.36,1) .22s,-webkit-transform .34s cubic-bezier(.22,1.16,.36,1) .22s}#sc-coach .oclpop.on .ocls-bub-wrap{opacity:1;-webkit-transform:translate3d(0,0,0) scale(1);transform:translate3d(0,0,0) scale(1)}'
+    + '#sc-coach .ocls-bub-float{display:flex;align-items:center;-webkit-animation:oclsFloat 2.8s ease-in-out .6s infinite;animation:oclsFloat 2.8s ease-in-out .6s infinite}'
+    + '@-webkit-keyframes oclsFloat{0%,100%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}50%{-webkit-transform:translate3d(0,-2.5px,0);transform:translate3d(0,-2.5px,0)}}'
+    + '@keyframes oclsFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.5px,0)}}'
+    + '#sc-coach .ocls-bub{max-width:162px;background:#FFFFFF;border:0;border-radius:16px;padding:10px 13px;font-size:12.5px;font-weight:700;line-height:1.46;letter-spacing:-.25px;color:#1E2033;word-break:keep-all}'
+    + '#sc-coach .ocls-tail{width:10px;height:16px;margin:6px 0 0 -1px;flex:none;display:block}'
+    + '#sc-coach .ocls-fade{position:absolute;left:0;right:0;top:0;bottom:-2px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 52%,rgba(255,255,255,.44) 70%,rgba(255,255,255,.84) 86%,#FFFFFF 98.5%,#FFFFFF 100%)}'
+    + '#sc-coach .ocls-title{position:absolute;left:22px;right:22px;bottom:24px;z-index:3;margin:0;font-size:17.5px;font-weight:800;line-height:1.34;letter-spacing:-.45px;color:#1E2033;text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.90);word-break:keep-all}'
+    + '#sc-coach .ocls-list{position:relative;z-index:3;display:flex;flex-direction:column;padding:2px 22px 4px;background:#FFFFFF}'
+    + '#sc-coach .ocls-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;background:transparent;border:0;border-top:1px solid #ECECF4;border-radius:0;text-align:left;cursor:pointer;font-family:inherit;color:#1E2033;transition:background-color .15s ease}#sc-coach .ocls-item:hover,#sc-coach .ocls-item:active{background:#F9F9FC}'
+    + '#sc-coach .ocls-txt{display:flex;flex-direction:column;min-width:0;flex:1}'
+    + '#sc-coach .ocls-t{display:block;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.3px;color:#1E2033;word-break:keep-all}'
+    + '#sc-coach .ocls-d{display:block;margin-top:3px;font-size:12.5px;font-weight:500;line-height:1.45;letter-spacing:-.2px;color:#7B7F9E;word-break:keep-all}'
+    + '#sc-coach .ocls-arr{width:18px;height:18px;color:#B0B3C9;flex:none;display:grid;place-items:center}#sc-coach .ocls-arr svg{width:18px;height:18px;display:block}'
     + '@media (prefers-reduced-motion:reduce){#sc-coach .ocstampc.slam{-webkit-animation:none;animation:none}}'
     + '#sc-coach .ocend.v2 .grp{display:flex;flex-direction:column;gap:8px}#sc-coach .ocend.v2 .chips{display:flex;flex-wrap:wrap;gap:6px}#sc-coach .ocend.v2 .chips .ocp{height:30px;font-size:12.5px;padding:0 12px}'
     + '#ocGuideGateBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:70;width:calc(100% - 32px);max-width:560px;display:flex;flex-direction:column;align-items:stretch;gap:8px}'   /* 2026-11-26 흰 박스 = 버튼 하나 (안쪽 알약 버튼 삭제) */
@@ -36711,6 +36733,75 @@ window.DEFAV = [
       + '<button type="button" class="ocp" data-go="octc"><span>OCTC로 가기</span></button></div>';
   }
   var LOUNGE_T = '자율 훈련 라운지 · 실전 전 내 페이스대로 다지기', LOUNGE_P = '교재 뼈대와 템플릿이 준비됐어요! 바로 실전 평가로 가도 좋고, 아래 도구들로 더 다진 뒤 도전해도 돼요';
+  function cleanLoungeLab(s) { return String(s || '').replace(/\s*[›>→▶]+\s*/g, ' · ').trim(); }
+  function loungeRows(n) {
+    var D = DAYS[n] || DAYS[0], Lg = D.lounge || {}, rows = [];
+    if (Lg.items) {
+      var list = window.ODAL_SECRET_GIFT_LIVE ? Lg.items : Lg.items.filter(function (x) { return x[1] !== 'radio' && x[1] !== 'sim'; });
+      list.forEach(function (x) {
+        var code = x[1], lab = cleanLoungeLab(x[0]), desc = '오늘 필요한 자율 훈련 도구로 실전 감각을 다져요';
+        if (code === 'split') desc = '오늘 익힌 핵심 문장을 한 줄씩 소리 내어 입에 붙여요';
+        else if (code === 'wrong') desc = '입에서 막혔던 문장만 다시 꺼내 실전 전에 약점을 지워요';
+        else if (code === 'intro') { lab = '내 Q1 자기소개 다시 보기'; desc = '시험장 첫인상을 결정하는 나만의 1번 자기소개를 점검해요'; }
+        else if (code === 'radio') { lab = '내 만능 템플릿 마스터북'; desc = '내가 모은 전 범위 만능 대본을 한눈에 보고 귀로 들어요'; }
+        else if (code === 'sim') desc = '기습 돌발 질문에 3초 안에 입을 떼는 순발력을 훈련해요';
+        rows.push({ go: 'l:' + code, t: lab, d: desc });
+      });
+      rows.push({ go: 'octc', t: 'OCTC로 돌아가기', d: 'OCTC로 가서 나에게 필요한 학습을 직접 선택해요' });
+      return rows;
+    }
+    rows.push({ go: 'split', t: cleanLoungeLab(Lg.split || '배운 문장 연습하기'), d: '오늘 익힌 핵심 문장을 한 줄씩 소리 내어 입에 붙여요' });
+    if (Lg.exp) rows.push({ go: 'xexp', t: cleanLoungeLab(Lg.exp.label), d: '오늘 주제와 직결되는 실전 필수표현만 골라 빠르게 연습해요' });
+    if (Lg.guide) rows.push({ go: 'review', t: '교재 다시 읽기', d: '들은 설명을 바탕으로 오픽을 다시 이해해요' });
+    rows.push({ go: 'octc', t: 'OCTC로 돌아가기', d: 'OCTC로 가서 나에게 필요한 학습을 직접 선택해요' });
+    return rows;
+  }
+  function closeLoungeSheet(immediate) {
+    var els = sc ? sc.querySelectorAll('.oclpop') : [];
+    Array.prototype.forEach.call(els, function (el) {
+      el.classList.remove('on');
+      if (immediate) { el.remove(); return; }
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 340);
+    });
+  }
+  function openLoungeSheet(n) {
+    if (!sc || !DAYS[n]) return null;
+    closeLoungeSheet(true);
+    var rows = loungeRows(n);
+    var pop = document.createElement('div');
+    pop.className = 'oclpop';
+    pop.innerHTML = '<div class="oclpop-dim" data-oclx="1"></div>'
+      + '<div class="oclpop-card" data-rows="' + rows.length + '" role="dialog" aria-modal="true" aria-labelledby="oclsHeroTitle">'
+      + '<div class="ocls-hero">'
+      + '<video class="ocls-vid" poster="media/odari-lounge-poster.webp" autoplay loop muted playsinline preload="auto">'
+      + '<source src="media/odari-lounge-60fps.webm" type="video/webm">'
+      + '<source src="media/odari-lounge-60fps.mp4" type="video/mp4">'
+      + '</video>'
+      + '<button type="button" class="oclpop-x" data-oclx="1" aria-label="닫기">' + IC.x + '</button>'
+      + '<div class="ocls-bub-wrap"><div class="ocls-bub-float"><div class="ocls-bub">우리가 방금 공부한 거를 바탕으로 바로 실전 연습을 하는 거야!</div><svg class="ocls-tail" viewBox="0 0 9 16" fill="none" aria-hidden="true"><path d="M0 2C3.2 3.2 6.8 5.8 8.6 8C6.8 10.2 3.2 12.8 0 14V2Z" fill="#FFFFFF"/></svg></div></div>'
+      + '<div class="ocls-fade"></div>'
+      + '<h3 class="ocls-title" id="oclsHeroTitle">' + esc(LOUNGE_T) + '</h3>'
+      + '</div>'
+      + '<div class="ocls-list">' + rows.map(function (r) {
+        return '<button type="button" class="ocls-item" data-go="' + esc(r.go) + '"><span class="ocls-txt"><span class="ocls-t">' + esc(r.t) + '</span><span class="ocls-d">' + esc(r.d) + '</span></span><span class="ocls-arr">' + IC.chev + '</span></button>';
+      }).join('') + '</div>'
+      + '</div>';
+    sc.appendChild(pop);
+    var vid = pop.querySelector('video');
+    if (vid && vid.play) { try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (pop.isConnected) pop.classList.add('on'); }); });
+    pop.addEventListener('click', function (e) {
+      if (e.target.closest('[data-oclx]')) { closeLoungeSheet(false); return; }
+      var b = e.target.closest('[data-go]');
+      if (!b || b.disabled) return;
+      var goKey = b.dataset.go;
+      closeLoungeSheet(true);
+      runCoachGo(goKey);
+    });
+    return pop;
+  }
+  window.openOdalLoungeSheet = function (n) { return openLoungeSheet(n != null ? n : cur); };
+  window.closeOdalLoungeSheet = closeLoungeSheet;
   function stampHTML(just) { return '<img class="ocstampc' + (just ? ' slam' : '') + '" src="' + STAMP_SRC + '" alt="CERTIFIED 인정 도장">'; }
   function loungeWrapHTML(n, just) {
     return '<div class="ocend v2 oclounge-wrap"><div class="grp"><h4>' + LOUNGE_T + '</h4><p class="g">' + LOUNGE_P + '</p>' + loungeBtns(n) + '</div>' + (P.st(n).main ? stampHTML(just) : '') + '</div>';
@@ -36760,6 +36851,12 @@ window.DEFAV = [
         var s = shownEl.querySelector('.ocstampc');
         if (s) { s.classList.remove('wait'); s.classList.add('slam'); }
         stampToast(n);
+      }
+      if (!instant && viewN == null && !window.__suppressLoungeSheet && (!fastAuto() || window.__showLoungeSheetInTest)) {
+        var sheetTok = tok;
+        setTimeout(function () {
+          if (sheetTok === tok && sc.classList.contains('on')) openLoungeSheet(n);
+        }, 240);
       }
     });
     if (just) {
@@ -37090,19 +37187,13 @@ window.DEFAV = [
     if (g.indexOf('focus:') === 0) { flag(n); window.startFocusExam(g.slice(6)); return; }
     if (g.indexOf('mock:') === 0) { flag(n); window.startQuickExam(g.slice(5)); return; }
   }
-  log.addEventListener('click', function (e) {
-    var lvb = e.target.closest('[data-lv]');
-    if (lvb) { if (lvb.dataset.lv !== P.lv()) { P.setLv(lvb.dataset.lv); replantAll(); var y = window.scrollY; render(); setTimeout(function () { window.scrollTo(0, y); }, 50); } return; }
-    var b = e.target.closest('[data-go],[data-gs],[data-gm]'); if (!b || b.disabled) return;
-    if (b.dataset.gs != null) { sheet(cur); return; }
-    if (b.dataset.gm != null) { sim(cur); return; }
-    var g = b.dataset.go;
-    var Dc = DAYS[cur];
+  function runCoachGo(g) {
+    var Dc = DAYS[cur]; if (!Dc) return;
     if (g === 'gate') { if (Dc.guide.chk4) { try { localStorage.removeItem('opic_ih_chk4'); } catch (x) {} } openGate(cur, 'gate', Dc.guide.tab === 'weak' ? weakInfo().tab : Dc.guide.tab, Dc.guide.chk4); return; }   /* Day 14: 4대 체크리스트를 새로 직접 체크 */   /* Day 12: 취약 콤보 교재 탭 */
     if (g === 'review') { openGate(cur, 'free', Dc.lounge.guide.tab); return; }
     if (g === 'split') { splitQuiz(cur, Dc); return; }
     if (g === 'xexp') { window.setExpFilter(Dc.lounge.exp.cat); window.startQuiz('exp', null, 'sc-coach'); return; }
-    if (g === 'octc') { stopRec(); if (window.renderLearnHub) window.renderLearnHub(); nav('sc-learn'); return; }   /* 2026-11-26 라운지 「OCTC로 가기」 */
+    if (g === 'octc') { stopRec(); if (window.renderLearnHub) window.renderLearnHub(); nav('sc-learn'); return; }   /* 2026-11-26 라운지 「OCTC로 돌아가기」 */
     if (g === 'l:radio') { sheet(cur); return; }
     if (g === 'l:intro') { introSheet(); return; }
     if (g === 'g:full' || g === 'g:short') { window.startQuickExam(g.slice(2)); return; }   /* 완주생 라운지: 코칭 기록 없이 자유 응시 */
@@ -37116,6 +37207,17 @@ window.DEFAV = [
     if (g === 'sub') goSub(cur); else if (g === 'main') goMain(cur); else if (g === 'early') { if (openNextOK()) render(); }
     else if (g === 'tskip') { P.skip(cur); window.scrollTo(0, 0); render(); }
     else if (g === 'treset') { P.reset(); window.scrollTo(0, 0); render(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sc && sc.querySelector('.oclpop')) closeLoungeSheet(false);
+  });
+  log.addEventListener('click', function (e) {
+    var lvb = e.target.closest('[data-lv]');
+    if (lvb) { if (lvb.dataset.lv !== P.lv()) { P.setLv(lvb.dataset.lv); replantAll(); var y = window.scrollY; render(); setTimeout(function () { window.scrollTo(0, y); }, 50); } return; }
+    var b = e.target.closest('[data-go],[data-gs],[data-gm]'); if (!b || b.disabled) return;
+    if (b.dataset.gs != null) { sheet(cur); return; }
+    if (b.dataset.gm != null) { sim(cur); return; }
+    runCoachGo(b.dataset.go);
   });
   $('ocReset').onclick = function () { window.ask ? window.ask('오달이 코칭을 Day 0부터 다시 시작할까요? 코칭 진도와 만능 템플릿이 지워져요.', '확인', '취소', { foot: true, emNo: true }).then(function (y) { if (y) { P.reset(); window.scrollTo(0, 0); render(); } }) : (P.reset(), render()); };
   $('ocGift').onclick = function () { if (!P.load().gift) return; giftPicker(); };   /* 2026-11-13 Part 4: 로그에 카드 쌓지 않기 */
