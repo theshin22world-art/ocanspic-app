@@ -1,0 +1,891 @@
+{
+  "engine": "Kokoro-82M v1.0 (onnx-community/Kokoro-82M-v1.0-ONNX fp32)",
+  "voice": "af_heart",
+  "speed": 1,
+  "sampleRate": 24000,
+  "channels": 1,
+  "bitrateKbps": 32,
+  "count": 176,
+  "items": {
+    "7f2985640bc55322": {
+      "text": "Tell me about yourself.",
+      "group": "masterbook_tbl",
+      "bytes": 5088
+    },
+    "06ec8008cc827c31": {
+      "text": "Tell me about a time you faced an unexpected problem.",
+      "group": "masterbook_tbl",
+      "bytes": 12672
+    },
+    "ded09032d7abe0df": {
+      "text": "How do you handle conflict with a coworker?",
+      "group": "masterbook_tbl",
+      "bytes": 8928
+    },
+    "1fc3a701c456700f": {
+      "text": "How has this industry changed over the last few years?",
+      "group": "masterbook_tbl",
+      "bytes": 11904
+    },
+    "a1e3435736b17dad": {
+      "text": "What do you think about the recent issue?",
+      "group": "masterbook_tbl",
+      "bytes": 7392
+    },
+    "8d11104453d095d3": {
+      "text": "Hi Eva!",
+      "group": "masterbook_tbl",
+      "bytes": 3264
+    },
+    "e45555b0361878ff": {
+      "text": "Well, let me tell you a little bit about myself.",
+      "group": "masterbook_tbl",
+      "bytes": 9312
+    },
+    "833a7c64d4354b8f": {
+      "text": "Thank you for having me.",
+      "group": "masterbook_tbl",
+      "bytes": 5760
+    },
+    "6680407e1a9b7213": {
+      "text": "Let me briefly introduce myself.",
+      "group": "masterbook_tbl",
+      "bytes": 7968
+    },
+    "6e478ff04755974f": {
+      "text": "super, really, totally, so.",
+      "group": "masterbook_tbl",
+      "bytes": 7200
+    },
+    "4d932685496d99e2": {
+      "text": "significantly, highly, consistently, particularly.",
+      "group": "masterbook_tbl",
+      "bytes": 12672
+    },
+    "859f1e50796ae9b9": {
+      "text": "you know, I mean, like, kind of.",
+      "group": "masterbook_tbl",
+      "bytes": 6624
+    },
+    "85d5aaa244d9ce82": {
+      "text": "specifically, in other words, for example, to some extent.",
+      "group": "masterbook_tbl",
+      "bytes": 13440
+    },
+    "08dfed905374cb25": {
+      "text": "I panicked.",
+      "group": "masterbook_tbl",
+      "bytes": 3552
+    },
+    "8d7d66456c550661": {
+      "text": "I freaked out.",
+      "group": "masterbook_tbl",
+      "bytes": 4128
+    },
+    "3c27f9dd9ef2ee99": {
+      "text": "my mind went blank.",
+      "group": "masterbook_tbl",
+      "bytes": 5088
+    },
+    "6954933eef787642": {
+      "text": "I faced an unexpected challenge.",
+      "group": "masterbook_tbl",
+      "bytes": 8160
+    },
+    "1ab1c39497d6a1fc": {
+      "text": "I had to think on my feet.",
+      "group": "masterbook_tbl",
+      "bytes": 6144
+    },
+    "f7f8e5c5e3c66cc0": {
+      "text": "I prioritized.",
+      "group": "masterbook_tbl",
+      "bytes": 5088
+    },
+    "7e4b6bb18d09859f": {
+      "text": "So yeah, that's pretty much it!",
+      "group": "masterbook_tbl",
+      "bytes": 6624
+    },
+    "90632fc071d1ebe9": {
+      "text": "I was super relieved.",
+      "group": "masterbook_tbl",
+      "bytes": 5184
+    },
+    "957b09525461e06d": {
+      "text": "That experience taught me.",
+      "group": "masterbook_tbl",
+      "bytes": 5856
+    },
+    "e51dfc1a072085f6": {
+      "text": "That's why I believe I can contribute to.",
+      "group": "masterbook_tbl",
+      "bytes": 8928
+    },
+    "8d408738596a7c24": {
+      "text": "Everything was going great until suddenly, my phone battery completely died!",
+      "group": "masterbook_ex",
+      "bytes": 17664
+    },
+    "547f0dfc0926c40e": {
+      "text": "I panicked at first, but thankfully a nice staff member helped me out, so I felt super relieved.",
+      "group": "masterbook_ex",
+      "bytes": 22368
+    },
+    "b53aaeae8722e9e1": {
+      "text": "Everything was on track until, right before the client meeting, the shared presentation file was corrupted.",
+      "group": "masterbook_ex",
+      "bytes": 25152
+    },
+    "a34633d073b106f3": {
+      "text": "Instead of panicking, I immediately pulled the backup from our team drive and rebuilt the key slides in twenty minutes.",
+      "group": "masterbook_ex",
+      "bytes": 26784
+    },
+    "0b105eb1f485fd0f": {
+      "text": "As a result, the meeting started on time, and since then I always keep a second copy ready.",
+      "group": "masterbook_ex",
+      "bytes": 21312
+    },
+    "eaf94c9e116f6755": {
+      "text": "Let me tell you about myself.",
+      "group": "masterbook_tbl",
+      "bytes": 5952
+    },
+    "b2376337ca2916db": {
+      "text": "I'm an office worker, and I live in an apartment with my family.",
+      "group": "masterbook_tbl",
+      "bytes": 14208
+    },
+    "a6f4acdaac8f391f": {
+      "text": "I'm a project planner with three years of experience in this field, and my strength is execution.",
+      "group": "masterbook_tbl",
+      "bytes": 21696
+    },
+    "b48aa7786ac5bf0b": {
+      "text": "In my free time, I usually watch movies, because it really helps me unwind.",
+      "group": "masterbook_tbl",
+      "bytes": 18720
+    },
+    "d1be2a4dcc4e074b": {
+      "text": "For example, at my last company I improved our main workflow, which resulted in a twenty percent increase.",
+      "group": "masterbook_tbl",
+      "bytes": 25344
+    },
+    "99980fe567e1e7da": {
+      "text": "So yeah, that's pretty much me!",
+      "group": "masterbook_tbl",
+      "bytes": 6816
+    },
+    "883b56f6edc15ca4": {
+      "text": "That's why I believe I can contribute to your team's goals.",
+      "group": "masterbook_tbl",
+      "bytes": 11904
+    },
+    "5eb16b1a86e9c7a3": {
+      "text": "I'm excited to be here.",
+      "group": "masterbook_tbl",
+      "bytes": 5568
+    },
+    "29e9f903a2a02ec7": {
+      "text": "I'm a marketing planner with three years of experience in online campaigns, and my strength is turning data into clear decisions.",
+      "group": "masterbook_ex",
+      "bytes": 30048
+    },
+    "f7800171a0e2f34c": {
+      "text": "For example, at my last company I redesigned our monthly promotion based on customer feedback, which increased repeat purchases by 18 percent in one quarter.",
+      "group": "masterbook_ex",
+      "bytes": 40896
+    },
+    "93f1442ca84d94fc": {
+      "text": "That's why I believe I can contribute to your team's growth goals.",
+      "group": "masterbook_ex",
+      "bytes": 13152
+    },
+    "333a368ec8bf3307": {
+      "text": "Thank you for the opportunity.",
+      "group": "masterbook_ex",
+      "bytes": 6240
+    },
+    "c51b50ba5922f7f8": {
+      "text": "I'm a backend developer with two years of experience building web services, and my strength is writing code that other people can maintain.",
+      "group": "masterbook_ex",
+      "bytes": 32832
+    },
+    "d353012cce43adf3": {
+      "text": "For example, I refactored our order system so that deployment time dropped from two hours to twenty minutes, and the team has had far fewer late-night fixes since then.",
+      "group": "masterbook_ex",
+      "bytes": 40224
+    },
+    "84eeff6bcfd3b09d": {
+      "text": "I'm particularly interested in this position because your product handles real users at scale, and that's exactly where I want to grow.",
+      "group": "masterbook_ex",
+      "bytes": 31296
+    },
+    "f0041c6c1aa5f3e6": {
+      "text": "I've worked in HR and general affairs for four years, and my strength is making complicated processes simple for everyone.",
+      "group": "masterbook_ex",
+      "bytes": 31008
+    },
+    "944152d71554ed86": {
+      "text": "For example, I rebuilt our onboarding checklist so new employees could finish their first-week setup in one day instead of three, and managers told me it saved them hours every month.",
+      "group": "masterbook_ex",
+      "bytes": 43872
+    },
+    "2e8bc88e66532dff": {
+      "text": "I believe that kind of support work is what keeps a global team running smoothly, and I'd love to bring it here.",
+      "group": "masterbook_ex",
+      "bytes": 24000
+    },
+    "e0e880e958c6fe92": {
+      "text": "I recently graduated with a degree in business administration, and my strength is learning fast and following through.",
+      "group": "masterbook_ex",
+      "bytes": 26784
+    },
+    "4e91393ed20ccf0b": {
+      "text": "For example, during a six-month team project I was in charge of customer interviews, and I talked to over forty people and organized their feedback into three product ideas our team actually presented.",
+      "group": "masterbook_ex",
+      "bytes": 50688
+    },
+    "a80088393bd0d5df": {
+      "text": "I don't have full-time experience yet, but I know how to take ownership of a task and finish it.",
+      "group": "masterbook_ex",
+      "bytes": 21504
+    },
+    "454c40cc8d514567": {
+      "text": "That's what I'd like to show you here.",
+      "group": "masterbook_ex",
+      "bytes": 6720
+    },
+    "2fd8e388d72917b9": {
+      "text": "At my previous company, we were.",
+      "group": "masterbook_tbl",
+      "bytes": 7296
+    },
+    "cfee4e9211023be4": {
+      "text": "My role was to.",
+      "group": "masterbook_tbl",
+      "bytes": 4800
+    },
+    "9122b73398218ee9": {
+      "text": "The challenge was.",
+      "group": "masterbook_tbl",
+      "bytes": 4704
+    },
+    "9f6aab176607160d": {
+      "text": "So I decided to.",
+      "group": "masterbook_tbl",
+      "bytes": 5184
+    },
+    "95c3e908f453c3e2": {
+      "text": "First, ~ Then.",
+      "group": "masterbook_tbl",
+      "bytes": 4800
+    },
+    "6ef6307d7532be64": {
+      "text": "As a result.",
+      "group": "masterbook_tbl",
+      "bytes": 3936
+    },
+    "eff6b19ccbfab7de": {
+      "text": "Since then, I always.",
+      "group": "masterbook_tbl",
+      "bytes": 5760
+    },
+    "f6213f5617344296": {
+      "text": "At my previous company, we were preparing a product demo for a key client.",
+      "group": "masterbook_ex",
+      "bytes": 17280
+    },
+    "1ff4560792e9aeb6": {
+      "text": "The night before, the main server went down and the demo environment stopped working.",
+      "group": "masterbook_ex",
+      "bytes": 19104
+    },
+    "5f2ac176d188cdf5": {
+      "text": "My role was to make sure the demo happened on time, so I decided to set up a smaller version on my laptop with sample data and rehearsed it twice with the sales team.",
+      "group": "masterbook_ex",
+      "bytes": 39360
+    },
+    "04d921f6cd879f75": {
+      "text": "As a result, the client saw the core features without any delay, and since then our team always keeps an offline backup for every demo.",
+      "group": "masterbook_ex",
+      "bytes": 32352
+    },
+    "338d5f2bdf76b057": {
+      "text": "Could we reschedule for next week, or could I get a refund instead?",
+      "group": "masterbook_ex",
+      "bytes": 14880
+    },
+    "ea9b993557ea3e2a": {
+      "text": "It's totally up to you!",
+      "group": "masterbook_ex",
+      "bytes": 5184
+    },
+    "21562d497df4246e": {
+      "text": "When a coworker and I disagreed about the launch schedule, I first asked what his main concern was, and it turned out he was worried about testing time.",
+      "group": "masterbook_ex",
+      "bytes": 34656
+    },
+    "faeb8f5da001c36c": {
+      "text": "So I suggested two options: we could launch one week later with full testing, or launch on time with a smaller feature set.",
+      "group": "masterbook_ex",
+      "bytes": 29280
+    },
+    "003f025d5f25f302": {
+      "text": "We agreed on the second option, and the launch went smoothly.",
+      "group": "masterbook_ex",
+      "bytes": 12672
+    },
+    "064fcc5518494d2e": {
+      "text": "I think listening first and then offering a choice is the fastest way to resolve most conflicts.",
+      "group": "masterbook_ex",
+      "bytes": 22656
+    },
+    "6931947658d8403c": {
+      "text": "Back then, people used to do everything in person, but these days, thanks to smartphones, we can handle it with just a few taps.",
+      "group": "masterbook_ex",
+      "bytes": 30528
+    },
+    "0d50e2d45049a63e": {
+      "text": "I'm not an expert, but I think it's super convenient.",
+      "group": "masterbook_ex",
+      "bytes": 11520
+    },
+    "9b92f1c777cdd0d4": {
+      "text": "A few years ago, most of the work in this field was done manually and took days to finish.",
+      "group": "masterbook_ex",
+      "bytes": 20448
+    },
+    "406c85d7122b650a": {
+      "text": "These days, with automation and AI tools, the same work takes hours, so the real difference is no longer who works harder but who can decide faster using the data.",
+      "group": "masterbook_ex",
+      "bytes": 40704
+    },
+    "f5c63a3bbe2334fd": {
+      "text": "I'm not claiming to be an expert in every tool, but I've been actively using them in my own projects, and I'd like to keep doing that here.",
+      "group": "masterbook_ex",
+      "bytes": 30048
+    },
+    "7f3d94d7957aad55": {
+      "text": "I recently read that many companies in this industry are moving to a hybrid work model.",
+      "group": "masterbook_ex",
+      "bytes": 20640
+    },
+    "aa4523879c12063e": {
+      "text": "The reason it's a big topic is that it changes how teams communicate.",
+      "group": "masterbook_ex",
+      "bytes": 15840
+    },
+    "465afdd449cbb062": {
+      "text": "Some people worry about slower decisions, while others say it actually improves focus.",
+      "group": "masterbook_ex",
+      "bytes": 20928
+    },
+    "9288f6dda51168e4": {
+      "text": "Personally, I've worked both ways, and what mattered most was having clear written updates every day.",
+      "group": "masterbook_ex",
+      "bytes": 22656
+    },
+    "ca68b83bf3987742": {
+      "text": "So I think the model matters less than the communication habits behind it.",
+      "group": "masterbook_ex",
+      "bytes": 16608
+    },
+    "ef78451f727ea69a": {
+      "text": "Sorry, could you say that again?",
+      "group": "masterbook_tbl",
+      "bytes": 7008
+    },
+    "58be2c3cb157af03": {
+      "text": "If I understand correctly, you're asking about.",
+      "group": "masterbook_tbl",
+      "bytes": 10560
+    },
+    "45c08c93f113adf8": {
+      "text": "That's a great question.",
+      "group": "masterbook_tbl",
+      "bytes": 5280
+    },
+    "fc9ce1441c314568": {
+      "text": "Let me think about that for a second.",
+      "group": "masterbook_tbl",
+      "bytes": 7104
+    },
+    "1799379074228f7d": {
+      "text": "I haven't had that exact situation, but something similar happened when.",
+      "group": "masterbook_tbl",
+      "bytes": 16320
+    },
+    "a974a74d56a053dd": {
+      "text": "In other words.",
+      "group": "masterbook_tbl",
+      "bytes": 4032
+    },
+    "936675e22ea0ffe8": {
+      "text": "What I mean is.",
+      "group": "masterbook_tbl",
+      "bytes": 4032
+    },
+    "f92eee1822166956": {
+      "text": "I'm not fully sure about that, but my understanding is.",
+      "group": "masterbook_tbl",
+      "bytes": 12384
+    },
+    "301eae93f24af0a8": {
+      "text": "I live in an apartment with my family near the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 14496
+    },
+    "9b4660fa4dd6d8fc": {
+      "text": "Our apartment has three bedrooms, a living room, and a clean kitchen.",
+      "group": "pamphlet_space_living",
+      "bytes": 15168
+    },
+    "8f71a7e459cb8cd8": {
+      "text": "When you first walk in, the whole place looks super clean and bright.",
+      "group": "pamphlet_space_living",
+      "bytes": 14112
+    },
+    "6caebc0049c7ea14": {
+      "text": "I live in an apartment with my roommate near the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 14304
+    },
+    "4b374615808b7d5c": {
+      "text": "Our apartment has two bedrooms, a living room, and a small kitchen.",
+      "group": "pamphlet_space_living",
+      "bytes": 14784
+    },
+    "8a468146ed41256b": {
+      "text": "I live alone in a cozy house near the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 12864
+    },
+    "947bd852ce39fd9b": {
+      "text": "My house isn't that big.",
+      "group": "pamphlet_space_living",
+      "bytes": 6240
+    },
+    "3be6120cc4fa6da3": {
+      "text": "I live in a house with my family near the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 13440
+    },
+    "222a1fe7f2fb101a": {
+      "text": "Our house has three bedrooms, a living room, and a clean kitchen.",
+      "group": "pamphlet_space_living",
+      "bytes": 14208
+    },
+    "5246379c4e6c746d": {
+      "text": "I live in a house with my roommate near the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 13152
+    },
+    "8520bf0eb5cd4363": {
+      "text": "Our house has two bedrooms, a living room, and a small kitchen.",
+      "group": "pamphlet_space_living",
+      "bytes": 14016
+    },
+    "4f18ca51d5156cd9": {
+      "text": "I live in a college dorm right on campus.",
+      "group": "pamphlet_space_living",
+      "bytes": 10752
+    },
+    "14b8d5bfd91118fb": {
+      "text": "Everything is only a five-minute walk away, so the location is really convenient, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 21408
+    },
+    "6c2c86fc2875a001": {
+      "text": "My dorm room isn't that big.",
+      "group": "pamphlet_space_living",
+      "bytes": 6912
+    },
+    "be03310457992224": {
+      "text": "It just has a bed, a study desk, and a small bathroom.",
+      "group": "pamphlet_space_living",
+      "bytes": 12000
+    },
+    "b32583c36a28a559": {
+      "text": "Right now, I live in military barracks on base with my teammates.",
+      "group": "pamphlet_space_living",
+      "bytes": 14976
+    },
+    "8b13dbe236310107": {
+      "text": "Everything we need is close by, so daily life is pretty convenient, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 17856
+    },
+    "becd6076a9db1401": {
+      "text": "Our living space isn't fancy, just beds, lockers, and a shared lounge.",
+      "group": "pamphlet_space_living",
+      "bytes": 17664
+    },
+    "3957e7ac53eec272": {
+      "text": "Still, when you first walk in, the whole place looks super clean and neat.",
+      "group": "pamphlet_space_living",
+      "bytes": 14880
+    },
+    "05f2f0403c21f18c": {
+      "text": "I live in an apartment with my family in a quiet neighborhood, about a five-minute walk from the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 25248
+    },
+    "3c4166893ee54538": {
+      "text": "We've been living here for around three years now, and honestly, the location is super convenient.",
+      "group": "pamphlet_space_living",
+      "bytes": 21888
+    },
+    "099ec2ff4e5bf347": {
+      "text": "Our apartment has three bedrooms, a cozy living room, and a kitchen, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 16992
+    },
+    "0006f218d7149048": {
+      "text": "When you first walk in, the whole layout looks really neat and welcoming.",
+      "group": "pamphlet_space_living",
+      "bytes": 15744
+    },
+    "b7c4acc746ee82e7": {
+      "text": "I live in an apartment with my roommate in a quiet neighborhood, about a five-minute walk from the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 25248
+    },
+    "e7c400bf3b218263": {
+      "text": "We've been living here for around two years now, and honestly, the location is super convenient.",
+      "group": "pamphlet_space_living",
+      "bytes": 21312
+    },
+    "ae320ccf9693e43f": {
+      "text": "Our apartment has two bedrooms, a living room, and a neat kitchen, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 15744
+    },
+    "d631ab3f994ff955": {
+      "text": "When you first walk in, the whole layout looks really clean and welcoming.",
+      "group": "pamphlet_space_living",
+      "bytes": 15936
+    },
+    "9362e56607d3f1cc": {
+      "text": "I live alone in a cozy house in a quiet neighborhood, about a five-minute walk from the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 24096
+    },
+    "c385e017eedfc1af": {
+      "text": "My house isn't huge, just a bedroom, a living room, and a small kitchen, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 18432
+    },
+    "82f93be8345ce7a9": {
+      "text": "I live in a house with my family in a quiet neighborhood, about a five-minute walk from the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 23424
+    },
+    "58790a5990f6cb0f": {
+      "text": "We've been living here for around five years now, and honestly, the location is super convenient.",
+      "group": "pamphlet_space_living",
+      "bytes": 21792
+    },
+    "566369c73fd98c45": {
+      "text": "Our house has three bedrooms, a cozy living room, and a kitchen, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 16032
+    },
+    "dcb1100df0d68ed0": {
+      "text": "I live in a house with my roommate in a quiet neighborhood, about a five-minute walk from the subway station.",
+      "group": "pamphlet_space_living",
+      "bytes": 23808
+    },
+    "47b4ca4283b640b6": {
+      "text": "Our house has two bedrooms, a living room, and a neat kitchen, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 15168
+    },
+    "28fb733435a7fb27": {
+      "text": "I live in a college dormitory right on campus, only a five-minute walk from my lecture buildings.",
+      "group": "pamphlet_space_living",
+      "bytes": 23904
+    },
+    "a9bf4fbca7167115": {
+      "text": "I've been staying here since this semester started, and honestly, the location is super convenient.",
+      "group": "pamphlet_space_living",
+      "bytes": 22272
+    },
+    "8c67513d9da02d09": {
+      "text": "My dorm room isn't huge, just a neat sleeping area, a desk, and a compact bathroom, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 22080
+    },
+    "a731f5c00767f151": {
+      "text": "Still, when you first walk in, the whole layout looks really clean and welcoming.",
+      "group": "pamphlet_space_living",
+      "bytes": 17568
+    },
+    "ed269f6affe5b3aa": {
+      "text": "Right now, I live in military barracks on base with my squad members.",
+      "group": "pamphlet_space_living",
+      "bytes": 15840
+    },
+    "fe6572044868b624": {
+      "text": "All the facilities are within a five-minute walk, so honestly, daily life is pretty convenient.",
+      "group": "pamphlet_space_living",
+      "bytes": 22368
+    },
+    "7d610423c7dc192c": {
+      "text": "Our quarters aren't fancy, just neatly arranged beds, lockers, and a shared lounge, you know.",
+      "group": "pamphlet_space_living",
+      "bytes": 21408
+    },
+    "7e2295baf0705313": {
+      "text": "Still, when you first walk in, the whole layout looks spotless and well-organized.",
+      "group": "pamphlet_space_living",
+      "bytes": 18336
+    },
+    "8f737e5692b268f1": {
+      "text": "I'm really into visiting cozy cafes.",
+      "group": "coach_drill",
+      "bytes": 9504
+    },
+    "87ba8e6c610199e1": {
+      "text": "I'm a big fan of quiet parks.",
+      "group": "coach_drill",
+      "bytes": 7296
+    },
+    "ca10446b4347f747": {
+      "text": "What I love most is the relaxing vibe.",
+      "group": "coach_drill",
+      "bytes": 9696
+    },
+    "3681e9e21181f504": {
+      "text": "When you walk in, you can see a simple and modern interior. It is the perfect place to hang out with my friends.",
+      "group": "coach_lesson",
+      "bytes": 25536
+    },
+    "30f6de183d655bc7": {
+      "text": "When you walk in, you can see a simple and modern interior.",
+      "group": "coach_lesson",
+      "bytes": 12960
+    },
+    "68ff015a5447b140": {
+      "text": "It is the perfect place to hang out with my friends.",
+      "group": "coach_lesson",
+      "bytes": 10368
+    },
+    "734cf251d82d533f": {
+      "text": "Actually, it's easier for me to unwind there. I always have a good time there, so I try to visit it as often as possible.",
+      "group": "coach_lesson",
+      "bytes": 28416
+    },
+    "e1ed941a4c87c64f": {
+      "text": "Actually, it's easier for me to unwind there.",
+      "group": "coach_lesson",
+      "bytes": 10368
+    },
+    "a84935f0b0b663cc": {
+      "text": "I always have a good time there, so I try to visit it as often as possible.",
+      "group": "coach_lesson",
+      "bytes": 16608
+    },
+    "77c66c40d70fc328": {
+      "text": "Honestly, I don't think about recycling every single day, but since I'm swamped on weekdays, I usually take care of it all at once on weekends.",
+      "group": "coach_rec",
+      "bytes": 32448
+    },
+    "d604e02590407349": {
+      "text": "I'd say, online banking saves a lot of time.",
+      "group": "coach_drill",
+      "bytes": 10752
+    },
+    "4f4da5e6765fe816": {
+      "text": "In my view, recycling is a great daily habit.",
+      "group": "coach_drill",
+      "bytes": 11808
+    },
+    "ee965a5485eecbf1": {
+      "text": "It seems to me that people are busier these days.",
+      "group": "coach_drill",
+      "bytes": 10368
+    },
+    "6e7de5172e61845f": {
+      "text": "Back in the day, people used to do almost everything offline in person. On the other hand, these days we can handle everything on a smartphone in just a few minutes!",
+      "group": "coach_rec",
+      "bytes": 38112
+    },
+    "09f615eb77092442": {
+      "text": "Back in the day, people used to do almost everything offline in person.",
+      "group": "coach_rec",
+      "bytes": 15744
+    },
+    "290f8297c88b41b4": {
+      "text": "On the other hand, these days we can handle everything on a smartphone in just a few minutes!",
+      "group": "coach_rec",
+      "bytes": 20256
+    },
+    "ca2c8a606a25f7e6": {
+      "text": "Honestly, I don't think about recycling every day, but since I'm busy on weekdays, I usually take care of it all at once on weekends.",
+      "group": "coach_rec",
+      "bytes": 30528
+    },
+    "13683afe56db4106": {
+      "text": "Back in the day, people used to do everything offline in person. On the other hand, these days everything is much easier because of smartphones!",
+      "group": "coach_rec",
+      "bytes": 34176
+    },
+    "8eac7d3cb5740343": {
+      "text": "Back in the day, people used to do everything offline in person.",
+      "group": "coach_rec",
+      "bytes": 14112
+    },
+    "694b8f0098215ab1": {
+      "text": "On the other hand, these days everything is much easier because of smartphones!",
+      "group": "coach_rec",
+      "bytes": 18240
+    },
+    "1def14d37215c127": {
+      "text": "Sorry, I didn't quite catch that word, but let me tell you what comes to my mind.",
+      "group": "pamphlet_sos",
+      "bytes": 17760
+    },
+    "6e2cfc8739d8e94c": {
+      "text": "I'm no expert on this topic, but I recently came across an article about it, so let me share what I remember.",
+      "group": "pamphlet_sos",
+      "bytes": 24768
+    },
+    "dd8c0c805aaa187a": {
+      "text": "That's pretty much all I can think of right now, but overall, it was a really meaningful experience for me.",
+      "group": "pamphlet_sos",
+      "bytes": 24000
+    },
+    "5934222148c8163d": {
+      "text": "Sorry, let me rephrase that. What I meant to say was that it happened a while ago.",
+      "group": "pamphlet_sos",
+      "bytes": 17952
+    },
+    "6facee152cae4d33": {
+      "text": "Sorry, let me rephrase that.",
+      "group": "pamphlet_sos",
+      "bytes": 7392
+    },
+    "7d4250c6028881d3": {
+      "text": "What I meant to say was that it happened a while ago.",
+      "group": "pamphlet_sos",
+      "bytes": 10944
+    },
+    "766d5547997cc80e": {
+      "text": "Well, that's quite a tough question, let me see how to put it. Speaking of that topic, what comes to mind first is...",
+      "group": "pamphlet_sos",
+      "bytes": 26016
+    },
+    "8ff7aec24083aeff": {
+      "text": "Well, that's quite a tough question, let me see how to put it.",
+      "group": "pamphlet_sos",
+      "bytes": 12480
+    },
+    "a17bab29b2ad4fa3": {
+      "text": "Speaking of that topic, what comes to mind first is...",
+      "group": "pamphlet_sos",
+      "bytes": 12768
+    },
+    "0892e0658427c2b3": {
+      "text": "I live by myself in a studio apartment on the fifth floor.",
+      "group": "model_konglish_fix",
+      "bytes": 13536
+    },
+    "b1fdbbea060234d3": {
+      "text": "a cramped studio apartment",
+      "group": "model_konglish_fix",
+      "bytes": 6336
+    },
+    "912d9fbaa39eb4e4": {
+      "text": "In college, I used to live in a cramped studio apartment near my school.",
+      "group": "model_konglish_fix",
+      "bytes": 15648
+    },
+    "3e256505429d5364": {
+      "text": "My old studio building had no rules at all, so people just threw everything away.",
+      "group": "model_konglish_fix",
+      "bytes": 18912
+    },
+    "639373d01db44717": {
+      "text": "Honestly, I felt so silly, but we learned to wrap the pipes now.",
+      "group": "model_konglish_fix",
+      "bytes": 14400
+    },
+    "2d240cc954210234": {
+      "text": "play sports with friends",
+      "group": "model_konglish_fix",
+      "bytes": 5472
+    },
+    "af023b1466741ef2": {
+      "text": "Back then, I used to play sports with friends without even thinking about it.",
+      "group": "model_konglish_fix",
+      "bytes": 16320
+    },
+    "9733942105e765f4": {
+      "text": "You tap a button, so it doesn't feel like a real commitment to anyone.",
+      "group": "model_konglish_fix",
+      "bytes": 14592
+    },
+    "b26d72ef7dca16f3": {
+      "text": "Honestly, if a booking costs nothing, some people just won't take it seriously at all.",
+      "group": "model_konglish_fix",
+      "bytes": 19776
+    },
+    "e92b87cff4934fec": {
+      "text": "your combo menu",
+      "group": "model_konglish_fix",
+      "bytes": 4704
+    },
+    "56a0e09dd7b0ee76": {
+      "text": "How much is your combo menu, because we want the same food together?",
+      "group": "model_konglish_fix",
+      "bytes": 15264
+    },
+    "154498e18b3d0a9f": {
+      "text": "You responded that you work in the survey. Can you describe one of your colleagues that you work with? What does he/she look like?",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 28128
+    },
+    "303f0aa4a736282f": {
+      "text": "You indicated in the survey that you listen to music. What kind of music do you listen to? Who are some of your favorite musicians and/or composers?",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 34368
+    },
+    "8452ea258c8be2b6": {
+      "text": "Describe the atmosphere of a place you go to relax: the sounds, the lighting, the smells.",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 21024
+    },
+    "c9fc30a552d5caf5": {
+      "text": "Tell me about your daily schedule with times: when you get up, leave, work out, and go to bed.",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 20736
+    },
+    "bcdbd87e524f869b": {
+      "text": "Describe your apartment with numbers: floor, rooms, size, how many people live there.",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 20928
+    },
+    "75f13f5618090f96": {
+      "text": "About two years ago, my best friend recommended it when I was super stressed out. Since then, I got super into it, so these days I do it every weekend!",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 37248
+    },
+    "bbfdfac4d9ecc056": {
+      "text": "So, one option would be to ~",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 7200
+    },
+    "95a5a31f6315e903": {
+      "text": "I really love the warm, neutral colors of the furniture and comfortable seating.",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 18240
+    },
+    "74214d827d3f8986": {
+      "text": "Plus, they keep a nice diffuser there, so there's always a subtle, relaxing scent in the air.",
+      "group": "coach4_unhosted_rescue",
+      "bytes": 20352
+    }
+  }
+}
