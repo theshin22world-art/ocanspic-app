@@ -8502,8 +8502,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.8.4';
+window.APP_VERSION = '1.8.5';
 window.CHANGELOG = [
+  { v: '1.8.5', d: '2026-12-16', items: [
+    '결과 화면 저장 녹음 사후 음성 복원: 시험 도중 네트워크 흔들림 · 서버 혼잡 · 엔진 일시 오류로 글자가 비어 0점 NM 으로 남은 문항도 결과 화면에서 AI 채점 시작을 누르면 보관된 녹음 음성을 다시 읽어 영문 답변과 발화 지표를 복원한 뒤 정밀 채점을 이어갑니다',
+    '데스크톱 오프라인 음성 엔진 안전망 보강: 말소리 구간 자르기(VAD)가 미세 소음 조각만 남기고 글자가 한 줄도 나오지 않은 경우에도 전체 녹음 파형을 다시 분석해 답변 유실을 방지합니다',
+    '실전 모의고사 응시권 보호: 음성 인식 장애로 인식된 단어가 0개인 세션은 음성이 정상 복원되어 채점되기 전까지 실전 모의고사 응시 횟수를 차감하지 않습니다'
+  ] },
   { v: '1.8.4', d: '2026-12-16', items: [
     '내 대본 말하기 편집 동선 직결: 내용보기 확인창에서 중간 목록 단계 없이 곧바로 내 대본 편집 화면으로 이동해 카테고리 이름과 전체 대본을 한 번에 고치고 저장할 수 있습니다(오답 노트 별표 기록 유지)',
     '내 대본 저장 및 복귀 전환 시 무지연 4컬러 평면 도트 로딩 화면 적용으로 빈 배경 노출 현상을 차단했습니다',
@@ -11885,6 +11890,8 @@ window.surpriseTopics = function () {
     var fd = new FormData();
     fd.append('file', blob, name);
     fd.append('mode', mode);
+    if (opts.interim) fd.append('interim', '1');
+    if (opts.rescue) fd.append('rescue', '1');
     if (opts.topic) fd.append('topic', String(opts.topic));
     if (opts.hint) fd.append('hint', (opts.hint.join ? opts.hint.join(' ') : String(opts.hint)).slice(0, 600));   /* 기대하는 낱말 (서버가 낱말 목록으로만 쓴다) */
     /* 2026-12-03 20명 동시 대비: 시도마다 시간 제한 + 바쁨(429) · 서버 오류 · 끊김은 최대 2번 더(대기 시간은 점점 길게 + 무작위), 전체 상한 안에서만.
@@ -19105,7 +19112,7 @@ window.koOf = function (en) {
     }
     var wasOnboard = !!EX.onboard;
     S.addSession(sess);
-    if (window.mockCap) window.mockCap.record(sess);   /* 2026-11-14 신규 오캔플러스 7회 기록 */
+    if (window.mockCap && sess.summary && sess.summary.totalWords > 0) window.mockCap.record(sess);   /* 2026-12-16 v1.8.5 단어 0개(STT 전면 실패) 세션은 복원 · AI 채점 전까지 응시 횟수를 차감하지 않는다 */
     var keep = S.get().sessions.slice(-3).map(function (x) { return x.id; });
     audioDB.trim(keep);
     /* 2026-12-10 데스크톱 신규 온보딩 7문항 완료: 결과 화면을 바로 띄우지 않고 먼저 «위대한 첫 걸음» 2단계 축하 · 요약 창으로 직행 (모바일은 미수정 유지) */
@@ -19130,7 +19137,7 @@ window.koOf = function (en) {
   window.showExamResult = function (sess) { refreshTitle(); renderResult(sess, false); };
 
   /* 2026-12-03 결제 확인 뒤 보관한 무료 7문항 답변 → 시험 기록 → 결과 (79p_free7.consume). AI 채점은 동의한 사람만: 동의 전이면 동의 창부터 */
-  window.__free7Add = function (sess) { S.addSession(sess); if (window.mockCap) window.mockCap.record(sess); };
+  window.__free7Add = function (sess) { S.addSession(sess); if (window.mockCap && sess.summary && sess.summary.totalWords > 0) window.mockCap.record(sess); };
   /* AI 채점 동의는 기존 결과 화면과 같이 «AI 채점 시작» 을 누를 때 묻는다 (codex 퍼널 P2-5: 결제 직후 동의 창 자동으로 띄우지 않음) */
   window.__free7Show = function (sess) {
     refreshTitle();
@@ -30171,6 +30178,12 @@ window.OCV_ART = {
   function mcState() { try { return mcNorm(JSON.parse(localStorage.getItem(MCK) || '[]')); } catch (e) { return { list: [], pass14_exams_used: 0, lic_key: '' }; } }
   function mcList() { return mcState().list; }
   function mcWrite(st) { try { localStorage.setItem(MCK, JSON.stringify(st)); } catch (e) {} }
+  function hasMockWords(s) {
+    if (!s) return false;
+    if (s.ai) return true;
+    if (s.summary && Number(s.summary.totalWords) > 0) return true;
+    return (s.items || []).some(function (it) { return it && it.type !== 'intro' && it.transcript && String(it.transcript).trim(); });
+  }
   function mcUsed() {
     if (!cloud.mockSince || !cloud.mockLimit) return null;
     var st = mcState(), seen = {}, listCh = false, byId = {};
@@ -30195,8 +30208,7 @@ window.OCV_ART = {
         var stAt = s.date ? Date.parse(s.date) : cloud.mockSince;
         if (!isNaN(stAt) && stAt < cloud.mockSince - 60000) return;
         var done = (s.items || []).filter(function (it) { return !it.skipped; }).length;
-        var scored = (s.items || []).some(function (it) { return it && it.type !== 'intro' && (!it.skipped || (it.transcript && String(it.transcript).trim()) || it.hasAudio); });
-        if (!scored || (s.early && done < 10 && !s.ai)) return;
+        if (!hasMockWords(s) || (s.early && done < 10 && !s.ai)) return;
         var id = String(s.id);
         seen[id] = 1;
         if (!byId[id]) { var ent2 = { i: id, t: !isNaN(stAt) && stAt >= cloud.mockSince ? stAt : cloud.mockSince }; st.list.push(ent2); byId[id] = ent2; listCh = true; }
@@ -30265,8 +30277,7 @@ window.OCV_ART = {
     record: function (sess, forceCount) {
       if (!isFullMockSess(sess) || !cloud.mockSince || !cloud.mockLimit) return;
       var done = (sess.items || []).filter(function (it) { return !it.skipped; }).length;
-      var scored = (sess.items || []).some(function (it) { return it && it.type !== 'intro' && (!it.skipped || (it.transcript && String(it.transcript).trim()) || it.hasAudio); });
-      if (!scored) return;
+      if (!hasMockWords(sess)) return;
       if (!forceCount && sess.early && done < 10) return;
       var sid = String(sess.id), st = mcState();
       var had = st.list.some(function (x) { return x && String(x.i) === sid; });
@@ -32678,12 +32689,196 @@ window.OCV_ART = {
   /* 2026-12-05 79q_gradewait: 지금 AI 채점을 실제로 보낼 수 있는지 (로그인 · 클라우드 + 동의 + 인식된 답 1개 이상). aiGrade 의 앞 검사와 같은 조건 */
   window.aiCanGrade = function (sess) { return !!(sess && aiEnabled() && aiOK() && (sess.items || []).some(function (it) { return it.type !== 'intro' && it.transcript && String(it.transcript).trim(); })); };
 
+  /* 2026-12-16 v1.8.5 저장된 녹음(audioDB · _wBlob) 사후 STT 복원: 시험 중 네트워크 · 429 · 엔진 일시 오류로 글자가 비어 0점 NM 이 된 문항을 결과 화면에서 복원한다 */
+  function buildAcCompat(it) {
+    if (it && it._wAc && (it._wAc.speechSec || 0) > 0.5) return it._wAc;
+    var m = it && it.result && it.result.metrics;
+    if (!m || typeof m !== 'object' || !((m.speechSec || 0) > 0.5)) return null;
+    var span = Number(m.spanSec) || 0, sp = Number(m.speechSec) || 0, pc = Number(m.pauseCount) || 0, ps = Number(m.pauseSec) || 0;
+    return {
+      totalSec: Number(m.totalSec) || Number(it.durationSec) || sp,
+      speechSec: sp, pauseSec: ps, pauseCount: pc,
+      longPause: Number(m.longPause) || 0, pauseRatio: Number(m.pauseRatio) || 0,
+      mlr: Number(m.mlr) || (sp / (pc + 1)), energyCV: Number(m.energyCV) || 0,
+      leadIn: Number(m.leadIn) || 0, tooQuiet: !!m.tooQuiet, clipRatio: Number(m.clipRatio) || 0,
+      meanPause: pc > 0 ? ps / pc : 0, voicedRatio: span > 0 ? sp / span : 0,
+      spanSec: span,
+      leadInSec: m.leadInSec != null ? m.leadInSec : (Number(m.leadIn) || 0),
+      pause2Count: m.pause2Count != null ? m.pause2Count : null,
+      pause3Count: m.pause3Count != null ? m.pause3Count : null,
+      maxPauseSec: m.maxPauseSec != null ? m.maxPauseSec : null
+    };
+  }
+  function fallbackAcForText(it, text, got) {
+    var m = (it && it.result && it.result.metrics) || {};
+    var wc = String(text || '').trim().split(/\s+/).filter(Boolean).length;
+    var wt = got && got.timing;
+    var dur = Number(m.totalSec) || Number(it && it.durationSec) || (wt && wt.span > 0.5 ? wt.span + (Number(wt.leadIn) || 0) : 0) || Math.max(2.5, wc / 2.1);
+    var span = (wt && wt.span > 0.5) ? wt.span : (Number(m.spanSec) > 0.5 ? Number(m.spanSec) : Math.max(1.2, dur * 0.9));
+    var sp = Math.max(0.8, Math.min(span, span * 0.85));
+    var ps = Math.max(0, span - sp);
+    var pc = (wt && wt.gaps2 != null) ? Math.max(Number(wt.gaps2) || 0, Math.round(ps / 0.9)) : Math.max(0, Math.round(ps / 1.1));
+    var lead = (wt && wt.leadIn != null) ? Number(wt.leadIn) || 0 : (Number(m.leadIn) || 0.3);
+    return {
+      totalSec: dur, speechSec: sp, pauseSec: ps, pauseCount: pc,
+      longPause: (wt && wt.gaps2 != null) ? (Number(wt.gaps2) || 0) : (Number(m.longPause) || 0),
+      pauseRatio: span > 0 ? ps / span : 0,
+      mlr: sp / (pc + 1), energyCV: Number(m.energyCV) || 0.32,
+      leadIn: lead, tooQuiet: false, clipRatio: Number(m.clipRatio) || 0,
+      meanPause: pc > 0 ? ps / pc : 0, voicedRatio: span > 0 ? sp / span : 0.85,
+      spanSec: span, leadInSec: lead,
+      pause2Count: wt && wt.gaps2 != null ? wt.gaps2 : (m.pause2Count != null ? m.pause2Count : 0),
+      pause3Count: wt && wt.gaps3 != null ? wt.gaps3 : (m.pause3Count != null ? m.pause3Count : 0),
+      maxPauseSec: wt && wt.maxGap != null ? wt.maxGap : (m.maxPauseSec != null ? m.maxPauseSec : 0)
+    };
+  }
+  function decodeAcFromBlob(blob, it, text, got) {
+    var ex = buildAcCompat(it);
+    if (ex) return Promise.resolve(ex);
+    if (!blob || !window.analyzeAcoustic || typeof blob.arrayBuffer !== 'function') return Promise.resolve(fallbackAcForText(it, text, got));
+    var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext || window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.resolve(fallbackAcForText(it, text, got));
+    return blob.arrayBuffer().then(function (ab) {
+      var c = (AC === window.OfflineAudioContext || AC === window.webkitOfflineAudioContext) ? new AC(1, 16000, 16000) : new AC();
+      var closeC = function () { if (c && typeof c.close === 'function') { try { c.close(); } catch (e) {} } };
+      return new Promise(function (res, rej) {
+        var p = c.decodeAudioData(ab, res, rej);
+        if (p && typeof p.then === 'function') p.then(res, rej);
+      }).then(function (buf) { closeC(); return buf; }, function (err) { closeC(); throw err; });
+    }).then(function (buf) {
+      if (!buf || !buf.length || !buf.sampleRate) return fallbackAcForText(it, text, got);
+      var sr = buf.sampleRate, ch = buf.numberOfChannels || 1, len = buf.length;
+      var dt = 0.05, step = Math.max(1, Math.round(sr * dt));
+      var env = [], peak = 0, clips = 0, totalSamples = 0;
+      var chans = [];
+      for (var c0 = 0; c0 < ch; c0++) chans.push(buf.getChannelData(c0));
+      for (var i = 0; i < len; i += step) {
+        var end = Math.min(len, i + step), sumSq = 0, cnt = end - i;
+        for (var j = i; j < end; j++) {
+          var v = 0;
+          for (var c1 = 0; c1 < ch; c1++) v += chans[c1][j];
+          v /= ch;
+          var av = v < 0 ? -v : v;
+          if (av > peak) peak = av;
+          if (av >= 0.98) clips++;
+          sumSq += v * v;
+        }
+        totalSamples += cnt;
+        env.push(cnt > 0 ? Math.sqrt(sumSq / cnt) : 0);
+      }
+      var ac = window.analyzeAcoustic(env, dt, peak, totalSamples > 0 ? clips / totalSamples : 0);
+      if (ac && ac.speechSec > 0.5) {
+        if (!it.durationSec && ac.totalSec > 0) it.durationSec = Math.round(ac.totalSec);
+        return ac;
+      }
+      return fallbackAcForText(it, text, got);
+    }).catch(function () {
+      return fallbackAcForText(it, text, got);
+    });
+  }
+  window.rescueSessionAudioTranscripts = function (sess, onProg) {
+    if (!sess || !Array.isArray(sess.items)) return Promise.resolve({ rescued: 0 });
+    if (sess.__rescuingP) {
+      if (typeof onProg === 'function' && Array.isArray(sess.__rescueCbs)) sess.__rescueCbs.push(onProg);
+      return sess.__rescuingP;
+    }
+    var candidates = sess.items.filter(function (it) {
+      if (!it || it.type === 'intro' || it.skipped || String(it.transcript || '').trim() || !(it.hasAudio || it._wBlob)) return false;
+      var m = it.result && it.result.metrics;
+      if (m && typeof m === 'object' && (m.tooQuiet || ((Number(m.totalSec) || 0) > 1.5 && (Number(m.speechSec) || 0) < 0.45))) return false;
+      return true;
+    });
+    if (!candidates.length) {
+      try { Object.defineProperty(sess, '__rescueAt', { value: Date.now(), configurable: true, writable: true }); } catch (e) {}
+      return Promise.resolve({ rescued: 0 });
+    }
+    var cbs = typeof onProg === 'function' ? [onProg] : [];
+    var fireProg = function (idx, total, no) {
+      cbs.forEach(function (fn) { try { fn(idx, total, no); } catch (e) {} });
+    };
+    var loadBlob = function (it) {
+      if (it._wBlob) return Promise.resolve(it._wBlob);
+      if (window.audioDB && typeof window.audioDB.get === 'function') return window.audioDB.get(sess.id, it.no);
+      return Promise.resolve(null);
+    };
+    var tStart = Date.now();
+    var p = Promise.all(candidates.map(function (it) {
+      return loadBlob(it).then(function (b) { return (b && b.size >= 1200) ? { it: it, blob: b } : null; }, function () { return null; });
+    })).then(function (pairs) {
+      var list = pairs.filter(Boolean);
+      var total = list.length, rescued = 0, idx = 0, consecFail = 0;
+      if (!total) {
+        try { Object.defineProperty(sess, '__rescueNoAudio', { value: true, configurable: true, writable: true }); } catch (e) {}
+        return { rescued: 0, noAudio: true };
+      }
+      var next = function () {
+        if (idx >= total || consecFail >= 3 || Date.now() - tStart > 90000) return Promise.resolve();
+        var cur = list[idx++], it = cur.it, blob = cur.blob;
+        fireProg(idx, total, it.no);
+        var tryCloud = (window.whisperReady && window.whisperReady() && window.whisperTranscribe)
+          ? window.whisperTranscribe(blob, { mode: 'exam', bg: true, rescue: true, cap: 12000, once: idx > 2, topic: it.topicEn || it.section }).catch(function () { return null; })
+          : Promise.resolve(null);
+        return tryCloud.then(function (w) {
+          if (w && String(w.text || '').trim()) return w;
+          if (window.ocanLocalAsr && window.ocanLocalAsr.ready && window.ocanLocalAsr.ready() && window.ocanLocalAsr.transcribeBlob) {
+            return window.ocanLocalAsr.transcribeBlob(blob).catch(function () { return null; });
+          }
+          return null;
+        }).then(function (got) {
+          var text = got && String(got.text || '').replace(/\s+/g, ' ').trim();
+          if (!text) { consecFail++; return null; }
+          consecFail = 0;
+          var conf = Number(got && got.confidence) || 0.88;
+          return decodeAcFromBlob(blob, it, text, got).then(function (acCompat) {
+            it.transcript = text;
+            it._wBlob = null;
+            if (got.timing) it.wTiming = got.timing;
+            if (got.timed && /\[pause /.test(got.timed)) it.transcriptTimed = String(got.timed).slice(0, 1500);
+            if (!it.durationSec && acCompat && acCompat.totalSec > 0) it.durationSec = Math.round(acCompat.totalSec);
+            if (window.analyzeAnswer) it.result = window.analyzeAnswer(it, acCompat, text, conf, null);
+            rescued++;
+          });
+        }).then(next, next);
+      };
+      return next().then(function () {
+        if (rescued > 0) {
+          if (window.summarize) sess.summary = window.summarize(sess.items) || sess.summary;
+          try { if (window.store && window.store.save) window.store.save(); } catch (e) {}
+        }
+        return { rescued: rescued };
+      });
+    }).then(function (res) {
+      try {
+        delete sess.__rescuingP; delete sess.__rescueCbs;
+        Object.defineProperty(sess, '__rescueAt', { value: Date.now(), configurable: true, writable: true });
+      } catch (e) {}
+      return res;
+    }, function () {
+      try { delete sess.__rescuingP; delete sess.__rescueCbs; } catch (e) {}
+      return { rescued: 0 };
+    });
+    try {
+      Object.defineProperty(sess, '__rescuingP', { value: p, configurable: true, writable: true });
+      Object.defineProperty(sess, '__rescueCbs', { value: cbs, configurable: true, writable: true });
+    } catch (e) {}
+    return p;
+  };
+
   window.aiGrade = function (sess, force) {
     if (!aiEnabled()) return Promise.reject(new Error('로그인(클라우드) 상태에서만 AI 채점을 할 수 있습니다.'));
     if (sess.ai && !force) return Promise.resolve(sess.ai);
     if (!aiOK()) return Promise.reject(new Error(AI_NOCONSENT));   /* 2026-12-03 동의 없으면 전송하지 않는다 */
+    var rescueP = (window.rescueSessionAudioTranscripts && !(sess.__rescueAt && Date.now() - sess.__rescueAt < 5000 && !force))
+      ? window.rescueSessionAudioTranscripts(sess)
+      : Promise.resolve({ rescued: 0 });
+    return rescueP.then(function () {
     /* 2026-11-08 답변이 하나도 인식되지 않았으면 AI 를 부르지 않는다 */
-    if (!sess.items.some(function (it) { return it.type !== 'intro' && it.transcript && it.transcript.trim(); })) return Promise.reject(new Error('기록된 정답이 없어 AI를 진행하지 못했습니다.\n음성 인식을 허용하셨나요?'));
+    if (!sess.items.some(function (it) { return it.type !== 'intro' && it.transcript && it.transcript.trim(); })) {
+      if (sess.__rescueNoAudio) {
+        return Promise.reject(new Error('기록된 정답이 없어 AI를 진행하지 못했습니다.\n당시 음성 인식이 되지 않았고 기기에 보관된 녹음(최근 3회 시험까지 보관)이 이미 지워져 복원할 수 없습니다. 최신 버전에서 새로 응시해 주세요.'));
+      }
+      return Promise.reject(new Error('기록된 정답이 없어 AI를 진행하지 못했습니다.\n음성 인식을 허용하셨나요?'));
+    }
     var payload = {
       session_id: sess.id, mode: sess.mode, difficulty: sess.difficulty, force: !!force,
       free7: (sess.free7 && !(window.isPro && window.isPro())) || undefined,   /* 2026-12-06 무료 진단: 서버가 1문항 교정만 돌려준다 (79r_freeresult) */
@@ -32736,8 +32931,9 @@ window.OCV_ART = {
       if (d.free7) { sess.aiFree = d; sess.aiFree.at = Date.now(); return d; }   /* 무료 진단 결과(교정 1문항만)는 정식 AI 결과 자리에 넣지 않는다: 결제 뒤 전체 채점을 다시 받는다 */
       sess.ai = d; sess.ai.at = Date.now();
       try { window.store.save(); } catch (e) {}
-      try { if (window.odalAiUpgrade) window.odalAiUpgrade(sess); } catch (e) {}   /* 2026-11-13 오달이 코칭 평가: AI 등급으로 패자부활 → 골드 승격 */
+      try { if (window.odalAiUpgrade) window.odalAiUpgrade(sess); } catch (e) {}   /* 2026-11-13 오달이 코칭 평가: AI 등급으로 패자부활 후 골드 승격 */
       return d;
+    });
     });
   };
   /* 2026-12-03 사용자 확정: «고정밀 AI 음성인식 · 채점 데이터 처리 동의» 하나로 묶는다 (App Store 5.1.2(i) · 개인정보 보호법 국외 이전 동의).
@@ -32757,7 +32953,7 @@ window.OCV_ART = {
       + '<p class="ocp-b">말한 답변을 정확하게 받아 적고,\n실전처럼 채점 · 코칭하기 위해\n아래 데이터를 외부 AI 서비스로 보냅니다.\nAI 학습에는 쓰지 않으며,\n사내 서버에 저장되지 않습니다.</p>'
       + '<div class="ocp-fold aicf' + (window.IS_IOS_APP ? ' open ios' : '') + '" id="aicFold"><ul class="ocp-list" id="aicDet">'   /* 2026-12-05 사용자 지시: 회색 상자 접기 · 펼치기 (기본 접힘 = 첫 문단 두 줄 + 말줄임). 이전엔 5.1.2(i) 때문에 접지 않고 보였음 */
       + '<li><span>보내는 데이터: 발화 음성, 영어 답변 텍스트 (오달이 코칭은 입력한 메시지 · 닉네임 · 학습 현황도 함께)</span></li>'
-      + '<li><span>받는 곳과 목적: Groq Inc. · OpenAI (미국): 음성 받아쓰기 / DeepSeek (중국): 채점 · 코칭 생성</span></li>'
+      + '<li><span>받는 곳과 목적: Groq Inc. · OpenAI · Google LLC (미국): 음성 받아쓰기 / DeepSeek (중국): 채점 · 코칭 생성</span></li>'
       + '<li><span>동의하지 않으면: 기기 내장 음성 인식으로 기본 말하기 연습은 그대로 할 수 있습니다.<br>고정밀 서버 음성 인식 · 실전 AI 채점 · 오달이 코칭은 쓸 수 없습니다.<br>설정에서 언제든 바꿀 수 있습니다.</span></li>'
       + '</ul><button type="button" class="ocp-tg" id="aicTg" aria-expanded="' + (window.IS_IOS_APP ? 'true' : 'false') + '" aria-controls="aicDet"><span class="l-o">펼치기</span><span class="l-c">접기</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button></div>'
       + '<button class="ocp-go" id="aicYes">동의하고 AI 정밀 채점 쓰기</button></div>'
@@ -32810,15 +33006,34 @@ window.OCV_ART = {
     var onRes = function () { var el = document.getElementById('sc-result'); return !!(el && el.classList.contains('on')); };
     var go = function () {
       if (!aiOK()) { window.aiConsentPopup(function () { go(); }, function () { var b = $('aiBody'); if (b) b.textContent = AI_NOCONSENT; }); return; }   /* 2026-12-03 동의 없이 누르면 보내지 않고 동의부터 */
+      sess.__aiTried = true;
       run.disabled = true; run.textContent = 'AI가 읽는 중…'; var st = $('aiState'); if (st) st.textContent = '채점 중';
-      var gp = window.aiGrade(sess);
-      if (window.ocanLoader && !fromHistory) gp = window.ocanLoader.wrap('ai-grade-manual', gp, { delayMs: 160, maxMs: 15000 });
-      gp.then(function () { if (onRes()) rerender(); }).catch(function (e) {
+      var rescuedN = 0;
+      var rp = window.rescueSessionAudioTranscripts
+        ? window.rescueSessionAudioTranscripts(sess, function (idx, total) {
+            var msg = '저장된 녹음 음성 복원 중… (' + idx + '/' + total + ')';
+            run.textContent = msg;
+            var s0 = $('aiState'); if (s0) s0.textContent = msg;
+          })
+        : Promise.resolve({ rescued: 0 });
+      rp.then(function (rr) {
+        rescuedN = (rr && rr.rescued) || 0;
+        if (onRes()) {
+          run.textContent = 'AI가 읽는 중…';
+          var s1 = $('aiState'); if (s1) s1.textContent = '채점 중';
+        }
+        var gp = window.aiGrade(sess);
+        if (window.ocanLoader && !fromHistory) gp = window.ocanLoader.wrap('ai-grade-manual', gp, { delayMs: 160, maxMs: 15000 });
+        return gp;
+      }).then(function () { if (onRes()) rerender(); }).catch(function (e) {
         var msg = String(e && e.message || e), none = msg.indexOf('기록된 정답이 없어') === 0;
         if (!onRes()) return;
-        var b = $('aiBody'); if (b) b.innerHTML = (none ? '' : 'AI 채점을 마치지 못했습니다. 기존 지표로 먼저 표시합니다.<br>') + '<span class="sub">' + esc(msg).replace(/\n/g, '<br>') + '</span>';
+        if (rescuedN > 0) rerender();
+        var b = $('aiBody'), rNow = $('aiRun'), sNow = $('aiState');
+        if (b) b.innerHTML = (none ? '' : 'AI 채점을 마치지 못했습니다. 기존 지표로 먼저 표시합니다.<br>') + '<span class="sub">' + esc(msg).replace(/\n/g, '<br>') + '</span>';
+        if (sNow) sNow.textContent = '';
         if (none) window.tell(msg);
-        run.disabled = false; run.textContent = '다시 시도';
+        if (rNow) { rNow.disabled = false; rNow.textContent = '다시 시도'; }
       });
     };
     run.onclick = function () { go(); };
