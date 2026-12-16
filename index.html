@@ -3045,7 +3045,6 @@ html[data-theme="dark"] #expCats .xcat.xcur,html:not([data-theme]) #expCats .xca
 :is(#sc-exp,#sc-custom,#sc-focus,#sc-listen) .rv-sh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
 :is(#sc-exp,#sc-custom,#sc-focus,#sc-listen) .rv-sh h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.4px}
 #sc-custom #cuAdd{background:var(--panel);border-top:0!important;border:1px solid var(--line);border-radius:6px;padding:16px!important}
-#sc-custom #cuList{margin-top:16px;border-radius:6px}
 :is(#sc-exp,#sc-custom,#sc-focus,#sc-listen) .rv-head [hidden]{display:none!important}
 #cuCats .xcat.ncat{border-radius:4px}#cuCats .xcat.ncat>.xsym{position:absolute}#cuCats .xcat.ncat .xmain{position:absolute}
 #cuCats .xcat.ncat .xhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}#cuCats .xcat.ncat h3{font-size:15px;font-weight:600;word-break:keep-all}
@@ -3219,7 +3218,7 @@ html:not([data-theme="light"]) #sc-learn .sh-cols{background:var(--panel)}
 #sc-quiz .dbar,html.storeapp #sc-quiz .dbar{align-self:center;width:min(calc(100vw - 40px),1180px);box-sizing:border-box;margin-left:0;margin-right:0;padding-top:12px;padding-bottom:14px}
 #sc-quiz .dbar .in{max-width:none}
 #qzName{font-size:18px;letter-spacing:-.3px}
-#qzCard{background:transparent!important}
+#sc-quiz:has(.qzdone) #qzCard{background:transparent!important}
 /* ===== 교재 넓은 화면: 위 머리(교재 이름 · 뒤로 · D-day) 없앰. 이름 · 목차는 왼쪽 기둥에 있다 ===== */
 @media(min-width:900px){html.shell-guide #sc-guide>.ghead{display:none}html.shell-guide #sc-guide #gBody{padding-top:8px}}
 /* 토스 “파트별 만점 기준” 표: 파트 칸은 한 줄로 (좁아서 낱말마다 줄이 바뀌던 것) */
@@ -5806,9 +5805,8 @@ html:not([data-theme="light"]) #xmvF .xv-cnt{color:#fff}
 #xmvL .xv-rail{flex-direction:column;align-items:center;overflow:visible;padding:0 var(--pad)}
 #xmvL .xv-card{flex:none;width:calc(41.61cqw + 21.42cqw * var(--xvp))}
 /* ===== 2026-12-05 내 대본 말하기(#xmvC) 새 화면: 사용자 시안 OCTC-Custom 그대로 (카드 세로 한 줄 · 커버 세로 1.2배 · 본문과 바 간격 16px · 카드 간격 30% 넓게 · «내용보기» 밑줄 글자) ===== */
-#sc-custom:not(.cu-edit)>.xm-card{display:none!important}
-#sc-custom.cu-edit>#xmvC,#sc-custom.cu-nv>#xmvC{display:none!important}
-#sc-custom.cu-edit>.xm-card>.rv-head,#sc-custom.cu-edit>.xm-card .xm-sh,#sc-custom.cu-edit>.xm-card #cuCats{display:none!important}
+#sc-custom>.xm-card{display:none!important}
+#sc-custom.cu-nv>#xmvC{display:none!important}
 html.cu-nv-on .appbg,html.cu-nv-on :is(.fab,#goalFab,#misFab){display:none!important}
 html.cu-nv-on body{background:#fff!important;background-image:none!important}
 html.cu-nv-on .wrap{padding:0!important;max-width:none!important;margin:0!important}
@@ -5992,8 +5990,9 @@ body:has(#sc-learn.on) .appbg i::before{inset:-14%;left:-14%;top:-14%;right:auto
 #ocv .back .bk-gro{background:linear-gradient(270deg,rgba(0,0,0,.20) 0%,rgba(255,255,255,.20) 3.2%,rgba(0,0,0,.08) 5.2%,transparent 9%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
 #ocv .front .bk-shn{background:linear-gradient(112deg,transparent calc(var(--sh-fx) - 26%),rgba(255,255,255,var(--sh-fo)) var(--sh-fx),transparent calc(var(--sh-fx) + 26%))}
 #ocv .back .bk-shn{background:linear-gradient(112deg,transparent calc(var(--sh-bx) - 26%),rgba(255,255,255,var(--sh-bo)) var(--sh-bx),transparent calc(var(--sh-bx) + 26%))}
-#ocv .spine,#ocv .spine-in{width:var(--d);height:100%;left:calc(var(--d)/-2);background:#071D3B}
+#ocv .spine,#ocv .spine-in{width:var(--d);height:100%;left:calc(var(--d)/-2);background:#061C40}
 #ocv .spine{transform:rotateY(-90deg)}
+#ocv .spine img{object-fit:contain;object-position:center;padding:3.5% 0 1.5%;box-sizing:border-box;-webkit-clip-path:inset(0 6% 0 6%);clip-path:inset(0 6% 0 6%)}
 #ocv .spine-in{left:calc(var(--d)/-2 + .45px);transform:rotateY(90deg)}
 #ocv .spine:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.24) 0%,rgba(255,255,255,.08) 26%,rgba(255,255,255,.14) 54%,rgba(0,0,0,.22) 100%)}
 #ocv .volume .pages{width:calc(var(--d) - .8px);left:auto;top:1.2px;height:calc(100% - 2.4px);right:calc(var(--d)/-2 + 1px);backface-visibility:visible;-webkit-backface-visibility:visible;background:repeating-linear-gradient(90deg,#FAF8F3 0px,#FAF8F3 1.3px,#E3DFD5 1.3px,#E3DFD5 2.2px);box-shadow:inset 0 1.5px 2.5px rgba(0,0,0,.14),inset 0 -1.5px 2.5px rgba(0,0,0,.14),inset 1.5px 0 2.5px rgba(0,0,0,.08);transform:rotateY(90deg)}
@@ -6497,10 +6496,11 @@ html body #sc-level .lv .lv-no{display:block;flex:none;min-width:20px;margin-top
 html body #sc-level .lv:disabled .lv-no{color:#b5b5b5}
 html body #sc-level>.card{padding:calc(44px + env(safe-area-inset-top,0px)) 28px calc(120px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px))) 28px!important}
 html body #sc-level .card>.row{padding:14px 28px calc(24px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px))) 28px!important}
-html[data-theme="light"] #sc-quiz:not(:has(.qzdone)) .qzcard{border:0!important;border-radius:11px!important;box-shadow:0 0 7px rgba(35,36,50,.06),0 12px 22px -8px rgba(35,36,50,.16)!important}   /* 2026-12-05 사용자 확정: 사방 그림자 (위 · 좌우 짧게, 아래 가장 길게) */
+html[data-theme="light"] #sc-quiz:not(:has(.qzdone)) #qzCard,html[data-theme="light"] #sc-quiz:not(:has(.qzdone)) .qzcard{background:#FFFFFF!important;border:0!important;border-radius:11px!important;box-shadow:0 0 7px rgba(35,36,50,.06),0 12px 22px -8px rgba(35,36,50,.16)!important}   /* 2026-12-05 사용자 확정: 사방 그림자 + 모바일·PC 불투명 순백색 카드 */
 #sc-quiz #qzMic{margin-right:16px}   /* 2026-12-05 사용자 확정: 녹음 버튼을 왼쪽으로 */
 #sc-quiz .qzcard::before{display:none!important}
-html:not([data-theme="light"]) #sc-quiz .qzcard{border-radius:11px!important}
+html:not([data-theme="light"]) #sc-quiz:not(:has(.qzdone)) #qzCard,html:not([data-theme="light"]) #sc-quiz:not(:has(.qzdone)) .qzcard{background:var(--panel)!important;border-radius:11px!important}
+#sc-quiz:has(.qzdone) #qzCard,#sc-quiz:has(.qzdone) .qzcard{background:transparent!important;border:0!important;box-shadow:none!important}
 #sc-history .tsr-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
 #sc-history .tsr-pair>.tsr-card{margin:0}
 #sc-history .tsr-pair .tsr-crit{margin-top:14px}
@@ -7497,11 +7497,6 @@ html body:has(#sc-title.on) .odfab{width:54px!important;height:54px!important;ma
       <div class="rv-in">
         <div class="xm-sh"><h3>01 · 내 카테고리</h3><span>카드를 누르면 바로 시작해요. 아이콘으로 랜덤 시험 · 목록 · 추가 · 이름 · 삭제</span></div>
         <div id="cuCats"></div>
-        <div class="card" id="cuList" style="display:none">
-      <div class="hd"><h2 id="cuListName"></h2>
-        <span><button class="btn sm" id="cuListPlay">이 카테고리로 시작</button> <button class="btn ghost sm" id="cuListClose">닫기</button></span></div>
-      <div id="cuListRows"></div>
-    </div>
       </div>
     </div>
     </div>
@@ -8507,8 +8502,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.8.3';
+window.APP_VERSION = '1.8.4';
 window.CHANGELOG = [
+  { v: '1.8.4', d: '2026-12-16', items: [
+    '내 대본 말하기 편집 동선 직결: 내용보기 확인창에서 중간 목록 단계 없이 곧바로 내 대본 편집 화면으로 이동해 카테고리 이름과 전체 대본을 한 번에 고치고 저장할 수 있습니다(오답 노트 별표 기록 유지)',
+    '내 대본 저장 및 복귀 전환 시 무지연 4컬러 평면 도트 로딩 화면 적용으로 빈 배경 노출 현상을 차단했습니다',
+    '말하기 퀴즈 현재 문항 카드를 모바일 · PC 전 해상도에서 불투명 순백색 카드로 통일해 배경 그라데이션 비침 없이 선명하게 읽히도록 개선했습니다',
+    'OCTC 및 학습교재 3D 하드커버 북 책등 타이틀 상하 여백 정밀 보정으로 오캔오픽 2주스퍼트 글자 잘림을 해소했습니다'
+  ] },
   { v: '1.8.3', d: '2026-12-16', items: [
     '오캔 14일 패스 이용 한도 · 제공 특전 허브(영어면접 변환 마스터북 PDF · 시험 전 D-3 시크릿 특전 북 · 응시료 장학금 안내) 정밀 동기화 및 한도 도달 전환 시트 개편',
     '과외쌤 오달이 대화 전용 모바일 복사 미니바(복사 · 전체복사) 및 내 대본 말하기 한영 혼합 표현 자동 분리 퀴즈 변환 적용',
@@ -23287,7 +23288,83 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       var d = load(); var x = d.items.find(function (y) { return y.id === id; });
       if (x) { x.en = String(en).trim(); x.ko = String(ko || '').trim(); save(d); }
     },
-    removeItem: function (id) { var d = load(); d.items = d.items.filter(function (x) { return x.id !== id; }); save(d); }
+    removeItem: function (id) { var d = load(); d.items = d.items.filter(function (x) { return x.id !== id; }); save(d); },
+    replaceCatItems: function (catId, name, rows) {
+      var d = load();
+      var cleanName = String(name || '').trim();
+      var c = d.cats.find(function (x) { return x.id === catId; });
+      if (!c) {
+        var newCid = window.customStore.addCat(cleanName || '새 카테고리');
+        var added = window.customStore.addItems(newCid, rows);
+        return { catId: newCid, count: added };
+      }
+      var targetCatId = c.id;
+      if (cleanName && cleanName !== c.name) {
+        var dupCat = d.cats.find(function (x) { return x.id !== c.id && x.name === cleanName; });
+        if (dupCat) {
+          targetCatId = dupCat.id;
+          d.cats = d.cats.filter(function (x) { return x.id !== c.id; });
+        } else {
+          c.name = cleanName;
+        }
+      }
+      var oldCatItems = d.items.filter(function (x) { return x.cat === c.id; });
+      var usedOldIds = Object.create(null);
+      var seenEn = Object.create(null);
+      var nextCatItems = [];
+      var nowTs = Date.now();
+      rows.forEach(function (r, idx) {
+        var en = String((r && r.en) || '').trim();
+        var ko = String((r && r.ko) || '').trim();
+        if (!en) return;
+        if (seenEn[en]) {
+          if (ko && !seenEn[en].ko) seenEn[en].ko = ko;
+          return;
+        }
+        var matched = null;
+        for (var i = 0; i < oldCatItems.length; i++) {
+          var cand = oldCatItems[i];
+          if (!usedOldIds[cand.id] && cand.en === en) { matched = cand; break; }
+        }
+        var item;
+        if (matched) {
+          usedOldIds[matched.id] = true;
+          item = { id: matched.id, cat: targetCatId, en: en, ko: ko, created: matched.created || (nowTs + idx) };
+        } else {
+          item = { id: uid(), cat: targetCatId, en: en, ko: ko, created: nowTs + idx };
+        }
+        seenEn[en] = item;
+        nextCatItems.push(item);
+      });
+      oldCatItems.forEach(function (oldIt) {
+        if (!usedOldIds[oldIt.id] && window.wrongNote && typeof window.wrongNote.remove === 'function') {
+          window.wrongNote.remove('custom|' + oldIt.id);
+        }
+      });
+      if (targetCatId !== c.id) {
+        var existingTargetEn = Object.create(null);
+        d.items.forEach(function (x) { if (x.cat === targetCatId) existingTargetEn[x.en] = true; });
+        var merged = nextCatItems.filter(function (it) { return !existingTargetEn[it.en]; });
+        d.items = d.items.filter(function (x) { return x.cat !== c.id; }).concat(merged);
+        save(d);
+        return { catId: targetCatId, count: d.items.filter(function (x) { return x.cat === targetCatId; }).length };
+      }
+      var out = [], inserted = false;
+      d.items.forEach(function (x) {
+        if (x.cat === c.id) {
+          if (!inserted) {
+            out.push.apply(out, nextCatItems);
+            inserted = true;
+          }
+        } else {
+          out.push(x);
+        }
+      });
+      if (!inserted) out.push.apply(out, nextCatItems);
+      d.items = out;
+      save(d);
+      return { catId: targetCatId, count: nextCatItems.length };
+    }
   };
 
   /* 영어와 한글이 한 줄에 섞여 있으면 경계에서 자른다: 구분 기호가 없어도 된다
@@ -23523,7 +23600,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
           + '<span class="xm-ft"><span>' + n + '문장</span><b>오답 ' + wrong + '개</b></span>'
           + '<div class="xtools">'
           + '<button class="xicon" data-test="' + c.id + '" title="랜덤 시험: 섞어서 · 뒤로 가기 없음 · 한 번만"' + (n ? '' : ' disabled') + '>▶</button>'
-          + '<button class="xicon" data-list="' + c.id + '" title="목록 · 편집">▤</button>'
+          + '<button class="xicon" data-list="' + c.id + '" title="편집">▤</button>'
           + '<button class="xicon" data-add="' + c.id + '" title="이 카테고리에 추가">+</button>'
           + '<button class="xicon" data-ren="' + c.id + '" title="이름 바꾸기">✎</button>'
           + '<button class="xicon" data-del="' + c.id + '" title="카테고리 삭제">⌫</button>'
@@ -23540,7 +23617,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       b.onclick = function () { window.startQuiz('custom:' + b.dataset.test, null, 'sc-custom', { test: true }); };
     });
     $('cuCats').querySelectorAll('[data-list]').forEach(function (b) {
-      b.onclick = function () { V.cat = b.dataset.list; renderList(); };
+      b.onclick = function () { openEdit(b.dataset.list); };
     });
     $('cuCats').querySelectorAll('[data-add]').forEach(function (b) {
       b.onclick = function () { openAdd(b.dataset.add); };
@@ -23561,20 +23638,19 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
         window.ask('“' + c.name + '” 카테고리를 삭제할까요?\n안에 든 ' + n + '문장도 함께 지워집니다.', '삭제', '취소', { foot: true, emNo: true }).then(function (ok) {
           if (!ok) return;
           window.customStore.removeCat(c.id);
-          if (V.cat === c.id) { V.cat = null; $('cuList').style.display = 'none'; }
+          if (V.cat === c.id) V.cat = null;
           window.renderCustom();
         });
       };
     });
 
-    if (V.cat && !window.customStore.cat(V.cat)) V.cat = null;
-    if (V.cat) renderList(); else $('cuList').style.display = 'none';
+    V.cat = null;
     if (!V.adding) $('cuAdd').style.display = 'none';
     try { document.dispatchEvent(new CustomEvent('opic:render')); } catch (e) {}
   };
 
-  /* ----- 추가 패널 (2026-12-09 사용자 지시: 구버전 추가 화면 폐기 · 내 노트(.nv) 단일 화면 포맷으로 통합, 문장 파싱 규칙 100% 유지) ----- */
-  var CU_FS_KEY = 'opic_cunote_fs', cuFs = Math.min(28, Math.max(12, +(localStorage.getItem(CU_FS_KEY) || 16))), cuPrevOpen = false, cuSplit = true, cuTargetCat = null;
+  /* ----- 추가 · 편집 패널 (2026-12-09 내 노트(.nv) 단일 화면 포맷 + 2026-12-16 v1.8.4 내 대본 편집 직행 통합) ----- */
+  var CU_FS_KEY = 'opic_cunote_fs', cuFs = Math.min(28, Math.max(12, +(localStorage.getItem(CU_FS_KEY) || 16))), cuPrevOpen = false, cuSplit = true, cuTargetCat = null, cuEditCatId = null, cuFromEdit = false;
   var CU_IC = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     more: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
@@ -23596,17 +23672,47 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     m.onclick = function (e) { var b = e.target.closest('[data-i]'); if (!b) return; cuPopOff(); onPick(+b.dataset.i); };
     setTimeout(function () { document.addEventListener('pointerdown', cuPopOut, true); }, 0);
   }
+  function syncCuNvTitleBar() {
+    var box = $('cuNv');
+    var bt = box && box.querySelector('.nv-bt');
+    if (bt) bt.textContent = cuEditCatId ? '내 대본 편집' : '내 대본 추가';
+  }
   function cuNvSet(on) {
     var de = document.documentElement, sc = $('sc-custom');
     de.classList.toggle('cu-nv-on', !!on);
-    if (sc) sc.classList.toggle('cu-nv', !!on);
+    if (sc) { sc.classList.toggle('cu-nv', !!on); sc.classList.remove('cu-edit'); }
     var box = $('cuNv'); if (box) box.hidden = !on;
     if (!on) { cuPopOff(); V.adding = false; if ($('cuAdd')) $('cuAdd').style.display = 'none'; if (window.refreshMission) window.refreshMission(); return; }
     var tb = document.querySelector('.tabbar');
     de.style.setProperty('--nvb', (tb && window.innerWidth < 900 && getComputedStyle(tb).display !== 'none' ? Math.round(tb.getBoundingClientRect().height) : 0) + 'px');
     if (window.refreshMission) window.refreshMission();
   }
-  document.addEventListener('opic:nav', function (e) { if (!(e.detail && e.detail.id === 'sc-custom')) cuNvSet(false); });
+  document.addEventListener('opic:nav', function (e) { if (!(e.detail && e.detail.id === 'sc-custom')) { cuEditCatId = null; cuNvSet(false); } });
+  function closeCuNvToHub(flashKey, holdMs, afterToast) {
+    var work = function () {
+      if ($('cuNvText') && (cuFromEdit || flashKey === 'custom-save')) $('cuNvText').value = '';
+      if ($('cuAddText') && (cuFromEdit || flashKey === 'custom-save')) $('cuAddText').value = '';
+      cuPrevOpen = false;
+      cuEditCatId = null;
+      cuFromEdit = false;
+      syncCuNvTitleBar();
+      cuNvSet(false);
+      V.cat = null;
+      if ($('sc-custom') && !$('sc-custom').classList.contains('on')) nav('sc-custom');
+      window.renderCustom();
+    };
+    if (window.ocanLoader && window.ocanLoader.flash) {
+      var isSyncWebdriver = typeof navigator !== 'undefined' && navigator.webdriver && !window.__TEST_LOADER;
+      window.ocanLoader.flash(flashKey || 'custom-back', work, { minHold: holdMs || 320 });
+      if (afterToast) {
+        if (isSyncWebdriver) { if (window.toast) window.toast(afterToast); }
+        else setTimeout(function () { if (window.toast) window.toast(afterToast); }, (holdMs || 320) + 40);
+      }
+    } else {
+      work();
+      if (afterToast && window.toast) window.toast(afterToast);
+    }
+  }
   function ensureCuNv() {
     var sc = $('sc-custom'); if (!sc) return null;
     var box = $('cuNv'); if (box) return box;
@@ -23619,7 +23725,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '<div class="a4"><textarea id="cuNvText" class="ntext nv-tx" style="font-size:' + cuFs + 'px" spellcheck="false" placeholder="외울 영어 대본이나 문장을 붙여넣으세요.\n\n· 영어 줄 다음 줄에 한글 뜻 (오달이 대본 형식)\n· 한 줄에 영어와 한글 이어 쓰기 (I usually sleep in. 주말엔 늦잠 자요.)\n· 뜻 없이 영어 대본만 통째로 붙여넣기 (마침표 단위로 자동 분리)\n· 사실 오달이한테 물어보면 양식에 맞춰서 다 써줌."></textarea></div>'
       + '<div class="nv-foot"><button type="button" class="nv-list" id="cuNvCats">' + CU_IC.list + '<span id="cuNvCatLbl">카테고리 고르기</span></button><button type="button" class="nv-fs" id="cuNvFs">가 · <span id="cuNvFsV">' + cuFs + '</span><i aria-hidden="true">▼</i></button></div>';
     sc.appendChild(box);
-    $('cuNvBack').onclick = function () { cuNvSet(false); window.renderCustom(); };
+    $('cuNvBack').onclick = function () { closeCuNvToHub('custom-back', 280); };
     $('cuNvSave').onclick = commitAdd;
     $('cuNvText').oninput = function () { if ($('cuAddText')) $('cuAddText').value = this.value; previewAdd(); };
     $('cuNvTitle').oninput = function () { if ($('cuNvMsg')) $('cuNvMsg').textContent = ''; };
@@ -23641,11 +23747,22 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       var items = [{ t: '+ 새 카테고리 직접 입력', on: !curName || !d.cats.some(function (c) { return c.name === curName; }) }]
         .concat(d.cats.map(function (c, idx) {
           var cnt = d.items.filter(function (x) { return x.cat === c.id; }).length;
-          return { t: (idx + 1) + '. ' + c.name + ' (' + cnt + '문장)', on: c.name === curName };
+          return { t: (idx + 1) + '. ' + c.name + ' (' + cnt + '문장)', on: cuEditCatId ? c.id === cuEditCatId : c.name === curName };
         }));
       cuPop(this, items, function (i) {
-        if (i === 0) { cuTargetCat = null; $('cuNvTitle').value = ''; $('cuNvCatLbl').textContent = '새 카테고리'; $('cuNvTitle').focus(); }
-        else { var picked = d.cats[i - 1]; if (picked) { cuTargetCat = picked.id; $('cuNvTitle').value = picked.name; $('cuNvCatLbl').textContent = picked.name; $('cuNvText').focus(); } }
+        if (i === 0) {
+          var wasEdit = !!cuEditCatId;
+          cuEditCatId = null; cuFromEdit = false; cuTargetCat = null; syncCuNvTitleBar();
+          $('cuNvTitle').value = ''; $('cuNvCatLbl').textContent = '새 카테고리';
+          if (wasEdit) { $('cuNvText').value = ''; if ($('cuAddText')) $('cuAddText').value = ''; cuPrevOpen = false; previewAdd(); }
+          $('cuNvTitle').focus();
+        } else {
+          var picked = d.cats[i - 1];
+          if (picked) {
+            if (cuEditCatId) { openEdit(picked.id); }
+            else { cuTargetCat = picked.id; $('cuNvTitle').value = picked.name; $('cuNvCatLbl').textContent = picked.name; $('cuNvText').focus(); }
+          }
+        }
       });
     };
     $('cuNvFs').onclick = function () {
@@ -23654,7 +23771,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     };
     $('cuNvMore').onclick = function () {
       var d = load(), curName = ($('cuNvTitle').value || '').trim();
-      var matched = d.cats.find(function (c) { return c.name === curName; });
+      var matched = cuEditCatId ? d.cats.find(function (c) { return c.id === cuEditCatId; }) : d.cats.find(function (c) { return c.name === curName; });
       var opts = [
         { t: cuSplit ? '줄 단위로 분리 (자동 분리 끄기)' : '문장 단위로 자동 분리 켜기' },
         { t: '입력 내용 모두 비우기', dan: !matched }
@@ -23668,17 +23785,49 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
           window.ask('"' + matched.name + '" 카테고리를 삭제할까요?\n안에 든 ' + cnt + '문장도 함께 지워집니다.', '삭제', '취소', { foot: true, emNo: true }).then(function (ok) {
             if (!ok) return;
             window.customStore.removeCat(matched.id);
-            cuTargetCat = null; $('cuNvTitle').value = ''; $('cuNvCatLbl').textContent = '카테고리 고르기';
-            window.renderCustom();
+            cuTargetCat = null; cuEditCatId = null; cuFromEdit = true;
+            closeCuNvToHub('custom-del', 320, '"' + matched.name + '" 카테고리를 삭제했어요.');
           });
         }
       });
     };
     return box;
   }
-  function openAdd(catId, prefillText) {
+  function openEdit(catId) {
     ensureCuNv();
+    var d = load();
+    var found = catId ? d.cats.find(function (c) { return c.id === catId; }) : null;
+    if (!found) { openAdd(null); return; }
+    if ($('sc-custom') && !$('sc-custom').classList.contains('on')) nav('sc-custom');
     V.adding = true;
+    cuEditCatId = found.id;
+    cuTargetCat = found.id;
+    cuFromEdit = true;
+    syncCuNvTitleBar();
+    if ($('cuAdd')) $('cuAdd').style.display = 'none';
+    var list = d.items.filter(function (x) { return x.cat === found.id; });
+    var txt = list.map(function (x) { return x.en + (x.ko ? '\n' + x.ko : ''); }).join('\n\n');
+    $('cuNvTitle').value = found.name;
+    $('cuNvCatLbl').textContent = found.name;
+    $('cuNvMsg').textContent = '';
+    $('cuNvText').value = txt;
+    if ($('cuAddText')) $('cuAddText').value = txt;
+    cuPrevOpen = list.length > 0;
+    cuNvSet(true);
+    previewAdd();
+    setTimeout(function () {
+      var tx = $('cuNvText'), pv = $('cuNvPrev');
+      if (pv) pv.scrollTop = 0;
+      if (tx) { tx.scrollTop = 0; tx.focus(); }
+    }, 30);
+  }
+  function openAdd(catId, prefillText, opts) {
+    if (opts && opts.replace && catId) { openEdit(catId); return; }
+    ensureCuNv();
+    if ($('sc-custom') && !$('sc-custom').classList.contains('on')) nav('sc-custom');
+    V.adding = true;
+    cuEditCatId = null;
+    syncCuNvTitleBar();
     var d = load();
     var found = catId ? d.cats.find(function (c) { return c.id === catId; }) : null;
     cuTargetCat = found ? found.id : null;
@@ -23690,7 +23839,13 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       $('cuNvText').value = prefillText.trim();
       if ($('cuAddText')) $('cuAddText').value = $('cuNvText').value;
       cuPrevOpen = true;
+      cuFromEdit = false;
     } else {
+      if (cuFromEdit) {
+        $('cuNvText').value = '';
+        if ($('cuAddText')) $('cuAddText').value = '';
+        cuFromEdit = false;
+      }
       cuPrevOpen = false;
     }
     cuNvSet(true);
@@ -23752,75 +23907,23 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (!rows.length) { if (msg) msg.textContent = '붙여넣을 영어 문장을 입력해 주세요.'; if (txEl) txEl.focus(); return; }
     var name = (($('cuNvTitle') && $('cuNvTitle').value) || '').trim();
     if (!name) { if (msg) msg.textContent = '위 제목 칸에 카테고리 이름을 적거나 아래에서 카테고리를 골라 주세요.'; if ($('cuNvTitle')) $('cuNvTitle').focus(); return; }
-    var catId = window.customStore.addCat(name);
-    var n = window.customStore.addItems(catId, rows);
-    if ($('cuNvText')) $('cuNvText').value = '';
-    if ($('cuAddText')) $('cuAddText').value = '';
-    cuPrevOpen = false;
-    cuNvSet(false);
-    V.cat = null;
-    window.renderCustom();
-    window.tell(n + '문장을 "' + window.customStore.cat(catId).name + '"에 넣었습니다.' + (rows.length - n ? '\n(이미 있던 ' + (rows.length - n) + '문장은 건너뜀)' : ''), '확인');
+    var toastMsg = '';
+    if (cuEditCatId) {
+      var res = window.customStore.replaceCatItems(cuEditCatId, name, rows);
+      var editedCat = window.customStore.cat(res.catId);
+      toastMsg = '"' + (editedCat ? editedCat.name : name) + '" 대본 ' + res.count + '문장을 저장했어요.';
+    } else {
+      var catId = window.customStore.addCat(name);
+      var n = window.customStore.addItems(catId, rows);
+      var addedCat = window.customStore.cat(catId);
+      toastMsg = n + '문장을 "' + (addedCat ? addedCat.name : name) + '"에 넣었습니다.' + (rows.length - n ? ' (중복 ' + (rows.length - n) + '문장 제외)' : '');
+    }
+    closeCuNvToHub('custom-save', 420, toastMsg);
   }
   window.openCustomNoteAdd = openAdd;
+  window.openCustomNoteEdit = openEdit;
 
-  /* ----- 목록 · 편집 ----- */
-  function renderList() {
-    var c = window.customStore.cat(V.cat); if (!c) { $('cuList').style.display = 'none'; return; }
-    var list = window.customStore.items(c.id);
-    var wn = window.wrongNote.all();
-    $('cuList').style.display = 'block';
-    $('cuListName').textContent = c.name + ' · ' + list.length + '문장';
-    $('cuListRows').innerHTML = list.length ? list.map(function (x) {
-      var inNote = !!wn['custom|' + x.id];
-      return '<div class="elr curow" data-id="' + x.id + '">'
-        + '<span class="lvn">·</span>'
-        + '<span class="elt"><span class="een">' + esc(x.en) + '</span>'
-        + '<span class="eko">' + (x.ko ? esc(x.ko) : '<span style="color:var(--dim)">뜻 없음: ✎ 로 추가</span>') + '</span></span>'
-        + '<span class="ecat"><button class="btn ghost sm" data-edit="' + x.id + '">✎</button> <button class="btn ghost sm" data-rm="' + x.id + '">🗑</button></span>'
-        + '<button class="say" data-say="' + esc(x.en) + '">' + window.SPK_ICON + '</button>'
-        + '<button class="scrap' + (inNote ? ' on' : '') + '" data-scrap="' + x.id + '">' + (inNote ? '★' : '☆') + '</button>'
-        + '</div>';
-    }).join('') : '<div class="sub">비어 있습니다.</div>';
-
-    $('cuListRows').querySelectorAll('[data-rm]').forEach(function (b) {
-      b.onclick = function () { window.customStore.removeItem(b.dataset.rm); window.wrongNote.remove('custom|' + b.dataset.rm); window.renderCustom(); };
-    });
-    $('cuListRows').querySelectorAll('[data-scrap]').forEach(function (b) {
-      b.onclick = function () {
-        var x = load().items.find(function (y) { return y.id === b.dataset.scrap; }); if (!x) return;
-        var id = 'custom|' + x.id;
-        if (window.wrongNote.all()[id]) { window.wrongNote.remove(id); b.classList.remove('on'); b.textContent = '☆'; }
-        else { window.wrongNote.add({ id: id, en: x.en, ko: x.ko || x.en.split(/\s+/).slice(0, 2).join(' ') + ' ···', kind: 'custom', src: 'custom:' + x.cat, srcName: c.name }); b.classList.add('on'); b.textContent = '★'; }
-      };
-    });
-    $('cuListRows').querySelectorAll('[data-edit]').forEach(function (b) {
-      b.onclick = function () { editRow(b.dataset.edit); };
-    });
-    $('cuListPlay').onclick = function () { window.startQuiz('custom:' + c.id, null, 'sc-custom'); };
-    $('cuListPlay').disabled = !list.length;
-    $('cuListClose').onclick = function () { V.cat = null; $('cuList').style.display = 'none'; };
-  }
-  function editRow(id) {
-    var x = load().items.find(function (y) { return y.id === id; }); if (!x) return;
-    var row = $('cuListRows').querySelector('[data-id="' + id + '"]'); if (!row) return;
-    row.innerHTML = '<span class="lvn">✎</span><span class="elt" style="gap:6px;display:flex;flex-direction:column">'
-      + '<input class="cuin" id="cuE_en" value="' + esc(x.en) + '" placeholder="English sentence">'
-      + '<input class="cuin" id="cuE_ko" value="' + esc(x.ko) + '" placeholder="한글 뜻 (비워도 됨)"></span>'
-      + '<span class="ecat" style="grid-column:span 3;display:flex;gap:6px;justify-content:flex-end">'
-      + '<button class="btn sm" id="cuE_ok">저장</button><button class="btn ghost sm" id="cuE_no">취소</button></span>';
-    row.style.gridTemplateColumns = '26px 1fr auto';
-    $('cuE_en').focus();
-    $('cuE_ok').onclick = function () {
-      var en = $('cuE_en').value.trim(); if (!en) { $('cuE_en').focus(); return; }
-      window.customStore.updateItem(id, en, $('cuE_ko').value);
-      renderList(); window.renderCustom();
-    };
-    $('cuE_no').onclick = renderList;
-    row.querySelectorAll('input').forEach(function (i) {
-      i.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); $('cuE_ok').click(); } if (e.key === 'Escape') renderList(); };
-    });
-  }
+  /* ----- 구 목록 화면(사진 2) 2026-12-16 v1.8.4 완전 삭제: 내용보기 편집은 내 대본 편집(#cuNv) 단일 직행 ----- */
 
   /* 한 줄 입력 팝업 (브라우저 prompt 대체) */
   window.prompt2 = function (label, val) {
@@ -23843,11 +23946,10 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   function wire() {
     if (!$('cuBack') || $('cuBack').__w) return; $('cuBack').__w = 1;
     $('cuBack').onclick = function () {
-      if (document.documentElement.classList.contains('cu-nv-on')) { cuNvSet(false); window.renderCustom(); return; }
-      if ($('cuList') && $('cuList').style.display === 'block') { V.cat = null; $('cuList').style.display = 'none'; window.renderCustom(); return; }
+      if (document.documentElement.classList.contains('cu-nv-on')) { closeCuNvToHub('custom-back', 280); return; }
       window.renderLearnHub(); nav('sc-learn');
     };
-    $('cuAddBtn').onclick = function () { if (document.documentElement.classList.contains('cu-nv-on')) { cuNvSet(false); window.renderCustom(); } else openAdd(null); };
+    $('cuAddBtn').onclick = function () { if (document.documentElement.classList.contains('cu-nv-on')) { closeCuNvToHub('custom-back', 280); } else openAdd(null); };
     $('cuAddSave').onclick = commitAdd;
     $('cuAddCat').onchange = toggleNewCat;
     $('cuAddText').oninput = previewAdd;
@@ -25560,8 +25662,8 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   };
   window.BOOKS = BOOK;
   var CSS = ''
-    + '.bk3d{--w:220px;--h:275px;--d:26px;--bk-in:#DF5504;--bk-sp:#071D3B;position:relative;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}'
-    + '.bk3d[data-kind="toss"]{--bk-in:#139685;--bk-sp:#0D2432}'
+    + '.bk3d{--w:220px;--h:275px;--d:26px;--bk-in:#DF5504;--bk-sp:#061C40;position:relative;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}'
+    + '.bk3d[data-kind="toss"]{--bk-in:#139685;--bk-sp:#0A1F43}'
     + '.bk3d.is-dragging,.bk3d.is-dragging *{cursor:grabbing!important}'
     + '.bk3d .bkbook{--sh-fx:38%;--sh-fo:.14;--sh-bx:52%;--sh-bo:0;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(-2.5deg) rotateY(24deg)}'
     + '.bk3d .bkf{position:absolute;display:block;top:0;left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}'
@@ -25578,6 +25680,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     + '.bk3d .back .bk-shn{background:linear-gradient(112deg,transparent calc(var(--sh-bx) - 26%),rgba(255,255,255,var(--sh-bo)) var(--sh-bx),transparent calc(var(--sh-bx) + 26%))}'
     + '.bk3d .spine,.bk3d .spine-in{width:var(--d);height:100%;left:calc(var(--d)/-2);background:var(--bk-sp)}'
     + '.bk3d .spine{transform:rotateY(-90deg)}'
+    + '.bk3d .spine img{object-fit:contain;object-position:center;padding:3.5% 0 1.5%;box-sizing:border-box;-webkit-clip-path:inset(0 6% 0 6%);clip-path:inset(0 6% 0 6%)}'
     + '.bk3d .spine-in{left:calc(var(--d)/-2 + .5px);transform:rotateY(90deg)}'
     + '.bk3d .spine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.24) 0%,rgba(255,255,255,.08) 26%,rgba(255,255,255,.14) 54%,rgba(0,0,0,.22) 100%)}'
     + '.bk3d .pages{width:calc(var(--d) - 1px);height:calc(100% - 3px);top:1.5px;left:auto;right:calc(var(--d)/-2 + 1.2px);backface-visibility:visible;-webkit-backface-visibility:visible;background:repeating-linear-gradient(90deg,#FAF8F3 0px,#FAF8F3 1.4px,#E3DFD5 1.4px,#E3DFD5 2.3px);box-shadow:inset 0 2px 3px rgba(0,0,0,.14),inset 0 -2px 3px rgba(0,0,0,.14),inset 2px 0 3px rgba(0,0,0,.08);transform:rotateY(90deg)}'
@@ -26774,11 +26877,11 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     window.renderListen = function () { var r = rl.apply(this, arguments); try { L.render(); } catch (e) { console.error(e); } return r; };
   }
   /* ---------- 내 대본 말하기 (2026-12-05 사용자 시안 OCTC-Custom) ----------
-     카드 세로 한 줄 · 제목 줄 오른쪽 «내용보기»(그 대본 문장 보기, 확인창의 «목록 · 편집» = 원래 목록 · 편집 패널) · 카드 누르면 바로 시작(문장 0개면 추가)
-     아래 박스 «내 대본 추가하기» + = 원래 «문제 추가» 패널. 추가 · 목록 패널이 열린 동안은 원래 화면을 보여 준다 (카테고리 이름 바꾸기 · 삭제 · 랜덤 시험도 거기서) */
+     카드 세로 한 줄 · 제목 줄 오른쪽 «내용보기»(그 대본 문장 보기, 확인창의 «편집» = 2026-12-16 v1.8.4 내 대본 편집 전체 화면 직행, 구 목록 화면 삭제) · 카드 누르면 바로 시작(문장 0개면 편집)
+     아래 박스 «내 대본 추가하기» + = 내 대본 추가 전체 화면 */
   var CU_ART = ['desc_person', 'desc_place', 'desc_thing', 'filler', 'routine', 'past_tell', 'feel', 'connect', 'opinion', 'rp_ask', 'rp_solve', 'compare', 'survive', 't_b3'];
   var cuSc = $('sc-custom');
-  function cuEdit() { var l = $('cuList'); if (cuSc) cuSc.classList.toggle('cu-edit', !!(l && l.style.display === 'block')); }
+  if (cuSc) cuSc.classList.remove('cu-edit');
   var C = make({
     sc: 'sc-custom', id: 'xmvC', label: '내 카테고리', back: 'cuBack', plus: true,
     onAction: function () { if (window.openCustomNoteAdd) window.openCustomNoteAdd(null); else { var b = $('cuAddBtn'); if (b) b.click(); } },
@@ -26791,11 +26894,15 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
           aria: c.name + (n ? ' 시작' : ''),
           see: function () {
             var txt = list.map(function (x) { return x.en + (x.ko ? '\n' + x.ko : ''); }).join('\n\n') || '아직 문장이 없어요.';
-            var pr = window.ask(c.name + '\n' + txt, '목록 · 편집', '닫기', { foot: true });
+            var pr = window.ask(c.name + '\n' + txt, '편집', '닫기', { foot: true });
             setTimeout(function () { var m = document.querySelector('#dlgMask .modal'); if (m) m.scrollTop = 0; }, 60);   /* 확인 버튼 초점 때문에 맨 아래로 내려간 창을 제목부터 보이게 */
-            pr.then(function (ok) { if (!ok) return; var b = $('cuCats') && $('cuCats').querySelector('[data-list="' + c.id + '"]'); if (b) { b.click(); cuEdit(); var l = $('cuList'); if (l && l.scrollIntoView) l.scrollIntoView({ block: 'start' }); } });
+            pr.then(function (ok) {
+              if (!ok) return;
+              if (window.openCustomNoteEdit) window.openCustomNoteEdit(c.id);
+              else if (window.openCustomNoteAdd) window.openCustomNoteAdd(c.id, list.length ? txt : '', { replace: true });
+            });
           },
-          go: function () { if (n) window.startQuiz('custom:' + c.id, null, 'sc-custom'); else if (window.openCustomNoteAdd) window.openCustomNoteAdd(c.id); else { var b = $('cuCats') && $('cuCats').querySelector('[data-add="' + c.id + '"]'); if (b) b.click(); } } };
+          go: function () { if (n) window.startQuiz('custom:' + c.id, null, 'sc-custom'); else if (window.openCustomNoteEdit) window.openCustomNoteEdit(c.id); else if (window.openCustomNoteAdd) window.openCustomNoteAdd(c.id); } };
       });
       return {
         title: '내 대본 말하기',
@@ -26807,9 +26914,14 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   });
   if (C && window.renderCustom) {
     var rc = window.renderCustom;
-    window.renderCustom = function () { var r = rc.apply(this, arguments); try { C.render(); cuEdit(); } catch (e) { console.error(e); } return r; };
-    if (window.MutationObserver && cuSc) new MutationObserver(function () { if (cuSc.classList.contains('on')) return; var l = $('cuList'), a = $('cuAdd'); if (l && l.style.display === 'block' && $('cuListClose')) $('cuListClose').click(); if (a && a.style.display === 'block' && $('cuAddBtn')) $('cuAddBtn').click(); }).observe(cuSc, { attributes: true, attributeFilter: ['class'] });   /* 폰 뒤로 등으로 화면을 떠나면 패널을 닫아, 다시 들어올 때 새 화면이 먼저 보이게 */
-    if (window.MutationObserver) ['cuAdd', 'cuList'].forEach(function (id) { var el = $(id); if (el) new MutationObserver(cuEdit).observe(el, { attributes: true, attributeFilter: ['style'] }); });
+    window.renderCustom = function () {
+      var r = rc.apply(this, arguments);
+      try {
+        if (cuSc) cuSc.classList.remove('cu-edit');
+        C.render();
+      } catch (e) { console.error(e); }
+      return r;
+    };
   }
 })();
 
