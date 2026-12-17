@@ -7321,6 +7321,7 @@ html body:has(#sc-title.on) .odfab{width:54px!important;height:54px!important;ma
       <h3>문항별 분석 · 풀이 전략</h3><p>문항을 눌러 펼치세요</p>
       <div id="resItems"></div>
     </div>
+    <div id="resBlogReward"></div>
     <div class="tsr-row" id="resRow" style="justify-content:center;margin-top:4px">
       <button class="btn pill" id="resAgain">다시 응시</button>
     </div></div>
@@ -19234,6 +19235,15 @@ window.koOf = function (en) {
       };
     });
     $('resAgain').style.display = fromHistory ? 'none' : '';
+    var rbr = $('resBlogReward');
+    if (rbr) {
+      if (window.blogDiagReward && (sess.mode === 'onboard' || nItems >= 5)) {
+        rbr.innerHTML = window.blogDiagReward.html({ diagLevel: lv });
+        window.blogDiagReward.wire(rbr, { diagLevel: lv });
+      } else {
+        rbr.innerHTML = '';
+      }
+    }
     /* 2026-10-30: 하단 “타이틀로/결과 목록으로” 버튼 삭제 → 맨 위 카드 꺽쇠가 뒤로가기 */
     $('resBack').onclick = function () { if (fromHistory) { window.navBack('sc-history'); } else if (sess.fromCoach && window.odalCoach) { window.odalCoach.open(); } else if (sess.mode === 'focus' && window.renderFocus) { window.renderFocus(); nav('sc-focus'); } else if (sess.__backToLearn && window.renderLearnHub) { delete sess.__backToLearn; window.renderLearnHub(); nav('sc-learn'); } else { nav('sc-title'); } };
     $('resRow').style.display = fromHistory ? 'none' : '';
@@ -27827,6 +27837,7 @@ window.OCV_ART = {
     } else h += rg(0, 1, '-', ['답변 길이', '첫 모의고사 뒤에']) + rg(0, 1, '-', ['분당 단어', '첫 모의고사 뒤에']) + rg(0, 1, '-', ['외운 티', '첫 모의고사 뒤에']);
     h += '</div></div>';
     if (has) h += '<div class="r2-cta"><button type="button" class="r2-btng" data-go="rx">원인 · 처방 보기</button></div>';
+    if (window.blogDiagReward) h += window.blogDiagReward.html({ diagLevel: has && n.level ? n.level.l : '' });
     return h + '</div>';
   }
 
@@ -27979,6 +27990,7 @@ window.OCV_ART = {
       ui.mon = Math.min(0, ui.mon + (+b.dataset.mon)); cal.innerHTML = calendar(); if (window.motionScan) window.motionScan();
       var nb = cal.querySelector('[data-mon="' + b.dataset.mon + '"]'); if (nb && !nb.disabled) nb.focus();
     };
+    if (window.blogDiagReward) window.blogDiagReward.wire(box);
   }
 
   var rc0 = window.renderConsult;
@@ -38041,11 +38053,13 @@ window.DEFAV = [
         return '<div class="tsr-item fr-lock"><span class="fr-li">' + LOCK + '</span><span class="tsr-tx"><b>Q' + esc(it.no) + ' · ' + esc(it.topicKo || '') + '</b><small>교정 문장 · 풀이 전략 잠김</small></span></div>';
       }).join('') + '</div></div>'
       + '<div class="tsr-card fr-cta">' + ctaHTML() + '</div>'
+      + (window.blogDiagReward ? window.blogDiagReward.html({ diagLevel: lv }) : '')
       + '</div>';
     $('frBack').onclick = function () { if (window.navScreen) window.navScreen('sc-title'); if (window.refreshTitleBar) window.refreshTitleBar(); };
     $('frBuy').onclick = buy;
     var b14 = $('frBuy14'); if (b14) b14.onclick = function () { if (window.goBuy) window.goBuy('pass14'); };
     var ab = $('frAi'); if (ab) ab.onclick = function () { aiSample(sess); };
+    if (window.blogDiagReward) window.blogDiagReward.wire(root, { diagLevel: lv });
   }
   function buy() {
     var totB = (cur && cur.items && cur.items.length) || 5;
@@ -38106,6 +38120,269 @@ window.DEFAV = [
   }
   document.addEventListener('app:signedin', function () { setTimeout(resume, 1500); });
   document.addEventListener('app:ready', function () { setTimeout(resume, 1800); });
+})();
+
+/* ===== 79s_blogreward.js ===== */
+/* ===== 무료 5문항 진단 결과 블로그 공부 다짐 기록 이벤트 위젯 =====
+   - 무료 진단 결과(#sc-freeres), 진단 리포트(#sc-consult), 진단 완료 결과(#sc-result) 하단에 공용으로 붙인다.
+   - 호출: POST https://foumovwrenrydfnutlpl.supabase.co/functions/v1/blog-vending-api
+     payload: { action: "submit_diag_reward", blog_url, phone, user_id, user_email, user_name, diag_level }
+   - 완료 시 localStorage(ocan_blog_diag_reward_v1)에 상태를 저장하고 초록 완료 배너를 표시한다. */
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://foumovwrenrydfnutlpl.supabase.co/functions/v1/blog-vending-api';
+  var STORE_KEY = 'ocan_blog_diag_reward_v1';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function loadDone() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && parsed.verified ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveDone(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function getUserMeta() {
+    var cu = null;
+    var au = null;
+    try { cu = (window.cloud && window.cloud.user && window.cloud.user()) || null; } catch (e) {}
+    try { au = (window.auth && window.auth.user && window.auth.user()) || null; } catch (e) {}
+    var um = (cu && cu.user_metadata) || {};
+    var userId = (cu && cu.id) || (au && au.id) || '';
+    var userEmail = (cu && cu.email) || (au && au.email) || '';
+    var userName = '';
+    try {
+      userName = (window.auth && window.auth.name && window.auth.name()) || '';
+    } catch (e) {}
+    if (!userName) {
+      try {
+        userName = (window.store && window.store.s && window.store.s().userName) || '';
+      } catch (e) {}
+    }
+    if (!userName) {
+      userName = um.name || um.full_name || um.nickname || '';
+    }
+    return {
+      user_id: String(userId || ''),
+      user_email: String(userEmail || ''),
+      user_name: String(userName || '')
+    };
+  }
+
+  function injectStyle() {
+    if (document.getElementById('ocanBlogRewardStyle')) return;
+    var css = ''
+      + '.bdr-card{background:#FFFFFF;border:1px solid #E4E4EA;border-radius:11px;box-shadow:0 1px 2px rgba(23,24,43,.04),0 4px 11px rgba(35,36,50,.08);padding:22px 24px;margin:16px 0 0;box-sizing:border-box;color:var(--tx,#20213B);text-align:left}'
+      + '.bdr-card *{box-sizing:border-box}'
+      + 'html:not([data-theme="light"]) .bdr-card{background:var(--panel);border-color:var(--line);box-shadow:0 10px 26px -10px rgba(0,0,0,.45)}'
+      + '.rp2 .bdr-card{margin:24px 0 0;padding:26px 28px}'
+      + '.bdr-eyebrow{font-size:12px;font-weight:700;line-height:18px;color:var(--ac,#441A7A);letter-spacing:-0.2px;margin:0 0 6px}'
+      + 'html .bdr-card .bdr-title{font-size:17px;font-weight:700;line-height:24px;letter-spacing:-0.4px;color:var(--tx,#20213B);margin:0;word-break:keep-all}'
+      + 'html .bdr-card .bdr-desc{font-size:13.5px;font-weight:400;line-height:21px;color:var(--mut,#4F515C);margin:8px 0 0;word-break:keep-all}'
+      + '.bdr-rules{list-style:none;margin:14px 0 0;padding:12px 14px;background:var(--panel2,#F6F6FA);border-radius:8px;border:1px solid var(--line,#EAEAEC)}'
+      + '.bdr-rules li{font-size:13px;line-height:20px;color:var(--tx,#20213B);word-break:keep-all;padding:2px 0}'
+      + '.bdr-form{display:grid;gap:10px;margin:16px 0 0}'
+      + '.bdr-field{display:grid;gap:5px}'
+      + '.bdr-label{font-size:12.5px;font-weight:600;line-height:18px;color:var(--tx,#20213B)}'
+      + 'html .bdr-card input.bdr-inp{width:100%;height:44px;padding:0 13px;border:1px solid var(--line,#D8D8E2);border-radius:8px;background:var(--panel,#FFFFFF);color:var(--tx,#20213B);font-family:inherit;font-size:13.5px;line-height:20px;outline:none;transition:border-color 0.15s ease}'
+      + 'html .bdr-card input.bdr-inp:focus{border-color:var(--ac,#441A7A)}'
+      + 'html .bdr-card input.bdr-inp::placeholder{color:var(--dim,#8B8D98)}'
+      + 'html .bdr-card button.bdr-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:4px 0 0;padding:0 18px;border:0;border-radius:8px;background:var(--ac,#441A7A);color:#FFFFFF;font-family:inherit;font-size:14.5px;font-weight:700;line-height:20px;letter-spacing:-0.2px;cursor:pointer;transition:opacity 0.15s ease}'
+      + 'html .bdr-card button.bdr-btn:hover{opacity:0.92}'
+      + 'html .bdr-card button.bdr-btn:disabled{opacity:0.55;cursor:not-allowed}'
+      + '.bdr-ok{margin:16px 0 0;padding:15px 16px;border-radius:8px;background:#EDF7F0;border:1px solid #B7DFC2;color:#1F5E34;font-size:13.5px;font-weight:600;line-height:21px;word-break:keep-all}'
+      + 'html:not([data-theme="light"]) .bdr-ok{background:rgba(46,125,78,0.18);border-color:rgba(78,155,108,0.45);color:#B9E2C6}'
+      + '.bdr-ok-sub{margin:6px 0 0;font-size:12px;font-weight:400;line-height:18px;opacity:0.86;word-break:break-all}'
+      + '.bdr-err{margin:14px 0 0;padding:13px 15px;border-radius:8px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:13px;line-height:20px;word-break:keep-all}'
+      + 'html:not([data-theme="light"]) .bdr-err{background:rgba(220,38,38,0.14);border-color:rgba(248,113,113,0.4);color:#FCA5A5}'
+      + '.bdr-err-h{font-weight:700;margin:0 0 6px;font-size:13px;line-height:19px}'
+      + '.bdr-err ul{margin:0;padding:0 0 0 18px}'
+      + '.bdr-err li{margin:2px 0;font-size:12.5px;line-height:19px}'
+      + '@media(max-width:600px){.bdr-card{padding:18px 16px}.rp2 .bdr-card{padding:18px 16px;margin:16px 0 0}}';
+    var st = document.createElement('style');
+    st.id = 'ocanBlogRewardStyle';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function renderHTML(opts) {
+    injectStyle();
+    opts = opts || {};
+    var diagLevel = String(opts.diagLevel || '');
+    var done = loadDone();
+    var bodyHtml = '';
+    if (done) {
+      bodyHtml = '<div class="bdr-ok" role="status">'
+        + '5초 자동 확인 완료! 24시간 전체공개 유지 확인 후 입력하신 번호로 스타벅스 아메리카노 기프티콘을 보내드립니다.'
+        + (done.blog_url ? '<div class="bdr-ok-sub">등록한 글: ' + esc(done.blog_url) + '</div>' : '')
+        + '</div>';
+    } else {
+      bodyHtml = '<form class="bdr-form" novalidate>'
+        + '<div class="bdr-field">'
+        + '<label class="bdr-label">네이버 블로그 글 주소</label>'
+        + '<input type="url" inputmode="url" class="bdr-inp" name="blog_url" autocomplete="url" placeholder="네이버 블로그 글 주소 (예: https://blog.naver.com/아이디/글번호)">'
+        + '</div>'
+        + '<div class="bdr-field">'
+        + '<label class="bdr-label">기프티콘 받으실 휴대폰 번호</label>'
+        + '<input type="tel" inputmode="tel" class="bdr-inp" name="phone" autocomplete="tel" placeholder="기프티콘 받으실 휴대폰 번호 (예: 010-1234-5678)">'
+        + '</div>'
+        + '<button type="submit" class="bdr-btn">5초 자동 확인 및 신청</button>'
+        + '<div class="bdr-msg" aria-live="polite"></div>'
+        + '</form>';
+    }
+
+    return '<section class="bdr-card" data-bdr-root="1" data-diag-level="' + esc(diagLevel) + '">'
+      + '<div class="bdr-eyebrow">공부 다짐 기록 이벤트</div>'
+      + '<div class="bdr-title">내 진단 결과표 블로그에 기록하고 커피 기프티콘 받기</div>'
+      + '<div class="bdr-desc">방금 받은 진단 결과표 화면을 개인 네이버 블로그에 공부 다짐과 함께 기록해 주세요. 발행한 글 주소를 아래에 넣으면 5초 안에 자동 확인 후 스타벅스 아메리카노 기프티콘을 보내드립니다.</div>'
+      + '<ul class="bdr-rules">'
+      + '<li>1. 네이버 블로그 전체공개 발행</li>'
+      + '<li>2. 제목 또는 본문에 \'오캔스픽\' 포함 및 180자 이상 작성</li>'
+      + '<li>3. 진단 결과표 스크린샷 1장 이상 첨부</li>'
+      + '</ul>'
+      + bodyHtml
+      + '</section>';
+  }
+
+  function renderErrors(msgBox, reasons) {
+    if (!msgBox) return;
+    var list = Array.isArray(reasons) && reasons.length
+      ? reasons
+      : ['입력 내용을 다시 확인한 뒤 재시도해 주세요.'];
+    msgBox.innerHTML = '<div class="bdr-err" role="alert">'
+      + '<div class="bdr-err-h">아래 항목을 보완한 뒤 다시 신청해 주세요.</div>'
+      + '<ul>' + list.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>'
+      + '</div>';
+  }
+
+  function renderSuccess(card, blogUrl) {
+    var form = card.querySelector('.bdr-form');
+    if (form) {
+      var ok = document.createElement('div');
+      ok.className = 'bdr-ok';
+      ok.setAttribute('role', 'status');
+      ok.innerHTML = '5초 자동 확인 완료! 24시간 전체공개 유지 확인 후 입력하신 번호로 스타벅스 아메리카노 기프티콘을 보내드립니다.'
+        + (blogUrl ? '<div class="bdr-ok-sub">등록한 글: ' + esc(blogUrl) + '</div>' : '');
+      form.parentNode.replaceChild(ok, form);
+    }
+  }
+
+  function wire(container, opts) {
+    if (!container) return;
+    opts = opts || {};
+    var cards = container.querySelectorAll('[data-bdr-root="1"]');
+    cards.forEach(function (card) {
+      if (card.__bdrWired) return;
+      card.__bdrWired = true;
+      var form = card.querySelector('.bdr-form');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var urlInp = form.querySelector('input[name="blog_url"]');
+        var phoneInp = form.querySelector('input[name="phone"]');
+        var btn = form.querySelector('button.bdr-btn');
+        var msgBox = form.querySelector('.bdr-msg');
+
+        var blogUrl = (urlInp && urlInp.value || '').trim();
+        var phone = (phoneInp && phoneInp.value || '').trim();
+        var diagLevel = opts.diagLevel || card.getAttribute('data-diag-level') || '';
+
+        var clientReasons = [];
+        if (!blogUrl) {
+          clientReasons.push('네이버 블로그 글 주소를 입력해 주세요.');
+        } else if (!/^https?:\/\/(m\.)?blog\.naver\.com\//i.test(blogUrl)) {
+          clientReasons.push('네이버 블로그 글 주소 형식(https://blog.naver.com/아이디/글번호)으로 입력해 주세요.');
+        }
+        var digits = phone.replace(/[^0-9]/g, '');
+        if (!phone) {
+          clientReasons.push('기프티콘을 받으실 휴대폰 번호를 입력해 주세요.');
+        } else if (digits.length < 10 || digits.length > 11) {
+          clientReasons.push('휴대폰 번호를 정확히 입력해 주세요 (예: 010-1234-5678).');
+        }
+        if (clientReasons.length) {
+          renderErrors(msgBox, clientReasons);
+          return;
+        }
+
+        if (msgBox) msgBox.innerHTML = '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '5초 자동 확인 중입니다';
+        }
+
+        var meta = getUserMeta();
+        var payload = {
+          action: 'submit_diag_reward',
+          blog_url: blogUrl,
+          phone: phone,
+          user_id: meta.user_id,
+          user_email: meta.user_email,
+          user_name: meta.user_name,
+          diag_level: String(diagLevel || '')
+        };
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null;
+            try { data = txt ? JSON.parse(txt) : null; } catch (err) { data = null; }
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        }).then(function (r) {
+          var d = r.data || {};
+          if (d.verified === true) {
+            saveDone({
+              verified: true,
+              blog_url: blogUrl,
+              phone: phone,
+              diag_level: String(diagLevel || ''),
+              at: Date.now()
+            });
+            renderSuccess(card, blogUrl);
+            return;
+          }
+          var reasons = Array.isArray(d.reasons) && d.reasons.length
+            ? d.reasons
+            : [d.message || d.error || '블로그 글 확인 조건을 충족하지 못했습니다. 내용을 보완한 뒤 다시 시도해 주세요.'];
+          renderErrors(msgBox, reasons);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '5초 자동 확인 및 신청';
+          }
+        }).catch(function () {
+          renderErrors(msgBox, ['네트워크 연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.']);
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '5초 자동 확인 및 신청';
+          }
+        });
+      });
+    });
+  }
+
+  window.blogDiagReward = {
+    html: renderHTML,
+    wire: wire
+  };
 })();
 
 /* ===== 79q_gradewait.js ===== */
