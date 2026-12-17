@@ -10828,12 +10828,14 @@ window.surpriseTopics = function () {
         return false;
       });
       self._recMime = mime || '';
-      /* 2026-12-02 안드로이드: 녹음을 서버 Whisper 로 올리므로 32kbps(말소리에 충분)로 줄여 전송을 빠르게 한다 */
-      var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;
+      /* 모든 플랫폼 기본 32kbps(말소리에 충분)로 줄여 장문(210초 약 0.83MB) 저장 · 복원 전송을 가볍게 한다 */
+      var ro = mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 };
       try {
-        self.rec = new MediaRecorder(self.stream, (mime || isWhisperOnly()) ? ro : undefined);
+        self.rec = new MediaRecorder(self.stream, ro);
       } catch (e1) {
-        try { self.rec = new MediaRecorder(self.stream); } catch (e2) { self.rec = null; }
+        try { self.rec = new MediaRecorder(self.stream, mime ? { mimeType: mime } : undefined); } catch (e2) {
+          try { self.rec = new MediaRecorder(self.stream); } catch (e3) { self.rec = null; }
+        }
       }
       if (self.rec) {
         if (!self._recMime && self.rec.mimeType) self._recMime = self.rec.mimeType;
@@ -11795,11 +11797,13 @@ window.surpriseTopics = function () {
             var mime = '';   /* 2026-11-19 iOS 는 audio/mp4 만 지원: 순서대로 확인 */
             ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].some(function (m) { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; return true; } return false; });
             try { st.getAudioTracks().forEach(function (t) { t.enabled = true; }); } catch (e) {}
-            var ro = mime ? { mimeType: mime } : {}; if (isWhisperOnly()) ro.audioBitsPerSecond = 32000;   /* 2026-12-02 안드로이드 · 데스크톱 온라인: 서버로 올리는 녹음은 32kbps */
+            var ro = mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 };   /* 모든 플랫폼 기본 32kbps 녹음 */
             try {
-              mr = new MediaRecorder(st, (mime || isWhisperOnly()) ? ro : undefined);
+              mr = new MediaRecorder(st, ro);
             } catch (e1) {
-              try { mr = new MediaRecorder(st); } catch (e2) { mr = null; }
+              try { mr = new MediaRecorder(st, mime ? { mimeType: mime } : undefined); } catch (e2) {
+                try { mr = new MediaRecorder(st); } catch (e3) { mr = null; }
+              }
             }
             if (!mr) return false;
             mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
@@ -11898,10 +11902,10 @@ window.surpriseTopics = function () {
     /* 2026-12-03 20명 동시 대비: 시도마다 시간 제한 + 바쁨(429) · 서버 오류 · 끊김은 최대 2번 더(대기 시간은 점점 길게 + 무작위), 전체 상한 안에서만.
        안드로이드 · 시험 녹음은 시도당 14초, 전체 20초. 다른 기기의 짧은 구제(quiz)는 5초 · 전체 6초.
        서버가 바쁘다고 표시된 동안(wDown)은 1번만 짧게 시도한다: 문항마다 20초씩 다시 기다리지 않게 */
-    var android = isWhisperOnly(), down = wDown();
+    var android = isWhisperOnly(), down = wDown(), large = blob.size > 350 * 1024;
     if (down && !android && !opts.bg) return Promise.resolve(null);   /* 다른 기기는 브라우저 인식 결과가 있으니 바쁠 때는 기다리지 않는다 */
-    var per = android || mode !== 'quiz' ? 14000 : 5000;   /* 서버 쪽 예산(13초: Groq 재시도 · OpenAI 예비 포함)보다 조금 길게 */
-    var cap = opts.cap || (android || mode !== 'quiz' ? 20000 : 6000);
+    var per = (opts.rescue || large) ? 22600 : (android || mode !== 'quiz' ? 14000 : 5000);   /* 서버 쪽 예산(기본 13초 · 장문/복원 22초)보다 조금 길게 */
+    var cap = opts.cap || ((opts.rescue || large) ? 28000 : (android || mode !== 'quiz' ? 20000 : 6000));
     if (opts.cap) per = Math.min(per, opts.cap);   /* 2026-12-15 앱이 먼저 끊은 뒤에도 서버가 Groq 를 붙잡고 있지 않게 서버 예산도 같이 줄인다 */
     var tries = (down && !opts.bg) || opts.once ? 1 : 3;
     if (down && !opts.bg) per = Math.min(per, 6000);
@@ -30198,11 +30202,16 @@ window.OCV_ART = {
   }
   function mcUsed() {
     if (!cloud.mockSince || !cloud.mockLimit) return null;
-    var st = mcState(), seen = {}, listCh = false, byId = {};
+    var st = mcState(), seen = {}, listCh = false, byId = {}, localById = {};
+    try {
+      var dbPre = window.store && window.store.get ? window.store.get() : null;
+      ((dbPre && dbPre.sessions) || []).forEach(function (s) { if (s && s.id != null) localById[String(s.id)] = s; });
+    } catch (e0) {}
     st.list.forEach(function (x) {
       if (!x || x.i == null) return;
       var id = String(x.i);
       byId[id] = x;
+      if (localById[id] && !hasMockWords(localById[id])) return;
       if (!x.t || x.t >= cloud.mockSince) seen[id] = 1;
     });
     var srvIds = (cloud.lic && Array.isArray(cloud.lic.exam_session_ids)) ? cloud.lic.exam_session_ids : [];
@@ -30377,9 +30386,37 @@ window.OCV_ART = {
     var p = x.date ? Date.parse(x.date) : NaN;
     return isNaN(p) ? 0 : p;
   }
+  function sessAiValidCount(x) {
+    var ai = x && (x.ai || x.aiGrade);
+    if (!ai) return 0;
+    var its = Array.isArray(ai.items) ? ai.items : [];
+    var cnt = its.filter(function (it) { return it && Number(it.score) > 0; }).length;
+    return cnt > 0 ? cnt : (Number(ai.overall) > 0 ? 1 : 0);
+  }
+  function sessWordsCount(x) {
+    var sw = Number(x && x.summary && x.summary.totalWords) || 0;
+    if (sw > 0) return sw;
+    if (!Array.isArray(x && x.items)) return 0;
+    var n = 0;
+    x.items.forEach(function (it) {
+      if (!it || it.type === 'intro') return;
+      var tx = String(it.transcript || '').trim();
+      if (tx) n += tx.split(/\s+/).filter(Boolean).length;
+    });
+    return n;
+  }
   function sessBetter(a, b, pref) {
     var aiA = (a && (a.ai || a.aiGrade)) ? 1 : 0, aiB = (b && (b.ai || b.aiGrade)) ? 1 : 0;
     if (aiA !== aiB) return aiB > aiA ? b : a;
+    if (aiA && aiB) {
+      var acA = sessAiValidCount(a), acB = sessAiValidCount(b);
+      if (acA !== acB) return acB > acA ? b : a;
+    }
+    var wdA = sessWordsCount(a), wdB = sessWordsCount(b);
+    if (wdA !== wdB) return wdB > wdA ? b : a;
+    var ovA = (Number(a && a.summary && a.summary.overall) || 0) > 0 ? 1 : 0;
+    var ovB = (Number(b && b.summary && b.summary.overall) || 0) > 0 ? 1 : 0;
+    if (ovA !== ovB) return ovB > ovA ? b : a;
     var smA = (a && a.summary) ? 1 : 0, smB = (b && b.summary) ? 1 : 0;
     if (smA !== smB) return smB > smA ? b : a;
     var ansA = Array.isArray(a && a.items) ? a.items.filter(function (it) { return it && (it.result || it.transcript); }).length : 0;
@@ -30408,8 +30445,8 @@ window.OCV_ART = {
         var rx = byR[k];
         if (H(x) === H(rx)) { out.push(x); return; }
         if (bf !== undefined) {
-          if (H(x) === hOf(bf)) { out.push(rx); return; }
-          if (H(rx) === hOf(bf)) { out.push(x); return; }
+          if (H(x) === hOf(bf) && !((x.ai || x.aiGrade || sessWordsCount(x) > 0) && !(rx.ai || rx.aiGrade || sessWordsCount(rx) > 0))) { out.push(rx); return; }
+          if (H(rx) === hOf(bf) && !((rx.ai || rx.aiGrade || sessWordsCount(rx) > 0) && !(x.ai || x.aiGrade || sessWordsCount(x) > 0))) { out.push(x); return; }
         }
         out.push(sessBetter(x, rx, pref));
       } else {
@@ -30505,7 +30542,7 @@ window.OCV_ART = {
     }
     var hl = H(L), hr = H(R); if (hl === hr) return L;
     var hb = hOf(B);
-    if (hb !== undefined) { if (hl === hb) return R; if (hr === hb) return L; }
+    if (hb !== undefined && !(isSimKey(key) && d === 1 && isObj(L) && isObj(R))) { if (hl === hb) return R; if (hr === hb) return L; }
     if (d >= 2 && isObj(L) && isObj(R) && typeof L.at === 'number' && typeof R.at === 'number') return L.at >= R.at ? L : R;
     var bt = (B && typeof B === 'object') ? B : null;
     if (isObj(L) && isObj(R)) {
@@ -31098,12 +31135,18 @@ window.OCV_ART = {
       window.mockCap.total = cloud.mockLimit || MOCK_CAP;
       mcUsed();
       if (cloud.mockSince && cloud.mockLimit && sb && cur) {
-        var known = {};
+        var known = {}, localById = {};
         ((l && l.exam_session_ids) || []).forEach(function (id) { if (id != null) known[String(id)] = 1; });
+        try {
+          var dbL = window.store && window.store.get ? window.store.get() : null;
+          ((dbL && dbL.sessions) || []).forEach(function (s) { if (s && s.id != null) localById[String(s.id)] = s; });
+        } catch (e) {}
         mcList().forEach(function (x) {
           if (x && x.i != null && (!x.t || x.t >= cloud.mockSince) && !known[String(x.i)]) {
-            known[String(x.i)] = 1;
-            cloud.recordServerExamUse(String(x.i));
+            var sid = String(x.i), ls = localById[sid];
+            if (ls && !hasMockWords(ls)) return;
+            known[sid] = 1;
+            cloud.recordServerExamUse(sid);
           }
         });
       }
@@ -32823,12 +32866,13 @@ window.OCV_ART = {
         try { Object.defineProperty(sess, '__rescueNoAudio', { value: true, configurable: true, writable: true }); } catch (e) {}
         return { rescued: 0, noAudio: true };
       }
+      var maxSessionMs = Math.max(180000, total * 30000);
       var next = function () {
-        if (idx >= total || consecFail >= 3 || Date.now() - tStart > 90000) return Promise.resolve();
+        if (idx >= total || consecFail >= 3 || Date.now() - tStart > maxSessionMs) return Promise.resolve();
         var cur = list[idx++], it = cur.it, blob = cur.blob;
         fireProg(idx, total, it.no);
         var tryCloud = (window.whisperReady && window.whisperReady() && window.whisperTranscribe)
-          ? window.whisperTranscribe(blob, { mode: 'exam', bg: true, rescue: true, cap: 12000, once: idx > 2, topic: it.topicEn || it.section }).catch(function () { return null; })
+          ? window.whisperTranscribe(blob, { mode: 'exam', bg: true, rescue: true, cap: 25000, once: false, topic: it.topicEn || it.section }).catch(function () { return null; })
           : Promise.resolve(null);
         return tryCloud.then(function (w) {
           if (w && String(w.text || '').trim()) return w;
@@ -32854,6 +32898,7 @@ window.OCV_ART = {
       };
       return next().then(function () {
         if (rescued > 0) {
+          sess.updatedAt = Date.now();
           if (window.summarize) sess.summary = window.summarize(sess.items) || sess.summary;
           try { if (window.store && window.store.save) window.store.save(); } catch (e) {}
         }
@@ -32941,7 +32986,7 @@ window.OCV_ART = {
         throw new Error((d && d.error) || '응답이 비어 있습니다.');
       }
       if (d.free7) { sess.aiFree = d; sess.aiFree.at = Date.now(); return d; }   /* 무료 진단 결과(교정 1문항만)는 정식 AI 결과 자리에 넣지 않는다: 결제 뒤 전체 채점을 다시 받는다 */
-      sess.ai = d; sess.ai.at = Date.now();
+      sess.ai = d; sess.ai.at = Date.now(); sess.updatedAt = sess.ai.at;
       try { window.store.save(); } catch (e) {}
       try { if (window.odalAiUpgrade) window.odalAiUpgrade(sess); } catch (e) {}   /* 2026-11-13 오달이 코칭 평가: AI 등급으로 패자부활 후 골드 승격 */
       return d;
@@ -33018,7 +33063,7 @@ window.OCV_ART = {
     var onRes = function () { var el = document.getElementById('sc-result'); return !!(el && el.classList.contains('on')); };
     var go = function () {
       if (!aiOK()) { window.aiConsentPopup(function () { go(); }, function () { var b = $('aiBody'); if (b) b.textContent = AI_NOCONSENT; }); return; }   /* 2026-12-03 동의 없이 누르면 보내지 않고 동의부터 */
-      sess.__aiTried = true;
+      try { Object.defineProperty(sess, '__aiTried', { value: true, configurable: true, writable: true }); } catch (e) { sess.__aiTried = true; }
       run.disabled = true; run.textContent = 'AI가 읽는 중…'; var st = $('aiState'); if (st) st.textContent = '채점 중';
       var rescuedN = 0;
       var rp = window.rescueSessionAudioTranscripts
@@ -33049,7 +33094,18 @@ window.OCV_ART = {
       });
     };
     run.onclick = function () { go(); };
-    if (aiOK() && !sess.ai && !sess.__aiTried && aiEnabled() && (sess.items || []).some(function (it) { return it.type !== 'intro'; })) { sess.__aiTried = true; go(); }
+    var hasPendingAudio = !sess.ai
+      && (!sess.summary || !(Number(sess.summary.overall) > 0))
+      && !sess.__rescueNoAudio
+      && !sess.__rescuingP
+      && !(sess.__rescueAt && Date.now() - sess.__rescueAt < 15000)
+      && (sess.items || []).some(function (it) {
+        return it && it.type !== 'intro' && !it.skipped && !String(it.transcript || '').trim() && (it.hasAudio || it._wBlob);
+      });
+    if (aiOK() && !sess.ai && (!sess.__aiTried || hasPendingAudio) && aiEnabled() && (sess.items || []).some(function (it) { return it.type !== 'intro'; })) {
+      try { Object.defineProperty(sess, '__aiTried', { value: true, configurable: true, writable: true }); } catch (e) { sess.__aiTried = true; }
+      go();
+    }
   };
 
   /* ================= 2026-12-16 오캔 14일 패스(pass14) 한도 도달 전환 시트 (용용사주 바텀시트 · 카드 감성) + 특전 허브 ================= */
@@ -38126,13 +38182,26 @@ window.DEFAV = [
 /* ===== 무료 5문항 진단 결과 블로그 공부 다짐 기록 이벤트 위젯 =====
    - 무료 진단 결과(#sc-freeres), 진단 리포트(#sc-consult), 진단 완료 결과(#sc-result) 하단에 공용으로 붙인다.
    - 호출: POST https://foumovwrenrydfnutlpl.supabase.co/functions/v1/blog-vending-api
-     payload: { action: "submit_diag_reward", blog_url, phone, user_id, user_email, user_name, diag_level }
-   - 완료 시 localStorage(ocan_blog_diag_reward_v1)에 상태를 저장하고 초록 완료 배너를 표시한다. */
+     payload: { action: "submit_diag_reward", blog_url, phone, privacy_agreed, user_id, user_email, user_name, diag_level }
+   - 완료 시 localStorage(ocan_blog_diag_reward_v1)에 상태를 저장하고 접수 완료 배너를 표시한다. */
 (function () {
   'use strict';
 
   var ENDPOINT = 'https://foumovwrenrydfnutlpl.supabase.co/functions/v1/blog-vending-api';
   var STORE_KEY = 'ocan_blog_diag_reward_v1';
+  var HASHTAGS = '#오캔스픽 #오픽독학 #오픽모의고사';
+  var DONE_MSG = '기프티콘 신청이 정상 접수되었습니다. 발송일(매주 화요일 · 금요일)까지 게시글 전체공개를 유지해 주시면 입력하신 번호로 스타벅스 아메리카노 기프티콘이 문자로 발송됩니다.';
+
+  var RESERVED_SEGMENTS = {
+    'postview.naver': 1,
+    'postlist.naver': 1,
+    'postview.nhn': 1,
+    'postlist.nhn': 1,
+    'myblog.naver': 1,
+    'bloghome.naver': 1,
+    'section': 1,
+    'prologue': 1
+  };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -38155,6 +38224,64 @@ window.DEFAV = [
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
     } catch (e) {}
+  }
+
+  function parseClientNaverPostUrl(raw) {
+    var input = String(raw == null ? '' : raw).trim();
+    if (!input) return null;
+    var withProto = /^https?:\/\//i.test(input) ? input : ('https://' + input);
+    try {
+      var u = new URL(withProto);
+      var host = String(u.hostname || '').toLowerCase();
+      if (host !== 'blog.naver.com' && host !== 'm.blog.naver.com') return null;
+      var blogId = (u.searchParams.get('blogId') || u.searchParams.get('blogid') || '').trim();
+      var logNo = (u.searchParams.get('logNo') || u.searchParams.get('logno') || '').trim();
+      if (!blogId || !logNo) {
+        var segs = String(u.pathname || '').split('/').map(function (s) { return s.trim(); }).filter(Boolean);
+        if (segs.length >= 2 && !RESERVED_SEGMENTS[segs[0].toLowerCase()]) {
+          if (!blogId) blogId = segs[0];
+          if (!logNo) logNo = segs[1];
+        }
+      }
+      var cleanBlogId = blogId.toLowerCase();
+      if (!/^[a-z0-9_-]{3,32}$/.test(cleanBlogId)) return null;
+      if (!/^\d{8,16}$/.test(logNo)) return null;
+      return 'https://blog.naver.com/' + cleanBlogId + '/' + logNo;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function copyToClipboard(txt, onDone) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0px;width:1px;height:1px;opacity:0;padding:0px;border:0px;font-size:16px';
+      (document.body || document.documentElement).appendChild(ta);
+      try {
+        if (ta.focus) {
+          try { ta.focus({ preventScroll: true }); } catch (fe) { ta.focus(); }
+        }
+        ta.select();
+        if (ta.setSelectionRange) ta.setSelectionRange(0, txt.length);
+        if (document.execCommand) document.execCommand('copy');
+      } catch (err) {}
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      if (onDone) onDone();
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        navigator.clipboard.writeText(txt).then(function () {
+          if (onDone) onDone();
+        }).catch(function () {
+          fallback();
+        });
+        return;
+      } catch (e) {}
+    }
+    fallback();
   }
 
   function getUserMeta() {
@@ -38194,14 +38321,23 @@ window.DEFAV = [
       + '.bdr-eyebrow{font-size:12px;font-weight:700;line-height:18px;color:var(--ac,#441A7A);letter-spacing:-0.2px;margin:0 0 6px}'
       + 'html .bdr-card .bdr-title{font-size:17px;font-weight:700;line-height:24px;letter-spacing:-0.4px;color:var(--tx,#20213B);margin:0;word-break:keep-all}'
       + 'html .bdr-card .bdr-desc{font-size:13.5px;font-weight:400;line-height:21px;color:var(--mut,#4F515C);margin:8px 0 0;word-break:keep-all}'
-      + '.bdr-rules{list-style:none;margin:14px 0 0;padding:12px 14px;background:var(--panel2,#F6F6FA);border-radius:8px;border:1px solid var(--line,#EAEAEC)}'
-      + '.bdr-rules li{font-size:13px;line-height:20px;color:var(--tx,#20213B);word-break:keep-all;padding:2px 0}'
-      + '.bdr-form{display:grid;gap:10px;margin:16px 0 0}'
+      + '.bdr-rules{list-style:none;margin:14px 0 0;padding:13px 15px;background:var(--panel2,#F6F6FA);border-radius:8px;border:1px solid var(--line,#EAEAEC);display:grid;gap:7px}'
+      + '.bdr-rules li{font-size:13px;line-height:20px;color:var(--tx,#20213B);word-break:keep-all;padding:0;margin:0}'
+      + '.bdr-tag-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:7px 0 2px;padding:8px 11px;border-radius:7px;background:var(--panel,#FFFFFF);border:1px solid var(--line,#D8D8E2)}'
+      + '.bdr-tags{font-size:13px;font-weight:700;line-height:19px;color:var(--ac,#441A7A);letter-spacing:-0.2px;word-break:keep-all}'
+      + 'html:not([data-theme="light"]) .bdr-tags{color:#D8B4FE}'
+      + 'html .bdr-card button.bdr-tag-btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;border:1px solid var(--ac,#441A7A);border-radius:6px;background:var(--panel,#FFFFFF);color:var(--ac,#441A7A);font-family:inherit;font-size:12px;font-weight:700;line-height:18px;letter-spacing:-0.2px;cursor:pointer;white-space:nowrap;transition:opacity 0.15s ease}'
+      + 'html .bdr-card button.bdr-tag-btn:hover{opacity:0.88}'
+      + 'html:not([data-theme="light"]) .bdr-card button.bdr-tag-btn{border-color:#C084FC;color:#E9D5FF;background:rgba(255,255,255,0.06)}'
+      + '.bdr-form{display:grid;gap:11px;margin:16px 0 0}'
       + '.bdr-field{display:grid;gap:5px}'
       + '.bdr-label{font-size:12.5px;font-weight:600;line-height:18px;color:var(--tx,#20213B)}'
       + 'html .bdr-card input.bdr-inp{width:100%;height:44px;padding:0 13px;border:1px solid var(--line,#D8D8E2);border-radius:8px;background:var(--panel,#FFFFFF);color:var(--tx,#20213B);font-family:inherit;font-size:13.5px;line-height:20px;outline:none;transition:border-color 0.15s ease}'
       + 'html .bdr-card input.bdr-inp:focus{border-color:var(--ac,#441A7A)}'
       + 'html .bdr-card input.bdr-inp::placeholder{color:var(--dim,#8B8D98)}'
+      + '.bdr-agree{display:flex;align-items:flex-start;gap:9px;margin:2px 0 0;padding:11px 12px;border-radius:8px;background:var(--panel2,#F6F6FA);border:1px solid var(--line,#EAEAEC);cursor:pointer}'
+      + 'html .bdr-card input.bdr-chk{width:17px;height:17px;min-width:17px;margin:2px 0 0;padding:0;accent-color:var(--ac,#441A7A);cursor:pointer}'
+      + '.bdr-agree-tx{font-size:12px;font-weight:500;line-height:18px;color:var(--mut,#4F515C);word-break:keep-all}'
       + 'html .bdr-card button.bdr-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:4px 0 0;padding:0 18px;border:0;border-radius:8px;background:var(--ac,#441A7A);color:#FFFFFF;font-family:inherit;font-size:14.5px;font-weight:700;line-height:20px;letter-spacing:-0.2px;cursor:pointer;transition:opacity 0.15s ease}'
       + 'html .bdr-card button.bdr-btn:hover{opacity:0.92}'
       + 'html .bdr-card button.bdr-btn:disabled{opacity:0.55;cursor:not-allowed}'
@@ -38228,20 +38364,24 @@ window.DEFAV = [
     var bodyHtml = '';
     if (done) {
       bodyHtml = '<div class="bdr-ok" role="status">'
-        + '5초 자동 확인 완료! 24시간 전체공개 유지 확인 후 입력하신 번호로 스타벅스 아메리카노 기프티콘을 보내드립니다.'
-        + (done.blog_url ? '<div class="bdr-ok-sub">등록한 글: ' + esc(done.blog_url) + '</div>' : '')
+        + esc(DONE_MSG)
+        + (done.blog_url ? '<div class="bdr-ok-sub">접수된 게시글: ' + esc(done.blog_url) + '</div>' : '')
         + '</div>';
     } else {
       bodyHtml = '<form class="bdr-form" novalidate>'
         + '<div class="bdr-field">'
-        + '<label class="bdr-label">네이버 블로그 글 주소</label>'
-        + '<input type="url" inputmode="url" class="bdr-inp" name="blog_url" autocomplete="url" placeholder="네이버 블로그 글 주소 (예: https://blog.naver.com/아이디/글번호)">'
+        + '<label class="bdr-label">네이버 블로그 게시글 URL</label>'
+        + '<input type="url" inputmode="url" class="bdr-inp" name="blog_url" autocomplete="url" placeholder="https://blog.naver.com/아이디/글번호">'
         + '</div>'
         + '<div class="bdr-field">'
-        + '<label class="bdr-label">기프티콘 받으실 휴대폰 번호</label>'
-        + '<input type="tel" inputmode="tel" class="bdr-inp" name="phone" autocomplete="tel" placeholder="기프티콘 받으실 휴대폰 번호 (예: 010-1234-5678)">'
+        + '<label class="bdr-label">휴대폰 번호 (기프티콘 문자 수신용)</label>'
+        + '<input type="tel" inputmode="tel" class="bdr-inp" name="phone" autocomplete="tel" placeholder="010-1234-5678">'
         + '</div>'
-        + '<button type="submit" class="bdr-btn">5초 자동 확인 및 신청</button>'
+        + '<label class="bdr-agree">'
+        + '<input type="checkbox" class="bdr-chk" name="privacy_agreed">'
+        + '<span class="bdr-agree-tx">[필수] 기프티콘 발송을 위한 개인정보 수집 · 이용 동의 (수집항목 : 휴대폰 번호 / 이용목적 : 모바일 쿠폰 발송 / 보유기간 : 발송 완료 후 30일 이내 파기)</span>'
+        + '</label>'
+        + '<button type="submit" class="bdr-btn">기프티콘 신청하기</button>'
         + '<div class="bdr-msg" aria-live="polite"></div>'
         + '</form>';
     }
@@ -38249,11 +38389,16 @@ window.DEFAV = [
     return '<section class="bdr-card" data-bdr-root="1" data-diag-level="' + esc(diagLevel) + '">'
       + '<div class="bdr-eyebrow">공부 다짐 기록 이벤트</div>'
       + '<div class="bdr-title">내 진단 결과표 블로그에 기록하고 커피 기프티콘 받기</div>'
-      + '<div class="bdr-desc">방금 받은 진단 결과표 화면을 개인 네이버 블로그에 공부 다짐과 함께 기록해 주세요. 발행한 글 주소를 아래에 넣으면 5초 안에 자동 확인 후 스타벅스 아메리카노 기프티콘을 보내드립니다.</div>'
+      + '<div class="bdr-desc">방금 받은 진단 결과표 화면을 개인 네이버 블로그에 공부 다짐과 함께 전체공개로 기록해 주세요. 게시글 URL과 휴대폰 번호를 입력해 신청하시면 스타벅스 아메리카노 기프티콘을 문자로 발송해 드립니다.</div>'
       + '<ul class="bdr-rules">'
-      + '<li>1. 네이버 블로그 전체공개 발행</li>'
-      + '<li>2. 제목 또는 본문에 \'오캔스픽\' 포함 및 180자 이상 작성</li>'
-      + '<li>3. 진단 결과표 스크린샷 1장 이상 첨부</li>'
+      + '<li>1. 진단 결과표 캡처 1장 이상 + 공부 다짐(180자 이상)을 네이버 블로그에 전체공개로 작성</li>'
+      + '<li>2. 아래 필수 해시태그 복사해서 본문에 붙여넣기'
+      + '<div class="bdr-tag-bar">'
+      + '<span class="bdr-tags">' + esc(HASHTAGS) + '</span>'
+      + '<button type="button" class="bdr-tag-btn" data-bdr-copy-tags="1">해시태그 복사</button>'
+      + '</div>'
+      + '</li>'
+      + '<li>3. 게시글 URL과 기프티콘 받을 휴대폰 번호 입력 후 신청 (매주 화요일 · 금요일 전체공개 유지 확인 후 일괄 문자 발송)</li>'
       + '</ul>'
       + bodyHtml
       + '</section>';
@@ -38263,21 +38408,21 @@ window.DEFAV = [
     if (!msgBox) return;
     var list = Array.isArray(reasons) && reasons.length
       ? reasons
-      : ['입력 내용을 다시 확인한 뒤 재시도해 주세요.'];
+      : ['입력 내용을 다시 확인한 뒤 신청해 주세요.'];
     msgBox.innerHTML = '<div class="bdr-err" role="alert">'
-      + '<div class="bdr-err-h">아래 항목을 보완한 뒤 다시 신청해 주세요.</div>'
+      + '<div class="bdr-err-h">아래 항목을 확인한 뒤 다시 신청해 주세요.</div>'
       + '<ul>' + list.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>'
       + '</div>';
   }
 
-  function renderSuccess(card, blogUrl) {
+  function renderSuccess(card, blogUrl, customMsg) {
     var form = card.querySelector('.bdr-form');
     if (form) {
       var ok = document.createElement('div');
       ok.className = 'bdr-ok';
       ok.setAttribute('role', 'status');
-      ok.innerHTML = '5초 자동 확인 완료! 24시간 전체공개 유지 확인 후 입력하신 번호로 스타벅스 아메리카노 기프티콘을 보내드립니다.'
-        + (blogUrl ? '<div class="bdr-ok-sub">등록한 글: ' + esc(blogUrl) + '</div>' : '');
+      ok.innerHTML = esc(customMsg || DONE_MSG)
+        + (blogUrl ? '<div class="bdr-ok-sub">접수된 게시글: ' + esc(blogUrl) + '</div>' : '');
       form.parentNode.replaceChild(ok, form);
     }
   }
@@ -38289,6 +38434,23 @@ window.DEFAV = [
     cards.forEach(function (card) {
       if (card.__bdrWired) return;
       card.__bdrWired = true;
+
+      var copyBtn = card.querySelector('[data-bdr-copy-tags="1"]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyToClipboard(HASHTAGS, function () {
+            copyBtn.textContent = '복사 완료';
+            clearTimeout(copyBtn.__t);
+            copyBtn.__t = setTimeout(function () {
+              copyBtn.textContent = '해시태그 복사';
+            }, 1800);
+            if (window.toast) {
+              try { window.toast('필수 해시태그를 복사했습니다.'); } catch (e) {}
+            }
+          });
+        });
+      }
+
       var form = card.querySelector('.bdr-form');
       if (!form) return;
 
@@ -38296,24 +38458,30 @@ window.DEFAV = [
         e.preventDefault();
         var urlInp = form.querySelector('input[name="blog_url"]');
         var phoneInp = form.querySelector('input[name="phone"]');
+        var agreeChk = form.querySelector('input[name="privacy_agreed"]');
         var btn = form.querySelector('button.bdr-btn');
         var msgBox = form.querySelector('.bdr-msg');
 
-        var blogUrl = (urlInp && urlInp.value || '').trim();
+        var rawUrl = (urlInp && urlInp.value || '').trim();
+        var cleanUrl = parseClientNaverPostUrl(rawUrl);
         var phone = (phoneInp && phoneInp.value || '').trim();
+        var agreed = !!(agreeChk && agreeChk.checked);
         var diagLevel = opts.diagLevel || card.getAttribute('data-diag-level') || '';
 
         var clientReasons = [];
-        if (!blogUrl) {
-          clientReasons.push('네이버 블로그 글 주소를 입력해 주세요.');
-        } else if (!/^https?:\/\/(m\.)?blog\.naver\.com\//i.test(blogUrl)) {
-          clientReasons.push('네이버 블로그 글 주소 형식(https://blog.naver.com/아이디/글번호)으로 입력해 주세요.');
+        if (!rawUrl) {
+          clientReasons.push('네이버 블로그 게시글 URL을 입력해 주세요.');
+        } else if (!cleanUrl) {
+          clientReasons.push('네이버 블로그 게시글 URL을 글 번호까지 포함해 입력해 주세요 (예: https://blog.naver.com/아이디/223000000000).');
         }
         var digits = phone.replace(/[^0-9]/g, '');
         if (!phone) {
           clientReasons.push('기프티콘을 받으실 휴대폰 번호를 입력해 주세요.');
-        } else if (digits.length < 10 || digits.length > 11) {
-          clientReasons.push('휴대폰 번호를 정확히 입력해 주세요 (예: 010-1234-5678).');
+        } else if (!/^01[016789]\d{7,8}$/.test(digits)) {
+          clientReasons.push('휴대폰 번호 형식을 정확히 입력해 주세요 (예: 010-1234-5678).');
+        }
+        if (!agreed) {
+          clientReasons.push('기프티콘 발송을 위한 개인정보 수집 · 이용 동의에 체크해 주세요.');
         }
         if (clientReasons.length) {
           renderErrors(msgBox, clientReasons);
@@ -38323,14 +38491,15 @@ window.DEFAV = [
         if (msgBox) msgBox.innerHTML = '';
         if (btn) {
           btn.disabled = true;
-          btn.textContent = '5초 자동 확인 중입니다';
+          btn.textContent = '신청 접수 중입니다';
         }
 
         var meta = getUserMeta();
         var payload = {
           action: 'submit_diag_reward',
-          blog_url: blogUrl,
-          phone: phone,
+          blog_url: cleanUrl,
+          phone: digits,
+          privacy_agreed: true,
           user_id: meta.user_id,
           user_email: meta.user_email,
           user_name: meta.user_name,
@@ -38352,27 +38521,27 @@ window.DEFAV = [
           if (d.verified === true) {
             saveDone({
               verified: true,
-              blog_url: blogUrl,
-              phone: phone,
+              blog_url: cleanUrl,
+              phone: digits,
               diag_level: String(diagLevel || ''),
               at: Date.now()
             });
-            renderSuccess(card, blogUrl);
+            renderSuccess(card, cleanUrl, d.message || DONE_MSG);
             return;
           }
           var reasons = Array.isArray(d.reasons) && d.reasons.length
             ? d.reasons
-            : [d.message || d.error || '블로그 글 확인 조건을 충족하지 못했습니다. 내용을 보완한 뒤 다시 시도해 주세요.'];
+            : [d.message || d.error || '입력 내용을 확인한 뒤 다시 신청해 주세요.'];
           renderErrors(msgBox, reasons);
           if (btn) {
             btn.disabled = false;
-            btn.textContent = '5초 자동 확인 및 신청';
+            btn.textContent = '기프티콘 신청하기';
           }
         }).catch(function () {
           renderErrors(msgBox, ['네트워크 연결이 원활하지 않습니다. 잠시 뒤 다시 시도해 주세요.']);
           if (btn) {
             btn.disabled = false;
-            btn.textContent = '5초 자동 확인 및 신청';
+            btn.textContent = '기프티콘 신청하기';
           }
         });
       });
