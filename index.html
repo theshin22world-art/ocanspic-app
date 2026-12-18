@@ -38522,7 +38522,11 @@ window.DEFAV = [
 
   function shortTopic(s) {
     var t = String(s || '일반 문항').replace(/\s*\([^)]*\)/g, '').trim();
-    return t.length > 6 ? t.slice(0, 6) : t;
+    if (t.indexOf('롤플레이') >= 0) return '롤플레이';
+    if (t.indexOf('과거 경험') >= 0) return '과거 경험';
+    if (t.length <= 6) return t;
+    var parts = t.split(/\s+/);
+    return parts.length > 1 && parts[parts.length - 1].length <= 5 ? parts[parts.length - 1] : t.slice(0, 5);
   }
 
   function buildQuestionBarsSVG(scored, sc, goalLv, goalMin) {
