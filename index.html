@@ -40578,11 +40578,12 @@ window.DEFAV = [
       + '.bdr-card *{box-sizing:border-box}'
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card{background:var(--panel);border-color:var(--line);color:var(--tx);box-shadow:0px 10px 26px -10px rgba(0,0,0,0.45)}'
       + '.rp2 .bdr-card{margin:24px 0px 0px;padding:24px 26px}'
-      + '.bdr-head{display:flex;align-items:center;gap:14px}'
-      + '.bdr-thumb{display:block;flex:none;width:68px;height:68px;border-radius:14px;object-fit:cover;object-position:center 46%;border:0px;background:#2C241E}'
-      + '.bdr-head-tx{min-width:0px}'
-      + '.bdr-pilltag{display:inline-flex;align-items:center;height:24px;padding:0px 10px;border:0px;border-radius:9999px;background:#E8F5EE;color:#00704A;font-size:12px;font-weight:700;line-height:16px;letter-spacing:-0.2px}'
-      + 'html .bdr-card .bdr-title{font-size:17px;font-weight:800;line-height:24px;letter-spacing:-0.4px;color:#16171C;margin:6px 0px 0px;word-break:keep-all}'
+      + '.bdr-hero{position:relative;width:100%;height:164px;margin:12px 0px 0px;border-radius:14px;overflow:hidden;background:#2C241E}'
+      + '.bdr-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 46%}'
+      + '@keyframes bdrFreeWipe{0%{clip-path:inset(0 100% 0 0);opacity:0.25}100%{clip-path:inset(0 0% 0 0);opacity:1}}'
+      + '.bdr-free{position:absolute;left:18px;bottom:10px;font-size:51px;font-weight:900;font-style:italic;line-height:52px;letter-spacing:-1.2px;color:#FFFFFF;text-shadow:0px 4px 16px rgba(0,0,0,0.45);animation:bdrFreeWipe 1200ms cubic-bezier(0.22,1,0.36,1) both;pointer-events:none}'
+      + 'html .bdr-card .bdr-title{font-size:20px;font-weight:800;line-height:28px;letter-spacing:-0.4px;color:#16171C;margin:0px;word-break:keep-all}'
+      + 'html .bdr-card .bdr-title .bdr-grn{color:#00704A}'
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-title{color:var(--tx)}'
       + '.bdr-rules{list-style:none;margin:14px 0px 0px;padding:14px 16px;background:#F7F8FA;border:0px;border-radius:14px;display:grid;gap:10px}'
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-rules{background:var(--panel2)}'
@@ -40631,7 +40632,7 @@ window.DEFAV = [
       /* 저장 안내 토스트 */
       + '.oc-save-toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:10050;width:max-content;max-width:calc(100% - 32px);padding:13px 22px;border-radius:28px;background:#16171C;color:#FFFFFF;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;font-weight:600;line-height:21px;letter-spacing:-0.2px;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;box-shadow:0px 8px 28px rgba(0,0,0,0.28);transition:opacity 220ms ease,transform 260ms cubic-bezier(0.2,0.7,0.2,1)}'
       + '.oc-save-toast.is-on{opacity:1;transform:translate(-50%,0px)}'
-      + '@media(min-width:900px){.oc-save-toast{max-width:660px}#sc-freeres .bdr-card{padding:16px 20px 18px;height:100%}#sc-freeres .bdr-card .bdr-title{font-size:16px;line-height:22px}#sc-freeres .bdr-thumb{width:56px;height:56px}#sc-freeres .bdr-rules{margin-top:10px;padding:11px 14px;gap:7px}#sc-freeres .bdr-rules li{font-size:12px;line-height:17.5px}#sc-freeres .oc-flow{margin-top:12px}#sc-freeres .oc-flow button.oc-pill{height:46px}#sc-freeres .oc-flow input.oc-sbx-inp{height:44px}}'
+      + '@media(min-width:900px){.oc-save-toast{max-width:660px}#sc-freeres .bdr-card{padding:18px 20px 20px;height:100%}#sc-freeres .bdr-card .bdr-title{font-size:19px;line-height:26px}#sc-freeres .bdr-hero{height:142px;margin-top:10px}#sc-freeres .bdr-rules{margin-top:10px;padding:11px 14px;gap:7px}#sc-freeres .bdr-rules li{font-size:12px;line-height:17.5px}#sc-freeres .oc-flow{margin-top:12px}#sc-freeres .oc-flow button.oc-pill{height:46px}#sc-freeres .oc-flow input.oc-sbx-inp{height:44px}}'
       + '@media(max-width:600px){.bdr-card{padding:20px 18px 22px}.rp2 .bdr-card{padding:20px 18px 22px;margin:16px 0px 0px}}'
       + '@media (prefers-reduced-motion:reduce){.oc-unfold,.oc-unfold.is-open,.oc-save-toast{transition:none}}';
     var st = document.createElement('style');
@@ -41338,11 +41339,8 @@ window.DEFAV = [
     opts = opts || {};
     var diagLevel = String(opts.diagLevel || '');
     return '<section class="bdr-card" data-bdr-root="1" data-diag-level="' + esc(diagLevel) + '">'
-      + '<div class="bdr-head">'
-      + '<img class="bdr-thumb" src="' + COFFEE_HERO_URI + '" alt="스타벅스 아메리카노">'
-      + '<div class="bdr-head-tx"><span class="bdr-pilltag">무료 진단 참여 혜택</span>'
-      + '<h3 class="bdr-title">진단 결과 블로그 공유 시 스타벅스 아메리카노 100% 증정</h3></div>'
-      + '</div>'
+      + '<h3 class="bdr-title">내 진단 결과표 블로그에 기록하고<br><span class="bdr-grn">스타벅스 기프티콘</span> 받기</h3>'
+      + '<div class="bdr-hero"><img src="' + COFFEE_HERO_URI + '" alt="스타벅스 아메리카노"><span class="bdr-free" aria-hidden="true">FREE</span></div>'
       + guideHTML()
       + '<div data-oc-flow-mount="1"></div>'
       + '</section>';
