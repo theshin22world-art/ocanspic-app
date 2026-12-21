@@ -4561,6 +4561,1264 @@ html:not([data-theme="light"]) #gBody .ih-cat-tab.active {
     gap: 4px;
   }
 }
+
+/* ===== 오캔스픽 2주 스퍼트 전자교재 매거진 2페이지 스프레드 (ocan-v91) ===== */
+html[data-theme="light"] body:has(#sc-guide.on[data-mode="opic"]) {
+  background-color: #E9EDF2;
+}
+#sc-guide[data-mode="opic"] {
+  --mg-teal: #1A7F9E;
+  --mg-teal-deep: #0F4C63;
+  --mg-tint: #F3F7F9;
+  --mg-paper: #FFFFFF;
+  --mg-desk: #E9EDF2;
+  --mg-line: #E3E8EF;
+  --mg-line-strong: #CBD5E1;
+  --mg-ink: #141C2B;
+  --mg-sub: #334155;
+  --mg-muted: #64748B;
+  --mg-hl-bg: #FEF08A;
+  --mg-hl-ink: #141C2B;
+  --mg-fill-bg: #FEF3C7;
+  --mg-fill-ink: #92400E;
+}
+html:not([data-theme="light"]) #sc-guide[data-mode="opic"] {
+  --mg-teal: #38A8C9;
+  --mg-teal-deep: #7DD3FC;
+  --mg-tint: #1E2936;
+  --mg-paper: #141B24;
+  --mg-desk: #0D1218;
+  --mg-line: #273240;
+  --mg-line-strong: #3B495C;
+  --mg-ink: #F1F5F9;
+  --mg-sub: #CBD5E1;
+  --mg-muted: #94A3B8;
+  --mg-hl-bg: rgba(250, 204, 21, 0.28);
+  --mg-hl-ink: #FEF08A;
+  --mg-fill-bg: rgba(245, 158, 11, 0.22);
+  --mg-fill-ink: #FDE68A;
+}
+
+@media (min-width: 1100px) {
+  .wrap:has(#sc-guide.on[data-mode="opic"]) {
+    max-width: 1380px;
+    padding: 20px 24px 68px;
+  }
+  #sc-guide[data-mode="opic"] .ghead .in {
+    max-width: 1380px;
+  }
+}
+
+#gBody .mg-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background-color: var(--mg-paper);
+  border: 0px;
+  border-radius: 0px !important;
+  box-shadow: 0px 14px 38px rgba(15, 26, 42, 0.10);
+  position: relative;
+  color: var(--mg-ink);
+  font-size: 13.5px;
+  line-height: 1.62;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow: visible;
+}
+#gBody .mg-spread::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 18px);
+  top: 0px;
+  bottom: 0px;
+  width: 36px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.045) 45%, rgba(15, 23, 42, 0.10) 50%, rgba(15, 23, 42, 0.04) 55%, rgba(15, 23, 42, 0) 100%);
+  z-index: 5;
+}
+html:not([data-theme="light"]) #gBody .mg-spread::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+#gBody .mg-cat-contents {
+  display: contents;
+}
+#gBody .mg-page {
+  min-width: 0;
+  padding: 26px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mg-paper);
+  position: relative;
+}
+#gBody .mg-page-l {
+  grid-column: 1;
+}
+#gBody .mg-page-r {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+#gBody .mg-q-left-top {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 26px 32px 0px;
+  background-color: var(--mg-paper);
+  min-width: 0;
+}
+#gBody .mg-q-left-bot {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 16px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mg-paper);
+  min-width: 0;
+}
+#gBody .mg-page-im3-l {
+  grid-column: 1;
+  padding: 0px;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  min-height: 100%;
+  background-color: var(--mg-paper);
+}
+#gBody .mg-im3-strip {
+  position: relative;
+  overflow: hidden;
+  background-color: #0F3443;
+}
+#gBody .mg-im3-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#gBody .mg-im3-strip .mg-strip-cap {
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  padding: 24px 14px 18px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.84) 100%);
+  color: #FFFFFF;
+}
+#gBody .mg-im3-strip .mg-strip-cap b {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 18px;
+}
+#gBody .mg-im3-strip .mg-strip-cap span {
+  display: block;
+  font-size: 10px;
+  opacity: 0.86;
+  margin-top: 4px;
+  line-height: 14px;
+}
+#gBody .mg-im3-col {
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Running header & folio */
+#gBody .mg-run-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--mg-line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--mg-muted);
+}
+#gBody .mg-run-hd b {
+  color: var(--mg-teal);
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+#gBody .mg-folio {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mg-muted);
+  letter-spacing: 0.5px;
+}
+#gBody .mg-folio-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#gBody .mg-folio-line i {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background-color: var(--mg-line-strong);
+}
+
+/* Editorial headers (reset old .ih-q-head padding/border) */
+#gBody .mg-spread .ih-q-head {
+  padding: 0px !important;
+  border-bottom: 0px !important;
+  background-color: transparent !important;
+}
+#gBody .mg-spread .ih-q-head h2 {
+  margin: 0px 0px 6px 0px !important;
+  font-size: 24px !important;
+  font-weight: 900 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.6px !important;
+  color: var(--mg-teal) !important;
+}
+#gBody .mg-spread .ih-q-head h2 .accent {
+  color: var(--mg-teal) !important;
+}
+#gBody .mg-spread .ih-q-head h2 .mg-dark {
+  color: var(--mg-ink) !important;
+}
+#gBody .mg-spread .ih-q-head .ih-q-meta {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--mg-muted) !important;
+  margin: 4px 0px 10px 0px !important;
+}
+#gBody .mg-spread .ih-q-head .ih-q-lead {
+  font-size: 12.2px !important;
+  line-height: 1.66 !important;
+  color: var(--mg-sub) !important;
+  margin: 0px 0px 8px 0px !important;
+  max-width: none !important;
+}
+#gBody .mg-sub-h {
+  margin: 2px 0px 6px 0px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mg-ink);
+  line-height: 1.38;
+  letter-spacing: -0.3px;
+}
+
+/* Highlights & Bolds (preserved verbatim from applyGuideMarks & model scripts) */
+#gBody mark.ih-hl {
+  background: linear-gradient(transparent 26%, var(--mg-hl-bg) 26%);
+  color: var(--mg-hl-ink);
+  padding: 0px 3px;
+  font-weight: 700;
+  border-radius: 0px;
+}
+#gBody mark.filler {
+  background-color: var(--mg-fill-bg) !important;
+  color: var(--mg-fill-ink) !important;
+  padding: 1px 4px !important;
+  font-weight: 700 !important;
+  border-radius: 0px !important;
+}
+#gBody b.gmb,
+#gBody .ih-ans-en b,
+#gBody .mg-callout strong,
+#gBody .mg-p6-body strong {
+  color: var(--mg-ink);
+  font-weight: 800;
+}
+
+/* Clean section heading (no thick vertical bar) */
+#gBody .mg-sec-t {
+  margin: 16px 0px 8px 0px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--mg-teal-deep);
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.35;
+}
+#gBody .mg-sec-t.first {
+  margin-top: 2px;
+}
+#gBody .mg-sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 19px;
+  padding: 0px 6px;
+  border-radius: 999px;
+  background-color: var(--mg-teal);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+#gBody .mg-sec-desc {
+  margin: 0px 0px 10px 0px;
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--mg-sub);
+}
+
+/* Flat borderless soft-tint callout (ZERO thick border-left or border-top bars) */
+#gBody .mg-callout {
+  background-color: var(--mg-tint);
+  border: 0px !important;
+  border-radius: 0px !important;
+  padding: 12px 14px;
+  margin-top: 10px;
+  box-shadow: none !important;
+}
+#gBody .mg-callout-t {
+  margin: 0px 0px 5px 0px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mg-teal-deep);
+}
+#gBody .mg-callout-b {
+  font-size: 11.6px;
+  line-height: 1.62;
+  color: var(--mg-sub);
+}
+#gBody .mg-callout-b p {
+  margin: 0px 0px 4px 0px;
+}
+#gBody .mg-callout-b p:last-child {
+  margin-bottom: 0px;
+}
+#gBody .mg-callout-b ul,
+#gBody .mg-callout-b ol {
+  margin: 4px 0px 0px 0px;
+  padding-left: 16px;
+}
+#gBody .mg-callout-b li {
+  margin: 3px 0px;
+}
+#gBody .mg-scope-note {
+  font-size: 10.8px;
+  color: var(--mg-muted);
+  margin-top: 4px;
+}
+
+/* Photo-5 Special Layout (EXACTLY 2 in entire textbook: q0, q12) */
+#gBody .mg-p5 {
+  position: relative;
+  margin-top: 40px;
+  padding: 18px 20px 18px 20px;
+  background-color: #1A7F9E;
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  border: 0px;
+  border-radius: 0px;
+}
+#gBody .mg-p5-avatar {
+  position: absolute;
+  top: -34px;
+  left: 20px;
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  border: 3px solid var(--mg-paper);
+  overflow: hidden;
+  background-color: #0E4D61;
+  box-shadow: 0px 6px 14px rgba(15, 23, 42, 0.16);
+}
+#gBody .mg-p5-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#gBody .mg-p5-cap {
+  padding-top: 44px;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+#gBody .mg-p5-cap b {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #FFFFFF;
+}
+#gBody .mg-p5-cap span {
+  display: block;
+  font-size: 10px;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+#gBody .mg-p5-body {
+  font-size: 11.8px;
+  line-height: 1.66;
+  color: #FFFFFF;
+  min-width: 0;
+}
+#gBody .mg-p5-body p {
+  margin: 0px 0px 5px 0px;
+}
+#gBody .mg-p5-body p:last-child {
+  margin-bottom: 0px;
+}
+#gBody .mg-p5-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #FFFFFF;
+  margin: 0px 0px 6px 0px;
+}
+#gBody .mg-p5 code,
+#gBody .mg-p6 code,
+#gBody .mg-callout code,
+#gBody .mg-bonus code {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0px !important;
+  font-size: inherit !important;
+}
+#gBody .mg-spread .ih-rect-tag {
+  background-color: var(--mg-paper) !important;
+  border: 1px solid var(--mg-line-strong) !important;
+  color: var(--mg-sub) !important;
+}
+#gBody .mg-spread .ih-rect-tag-unexpected {
+  background-color: #FFF7ED !important;
+  border: 1px solid #FDBA74 !important;
+  color: #C2410C !important;
+}
+#gBody .mg-spread .ih-tag-btn.on {
+  background-color: var(--mg-teal) !important;
+  border-color: var(--mg-teal) !important;
+  color: #FFFFFF !important;
+}
+#gBody .mg-p5 strong,
+#gBody .mg-p5 b,
+#gBody .mg-p5 b.gmb {
+  color: #FFFFFF !important;
+  font-weight: 800;
+}
+#gBody .mg-p5 mark.ih-hl {
+  background: #FEF08A !important;
+  color: #0F2937 !important;
+  padding: 0px 4px;
+}
+
+/* Photo-6 Special Layout (EXACTLY 3 in entire textbook: qmap, q7, q15) */
+#gBody .mg-p6 {
+  margin: 0px 0px 14px 0px;
+  border: 0px;
+  border-radius: 0px;
+  overflow: hidden;
+  background-color: var(--mg-tint);
+}
+#gBody .mg-p6-top {
+  width: 100%;
+  height: 146px;
+  overflow: hidden;
+  background-color: #DCE6EC;
+}
+#gBody .mg-p6-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#gBody .mg-p6-low {
+  position: relative;
+  padding: 16px 18px 18px;
+  overflow: hidden;
+  background-color: #F7FAFC;
+}
+html:not([data-theme="light"]) #gBody .mg-p6-low {
+  background-color: #1A2430;
+}
+#gBody .mg-p6-wm {
+  position: absolute;
+  inset: 0px;
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.12;
+  filter: saturate(0.75);
+  pointer-events: none;
+}
+#gBody .mg-p6-low::after {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  background: linear-gradient(180deg, rgba(247, 250, 252, 0.92) 0%, rgba(247, 250, 252, 0.52) 55%, rgba(247, 250, 252, 0.78) 100%);
+  pointer-events: none;
+}
+html:not([data-theme="light"]) #gBody .mg-p6-low::after {
+  background: linear-gradient(180deg, rgba(26, 36, 48, 0.92) 0%, rgba(26, 36, 48, 0.56) 55%, rgba(26, 36, 48, 0.80) 100%);
+}
+#gBody .mg-p6-in {
+  position: relative;
+  z-index: 2;
+}
+#gBody .mg-p6-kicker {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--mg-teal);
+  margin: 0px 0px 4px 0px;
+}
+#gBody .mg-p6-title {
+  margin: 0px 0px 6px 0px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--mg-teal-deep);
+  line-height: 1.35;
+}
+#gBody .mg-p6-body {
+  font-size: 11.8px;
+  line-height: 1.64;
+  color: var(--mg-sub);
+}
+#gBody .mg-p6-body p {
+  margin: 0px 0px 4px 0px;
+}
+#gBody .mg-p6-body p:last-child {
+  margin-bottom: 0px;
+}
+
+/* IM3 specific blocks */
+#gBody .mg-cmp-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+#gBody .mg-cmp-box {
+  background-color: var(--mg-tint);
+  padding: 11px 13px;
+  border: 0px;
+  border-radius: 0px;
+}
+#gBody .mg-cmp-box.im {
+  background-color: #F6F7F9;
+}
+html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
+  background-color: #1A222C;
+}
+#gBody .mg-cmp-box b {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mg-teal-deep);
+  margin-bottom: 4px;
+}
+#gBody .mg-cmp-box.im b {
+  color: var(--mg-ink);
+}
+#gBody .mg-cmp-box p {
+  margin: 0px;
+  font-size: 11.4px;
+  line-height: 1.6;
+  color: var(--mg-sub);
+}
+#gBody .mg-cmp-box .ih-quote {
+  border-left: 0px !important;
+  padding-left: 0px !important;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--mg-ink);
+  font-size: 11.6px;
+  margin-bottom: 5px;
+}
+#gBody .mg-3pt {
+  margin-top: 8px;
+  border-top: 1px solid var(--mg-line);
+}
+#gBody .mg-pt {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 0px;
+  border-bottom: 1px solid var(--mg-line);
+  font-size: 11.4px;
+  line-height: 1.56;
+}
+#gBody .mg-pt-num {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--mg-teal);
+}
+#gBody .mg-pt > div > b {
+  display: block;
+  color: var(--mg-ink);
+  font-size: 11.8px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+#gBody .mg-pt span {
+  color: var(--mg-sub);
+}
+
+#gBody .mg-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  line-height: 1.48;
+  margin-top: 4px;
+}
+#gBody .mg-tbl th {
+  background-color: #1A7F9E;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 1px solid #136781;
+  white-space: nowrap;
+}
+#gBody .mg-tbl td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--mg-line);
+  vertical-align: top;
+  color: var(--mg-sub);
+}
+#gBody .mg-tbl tr:nth-child(even) td {
+  background-color: var(--mg-tint);
+}
+#gBody .mg-tbl td strong,
+#gBody .mg-tbl td b {
+  color: var(--mg-ink);
+}
+
+#gBody .mg-rule-list {
+  border-top: 1px solid var(--mg-line);
+}
+#gBody .mg-rule-item {
+  padding: 8px 0px;
+  border-bottom: 1px solid var(--mg-line);
+}
+#gBody .mg-rule-item h4 {
+  margin: 0px 0px 3px 0px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mg-ink);
+}
+#gBody .mg-rule-item p {
+  margin: 0px;
+  font-size: 11.3px;
+  line-height: 1.58;
+  color: var(--mg-sub);
+}
+
+#gBody .mg-cheat-g2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+#gBody .mg-cheat-card {
+  background-color: var(--mg-tint);
+  padding: 0px 0px 10px 0px;
+  border: 0px;
+  border-radius: 0px;
+}
+#gBody .mg-cheat-card img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+}
+#gBody .mg-cheat-card-b {
+  padding: 8px 10px 0px;
+  font-size: 10.9px;
+  line-height: 1.5;
+  color: var(--mg-sub);
+}
+#gBody .mg-cheat-card-b b {
+  display: block;
+  color: var(--mg-teal-deep);
+  font-size: 11.3px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+#gBody .mg-chk-box {
+  margin-top: 10px;
+  border-top: 1px solid var(--mg-line);
+  border-bottom: 1px solid var(--mg-line);
+}
+#gBody .mg-chk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--mg-line);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mg-ink);
+}
+#gBody .mg-chk-box .ih-check-row {
+  padding: 9px 4px;
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--mg-line);
+  gap: 10px;
+}
+#gBody .mg-chk-box .ih-check-row:last-child {
+  border-bottom: 0px;
+}
+#gBody .mg-chk-box .ih-circle-check {
+  border-color: var(--mg-teal);
+  margin-top: 2px;
+}
+#gBody .mg-chk-box .ih-check-row.is-checked .ih-circle-check {
+  background-color: var(--mg-teal);
+  border-color: var(--mg-teal);
+}
+#gBody .mg-chk-box .ih-check-text {
+  font-size: 11.4px !important;
+  line-height: 1.52 !important;
+  color: var(--mg-sub);
+}
+
+/* Survey Map magazine components (NO thick accent bars) */
+#gBody .mg-spread .ih-slot-board {
+  min-width: 0 !important;
+  grid-template-columns: 1fr 3fr 3fr 3fr 3fr 2fr;
+  gap: 6px;
+}
+#gBody .mg-spread .ih-slot-num-btn {
+  height: 32px !important;
+  font-size: 12px !important;
+  border-color: var(--mg-line-strong);
+  color: var(--mg-ink);
+  background-color: var(--mg-paper);
+}
+#gBody .mg-spread .ih-slot-num-btn.active {
+  background-color: var(--mg-teal) !important;
+  border-color: var(--mg-teal) !important;
+  color: #FFFFFF !important;
+}
+#gBody .mg-spread .ih-slot-group.active-group .ih-slot-bracket {
+  border-color: var(--mg-teal);
+}
+#gBody .mg-spread .ih-slot-group.active-group .ih-slot-caption {
+  color: var(--mg-teal);
+}
+#gBody .mg-spread .ih-slot-caption {
+  font-size: 10px;
+}
+#gBody .mg-slot-preview {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background-color: var(--mg-tint);
+  border: 0px !important;
+  border-radius: 0px !important;
+}
+#gBody .mg-combo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+#gBody .mg-combo-card {
+  padding: 10px 12px;
+  border: 1px solid var(--mg-line);
+  border-radius: 0px;
+  background-color: var(--mg-paper);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+#gBody .mg-combo-card:hover,
+#gBody .mg-combo-card.active-card {
+  background-color: var(--mg-tint);
+  border-color: var(--mg-teal);
+}
+#gBody .mg-combo-card.span2 {
+  grid-column: 1 / -1;
+}
+#gBody .mg-combo-id {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mg-teal);
+  letter-spacing: 0.4px;
+}
+#gBody .mg-combo-title {
+  margin: 2px 0px 3px 0px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mg-ink);
+}
+#gBody .mg-combo-desc {
+  margin: 0px;
+  font-size: 10.9px;
+  line-height: 1.5;
+  color: var(--mg-sub);
+}
+#gBody .mg-combo-foot {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mg-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mg-muted);
+}
+
+/* Question pages: sub-category pill tabs */
+#gBody .mg-spread .ih-category-tabs {
+  padding: 0px !important;
+  margin: 10px 0px 8px 0px !important;
+  border-bottom: 0px !important;
+  background-color: transparent !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  overflow: visible !important;
+}
+#gBody .mg-spread .ih-cat-tab {
+  flex: 0 0 auto !important;
+  min-width: 0px !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--mg-line-strong) !important;
+  border-radius: 999px !important;
+  background-color: var(--mg-paper) !important;
+  color: var(--mg-sub) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+#gBody .mg-spread .ih-cat-tab:hover:not(.active) {
+  border-color: var(--mg-teal) !important;
+  color: var(--mg-teal-deep) !important;
+}
+#gBody .mg-spread .ih-cat-tab.active {
+  background-color: var(--mg-teal) !important;
+  border-color: var(--mg-teal) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+#gBody .mg-spread .ih-cat-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #EF4444;
+  flex-shrink: 0;
+}
+
+/* FQ Photo + Question Editorial Block */
+#gBody .mg-fq {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 12px 0px 14px 0px;
+}
+#gBody .mg-fq-ph {
+  overflow: hidden;
+  background-color: #DCE6EC;
+  min-height: 116px;
+}
+#gBody .mg-fq-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#gBody .mg-fq-body {
+  background-color: var(--mg-tint);
+  padding: 11px 13px;
+  border: 0px;
+  border-radius: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+#gBody .mg-fq-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+#gBody .mg-fq-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--mg-teal);
+}
+#gBody .mg-fq-en {
+  margin: 0px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--mg-ink);
+}
+#gBody .mg-fq-ko {
+  margin: 5px 0px 0px 0px;
+  font-size: 10.6px;
+  line-height: 1.48;
+  color: var(--mg-muted);
+}
+#gBody .mg-crit-tag {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mg-line);
+  font-size: 10.4px;
+  color: var(--mg-sub);
+}
+#gBody .mg-crit-tag strong {
+  color: var(--mg-teal-deep);
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+/* Step grid (2x2 clean hairline, NO thick top/left bars) */
+#gBody .mg-step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0px;
+  border-top: 1px solid var(--mg-line);
+  border-bottom: 1px solid var(--mg-line);
+  margin-top: 6px;
+}
+#gBody .mg-step-cell {
+  padding: 11px 12px 11px 0px;
+  border-bottom: 1px solid var(--mg-line);
+  min-width: 0;
+}
+#gBody .mg-step-cell:nth-child(even) {
+  padding-left: 12px;
+  padding-right: 0px;
+  border-left: 1px solid var(--mg-line);
+}
+#gBody .mg-step-cell:nth-last-child(-n+2) {
+  border-bottom: 0px;
+}
+#gBody .mg-step-name {
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--mg-teal-deep);
+  margin: 0px 0px 3px 0px;
+}
+#gBody .mg-step-desc {
+  font-size: 10.7px;
+  color: var(--mg-sub);
+  line-height: 1.46;
+  margin: 0px 0px 6px 0px;
+}
+#gBody .mg-step-ex {
+  margin-top: 5px;
+}
+#gBody .mg-step-ex-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+#gBody .mg-step-ex .en {
+  font-size: 11.1px;
+  font-weight: 700;
+  color: var(--mg-ink);
+  line-height: 1.42;
+}
+#gBody .mg-step-ex .ko {
+  font-size: 10.2px;
+  color: var(--mg-muted);
+  line-height: 1.4;
+}
+
+/* Right page: Model Answer + Key Chunks magazine layout */
+#gBody .mg-ans-h {
+  margin: 0px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--mg-ink);
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+#gBody .mg-ans-sub {
+  margin: 4px 0px 10px 0px;
+  font-size: 11.5px;
+  color: var(--mg-muted);
+  line-height: 1.5;
+}
+#gBody .mg-ans-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 11px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--mg-line);
+}
+#gBody .mg-ans-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#gBody .mg-spread .ih-btn-pill {
+  height: 30px !important;
+  padding: 0px 13px !important;
+  font-size: 11.2px !important;
+  background-color: var(--mg-teal) !important;
+  color: #FFFFFF !important;
+}
+#gBody .mg-spread .ih-btn-pill:hover,
+#gBody .mg-spread .ih-btn-pill.playing {
+  background-color: #136781 !important;
+}
+#gBody .mg-spread .ih-btn-pill-outline {
+  height: 30px !important;
+  padding: 0px 12px !important;
+  font-size: 11.2px !important;
+  border-color: var(--mg-line-strong);
+  background-color: var(--mg-paper);
+  color: var(--mg-ink);
+}
+#gBody .mg-spread .ih-ans-play-text {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--mg-teal);
+  background: transparent;
+  border: 0px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px 2px;
+  white-space: nowrap;
+}
+#gBody .mg-spread .ih-ans-play-text.playing {
+  color: #DC2626;
+}
+#gBody .mg-ans-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 20px;
+  align-items: start;
+}
+#gBody .mg-ans-main {
+  min-width: 0;
+}
+#gBody .mg-spread .ih-ans-panel {
+  margin-top: 0px !important;
+  padding: 0px !important;
+  border: 0px !important;
+  background-color: transparent !important;
+}
+#gBody .mg-spread .ih-ans-item {
+  padding: 9px 0px;
+  margin-top: 0px !important;
+  border-top: 0px !important;
+  border-bottom: 1px solid var(--mg-line);
+}
+#gBody .mg-spread .ih-ans-item:last-child {
+  border-bottom: 0px;
+}
+#gBody .mg-spread .ih-ans-item-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--mg-teal-deep);
+  margin: 0px 0px 4px 0px;
+  justify-content: space-between;
+}
+#gBody .mg-spread .ih-ans-en {
+  font-size: 12px;
+  line-height: 1.66;
+  color: var(--mg-ink);
+  margin: 0px 0px 4px 0px;
+}
+#gBody .mg-spread .ih-ans-ko {
+  font-size: 10.6px;
+  line-height: 1.54;
+  color: var(--mg-muted);
+  margin: 0px;
+}
+
+/* Right editorial sidebar: Key Chunks + Bonus + Mnem */
+#gBody .mg-side {
+  background-color: var(--mg-tint);
+  padding: 13px 14px;
+  border: 0px;
+  border-radius: 0px;
+  min-width: 0;
+}
+#gBody .mg-side-t {
+  margin: 0px 0px 8px 0px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--mg-line-strong);
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--mg-teal-deep);
+}
+#gBody .mg-side .ih-key-thread {
+  border-top: 0px !important;
+  border-bottom: 0px !important;
+  margin-bottom: 10px !important;
+}
+#gBody .mg-side .ih-key-row {
+  display: block !important;
+  padding: 7px 0px !important;
+  border-bottom: 1px solid var(--mg-line) !important;
+  font-size: 11px !important;
+  line-height: 1.52 !important;
+}
+#gBody .mg-side .ih-key-row:last-child {
+  border-bottom: 0px !important;
+}
+#gBody .mg-side .ih-key-label {
+  display: block;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  color: var(--mg-teal) !important;
+  margin-bottom: 2px;
+}
+#gBody .mg-side .ih-key-en {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+#gBody .mg-side .ih-key-ko {
+  font-size: 10px;
+  color: var(--mg-muted);
+}
+#gBody .mg-bonus {
+  margin-top: 10px;
+  padding: 11px 12px;
+  background-color: var(--mg-paper);
+  border: 1px solid var(--mg-line);
+  border-radius: 0px;
+  font-size: 11px;
+  line-height: 1.56;
+  color: var(--mg-sub);
+}
+#gBody .mg-bonus b.mg-b-hd {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--mg-teal-deep);
+  margin-bottom: 3px;
+}
+#gBody .mg-mnem {
+  margin-top: 10px;
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--mg-ink);
+  line-height: 1.5;
+}
+#gBody .mg-spread .ih-foot-nav {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mg-line);
+}
+#gBody .mg-spread .ih-btn-text {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--mg-teal);
+  background: transparent;
+  border: 0px;
+  cursor: pointer;
+  padding: 4px 0px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tablet & Mobile Responsive Stack */
+@media (max-width: 1099px) {
+  #gBody .mg-spread {
+    grid-template-columns: 1fr;
+    box-shadow: 0px 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  #gBody .mg-spread::after {
+    display: none;
+  }
+  #gBody .mg-page-l,
+  #gBody .mg-page-r,
+  #gBody .mg-q-left-top,
+  #gBody .mg-q-left-bot,
+  #gBody .mg-page-im3-l {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  #gBody .mg-page-r {
+    border-top: 1px solid var(--mg-line);
+  }
+  #gBody .mg-page-im3-l {
+    grid-template-columns: 1fr;
+  }
+  #gBody .mg-im3-strip {
+    height: 150px;
+  }
+}
+
+@media (max-width: 700px) {
+  #gBody .mg-page,
+  #gBody .mg-im3-col {
+    padding: 18px 16px 18px;
+  }
+  #gBody .mg-q-left-top {
+    padding: 18px 16px 0px;
+  }
+  #gBody .mg-q-left-bot {
+    padding: 12px 16px 18px;
+  }
+  #gBody .mg-spread .ih-q-head h2 {
+    font-size: 20px !important;
+  }
+  #gBody .mg-p5 {
+    grid-template-columns: 1fr;
+    padding: 48px 16px 16px;
+    gap: 8px;
+  }
+  #gBody .mg-p5-avatar {
+    top: -32px;
+    left: 16px;
+    width: 66px;
+    height: 66px;
+  }
+  #gBody .mg-p5-cap {
+    padding-top: 0px;
+    text-align: left;
+  }
+  #gBody .mg-fq,
+  #gBody .mg-ans-grid,
+  #gBody .mg-cheat-g2,
+  #gBody .mg-combo-grid,
+  #gBody .mg-step-grid {
+    grid-template-columns: 1fr;
+  }
+  #gBody .mg-fq-ph {
+    height: 130px;
+  }
+  #gBody .mg-step-cell,
+  #gBody .mg-step-cell:nth-child(even) {
+    padding: 10px 0px;
+    border-left: 0px;
+  }
+  #gBody .mg-step-cell:nth-last-child(-n+2) {
+    border-bottom: 1px solid var(--mg-line);
+  }
+  #gBody .mg-step-cell:last-child {
+    border-bottom: 0px;
+  }
+}
 </style>
 
 <style>
@@ -20592,7 +21850,7 @@ window.koOf = function (en) {
 })();
 
 /* ===== 95_guide_ui.js ===== */
-/* ===== 오캔스픽 OPIc IH 개념서 · 서베이 지도 화면 렌더러 (ih.html 시안 디자인 100% 이식) ===== */
+/* ===== 오캔스픽 OPIc IH 전자교재 · 서베이 지도 매거진 스프레드 렌더러 (ocan-v91) ===== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -20607,6 +21865,78 @@ window.koOf = function (en) {
   var selectedSlotQ = 2;
   var bankOpen = false;
   var smapItemId = null;
+
+  /* --- 매거진 플레이스홀더 일러스트/사진 (추후 대표님 실사 교체 용이: data-mag-slot 속성 부여) --- */
+  var Q_ART = {
+    q2: 'desc_place2', q3: 'routine', q4: 'feel', q5: 'filler',
+    q6: 'past_tell', q7: 'rp_solve', q8: 'desc_person', q9: 't_b3',
+    q10: 'rp_solve', q11: 'desc_thing', q12: 'rp_ask', q13: 'rp_ask',
+    q14: 'desc_place', q15: 'opinion'
+  };
+  var CAT_ART = {
+    q2c1: 'desc_place2', q2c2: 'feel', q2c3: 'desc_thing',
+    q3c1: 'routine', q3c2: 'desc_person', q3c3: 't_b3', q3c4: 'desc_place',
+    q4c1: 'feel', q4c2: 'past_tell', q4c3: 'desc_place2', q4c4: 'connect',
+    q5c1: 'filler', q5c2: 'desc_place2', q5c3: 'feel', q5c4: 'desc_thing',
+    q6c1: 'past_tell', q6c2: 'desc_place', q6c3: 't_b3', q6c4: 'feel', q6c5: 'routine',
+    q7c1: 'connect', q7c2: 'rp_solve', q7c3: 'rp_ask', q7c4: 'feel', q7c5: 'filler', q7c6: 'desc_place',
+    q8c1: 'desc_person', q8c2: 't_b3', q8c3: 'routine',
+    q9c1: 'past_tell', q9c2: 't_b3', q9c3: 'desc_person', q9c4: 'desc_place2', q9c5: 'connect',
+    q10c1: 'rp_solve', q10c2: 'routine', q10c3: 'desc_place2', q10c4: 'survive', q10c5: 'desc_person',
+    q11c1: 'desc_thing', q11c2: 'feel', q11c3: 'rp_ask',
+    q12c1: 'past_tell', q12c2: 'desc_thing', q12c3: 'rp_ask',
+    q13c1: 'past_tell', q13c2: 'rp_solve', q13c3: 'rp_ask',
+    q14c1: 'desc_place', q14c2: 'opinion', q14c3: 'feel',
+    q15c1: 'opinion', q15c2: 'desc_place2', q15c3: 'connect', q15c4: 'filler'
+  };
+  function magImgSrc(key) {
+    try {
+      if (window.XMV_ART) {
+        var u = window.XMV_ART(key);
+        if (u) return u;
+      }
+    } catch (e) {}
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="440" height="290"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A7F9E"/><stop offset="1" stop-color="#0F3443"/></linearGradient></defs><rect width="440" height="290" fill="url(#g)"/></svg>');
+  }
+
+  /* Photo-5 특수 블록 (교재 전체 딱 2곳: q0, q12) */
+  function renderPhoto5(idNum, artKey, cap1, cap2, title, bodyHtml) {
+    return '<div class="mg-p5" data-mag-p5="' + idNum + '" data-mag-slot="p5-' + idNum + '">'
+      + '<div class="mg-p5-avatar"><img src="' + magImgSrc(artKey) + '" alt=""></div>'
+      + '<div class="mg-p5-cap"><b>' + esc(cap1) + '</b><span>' + esc(cap2) + '</span></div>'
+      + '<div class="mg-p5-body">'
+      + (title ? '<p class="mg-p5-title">' + esc(title) + '</p>' : '')
+      + bodyHtml
+      + '</div></div>';
+  }
+
+  /* Photo-6 특수 블록 (교재 전체 딱 3곳: qmap, q7, q15) */
+  function renderPhoto6(idNum, artKey, kicker, title, bodyHtml, extraHtml) {
+    var src = magImgSrc(artKey);
+    return '<div class="mg-p6" data-mag-p6="' + idNum + '" data-mag-slot="p6-' + idNum + '">'
+      + '<div class="mg-p6-top"><img src="' + src + '" alt=""></div>'
+      + '<div class="mg-p6-low">'
+      + '<div class="mg-p6-wm" style="background-image:url(\'' + src + '\')"></div>'
+      + '<div class="mg-p6-in">'
+      + '<p class="mg-p6-kicker">' + esc(kicker) + '</p>'
+      + (title ? '<h4 class="mg-p6-title">' + esc(title) + '</h4>' : '')
+      + '<div class="mg-p6-body">' + bodyHtml + '</div>'
+      + (extraHtml || '')
+      + '</div></div></div>';
+  }
+
+  /* applyGuideMarks 완료 후 렌더링 텍스트의 금지 기호 정리 */
+  function sanitizeGuideText(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') continue;
+      var v = n.nodeValue;
+      if (!/[▶→—–«»]/.test(v)) continue;
+      n.nodeValue = v.replace(/\s*[▶→]\s*/g, ' · ').replace(/[—–]/g, ', ').replace(/[«»]/g, '');
+    }
+  }
 
   /* --- 목표 등급 게이지 (온보딩·컨설팅 공용 API 유지) --- */
   var LV = ['AL', 'IH', 'IM3', 'IM2', 'IM1', 'IL', 'NH', 'NM', 'NL'];
@@ -20633,7 +21963,6 @@ window.koOf = function (en) {
   }
   window.goalGaugeHTML = gaugeHTML;
 
-  /* 2026-11-14 빈 트랙을 한 번 탭하는 것만으로는 바뀌지 않는다: 실제로 끌어서 놓았거나 등급 이름(IM3 · IH · AL)을 직접 눌렀을 때만 저장 */
   document.addEventListener('pointerdown', function (e) {
     var g = e.target && e.target.closest ? e.target.closest('.lvg') : null; if (!g) return;
     e.preventDefault();
@@ -20656,7 +21985,7 @@ window.koOf = function (en) {
       document.removeEventListener('pointerup', up);
       document.removeEventListener('pointercancel', up);
       if (!dragged) {
-        if (!labLv) return;   /* 빈 곳 탭: 아무것도 바꾸지 않는다 */
+        if (!labLv) return;
         var li = LV.indexOf(labLv); g.style.setProperty('--i', li); g.dataset.lv = labLv;
         var cap = g.querySelector('.lvg-cap'); if (cap) cap.innerHTML = '나의 목표는 <b>' + labLv + '</b>입니다.';
       }
@@ -20681,7 +22010,7 @@ window.koOf = function (en) {
     try { localStorage.setItem('opic_ih_chk4', JSON.stringify(st)); } catch (e) {}
   }
 
-  /* --- 서베이 지도 1~15번 기출 프리뷰 DB (ih.html 원본) --- */
+  /* --- 서베이 지도 1~15번 기출 프리뷰 DB --- */
   var SLOT_MAP_DB = {
     1: {
       group: 0,
@@ -20705,7 +22034,7 @@ window.koOf = function (en) {
       group: 1,
       title: '03번 문항 | 1콤보 둘째 단추 : 습관 / 일상 루틴',
       tense: '필수 시제 : 현재 시제 + 빈도부사 · 100% 서베이 주제',
-      tip: '특정한 날의 사건이 아닌 평소의 반복 패턴을 보여주는 자리입니다. Usually, Tend to 같은 빈도 표현으로 시작해 First ▶ After that ▶ Before going to bed 순서로 일과의 흐름을 매끄럽게 연결하세요.',
+      tip: '특정한 날의 사건이 아닌 평소의 반복 패턴을 보여주는 자리입니다. Usually, Tend to 같은 빈도 표현으로 시작해 First · After that · Before going to bed 순서로 일과의 흐름을 매끄럽게 연결하세요.',
       tags: ['집콕 주말 일과', '출퇴근·통학 루틴', '집에서 요리하는 과정', '귀가 후 집안 동선'],
       en: "When you spend your weekends or free time at home, what do you usually like to do? Walk me through a typical day when you don't have any special plans and just stay home.",
       ko: '주말이나 자유시간을 집에서 보낼 때 보통 어떤 것을 하기를 좋아하시나요? 특별한 약속이 없이 집에 머무는 평범한 하루의 일과를 처음부터 끝까지 설명해 주세요.'
@@ -20713,7 +22042,7 @@ window.koOf = function (en) {
     4: {
       group: 1,
       title: '04번 문항 | 1콤보 마지막 단추 : 최근 경험 / 계기와 변화',
-      tense: '필수 시제 : 과거 시제 (변화형은 과거 ▶ 현재완료)',
+      tense: '필수 시제 : 과거 시제 (변화형은 과거 · 현재완료)',
       tip: '본격적인 고난도 에피소드(7·10번)로 가기 전 과거 시제 전환을 점검하는 구간입니다. 첫 문장부터 Last weekend, A few days ago로 과거 스위치를 확실히 켜고 소감으로 마무리하세요.',
       tags: ['최근 집들이·가족 모임', '방 대청소·가구 재배치', '집콕 휴가(스테이케이션)', '요리·집꾸미기 계기'],
       en: 'Thinking about your living space, tell me about the last time you cleaned your room or rearranged your furniture. Why did you decide to do it, what exactly did you do, and how did the room look in the end?',
@@ -20740,7 +22069,7 @@ window.koOf = function (en) {
     7: {
       group: 2,
       title: '07번 문항 | 2콤보 마지막 단추 : 과거 에피소드 / 취향 변화',
-      tense: '필수 시제 : 과거 시제 중심 (변화형은 used to ▶ 현재)',
+      tense: '필수 시제 : 과거 시제 중심 (변화형은 used to · 현재)',
       tip: 'IH 등급을 가르는 첫 번째 핵심 승부처입니다. 단순 사실 나열을 넘어 돌발 상황에서의 당황함(caught off guard)이나 공연장에서의 감동(blown away) 같은 감정 형용사를 반드시 세트로 묶어 말하세요.',
       tags: ['식당·영화관 트러블', '첫 콘서트 직관 경험', '음악·영화 취향 변화', '최고의 공연·외식 기억', '인상 깊은 영화·책'],
       en: "I'd like to know about a time when you experienced a problem at a restaurant or a movie theater. What actually happened, when and where was it, and how did you handle that unexpected situation to resolve the problem?",
@@ -20760,7 +22089,7 @@ window.koOf = function (en) {
       title: '09번 문항 | 3콤보 둘째 단추 : 사전 준비물 / 운동 절차 / 최근 경험',
       tense: '필수 시제 : 준비·절차는 현재 | 최근 경험·계기는 과거',
       tip: '3콤보만의 빈출 유형인 외출 전 준비물 챙기기와 공원 내 산책 동선이 자주 나옵니다. 챙기는 물건만 나열하지 말고 왜 꼭 필요한지(to stay hydrated 등) 목적을 덧붙여 주세요.',
-      tags: ['조깅·등산 전 준비물', '준비운동 ▶ 본운동 절차', '공원 산책 코스 동선', '가장 최근 운동·산책 경험', '운동 시작 계기'],
+      tags: ['조깅·등산 전 준비물', '준비운동 · 본운동 절차', '공원 산책 코스 동선', '가장 최근 운동·산책 경험', '운동 시작 계기'],
       en: 'Before you go jogging or hiking, what do you usually need to prepare? Tell me about the things you always pack or check before heading out, and explain why those items are so important to you.',
       ko: '조깅이나 등산을 하러 나가시기 전에는 주로 어떤 준비를 하시나요? 외출하기 전에 매번 챙기거나 확인하는 준비물들에 대해 말씀해 주시고, 왜 그러한 물건들이 본인에게 꼭 필요한지 그 이유도 함께 설명해 주세요.'
     },
@@ -20794,7 +22123,7 @@ window.koOf = function (en) {
     13: {
       group: 4,
       title: '13번 문항 | 4콤보 마지막 단추 : 롤플레이 3 (실제 유사 과거 경험)',
-      tense: '필수 시제 : 100% 과거 시제 · 상황극 종료 ▶ 실제 경험 전환',
+      tense: '필수 시제 : 100% 과거 시제 · 상황극 종료 · 실제 경험 전환',
       tip: '12번의 가상 상황극(현재 시제)에서 즉시 빠져나와야 합니다. 첫 문장부터 Something similar happened to me last year로 과거 시제 스위치를 명확히 켜고 사건 경위와 교훈으로 마무리하세요.',
       tags: ['실제 약속 취소·변경 경험', '지갑·소지품 분실 수습기', '불량품 교환·환불 에피소드', '예약 오류 해결 경험'],
       en: 'Have you ever lost or accidentally damaged something important to you? Tell me what happened, when and where you lost or broke it, and how you handled that situation.',
@@ -20803,7 +22132,7 @@ window.koOf = function (en) {
     14: {
       group: 5,
       title: '14번 문항 | 5콤보 첫째 단추 : 과거 vs 현재 / 두 대상 비교',
-      tense: '필수 시제 : 과거(used to) ▶ 현재(nowadays) 대조 & 비교급',
+      tense: '필수 시제 : 과거(used to) · 현재(nowadays) 대조 & 비교급',
       tip: '개인적인 에피소드에서 벗어나 사람들(People)로 주어를 확장해 시대적 변화나 A와 B의 장단점을 비교하세요. Whereas, On the other hand, Compared to the past 같은 대조 연결어가 핵심입니다.',
       tags: ['과거 vs 현재 음악 감상', '온라인 vs 오프라인 쇼핑', '아파트 vs 단독주택 비교', '세대별 여가·여행 선호 차이'],
       en: 'How has the way people listen to music changed compared to ten or twenty years ago? What did people do in the past, and how do modern streaming services and technology make things different today?',
@@ -20813,134 +22142,143 @@ window.koOf = function (en) {
       group: 5,
       title: '15번 문항 | 5콤보 마지막 단추 : 최근 뉴스 / 문제 해결책 / 미래 전망',
       tense: '필수 시제 : 현재 · 현재완료(최근 동향) · 미래(향후 전망)',
-      tip: '15문항 전체를 마무리하는 고난도 구간입니다. 사회적 이슈 도입 ▶ 발생 원인과 영향 ▶ 개인과 정부 차원의 해결책 또는 미래 전망 순서로 논리를 전개하세요.',
+      tip: '15문항 전체를 마무리하는 고난도 구간입니다. 사회적 이슈 도입 · 발생 원인과 영향 · 개인과 정부 차원의 해결책 또는 미래 전망 순서로 논리를 전개하세요.',
       tags: ['기술·환경 관련 최근 뉴스', '교통·환경 문제와 해결책', '최근 AI·라이프스타일 트렌드', '에바에게 역질문하기(변칙형)'],
       en: 'What is one of the most common environmental or transportation problems in your country today? Why does this issue occur, and what practical steps should individuals or the government take to solve it?',
       ko: '오늘날 우리나라에서 가장 심각하거나 흔하게 발생하는 환경 또는 교통 문제는 무엇인가요? 왜 이러한 문제가 발생하며, 이를 해결하기 위해 개인이나 정부가 취해야 할 실질적인 조치에는 어떤 것들이 있을까요?'
     }
   };
 
-  /* --- 1. PAGE 1 : IH 공식 (#q0) --- */
+  /* --- 1. PAGE 1 : IM3 탈출하기 (#q0) — Photo-5 #1 포함 --- */
   function renderQ0() {
     var st = getChk4();
     var items = [
       { tag: '도입', text: '첫 문장에서 질문이 묻는 핵심(장소 · 루틴 · 경험 · 대안)에 바로 대답하며 입을 열었나?' },
-      { tag: '시제', text: '질문이 요구하는 시제(평소 = 현재 / 경험 = 과거 / 변화 = 과거 ▶ 현재)를 끝까지 흔들림 없이 지켰나?' },
+      { tag: '시제', text: '질문이 요구하는 시제(평소 = 현재 / 경험 = 과거 / 변화 = 과거 · 현재)를 끝까지 흔들림 없이 지켰나?' },
       { tag: '연결', text: '단문만 툭툭 던지지 않고 연결어(First, After that, Suddenly, On the other hand)로 문장을 자연스럽게 이었나?' },
       { tag: '마무리', text: "단순 사실 나열로 끝내지 않고 나의 감정 · 생각 · 선호 이유(That's why ~, I felt ~) 한 문장으로 깔끔하게 닫았나?" }
     ];
     var checkedCnt = items.filter(function (_, i) { return !!st[i]; }).length;
-
     var chkRows = items.map(function (c, i) {
       var on = !!st[i];
       return '<button type="button" class="ih-check-row' + (on ? ' is-checked' : '') + '" data-chk4="' + i + '">'
         + '<span class="ih-circle-check" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2L4.5 8.2L10.5 1.8"/></svg></span>'
-        + '<span class="ih-check-text" style="font-size:14.2px;line-height:1.68"><strong>[' + esc(c.tag) + ']</strong> ' + esc(c.text) + '</span>'
+        + '<span class="ih-check-text"><strong>[' + esc(c.tag) + ']</strong> ' + esc(c.text) + '</span>'
         + '</button>';
     }).join('');
 
-    return '<section class="ih-sheet">'
-      + '<header class="ih-q-head">'
-      + '<h2>외운 티 나는 스크립트는 버리세요. IH는 <span class="accent">\'콤보의 리듬\'과 \'시제\'</span>가 결정합니다.</h2>'
-      + '<div class="ih-q-meta">목표 등급: IH (Intermediate High) | 난이도 5~6</div>'
-      + '<p class="ih-q-lead">오픽(OPIc)은 단어 암기 시험도, 완벽한 문법을 테스트하는 시험도 아닙니다. <strong class="ih-lead-b">친한 외국인 친구와 카페에 앉아 내 일상을 수다 떨듯 자연스러운 흐름과 감정을 보여주는 시험입니다.</strong> 02번부터 15번 문항 탭으로 넘어가기 전, IM 등급의 벽을 넘어 IH로 직행하는 핵심 원리부터 장착하세요.</p>'
-      + '</header>'
+    var p5Block = renderPhoto5(
+      1,
+      'feel',
+      'IH CORE RULE',
+      '6~7문장 블록 조립',
+      '4. 이 페이지 200% 활용법 : \'통암기\' 대신 \'레고 블록\'처럼 조립하세요.',
+      '<p>1단계 상단 박스의 단추 끼우기 가이드로 시제 방향을 먼저 잡고, 2단계 내 입에 착 붙는 문장 2개씩만 골라 도입 1~2문장 · 본론 3~4문장 · 마무리 1~2문장의 나만의 6~7문장 세트를 만드세요.</p>'
+      + '<p>3단계 고른 문장들을 눈으로만 보지 말고 입 밖으로 소리 내어 말하면서 오른쪽 체크리스트 4가지를 직접 점검해 보세요.</p>'
+    );
 
-      + '<div class="ih-sheet-body ih-official">'
+    return '<section class="ih-sheet mg-spread">'
+      /* LEFT PAGE */
+      + '<div class="mg-page-im3-l">'
+      +   '<div class="mg-im3-strip">'
+      +     '<img src="' + magImgSrc('t_b3') + '" alt="">'
+      +     '<div class="mg-strip-cap"><b>OCanSpic<br>IH Guide</b><span>2주 스퍼트 전자교재<br>목표 등급 IH · AL<br>난이도 5~6 실전 기준</span></div>'
+      +   '</div>'
+      +   '<div class="mg-im3-col">'
+      +     '<div class="mg-run-hd"><b>CHAPTER 00</b><span>IM3 탈출하기 · IH 핵심 공식</span></div>'
+      +     '<header class="ih-q-head">'
+      +       '<h2>IM3 탈출하기</h2>'
+      +       '<p class="mg-sub-h">외운 티 나는 스크립트는 버리세요. IH는 \'콤보의 리듬\'과 \'시제\'가 결정합니다.</p>'
+      +       '<div class="ih-q-meta">목표 등급 : IH (Intermediate High) | 난이도 5~6 실전 기준</div>'
+      +       '<p class="ih-q-lead">오픽(OPIc)은 단어 암기 시험도, 완벽한 문법을 테스트하는 시험도 아닙니다. 친한 외국인 친구와 카페에 앉아 내 일상을 수다 떨듯 자연스러운 흐름과 감정을 보여주는 시험입니다. 02번부터 15번 문항 탭으로 넘어가기 전, IM 등급의 벽을 넘어 IH로 직행하는 핵심 원리부터 장착하세요.</p>'
+      +     '</header>'
 
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">1. 채점관이 IH를 주는 진짜 기준</h3>'
-      + '<p class="ih-sec-desc">많은 수험생이 단어를 많이 알고 문법이 틀리지 않으면 높은 등급이 나온다고 오해합니다. 하지만 주관사 ACTFL 평가 기준에서 IM과 IH를 가르는 결정적 차이는 <mark class="ih-hl"><b>문단 단위의 연결</b></mark>과 <mark class="ih-hl"><b>시제 통제</b></mark>에 있습니다.</p>'
-      + '<div class="ih-compare-grid">'
-      + '<div class="ih-compare-im"><div>'
-      + '<div style="font-size:15.5px;font-weight:800;margin-bottom:14px">IM 등급에 머무는 답변 : 나열식 단문</div>'
-      + '<blockquote class="ih-quote">"방에 책상이 있습니다. 침대도 있습니다. 주말에는 늦잠을 잡니다. 그리고 TV를 봅니다."</blockquote>'
-      + '<p style="margin:16px 0 0;font-size:14.2px;color:var(--ih-sub);line-height:1.72">눈에 보이는 사실(Fact)만 짧은 문장으로 툭툭 끊어서 나열하는 수준입니다. 문장 사이의 연결어와 주관적 감정이 빠지면 문단으로 인정받지 못해 IM 등급에 머무릅니다.</p>'
-      + '</div>'
-      + '<div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--ih-line);font-size:12.8px;font-weight:600;color:var(--ih-muted)">감점 요인 : 연결어 부재 · 단조로운 현재 시제 반복 · 감정 표현 누락</div>'
-      + '</div>'
+      +     '<h3 class="mg-sec-t"><span class="mg-sec-num">01</span>채점관이 IH를 주는 진짜 기준</h3>'
+      +     '<p class="mg-sec-desc">ACTFL 채점 기준에서 IM과 IH를 가르는 결정적 차이는 문단 단위의 연결과 시제 통제력입니다.</p>'
+      +     '<div class="mg-cmp-stack">'
+      +       '<div class="mg-cmp-box im"><b>IM 등급에 머무는 답변 (나열식 단문)</b><p class="ih-quote">"방에 책상이 있습니다. 침대도 있습니다. 주말에는 늦잠을 잡니다. 그리고 TV를 봅니다."</p><p>눈에 보이는 사실만 짧은 문장으로 나열하는 수준입니다. 연결어와 주관적 감정이 빠지면 IM 등급에 머무릅니다.</p></div>'
+      +       '<div class="mg-cmp-box"><b>IH 등급을 받는 답변 : 문단 단위의 스토리텔링</b><p>문법이 가끔 틀리거나 말이 살짝 꼬여도 괜찮습니다. 채점관이 보고 싶은 핵심 3가지는 아래 시제 · 연결 · 감정입니다.</p></div>'
+      +     '</div>'
 
-      + '<div class="ih-compare-ih">'
-      + '<div style="font-size:15.5px;font-weight:800;margin-bottom:8px">IH 등급을 받는 답변 : 문단 단위의 스토리텔링</div>'
-      + '<p style="margin:0 0 16px;font-size:14.2px;color:var(--ih-sub)">문법이 가끔 틀리거나 말이 살짝 꼬여도 괜찮습니다. 채점관이 보고 싶은 것은 다음 3가지 능력입니다.</p>'
-      + '<div class="ih-thread-list">'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">01</span>시제 통제력 (Tense Control)</div><p style="margin:0;font-size:13.8px;color:var(--ih-sub);line-height:1.68">현재 상태를 묻는지, 과거의 사건을 묻는지 구분해 시제 스위치를 정확히 켜고 끝까지 유지하는가?</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">02</span>문단 구성력 (Paragraph-level)</div><p style="margin:0;font-size:13.8px;color:var(--ih-sub);line-height:1.68">단문들을 그냥 늘어놓지 않고 연결어(<b>Actually</b>, <b>After that</b>, <b>That\'s why</b>)를 징검다리 삼아 매끄러운 문단으로 엮어내는가?</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">03</span>감정과 디테일 (Elaboration)</div><p style="margin:0;font-size:13.8px;color:var(--ih-sub);line-height:1.68">단순 사실 나열에서 멈추지 않고 "그때 내 기분이 어땠는지", "왜 내가 좋아하는지" 나만의 감정과 이유로 입체적으로 마무리하는가?</p></div>'
-      + '</div></div></div></div>'
+      +     '<div class="mg-3pt">'
+      +       '<div class="mg-pt"><span class="mg-pt-num">01</span><div><b>시제 통제력 (Tense Control)</b><span>현재 상태 질문인지 과거 사건 질문인지 구분해 시제 스위치를 정확히 켜고 끝까지 유지하는가?</span></div></div>'
+      +       '<div class="mg-pt"><span class="mg-pt-num">02</span><div><b>문단 구성력 (Paragraph-level)</b><span>단문들을 늘어놓지 않고 연결어(Actually, After that, That\'s why)를 징검다리 삼아 매끄럽게 엮는가?</span></div></div>'
+      +       '<div class="mg-pt"><span class="mg-pt-num">03</span><div><b>감정과 디테일 (Elaboration)</b><span>사실 나열에서 멈추지 않고 그때 내 기분과 좋아하는 이유를 덧붙여 입체적으로 마무리하는가?</span></div></div>'
+      +     '</div>'
 
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">2. 오픽 15문항 전체 지도 : 3콤보 세트의 리듬을 타세요</h3>'
-      + '<p class="ih-sec-desc">오픽 15문제는 무작위로 출제되지 않습니다. 1번(자기소개)을 제외하면 모든 문항이 3문제씩 묶인 콤보(Combo) 세트로 움직입니다. 앞 문제에서 힘을 다 빼거나 다음 문제에 나올 이야기를 미리 다 해버리면 정작 중요한 승부처에서 할 말이 사라집니다.</p>'
-      + '<details class="ih-map-fold"><summary><span class="when-closed">15문항 전체 지도 펼치기</span><span class="when-open">접기</span></summary><div class="ih-table-scroll"><table class="ih-rect-table" style="min-width:680px">'
-      + '<thead><tr><th style="width:17%">구분</th><th style="width:19%">문항 번호</th><th style="width:23%">문항 역할 및 출제 패턴</th><th>힘 조절 &amp; 시제 공략 포인트</th></tr></thead>'
-      + '<tbody>'
-      + '<tr><td style="font-weight:700">도입부</td><td style="font-weight:700;color:var(--ih-purple)">Q1</td><td><strong>자기소개 (워밍업)</strong></td><td style="color:var(--ih-sub)">채점 비중이 낮습니다. 외운 티를 빼고 가볍게 입을 푸세요.</td></tr>'
-      + '<tr><td rowspan="3" style="font-weight:700;background:var(--ih-surface-sub)">1콤보 (집·일상)<br>2콤보 (실내취미)<br>3콤보 (야외·운동)</td><td style="font-weight:700">첫째 단추<br><span style="font-size:12px;color:var(--ih-purple)">(Q2 · Q5 · Q8)</span></td><td><strong>묘사 &amp; 선호</strong><br><span style="font-size:12px;color:var(--ih-muted)">장소·인물·사물·취향 소개</span></td><td style="color:var(--ih-sub)"><strong>[현재 시제]</strong> 전반적인 외관, 분위기, 좋아하는 이유만 스케치하세요.<br>주의 : 평소 루틴이나 과거 에피소드는 다음 문제를 위해 아껴두세요.</td></tr>'
-      + '<tr><td style="font-weight:700">둘째 단추<br><span style="font-size:12px;color:var(--ih-purple)">(Q3 · Q6 · Q9)</span></td><td><strong>습관 · 루틴 · 준비 과정</strong><br><span style="font-size:12px;color:var(--ih-muted)">시간 흐름 일과 및 행동 동선</span></td><td style="color:var(--ih-sub)"><strong>[현재 시제 중심]</strong> 빈도부사(usually)와 순서 연결어(First ▶ Then)로 행동 흐름을 이어주세요.<br>참고 : 6·9번에서 최근 경험이나 계기를 물으면 즉시 과거 시제로 전환합니다.</td></tr>'
-      + '<tr><td style="font-weight:700">마지막 단추<br><span style="font-size:12px;color:var(--ih-purple)">(Q4 · Q7 · Q10)</span></td><td><strong>과거 경험 &amp; 에피소드</strong><br><span style="font-size:12px;color:var(--ih-muted)">트러블·돌발 상황·변화</span></td><td style="color:var(--ih-sub)"><strong>[과거 시제 핵심 승부처]</strong> IH 당락을 가르는 가장 중요한 자리입니다.<br>사건 배경(was ~ing) + 돌발 사건(suddenly) + <strong>감정 변화(panicked ▶ relieved)</strong>를 세트로 묶어 말하세요.</td></tr>'
-      + '<tr><td style="font-weight:700">4콤보 (롤플레이)</td><td style="font-weight:700;color:var(--ih-purple)">Q11 ~ Q13</td><td><strong>상황극 &amp; 실제 유사 경험</strong><br><span style="font-size:12px;color:var(--ih-muted)">질문(11) ▶ 대안(12) ▶ 경험(13)</span></td><td style="color:var(--ih-sub)">11번 : 정중한 오프닝 + 의문문 3~4개 정확히 던지기<br>12번 : 사과 및 이유 설명 + <strong>해결 대안 반드시 2가지 이상 제시</strong><br>13번 : 12번 가상 상황(현재)에서 빠져나와 <strong>실제 내 과거 경험(과거 시제)</strong>으로 즉시 전환하기</td></tr>'
-      + '<tr><td style="font-weight:700">5콤보 (어드밴스)</td><td style="font-weight:700;color:var(--ih-purple)">Q14 ~ Q15</td><td><strong>비교 &amp; 사회 이슈</strong><br><span style="font-size:12px;color:var(--ih-muted)">시대·대상 비교(14) / 이슈·전망(15)</span></td><td style="color:var(--ih-sub)">내 이야기(I)에서 벗어나 <strong>사람들과 사회(People / Society)</strong>로 주어를 확장하세요.<br>대조 연결어(Whereas)와 원인·결과·해결책 논리로 점수를 굳히는 구간입니다.</td></tr>'
-      + '</tbody></table></div></details></div>'
+      +     p5Block
 
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">3. 시험장에서 침묵을 막아주는 실전 스피킹 3대 철칙</h3>'
-      + '<p class="ih-sec-desc">실제 시험장에서 머리가 하얘지는 순간을 막아주는 실전 마인드셋입니다.</p>'
-      + '<div class="ih-thread-list">'
-      + '<div class="ih-thread-row"><h4 class="ih-thread-title">철칙 1. 100% 사실(Fact)을 말할 필요는 없습니다. 가장 말하기 쉬운 소재를 고르세요.</h4><p class="ih-thread-text">채점관은 여러분이 실제로 아파트에 사는지, 지난 주말에 진짜로 등산을 갔는지 뒷조사하지 않습니다. 시험장에서 실제 기억을 더듬느라 침묵하는 것이 가장 큰 감점 요인입니다. 질문이 무엇을 묻든 <strong>내가 영어로 표현하기 가장 편한 소재 하나를 골라 일관성 있게 지어내면(Make up) 됩니다.</strong></p></div>'
-      + '<div class="ih-thread-row"><h4 class="ih-thread-title">철칙 2. 단순 팩트 나열에서 멈추지 말고 반드시 내 생각·감정 한 스푼으로 닫으세요.</h4><p class="ih-thread-text">묘사를 했든, 루틴을 설명했든, 과거 에피소드를 말했든 답변의 마지막 1~2문장은 항상 나의 주관적인 감정이나 평가여야 합니다. <strong>It gives me a sense of comfort</strong>, <strong>I felt a real sense of accomplishment</strong>처럼 마침표를 찍는 순간 답변의 품격이 IH로 올라갑니다.</p></div>'
-      + '<div class="ih-thread-row"><h4 class="ih-thread-title">철칙 3. 만능 스토리 하나를 여러 주제에 돌려막기(재활용) 하세요.</h4><p class="ih-thread-text">서베이 주제마다 각기 다른 에피소드를 외우면 머리가 터집니다. 뼈대가 되는 만능 블록 몇 개만 익혀두면 어떤 주제가 나와도 대처할 수 있습니다.</p>'
-      + '<div class="ih-cheat-grid">'
-      + '<div class="ih-rect-box-sub" style="padding:16px;font-size:13.8px;color:var(--ih-sub);line-height:1.68"><strong style="display:block;color:var(--ih-ink);margin-bottom:4px">[공간 묘사 만능 치트키]</strong>창문이 커서 채광이 좋다 + 조명이 은은해서 아늑하다 + 갈 때마다 스트레스가 풀린다 ▶ <strong style="color:var(--ih-ink)">집, 내 방, 단골 카페, 식당, 헬스장</strong> 어디에나 적용 가능</div>'
-      + '<div class="ih-rect-box-sub" style="padding:16px;font-size:13.8px;color:var(--ih-sub);line-height:1.68"><strong style="display:block;color:var(--ih-ink);margin-bottom:4px">[트러블 에피소드 만능 치트키]</strong>원래 완벽한 계획이었다 + 갑자기 비가 쏟아졌다(또는 배터리 방전) + 침착하게 대처해 해결했다 ▶ <strong style="color:var(--ih-ink)">공원 산책, 조깅, 여행, 약속 취소</strong> 어디에나 적용 가능</div>'
-      + '</div></div></div></div>'
-
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">4. 이 페이지 200% 활용법 : 통암기 대신 레고 블록처럼 조립하세요</h3>'
-      + '<p class="ih-sec-desc">목차의 02번 문항 ~ 15번 문항 탭에는 모든 출제 카테고리와 실전 표현 블록이 단계별로 탑재되어 있습니다. 처음부터 끝까지 외우지 말고 아래 3단계 요령으로 나만의 답변을 조립하세요.</p>'
-      + '<div class="ih-thread-list" style="margin-bottom:28px">'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.8px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">1단계</span>상단 박스의 단추 끼우기 가이드 먼저 읽기</div><p class="ih-thread-text">각 문항 탭 맨 위에 있는 가이드를 통해 이 문항이 콤보에서 어떤 위치인지, 시제는 무엇을 써야 하고 어떤 실수를 피해야 하는지 방향부터 잡으세요.</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.8px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">2단계</span>단계별로 내 입에 착 붙는 문장 2개씩만 고르기</div><p class="ih-thread-text">수많은 표현 중 내가 발음하기 가장 편한 문장으로만 [도입 1~2문장 ▶ 본론 3~4문장 ▶ 마무리 1~2문장]씩 골라 나만의 6~7문장 세트를 만드세요.</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.8px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">3단계</span>자가진단 체크리스트를 클릭하며 소리 내어 점검하기</div><p class="ih-thread-text">고른 문장들을 눈으로만 보지 말고, 입 밖으로 소리 내어 말한 직후 아래 4가지 항목을 직접 체크해 보세요.</p></div>'
+      +     '<div class="mg-folio"><span class="mg-folio-line"><i></i>01 · IM3 탈출하기</span><span></span></div>'
+      +   '</div>'
       + '</div>'
 
-      + '<div class="ih-rect-box">'
-      + '<div class="ih-check-head"><span style="font-size:14px;font-weight:800">실전 답변 4대 체크리스트</span><span id="ihCheckProgress" style="font-size:12.5px;font-weight:600;color:var(--ih-muted)">' + checkedCnt + ' / 4 점검 완료</span></div>'
-      + '<div>' + chkRows + '</div>'
-      + '</div>'
+      /* RIGHT PAGE */
+      + '<div class="mg-page mg-page-r">'
+      +   '<div class="mg-run-hd"><b>오캔오픽 2주 스퍼트 전자교재</b><span>COMBO RHYTHM MAP</span></div>'
 
-      + '</div>'
+      +   '<h3 class="mg-sec-t first"><span class="mg-sec-num">02</span>오픽 15문항 전체 지도 : 3콤보 세트의 리듬을 타세요</h3>'
+      +   '<p class="mg-sec-desc">1번 자기소개를 제외한 모든 문항은 3문제씩 묶인 \'콤보(Combo)\' 세트로 움직입니다. 앞 문제에서 힘을 다 빼거나 다음 문제 에피소드를 미리 말해버리면 승부처에서 할 말이 사라집니다.</p>'
+      +   '<div class="ih-table-scroll"><table class="mg-tbl">'
+      +     '<thead><tr><th>구분</th><th>문항 번호</th><th>문항 역할 · 패턴</th><th>힘 조절 및 시제 공략 포인트</th></tr></thead>'
+      +     '<tbody>'
+      +       '<tr><td><b>도입부</b></td><td><b>Q1</b></td><td>자기소개 (워밍업)</td><td>채점 비중이 낮습니다. 외운 티를 빼고 가볍게 입을 푸세요.</td></tr>'
+      +       '<tr><td><b>1 · 2 · 3콤보<br>첫째 단추</b></td><td>Q2 · Q5 · Q8</td><td>묘사 · 선호<br>장소 · 인물 · 취향</td><td>[현재 시제] 외관, 분위기, 좋아하는 이유만 스케치하고 평소 루틴이나 과거 에피소드는 다음 문제를 위해 아껴두세요.</td></tr>'
+      +       '<tr><td><b>1 · 2 · 3콤보<br>둘째 단추</b></td><td>Q3 · Q6 · Q9</td><td>습관 · 루틴 · 준비<br>시간 흐름 동선</td><td>[현재 시제 중심] 빈도부사(usually)와 순서 연결어(First, Then)로 연결하며, 최근 경험 질문 시 과거 시제로 전환하세요.</td></tr>'
+      +       '<tr><td><b>1 · 2 · 3콤보<br>마지막 단추</b></td><td>Q4 · Q7 · Q10</td><td>과거 경험 · 에피소드<br>트러블 · 변화</td><td>[과거 시제 승부처] IH 당락을 가르는 가장 중요한 자리입니다. 사건 배경(was ~ing) + 돌발(suddenly) + 감정(panicked, relieved) 세트.</td></tr>'
+      +       '<tr><td><b>4콤보<br>롤플레이</b></td><td>Q11 ~ Q13</td><td>상황극 · 유사 경험<br>질문 · 대안 · 경험</td><td>11번 의문문 3~4개 · 12번 사과와 해결 대안 반드시 2가지 이상 제시 · 13번 실제 내 과거 경험(과거 시제) 전환.</td></tr>'
+      +       '<tr><td><b>5콤보<br>어드밴스</b></td><td>Q14 ~ Q15</td><td>비교 · 사회 이슈<br>대조 · 전망</td><td>주어를 사람들과 사회(People, Society)로 확장하고 대조(On the other hand, Whereas)와 해결 논리로 마무리.</td></tr>'
+      +     '</tbody>'
+      +   '</table></div>'
 
-      + '</div></section>';
+      +   '<h3 class="mg-sec-t"><span class="mg-sec-num">03</span>침묵을 막는 실전 3대 철칙 &amp; 만능 치트키 2종</h3>'
+      +   '<div class="mg-rule-list">'
+      +     '<div class="mg-rule-item"><h4>철칙 1. 100% 사실을 말할 필요는 없습니다. 가장 말하기 쉬운 소재를 고르세요.</h4><p>실제 기억을 더듬느라 침묵하는 것이 가장 큰 감점 요인입니다. 내가 영어로 표현하기 가장 편한 소재 하나를 골라 일관성 있게 지어내면 됩니다.</p></div>'
+      +     '<div class="mg-rule-item"><h4>철칙 2. 반드시 \'내 생각·감정 한 스푼\'으로 닫으세요.</h4><p>It gives me a sense of comfort, I felt a real sense of accomplishment처럼 주관적 감정과 평가 한 문장으로 마침표를 찍으세요.</p></div>'
+      +     '<div class="mg-rule-item"><h4>철칙 3. 만능 스토리 하나를 여러 주제에 \'돌려막기(재활용)\' 하세요.</h4><p>뼈대가 되는 만능 블록 몇 개만 익혀두면 어떤 돌발 주제가 나와도 즉시 방어할 수 있습니다.</p></div>'
+      +   '</div>'
+      +   '<div class="mg-cheat-g2">'
+      +     '<div class="mg-cheat-card"><img src="' + magImgSrc('routine') + '" alt=""><div class="mg-cheat-card-b"><b>공간 묘사 만능 치트키</b>큰 창문과 채광 · 은은한 조명과 아늑함 · 스트레스 해소. 집, 내 방, 카페, 식당, 헬스장 공용 적용.</div></div>'
+      +     '<div class="mg-cheat-card"><img src="' + magImgSrc('rp_solve') + '" alt=""><div class="mg-cheat-card-b"><b>트러블 에피소드 만능 치트키</b>완벽한 계획 · 갑작스러운 폭우(또는 배터리 방전) · 침착한 대처. 공원, 조깅, 여행, 약속 취소 공용 적용.</div></div>'
+      +   '</div>'
+
+      +   '<h3 class="mg-sec-t"><span class="mg-sec-num">04</span>실전 답변 4대 체크리스트 (말하기 직후 점검)</h3>'
+      +   '<div class="mg-chk-box">'
+      +     '<div class="mg-chk-head"><span>실전 답변 4대 체크리스트</span><span id="ihCheckProgress" style="font-size:11px;font-weight:700;color:var(--mg-teal)">' + checkedCnt + ' / 4 점검 완료</span></div>'
+      +     '<div>' + chkRows + '</div>'
+      +   '</div>'
+
+      +   '<div class="mg-folio"><span></span><button type="button" class="ih-btn-text" data-gtab="qmap">다음 장 · 서베이 지도</button><span class="mg-folio-line">02<i></i></span></div>'
+      + '</div>'
+      + '</section>';
   }
 
-  /* --- 2. PAGE 2 : 서베이 지도 (#qmap) --- */
+  /* --- 2. PAGE 2 : 서베이 지도 (#qmap) — Photo-6 #1 포함 --- */
   function buildSlotPreviewInner(qNum) {
     var d = SLOT_MAP_DB[qNum] || SLOT_MAP_DB[2];
     var padded = qNum < 10 ? '0' + qNum : String(qNum);
     var tagsHtml = d.tags.map(function (t) {
       var cls = t.indexOf('돌발') === 0 ? 'ih-rect-tag-unexpected' : 'ih-rect-tag';
-      return '<span class="' + cls + '">' + esc(t) + '</span>';
+      return '<span class="' + cls + '" style="font-size:10.5px;padding:2px 7px">' + esc(t) + '</span>';
     }).join('');
     var targetTab = qNum === 1 ? 'q0' : ('q' + qNum);
-    var btnLabel = qNum === 1 ? 'IM3탈출하기 ▶' : (padded + '번 문항 ▶');
+    var btnLabel = qNum === 1 ? 'IM3탈출하기 열기' : (padded + '번 문항 열기');
 
-    return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--ih-line)">'
-      + '<h4 style="margin:0;font-size:18px;font-weight:800">' + esc(d.title) + '</h4>'
-      + '<span style="font-size:13px;font-weight:700;color:var(--ih-purple)">' + esc(d.tense) + '</span>'
+    return '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--mg-line)">'
+      + '<h4 style="margin:0;font-size:13px;font-weight:800;color:var(--mg-teal-deep)">' + esc(d.title) + '</h4>'
+      + '<span style="font-size:10.5px;font-weight:700;color:var(--mg-teal)">' + esc(d.tense) + '</span>'
       + '</div>'
-      + '<p style="margin:14px 0 0;font-size:14.2px;color:var(--ih-sub);line-height:1.72">' + esc(d.tip) + '</p>'
-      + '<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">'
-      + '<span style="font-size:12.5px;font-weight:700;color:var(--ih-muted);margin-right:4px">빈출 출제 주제 :</span>' + tagsHtml
+      + '<p style="margin:8px 0 0;font-size:11.4px;color:var(--mg-sub);line-height:1.58">' + esc(d.tip) + '</p>'
+      + '<div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px">'
+      + '<span style="font-size:10.5px;font-weight:700;color:var(--mg-muted);margin-right:2px">빈출 주제 :</span>' + tagsHtml
       + '</div>'
-      + '<div class="ih-rect-box-sub" style="margin-top:16px;padding:16px">'
-      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">'
-      + '<span style="font-size:12px;font-weight:700;color:var(--ih-muted)">대표 빈출 유형 · 실전 구어체 기출 질문</span>' + say(d.en)
+      + '<div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--mg-line)">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px">'
+      + '<span style="font-size:10.5px;font-weight:700;color:var(--mg-muted)">대표 빈출 유형 · 실전 기출 질문</span>' + say(d.en)
       + '</div>'
-      + '<p style="margin:0;font-size:15px;font-weight:700;line-height:1.62">"' + esc(d.en) + '"</p>'
-      + '<p class="ih-ex-ko" style="margin:8px 0 0;font-size:13px;line-height:1.68">' + esc(d.ko) + '</p>'
+      + '<p style="margin:0;font-size:11.8px;font-weight:700;line-height:1.52;color:var(--mg-ink)">"' + esc(d.en) + '"</p>'
+      + '<p style="margin:4px 0 0;font-size:10.6px;line-height:1.5;color:var(--mg-muted)">' + esc(d.ko) + '</p>'
       + '</div>'
-      + '<div style="margin-top:16px;display:flex;justify-content:flex-end">'
+      + '<div style="margin-top:10px;display:flex;justify-content:flex-end">'
       + '<button type="button" class="ih-btn-text" data-gtab="' + targetTab + '">' + btnLabel + '</button>'
       + '</div>';
   }
@@ -20955,25 +22293,25 @@ window.koOf = function (en) {
     }
     var chips = list.map(function (it) {
       var on = it.id === smapItemId ? ' on' : '';
-      return '<button type="button" class="ih-rect-tag ih-tag-btn' + on + '" data-smitem="' + esc(it.id) + '">' + esc(it.survey) + ' (' + it.qcount + ')</button>';
+      return '<button type="button" class="ih-rect-tag ih-tag-btn' + on + '" style="font-size:10.5px;padding:3px 8px" data-smitem="' + esc(it.id) + '">' + esc(it.survey) + ' (' + it.qcount + ')</button>';
     }).join('');
     var chosen = D.items.filter(function (x) { return x.id === smapItemId; })[0];
     var qHtml = '';
     if (chosen) {
       var qs = chosen.questions.filter(function (q) { return q.slots.indexOf(slotN) >= 0; });
       if (!qs.length) qs = chosen.questions;
-      qHtml = '<div class="ih-thread-list" style="margin-top:14px">' + qs.map(function (q) {
-        return '<div class="ih-thread-row-compact">'
-          + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">'
-          + '<div><span class="ih-thread-num">[' + esc(q.type) + ']</span><strong style="font-size:14.5px">' + esc(q.en) + '</strong></div>' + say(q.en)
+      qHtml = '<div style="margin-top:10px;border-top:1px solid var(--mg-line)">' + qs.map(function (q) {
+        return '<div style="padding:8px 0;border-bottom:1px solid var(--mg-line)">'
+          + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">'
+          + '<div style="font-size:11.5px;color:var(--mg-ink)"><span style="font-size:10px;font-weight:800;color:var(--mg-teal);margin-right:6px">[' + esc(q.type) + ']</span><strong>' + esc(q.en) + '</strong></div>' + say(q.en)
           + '</div>'
-          + '<p class="ih-ex-ko" style="margin:4px 0 0;font-size:13px">' + esc(q.ko) + '</p>'
+          + '<p style="margin:3px 0 0;font-size:10.5px;color:var(--mg-muted)">' + esc(q.ko) + '</p>'
           + '</div>';
       }).join('') + '</div>';
     }
-    return '<div class="ih-rect-box" style="margin-top:14px;padding:20px 22px">'
-      + '<div style="font-size:14px;font-weight:800;margin-bottom:10px">' + slotN + '번 자리 서베이 항목별 실전 기출 문제은행 (주제를 누르면 기출이 전환됩니다)</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + chips + '</div>'
+    return '<div style="margin-top:10px;padding:12px 14px;background:var(--mg-tint)">'
+      + '<div style="font-size:11.5px;font-weight:800;color:var(--mg-teal-deep);margin-bottom:8px">' + slotN + '번 자리 서베이 항목별 실전 기출 문제은행 (주제를 누르면 기출이 전환됩니다)</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:5px">' + chips + '</div>'
       + qHtml
       + '</div>';
   }
@@ -20981,101 +22319,122 @@ window.koOf = function (en) {
   function renderQMap() {
     var d = SLOT_MAP_DB[selectedSlotQ] || SLOT_MAP_DB[2];
     var grp = d.group;
-
     function slotBtn(n) {
       return '<button type="button" class="ih-slot-num-btn' + (selectedSlotQ === n ? ' active' : '') + '" data-slot-q="' + n + '">' + n + '</button>';
     }
 
-    return '<section class="ih-sheet">'
-      + '<header class="ih-q-head">'
-      + '<h2>서베이 선택과 출제 지도의 비밀 : <span class="accent">\'국룰 조합\'</span>으로 방어 범위를 좁히세요.</h2>'
-      + '<div class="ih-q-meta">목표 등급: IH (Intermediate High) | 난이도 5~6</div>'
-      + '<p class="ih-q-lead">오픽(OPIc)은 15문제를 무작위로 섞어서 내지 않습니다. 시험이 시작되면 내가 고른 서베이에서 3세트(9문제), 불시에 등장하는 돌발 주제에서 2세트(6문제)가 정해진 번호 자리에 배치됩니다.</p>'
-      + '<div class="ih-coaching-box">'
-      + '<p class="ih-coaching-title">한눈에 보는 오픽 15문항 배점 &amp; 출제 공식</p>'
-      + '<div class="ih-coaching-body">'
-      + '<p><strong>주제 배분 공식 :</strong> 1번(자기소개)을 제외한 14문제는 내가 선택한 서베이 주제 3개 + 랜덤 돌발 주제 2개(총 5개 주제)로 구성됩니다.</p>'
-      + '<p><strong>돌발 출제 위치 :</strong> 돌발 주제는 주로 3콤보(8~10번) 자리에 1세트가 고정 출제되며, 나머지 1세트는 2콤보(5~7번) 또는 5콤보(14~15번)에 배치됩니다.</p>'
-      + '<p><strong>서베이 중복 방지 룰 :</strong> 같은 파트(예: 조깅, 걷기, 헬스)를 여러 개 골라도 한 시험에는 파트당 최대 1개 주제만 뽑힙니다.</p>'
-      + '</div></div>'
-      + '</header>'
+    var p6Survey = mapFull()
+      ? renderPhoto6(
+          1,
+          'desc_place2',
+          'HIGHLIGHTS · 국룰 서베이 전략',
+          '02. 왜 국룰 서베이를 선택해야 할까요?',
+          '<p>설문에서 특수한 개인 취미(주식 투자, 악기 연주, 체스 등)를 고르면 전문 어휘가 필요하고 답변 재활용이 불가능합니다. 오픽은 답변 하나를 여러 주제에 돌려 쓰는 전략 싸움입니다.</p>',
+          '<div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+          + '<button type="button" class="ih-btn-pill" id="gApply">추천 국룰 서베이 바로 적용</button>'
+          + '<span id="gApplyMsg" style="font-size:11px;font-weight:700;color:var(--mg-teal-deep)"></span>'
+          + '</div>'
+        )
+      : renderPhoto6(
+          1,
+          'desc_place2',
+          'HIGHLIGHTS · STRATEGY LOCKED',
+          '국룰 서베이 전략 및 돌발 공식 안내',
+          renderMapLockNotice(),
+          ''
+        );
 
-      + '<div class="ih-sheet-body">'
+    return '<section class="ih-sheet mg-spread">'
+      /* LEFT PAGE */
+      + '<div class="mg-page mg-page-l">'
+      +   '<div class="mg-run-hd"><b>CHAPTER 01</b><span>SURVEY &amp; SLOT MAP · 서베이 지도</span></div>'
+      +   '<header class="ih-q-head">'
+      +     '<h2>서베이 선택과 출제 지도의 비밀</h2>'
+      +     '<p class="mg-sub-h">\'국룰 조합\'으로 방어 범위를 좁혀 최소 노력으로 IH를 통과하세요.</p>'
+      +     '<div class="ih-q-meta">목표 등급 : IH (Intermediate High) | 난이도 5~6 · 15문항 고정 슬롯 분석</div>'
+      +     '<p class="ih-q-lead">오픽(OPIc)은 15문제를 무작위로 섞어 내지 않습니다. 시험이 시작되면 내가 고른 서베이에서 3세트(9문제), 불시에 등장하는 돌발 주제에서 2세트(6문제)가 정해진 번호 자리에 배치됩니다.</p>'
+      +     '<div class="mg-callout">'
+      +       '<p class="mg-callout-t">한눈에 보는 오픽 15문항 배점 &amp; 출제 공식</p>'
+      +       '<div class="mg-callout-b">'
+      +         '<p><strong>주제 배분 공식 :</strong> 1번(자기소개)을 제외한 14문제는 내가 선택한 서베이 주제 3개와 랜덤 돌발 주제 2개(총 5개 주제)로 구성됩니다.</p>'
+      +         '<p><strong>돌발 출제 위치 :</strong> 돌발 주제는 주로 3콤보(8~10번)에 1세트가 고정되며, 나머지 1세트는 2콤보(5~7번) 또는 5콤보(14~15번)에 배치됩니다.</p>'
+      +         '<p><strong>서베이 중복 방지 룰 :</strong> 같은 파트(조깅 · 걷기 · 헬스)를 여러 개 골라도 한 시험에는 파트당 최대 1개 주제만 뽑힙니다.</p>'
+      +       '</div>'
+      +     '</div>'
+      +   '</header>'
 
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">1. 번호별 출제 자리와 빈출 주제 지도</h3>'
-      + '<p class="ih-sec-desc">문항 번호(1~15번) 또는 아래 콤보 카드를 클릭하면 해당 자리에 출제되는 빈출 주제와 실전 기출 질문을 바로 확인할 수 있습니다.</p>'
+      +   '<h3 class="mg-sec-t"><span class="mg-sec-num">01</span>번호별 출제 자리와 빈출 주제 지도</h3>'
+      +   '<p class="mg-sec-desc">1~15번 슬롯 또는 아래 콤보 카드를 선택하면 해당 자리의 빈출 주제와 기출 질문을 확인할 수 있습니다.</p>'
+      +   '<div class="ih-table-scroll" style="padding-bottom:4px"><div class="ih-slot-board">'
+      +     '<div class="ih-slot-group' + (grp === 0 ? ' active-group' : '') + '" data-slot-group="0"><div class="ih-slot-row1">' + slotBtn(1) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">자기소개</span></div>'
+      +     '<div class="ih-slot-group' + (grp === 1 ? ' active-group' : '') + '" data-slot-group="1"><div class="ih-slot-row3">' + slotBtn(2) + slotBtn(3) + slotBtn(4) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">1콤보</span></div>'
+      +     '<div class="ih-slot-group' + (grp === 2 ? ' active-group' : '') + '" data-slot-group="2"><div class="ih-slot-row3">' + slotBtn(5) + slotBtn(6) + slotBtn(7) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">2콤보</span></div>'
+      +     '<div class="ih-slot-group' + (grp === 3 ? ' active-group' : '') + '" data-slot-group="3"><div class="ih-slot-row3">' + slotBtn(8) + slotBtn(9) + slotBtn(10) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">3콤보</span></div>'
+      +     '<div class="ih-slot-group' + (grp === 4 ? ' active-group' : '') + '" data-slot-group="4"><div class="ih-slot-row3">' + slotBtn(11) + slotBtn(12) + slotBtn(13) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">롤플레이</span></div>'
+      +     '<div class="ih-slot-group' + (grp === 5 ? ' active-group' : '') + '" data-slot-group="5"><div class="ih-slot-row2">' + slotBtn(14) + slotBtn(15) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">어드밴스</span></div>'
+      +   '</div></div>'
 
-      + '<div class="ih-table-scroll" style="padding-bottom:6px"><div class="ih-slot-board">'
-      + '<div class="ih-slot-group' + (grp === 0 ? ' active-group' : '') + '" data-slot-group="0"><div class="ih-slot-row1">' + slotBtn(1) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">자기소개</span></div>'
-      + '<div class="ih-slot-group' + (grp === 1 ? ' active-group' : '') + '" data-slot-group="1"><div class="ih-slot-row3">' + slotBtn(2) + slotBtn(3) + slotBtn(4) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">1콤보</span></div>'
-      + '<div class="ih-slot-group' + (grp === 2 ? ' active-group' : '') + '" data-slot-group="2"><div class="ih-slot-row3">' + slotBtn(5) + slotBtn(6) + slotBtn(7) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">2콤보</span></div>'
-      + '<div class="ih-slot-group' + (grp === 3 ? ' active-group' : '') + '" data-slot-group="3"><div class="ih-slot-row3">' + slotBtn(8) + slotBtn(9) + slotBtn(10) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">3콤보</span></div>'
-      + '<div class="ih-slot-group' + (grp === 4 ? ' active-group' : '') + '" data-slot-group="4"><div class="ih-slot-row3">' + slotBtn(11) + slotBtn(12) + slotBtn(13) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">롤플레이</span></div>'
-      + '<div class="ih-slot-group' + (grp === 5 ? ' active-group' : '') + '" data-slot-group="5"><div class="ih-slot-row2">' + slotBtn(14) + slotBtn(15) + '</div><div class="ih-slot-bracket"></div><span class="ih-slot-caption">어드밴스</span></div>'
-      + '</div></div>'
+      +   '<div id="slotPreviewBox" class="mg-slot-preview">' + buildSlotPreviewInner(selectedSlotQ) + '</div>'
 
-      + '<div id="slotPreviewBox" class="ih-rect-box" style="margin-top:18px;padding:24px">' + buildSlotPreviewInner(selectedSlotQ) + '</div>'
+      +   '<div class="mg-combo-grid">'
+      +     '<div class="mg-combo-card' + (grp === 1 ? ' active-card' : '') + '" data-combo-card="1" data-rep-q="2"><div><div class="mg-combo-id">COMBO 1</div><h4 class="mg-combo-title">2~4번 문항 : 기본 배경</h4><p class="mg-combo-desc">돌발 없이 무조건 서베이 주제가 나오는 자리입니다. 거주 공간과 주말 일과를 안정적으로 방어합니다.</p></div><div class="mg-combo-foot"><span>묘사(2) · 루틴(3) · 경험(4)</span><span>선택</span></div></div>'
+      +     '<div class="mg-combo-card' + (grp === 2 ? ' active-card' : '') + '" data-combo-card="2" data-rep-q="5"><div><div class="mg-combo-id">COMBO 2</div><h4 class="mg-combo-title">5~7번 문항 : 실내 여가·문화·취미</h4><p class="mg-combo-desc">음악, 영화, 공연, 카페, 쇼핑, 요리 같은 실내 취미나 외식 돌발 주제로 채워지는 구간입니다.</p></div><div class="mg-combo-foot"><span>묘사(5) · 루틴(6) · 사건(7)</span><span>선택</span></div></div>'
+      +     '<div class="mg-combo-card' + (grp === 3 ? ' active-card' : '') + '" data-combo-card="3" data-rep-q="8"><div><div class="mg-combo-id">COMBO 3</div><h4 class="mg-combo-title">8~10번 문항 : 야외 활동·운동·여행</h4><p class="mg-combo-desc">공원, 조깅, 걷기, 집콕 휴가나 날씨 · 교통 · 건강 등 돌발 주제 비중이 가장 높은 구간입니다.</p></div><div class="mg-combo-foot"><span>묘사(8) · 준비(9) · 사건(10)</span><span>선택</span></div></div>'
+      +     '<div class="mg-combo-card' + (grp === 4 ? ' active-card' : '') + '" data-combo-card="4" data-rep-q="11"><div><div class="mg-combo-id">COMBO 4</div><h4 class="mg-combo-title">11~13번 문항 : 롤플레이</h4><p class="mg-combo-desc">질문하기(11) · 사과와 대안 2개 제시(12) · 실제 과거 경험(13) 순서가 고정으로 출제됩니다.</p></div><div class="mg-combo-foot"><span>질문(11) · 대안(12) · 경험(13)</span><span>선택</span></div></div>'
+      +     '<div class="mg-combo-card span2' + (grp === 5 ? ' active-card' : '') + '" data-combo-card="5" data-rep-q="14"><div><div class="mg-combo-id">COMBO 5</div><h4 class="mg-combo-title">14~15번 문항 : 어드밴스 (비교 · 사회 이슈)</h4><p class="mg-combo-desc">과거와 현재 비교 및 장단점 대조(14) · 최근 뉴스와 사회 문제 해결책 및 전망(15) 순서입니다. 2~10번에 돌발이 1세트뿐이었다면 남은 돌발 1세트가 이곳에 배치됩니다.</p></div><div class="mg-combo-foot"><span>비교·변화(14) · 사회 이슈·전망(15)</span><span>선택</span></div></div>'
+      +   '</div>'
 
-      + '<div class="ih-combo-grid">'
-      + '<div class="ih-combo-card' + (grp === 1 ? ' active-card' : '') + '" data-combo-card="1" data-rep-q="2"><div><div class="ih-combo-id">COMBO 1</div><h4 class="ih-combo-title">2~4번 문항 : 기본 배경</h4><p class="ih-combo-desc">돌발 없이 무조건 서베이 주제가 나오는 자리입니다. 혼자 살든 가족·룸메이트와 살든 거주 공간과 주말 일과는 누구나 안정적으로 방어할 수 있습니다.</p></div><div class="ih-combo-foot"><span>묘사(2) ▶ 루틴(3) ▶ 경험(4)</span><span class="ih-combo-action">선택 ▶</span></div></div>'
-      + '<div class="ih-combo-card' + (grp === 2 ? ' active-card' : '') + '" data-combo-card="2" data-rep-q="5"><div><div class="ih-combo-id">COMBO 2</div><h4 class="ih-combo-title">5~7번 문항 : 실내 여가·문화·취미</h4><p class="ih-combo-desc">음악, 영화, 공연, 카페, 쇼핑, 요리 같은 실내 취미 서베이가 주로 나오며, 외식이나 모임 같은 일상 돌발 주제로 채워지기도 합니다.</p></div><div class="ih-combo-foot"><span>묘사(5) ▶ 루틴(6) ▶ 사건(7)</span><span class="ih-combo-action">선택 ▶</span></div></div>'
-      + '<div class="ih-combo-card' + (grp === 3 ? ' active-card' : '') + '" data-combo-card="3" data-rep-q="8"><div><div class="ih-combo-id">COMBO 3</div><h4 class="ih-combo-title">8~10번 문항 : 야외 활동·운동·여행</h4><p class="ih-combo-desc">공원, 조깅, 걷기, 집콕 휴가 같은 활동형 서베이가 배치되거나 날씨, 교통, 건강 등 돌발 주제 출제 비중이 가장 높은 구간입니다.</p></div><div class="ih-combo-foot"><span>묘사(8) ▶ 준비(9) ▶ 사건(10)</span><span class="ih-combo-action">선택 ▶</span></div></div>'
-      + '<div class="ih-combo-card' + (grp === 4 ? ' active-card' : '') + '" data-combo-card="4" data-rep-q="11"><div><div class="ih-combo-id">COMBO 4</div><h4 class="ih-combo-title">11~13번 문항 : 롤플레이</h4><p class="ih-combo-desc">질문하기(11) ▶ 사과 및 대안 2개 제시(12) ▶ 관련 실제 과거 경험(13) 순서가 고정입니다. 공연·여행 서베이나 호텔·상점 돌발이 출제됩니다.</p></div><div class="ih-combo-foot"><span>질문(11) ▶ 대안(12) ▶ 경험(13)</span><span class="ih-combo-action">선택 ▶</span></div></div>'
-      + '<div class="ih-combo-card ih-combo-span2' + (grp === 5 ? ' active-card' : '') + '" data-combo-card="5" data-rep-q="14"><div><div class="ih-combo-id">COMBO 5</div><h4 class="ih-combo-title">14~15번 문항 : 어드밴스 (비교 · 사회 이슈)</h4><p class="ih-combo-desc">과거와 현재 비교 및 장단점 대조(14) ▶ 최근 뉴스·사회 문제 해결책·미래 전망(15) 순서입니다. 2~10번 구간에 돌발이 1세트뿐이었다면 남은 돌발 1세트가 이곳에 배치됩니다.</p></div><div class="ih-combo-foot"><span>비교·변화(14) ▶ 사회 이슈·전망(15)</span><span class="ih-combo-action">선택 ▶</span></div></div>'
+      +   (window.G_SMAP && !mapFull() ? '<div style="margin-top:12px"><button type="button" class="ih-btn-pill-outline ih-lock-btn" id="bankLockBtn">' + LOCK_SVG + '<span>번호별 서베이 상세 기출 문제은행 (구매 ' + (window.GUIDE_MAP_FULL_DAY || 8) + '일차 해금)</span></button></div>' : '')
+      +   (window.G_SMAP && mapFull() ? '<div style="margin-top:12px"><button type="button" class="ih-btn-pill-outline" id="toggleBankBtn">' + (bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기') + '</button><div id="smapBankWrap"' + (bankOpen ? '' : ' hidden') + '>' + buildFullBankHTML() + '</div></div>' : '')
+
+      +   '<div class="mg-folio"><span class="mg-folio-line"><i></i>03 · 서베이 지도</span><span></span></div>'
       + '</div>'
 
-      + (window.G_SMAP && !mapFull() ? '<div style="margin-top:18px"><button type="button" class="ih-btn-pill-outline ih-lock-btn" id="bankLockBtn">' + LOCK_SVG + '<span>번호별 서베이 상세 기출 문제은행 (구매 ' + (window.GUIDE_MAP_FULL_DAY || 8) + '일차 해금)</span></button></div>' : '')
-      + (window.G_SMAP && mapFull() ? '<div style="margin-top:18px"><button type="button" class="ih-btn-pill-outline" id="toggleBankBtn">' + (bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기 ▶') + '</button><div id="smapBankWrap"' + (bankOpen ? '' : ' hidden') + '>' + buildFullBankHTML() + '</div></div>' : '')
+      /* RIGHT PAGE */
+      + '<div class="mg-page mg-page-r">'
+      +   '<div class="mg-run-hd"><b>오캔오픽 2주 스퍼트 전자교재</b><span>STRATEGY &amp; UNEXPECTED</span></div>'
+      +   p6Survey
+
+      +   (mapFull()
+          ? '<div class="ih-table-scroll"><table class="mg-tbl">'
+          +   '<thead><tr><th style="width:30%">서베이 파트</th><th>오캔스픽 추천 국룰 선택 항목 (12개 이상 충족)</th></tr></thead>'
+          +   '<tbody>'
+          +     '<tr><td><b>신분 및 거주 (기본)</b></td><td>일 경험 없음(또는 직장인) · 개인 주택이나 아파트에 홀로(또는 가족과) 거주</td></tr>'
+          +     '<tr><td><b>여가 활동 (6개)</b></td><td>영화 보기 · 공연 보기 · 콘서트 보기 · 공원 가기 · 카페/커피전문점 · 쇼핑하기</td></tr>'
+          +     '<tr><td><b>취미 및 관심사 (2개)</b></td><td>음악 감상하기 · 요리하기</td></tr>'
+          +     '<tr><td><b>운동 (3개)</b></td><td>조깅 · 걷기 · 운동을 전혀 하지 않음</td></tr>'
+          +     '<tr><td><b>휴가 및 출장 (1개)</b></td><td>집에서 보내는 휴가 (해외 · 국내 여행을 제외해 준비 분량 단축)</td></tr>'
+          +   '</tbody>'
+          + '</table></div>'
+          + '<div class="mg-rule-list" style="margin-top:10px">'
+          +   '<div class="mg-rule-item"><h4><span class="mg-pt-num" style="margin-right:6px">01</span>영화 · 공연 · 콘서트 단일 방어</h4><p>무엇이 걸리든 온라인 티켓 예매 · 현장 분위기 묘사 · 매진 트러블 스토리 하나로 동시에 막아냅니다.</p></div>'
+          +   '<div class="mg-rule-item"><h4><span class="mg-pt-num" style="margin-right:6px">02</span>공원 · 조깅 · 걷기 단일 세트</h4><p>운동화 신고 물 챙겨 나가기 · 강변 산책 · 갑자기 쏟아진 소나기 에피소드 하나로 야외 콤보를 끝냅니다.</p></div>'
+          + '</div>'
+          + '<h3 class="mg-sec-t"><span class="mg-sec-num">03</span>돌발 질문은 따로 공부하지 마세요 · 틀에 끼워 넣기</h3>'
+          + '<p class="mg-sec-desc">돌발 주제가 나와도 질문 구조(묘사 · 루틴 · 과거 트러블)는 서베이 문제와 똑같습니다. 소재 단어만 바꿔 기존 템플릿을 그대로 재활용하세요.</p>'
+          + '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">'
+          +   ['날씨·계절', '교통(대중교통)', '약속·모임', '명절·휴일', '외식·식당', '가구·가전·인터넷', '은행', '병원·건강', '호텔', '환경·재활용'].map(function (t) {
+                return '<span class="ih-rect-tag" style="font-size:10.5px;padding:2px 8px">' + t + '</span>';
+              }).join('')
+          + '</div>'
+          + '<div class="mg-cheat-g2">'
+          +   '<div class="mg-cheat-card" style="padding:11px 12px"><div class="mg-cheat-card-b" style="padding:0px"><b>돌발 [식당 · 외식] 묘사 출제 시</b>5번 카페 묘사에서 익힌 아늑한 조명 + 깔끔한 인테리어 + 스트레스 해소 표현을 메뉴 단어만 바꿔 그대로 적용합니다.</div></div>'
+          +   '<div class="mg-cheat-card" style="padding:11px 12px"><div class="mg-cheat-card-b" style="padding:0px"><b>돌발 [교통 · 약속 · 날씨] 사건 출제 시</b>10번 폭우 트러블에서 연습한 갑자기 비가 쏟아져 지연됐지만 침착하게 해결한 스토리를 그대로 가져다 씁니다.</div></div>'
+          + '</div>'
+          + '<div class="mg-callout" style="margin-top:12px"><p class="mg-callout-t">다음 단계 안내</p><div class="mg-callout-b"><p>국룰 서베이 적용을 마쳤다면 02번 문항(장소 · 인물 · 사물 묘사)부터 시작해 1콤보 첫 단추 4단 조립 구조를 입에 붙여 보세요.</p></div></div>'
+          : '')
+
+      +   '<div class="mg-folio"><span></span><button type="button" class="ih-btn-text" data-gtab="q2">다음 장 · 02번 문항</button><span class="mg-folio-line">04<i></i></span></div>'
       + '</div>'
-
-      + (mapFull() ? ''
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">2. 왜 국룰 서베이를 선택해야 할까요? (최소 노력 · 최대 효율 전략)</h3>'
-      + '<p class="ih-sec-desc">설문에서 특수한 개인 취미(주식 투자, 악기 연주, 체스 등)를 고르면 전문 어휘가 필요할 뿐 아니라 다른 문제와 답변을 돌려 쓸 수 없습니다. 오픽은 답변 하나를 여러 주제에 재활용하는 전략 싸움입니다.</p>'
-      + '<div class="ih-table-scroll" style="margin-bottom:20px"><table class="ih-rect-table" style="min-width:600px">'
-      + '<thead><tr><th style="width:24%">서베이 파트</th><th>오캔스픽 추천 국룰 선택 항목 (12개 이상 충족)</th></tr></thead>'
-      + '<tbody>'
-      + '<tr><td style="font-weight:700">신분 및 거주 (기본)</td><td style="color:var(--ih-sub)">일 경험 없음(또는 직장인) · 개인 주택이나 아파트에 홀로(또는 가족과) 거주</td></tr>'
-      + '<tr><td style="font-weight:700">여가 활동 (6개)</td><td style="font-weight:600">영화 보기 · 공연 보기 · 콘서트 보기 · 공원 가기 · 카페/커피전문점 가기 · 쇼핑하기</td></tr>'
-      + '<tr><td style="font-weight:700">취미 및 관심사 (2개)</td><td style="font-weight:600">음악 감상하기 · 요리하기</td></tr>'
-      + '<tr><td style="font-weight:700">운동 (3개)</td><td style="font-weight:600">조깅 · 걷기 · 운동을 전혀 하지 않음</td></tr>'
-      + '<tr><td style="font-weight:700">휴가 및 출장 (1개)</td><td style="font-weight:600">집에서 보내는 휴가 <span style="font-weight:400;color:var(--ih-muted)">(해외·국내 여행을 제외해 준비 분량 단축)</span></td></tr>'
-      + '</tbody></table></div>'
-      + '<div class="ih-thread-list">'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">01</span>영화 · 공연 · 콘서트는 사실상 1개 주제입니다</div><p class="ih-thread-text">세 항목 중 무엇이 걸리든 온라인 티켓 예매하기 ▶ 현장 분위기 묘사 ▶ 예약 누락·매진 트러블 스토리 하나로 동시에 방어할 수 있습니다.</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px"><span class="ih-thread-num">02</span>공원 · 조깅 · 걷기도 1개 세트로 묶입니다</div><p class="ih-thread-text">운동화 신고 물 챙겨서 나가기 ▶ 강변 산책로 걷기 ▶ 갑자기 소나기가 내린 돌발 에피소드 하나로 야외 활동 콤보를 깔끔하게 끝낼 수 있습니다.</p></div>'
-      + '</div>'
-      + '<div style="margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
-      + '<button type="button" class="ih-btn-pill" id="gApply">추천 국룰 서베이를 내 모의고사 설문에 바로 적용 ▶</button>'
-      + '<span id="gApplyMsg" style="font-size:13px;font-weight:700;color:var(--ih-purple)"></span>'
-      + '</div></div>'
-
-      + '<div class="ih-doc-section">'
-      + '<h3 class="ih-sec-h3">3. 돌발 질문은 따로 공부하는 게 아닙니다. 문항 틀에 끼워 넣으세요</h3>'
-      + '<p class="ih-sec-desc">돌발 주제가 나와도 소재만 바뀔 뿐 우리가 02번~15번 문항에서 연습하는 질문 구조(묘사 ▶ 루틴 ▶ 과거 트러블)는 서베이 문제와 똑같습니다.</p>'
-      + '<div class="ih-rect-box-sub" style="padding:16px;margin-bottom:20px">'
-      + '<div style="font-size:12.5px;font-weight:800;margin-bottom:8px">빈출 돌발 주제 TOP 10</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px">'
-      + ['날씨·계절', '교통(대중교통)', '약속·모임', '명절·휴일', '외식·식당', '가구·가전·인터넷', '은행', '병원·건강', '호텔', '환경·재활용'].map(function (t) {
-          return '<span class="ih-rect-tag" style="background:var(--ih-surface)">' + t + '</span>';
-        }).join('')
-      + '</div></div>'
-      + '<div class="ih-thread-list">'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px">돌발 [식당·외식] 묘사 출제 시 ▶ 5번 카페 묘사 템플릿 재활용</div><p class="ih-thread-text">단골 카페 묘사에서 연습한 아늑한 조명 + 깔끔한 인테리어 + 스트레스 해소 표현을 메뉴 단어만 바꿔 그대로 적용합니다.</p></div>'
-      + '<div class="ih-thread-row-compact"><div style="font-size:14.5px;font-weight:800;margin-bottom:4px">돌발 [교통·약속·날씨] 사건 출제 시 ▶ 10번 폭우 트러블 템플릿 재활용</div><p class="ih-thread-text">야외 활동 트러블에서 연습한 갑자기 폭우가 쏟아져 일정이 지연됐지만 침착하게 대처해 해결했다는 스토리를 그대로 가져다 씁니다.</p></div>'
-      + '</div></div>'
-      : renderMapLockNotice())
-
-      + '</div></section>';
+      + '</section>';
   }
 
-  /* --- 3. PAGE 3~16 : 02번 ~ 15번 문항 개념서 (#q2 ~ #q15) --- */
+  /* --- 3. PAGE 3~16 : 02번 ~ 15번 문항 매거진 스프레드 (#q2 ~ #q15) --- */
   function cleanTipHtml(raw) {
     if (!raw) return '';
     var s = String(raw)
       .replace(/""([^"]+)""/g, '"$1"')
-      .replace(/→/g, '▶');
+      .replace(/→/g, '·');
     if (s.indexOf('<ul>') === 0 && s.indexOf('<ul>', 4) < 0 && s.indexOf('<ol>') < 0) {
       s = s.replace(/^<ul>|<\/ul>$/g, '').replace(/<li>([\s\S]*?)<\/li>/g, function (_, inner) {
         var m = inner.match(/^([^:<]{2,24}):\s*([\s\S]*)$/);
@@ -21086,14 +22445,12 @@ window.koOf = function (en) {
     return s;
   }
 
-  /* 세부 유형 탭 읽음 기록 (opic_ih_cat_seen: { "q2:catId": 1 }) */
   var CAT_SEEN = 'opic_ih_cat_seen';
   function catSeenAll() { try { return JSON.parse(localStorage.getItem(CAT_SEEN) || '{}') || {}; } catch (e) { return {}; } }
   function catSeen(qid, cid) { return !!catSeenAll()[qid + ':' + cid]; }
   function markCatSeen(qid, cid) { var o = catSeenAll(); if (o[qid + ':' + cid]) return; o[qid + ':' + cid] = 1; try { localStorage.setItem(CAT_SEEN, JSON.stringify(o)); } catch (e) {} }
 
   function focusComboFor(no) {
-    /* 2026-11-26 TASK #012: 콤보 마지막 문항에만 (14 · 15번은 둘 다) · 「~ 모두 풀기」 */
     if (no === 4) return { k: 'c1', label: '1콤보 모두 풀기' };
     if (no === 7) return { k: 'c2', label: '2콤보 모두 풀기' };
     if (no === 10) return { k: 'c3', label: '3콤보 모두 풀기' };
@@ -21102,7 +22459,7 @@ window.koOf = function (en) {
     return null;
   }
 
-  /* 2026-12-11 내 오픽 배경 서베이 거주 형태(part3 · part3b)에 맞춰 02번 문항(장소 · 인물 묘사) 모범답안을 자동 치환 */
+  /* 내 오픽 배경 서베이 거주 형태(part3 · part3b)에 맞춰 02번 문항 모범답안 자동 치환 */
   function adaptGuideCat(q, c) {
     if (!q || !c || q.id !== 'q2') return c;
     var sv = null; try { sv = window.store && window.store.get().survey; } catch (e) {}
@@ -21209,14 +22566,27 @@ window.koOf = function (en) {
   }
   window.adaptGuideCat = adaptGuideCat;
 
-  function renderCategoryArticle(q, c, active) {
+  function pageNumsFor(no) {
+    var l = 3 + (no - 2) * 2 + 2;
+    var r = l + 1;
+    return {
+      l: (l < 10 ? '0' + l : String(l)),
+      r: (r < 10 ? '0' + r : String(r))
+    };
+  }
+
+  function renderCategorySpreadArticle(q, c) {
     c = adaptGuideCat(q, c);
+    var pno = pageNumsFor(q.no);
+    var artKey = CAT_ART[c.id] || Q_ART[q.id] || 'skyline';
+
     var stepsHtml = c.steps.map(function (st) {
-      return '<div class="ih-step-row">'
-        + '<div><div class="ih-step-name">' + esc(st.name) + '</div><p class="ih-step-desc">' + esc(st.desc) + '</p></div>'
-        + '<div class="ih-step-examples">' + st.exs.map(function (ex) {
-            return '<div class="ih-step-ex"><div class="ih-step-ex-row"><div class="en">' + esc(ex.en) + '</div>' + say(ex.en) + '</div><div class="ko">' + esc(ex.ko) + '</div></div>';
-          }).join('') + '</div>'
+      return '<div class="mg-step-cell">'
+        + '<div class="mg-step-name">' + esc(st.name) + '</div>'
+        + '<p class="mg-step-desc">' + esc(st.desc) + '</p>'
+        + st.exs.map(function (ex) {
+            return '<div class="mg-step-ex"><div class="mg-step-ex-row"><div class="en">' + esc(ex.en) + '</div>' + say(ex.en) + '</div><div class="ko">' + esc(ex.ko) + '</div></div>';
+          }).join('')
         + '</div>';
     }).join('');
 
@@ -21239,62 +22609,75 @@ window.koOf = function (en) {
     }).join('');
 
     var mnemHtml = (c.mnem && c.mnem.length)
-      ? '<div style="margin-top:14px;font-size:13.8px;font-weight:700;color:var(--ih-ink)">실전 암기 순서 : ' + c.mnem.map(esc).join(' ▶ ') + '</div>'
+      ? '<div class="mg-mnem">실전 암기 순서 : ' + c.mnem.map(esc).join(' · ') + '</div>'
       : '';
 
     var fc = focusComboFor(q.no);
     var nextTab = q.no < 15 ? 'q' + (q.no + 1) : null;
-    var nextLbl = q.no < 15 ? (q.no + 1 < 10 ? '0' + (q.no + 1) : (q.no + 1)) + '번 문항 ▶' : '';
+    var nextLbl = q.no < 15 ? '다음 장 · ' + (q.no + 1 < 10 ? '0' + (q.no + 1) : (q.no + 1)) + '번 문항' : 'IM3탈출하기 다시 보기';
 
-    var PLAY_TRI_SVG = '<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.5l6.5 3.5L2 8.5z"/></svg>';
+    return '<article id="' + esc(c.id) + '" class="ih-cat-article mg-cat-contents">'
+      /* LEFT PAGE BODY */
+      + '<div class="mg-q-left-bot">'
+      +   '<div class="mg-fq">'
+      +     '<div class="mg-fq-ph"><img src="' + magImgSrc(artKey) + '" alt=""></div>'
+      +     '<div class="mg-fq-body">'
+      +       '<div>'
+      +         '<div class="mg-fq-hd"><span class="mg-fq-lbl">' + esc(c.fq.label) + '</span>' + say(c.fq.en) + '</div>'
+      +         '<p class="mg-fq-en">"' + esc(c.fq.en) + '"</p>'
+      +         '<p class="mg-fq-ko">' + esc(c.fq.ko) + '</p>'
+      +       '</div>'
+      +       '<div class="mg-crit-tag"><strong>' + esc(c.criteria.k) + '</strong><span>' + esc(c.criteria.v) + '</span></div>'
+      +     '</div>'
+      +   '</div>'
 
-    return '<article id="' + esc(c.id) + '" class="ih-sheet-body ih-cat-article' + (active ? '' : ' is-hidden') + '">'
-      + '<div class="ih-cat-top">'
-      + '<h3 class="ih-cat-heading"><span class="ih-cat-sq-num">' + esc(c.num) + '</span><span>' + esc(c.title) + '</span></h3>'
+      +   '<h3 class="mg-sec-t first"><span class="mg-sec-num">01</span>출제 포인트</h3>'
+      +   '<div class="mg-sec-desc">'
+      +     c.concept.map(function (p) { return '<p style="margin:0 0 4px">' + p + '</p>'; }).join('')
+      +   '</div>'
+
+      +   '<h3 class="mg-sec-t"><span class="mg-sec-num">02</span>IH 목표 답변 구조</h3>'
+      +   '<div class="mg-step-grid">' + stepsHtml + '</div>'
+
+      +   '<div class="mg-folio"><span class="mg-folio-line"><i></i>' + pno.l + ' · ' + esc(q.qn) + ' (' + esc(c.tab) + ')</span><span></span></div>'
       + '</div>'
 
-      + '<div class="ih-fq-box">'
-      + '<div class="ih-fq-head"><div class="ih-fq-label">' + esc(c.fq.label) + '</div>' + say(c.fq.en) + '</div>'
-      + '<p class="ih-fq-en">' + esc(c.fq.en) + '</p>'
-      + '<p class="ih-fq-ko">' + esc(c.fq.ko) + '</p>'
-      + '</div>'
+      /* RIGHT PAGE FULL */
+      + '<div class="mg-page mg-page-r">'
+      +   '<div class="mg-run-hd"><b>오캔오픽 2주 스퍼트 전자교재</b><span>MODEL SCRIPT &amp; KEY CHUNKS</span></div>'
 
-      + '<div class="ih-block-label">출제 포인트</div>'
-      + '<div style="margin:0 0 14px;font-size:14.8px;color:var(--ih-sub);line-height:1.76">'
-      + c.concept.map(function (p) { return '<p style="margin:0 0 6px">' + p + '</p>'; }).join('')
-      + '</div>'
+      +   '<h3 class="mg-ans-h">모범답안 완전체 대본</h3>'
+      +   '<p class="mg-ans-sub">' + esc(c.ans.note) + '</p>'
 
-      + '<div class="ih-criteria-bar"><strong>' + esc(c.criteria.k) + '</strong><span>' + esc(c.criteria.v) + '</span></div>'
+      +   '<div class="mg-ans-bar">'
+      +     '<div class="mg-ans-btns">'
+      +       '<button type="button" class="ih-btn-pill ih-ans-toggle" aria-expanded="true" aria-controls="' + esc(ansId) + '">모범답안 닫기</button>'
+      +       '<button type="button" class="ih-btn-pill-outline" data-catdrill="' + esc(q.id + ':' + c.id) + '">문장 스피드 연습</button>'
+      +       '<button type="button" class="ih-btn-pill-outline" data-ansdrill="' + esc(q.id + ':' + c.id) + '">한 문장씩 스피킹퀴즈</button>'
+      +     '</div>'
+      +     '<button type="button" class="ih-ans-play-text" data-ansplay="' + esc(q.id + ':' + c.id) + '">모범답안 전체 듣기</button>'
+      +   '</div>'
 
-      + '<div class="ih-block-label">IH 목표 답변 구조</div>'
-      + '<div class="ih-step-grid">' + stepsHtml + '</div>'
+      +   '<div class="mg-ans-grid">'
+      +     '<div class="mg-ans-main">'
+      +       '<div id="' + esc(ansId) + '" class="ih-ans-panel">'
+      +         '<div class="ih-inline-drill" id="drill-' + esc(c.id) + '" hidden></div>'
+      +         '<div class="ih-ans-content">' + ansItemsHtml + '</div>'
+      +       '</div>'
+      +     '</div>'
+      +     '<aside class="mg-side">'
+      +       '<h4 class="mg-side-t">핵심 표현 블록</h4>'
+      +       '<div class="ih-key-thread">' + keysHtml + '</div>'
+      +       '<div class="mg-bonus"><b class="mg-b-hd">IH 가산점 포인트</b>' + c.bonus + '</div>'
+      +       mnemHtml
+      +     '</aside>'
+      +   '</div>'
 
-      + '<div style="margin:16px 0 32px">'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
-      + '<button type="button" class="ih-btn-pill ih-ans-toggle" aria-expanded="false" aria-controls="' + esc(ansId) + '"><span>모범답안 보기</span>' + PLAY_TRI_SVG + '</button>'
-      + '<button type="button" class="ih-btn-pill-outline" data-catdrill="' + esc(q.id + ':' + c.id) + '"><span>문장 스피드 연습</span>' + PLAY_TRI_SVG + '</button>'
-      + '</div>'
-      + '<div id="' + esc(ansId) + '" class="ih-ans-panel" hidden>'
-      + '<div class="ih-ans-note-row">'
-      + '<div class="ih-ans-note-lead"><p class="ih-ans-note">' + esc(c.ans.note) + '</p>'
-      + '<button type="button" class="ih-ans-play-text" data-ansplay="' + esc(q.id + ':' + c.id) + '">모범답안 전체 듣기</button></div>'
-      + '<button type="button" class="ih-btn-pill-outline ih-ans-drill-trigger" data-ansdrill="' + esc(q.id + ':' + c.id) + '">한 문장씩 스피킹퀴즈</button></div>'
-      + '<div class="ih-inline-drill" id="drill-' + esc(c.id) + '" hidden></div>'
-      + '<div class="ih-ans-content">' + ansItemsHtml + '</div>'
-      + '</div></div>'
-
-      + '<div class="ih-block-label">핵심 표현</div>'
-      + '<div class="ih-key-thread">' + keysHtml + '</div>'
-
-      + '<div class="ih-block-label">IH 가산점 포인트</div>'
-      + '<div class="ih-rect-box-sub" style="padding:16px;font-size:14.2px;color:var(--ih-sub);line-height:1.72">' + c.bonus + '</div>'
-      + mnemHtml
-
-      + '<div class="ih-foot-nav">'
-      + (fc ? '<div style="display:flex;gap:8px;flex-wrap:wrap">'
-        + '<button type="button" class="ih-btn-pill-outline" data-gofocus="' + fc.k + '">' + esc(fc.label) + '</button>'
-        + '</div>' : '')
-      + (nextTab ? '<button type="button" class="ih-btn-text" data-gtab="' + nextTab + '">' + nextLbl + '</button>' : '')
+      +   '<div class="ih-foot-nav">'
+      +     (fc ? '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ih-btn-pill-outline" data-gofocus="' + fc.k + '">' + esc(fc.label) + '</button></div>' : '<span></span>')
+      +     '<button type="button" class="ih-btn-text" data-gtab="' + (nextTab || 'q0') + '">' + nextLbl + '</button>'
+      +   '</div>'
+      +   '<div class="mg-folio"><span></span><span class="mg-folio-line">' + pno.r + '<i></i></span></div>'
       + '</div>'
       + '</article>';
   }
@@ -21307,42 +22690,57 @@ window.koOf = function (en) {
       chosenId = q.cats[0] ? q.cats[0].id : '';
       curCatMap[qid] = chosenId;
     }
+    var activeCat = q.cats.filter(function (c) { return c.id === chosenId; })[0] || q.cats[0];
+    var paddedQ = q.no < 10 ? '0' + q.no : String(q.no);
 
     var tipTitle = q.tip && q.tip.head ? q.tip.head.replace(/!$/, '').replace(/:\s*/, ' : ') : '';
     var tipBody = q.tip ? cleanTipHtml(q.tip.bodyHtml) : '';
     if (tipBody && (qid === 'q2' || qid === 'q3')) {
-      var scopeNote = '<p class="ih-scope-note">※ 스코프(답변 범위) : 이번 문항에서 어디까지 말하고 다음 문항을 위해 어디서 끊을지 정하는 이야기 범위입니다.</p>';
+      var scopeNote = '<p class="mg-scope-note">※ 스코프(답변 범위) : 이번 문항에서 어디까지 말하고 다음 문항을 위해 어디서 끊을지 정하는 이야기 범위입니다.</p>';
       var firstPEnd = tipBody.indexOf('</p>');
       tipBody = firstPEnd >= 0 ? tipBody.slice(0, firstPEnd + 4) + scopeNote + tipBody.slice(firstPEnd + 4) : (tipBody + scopeNote);
     }
-    var tipHtml = q.tip
-      ? '<div class="ih-coaching-box">'
-        + (tipTitle ? '<p class="ih-coaching-title">' + esc(tipTitle) + '</p>' : '')
-        + '<div class="ih-coaching-body">' + tipBody + '</div>'
-        + '</div>'
-      : '';
+
+    var tipHtml = '';
+    if (q.tip) {
+      if (qid === 'q12') {
+        /* Photo-5 #2 (교재 전체 딱 2곳: q0, q12) */
+        tipHtml = renderPhoto5(2, 'desc_thing', 'ROLEPLAY Q12', '대안 2가지 필수', tipTitle, tipBody);
+      } else if (qid === 'q7') {
+        /* Photo-6 #2 (교재 전체 딱 3곳: qmap, q7, q15) */
+        tipHtml = '<div style="margin-top:10px">' + renderPhoto6(2, 'rp_solve', 'HIGHLIGHTS · STORYTELLING CORE', tipTitle, tipBody, '') + '</div>';
+      } else if (qid === 'q15') {
+        /* Photo-6 #3 (교재 전체 딱 3곳: qmap, q7, q15) */
+        tipHtml = '<div style="margin-top:10px">' + renderPhoto6(3, 'opinion', 'HIGHLIGHTS · ADVANCE FINAL', tipTitle, tipBody, '') + '</div>';
+      } else {
+        tipHtml = '<div class="mg-callout">'
+          + (tipTitle ? '<p class="mg-callout-t">' + esc(tipTitle) + '</p>' : '')
+          + '<div class="mg-callout-b">' + tipBody + '</div>'
+          + '</div>';
+      }
+    }
 
     var catTabsHtml = '<div class="ih-category-tabs" role="tablist" aria-label="' + q.no + '번 문항 세부 유형">'
       + q.cats.map(function (c) {
           var on = c.id === chosenId;
-          var dot = c.id !== q.cats[0].id && !catSeen(qid, c.id) ? '<i class="ih-cat-dot" aria-hidden="true"></i>' : '';   /* 2026-11-26 TASK #012: 첫 탭 말고 아직 안 연 세부 탭에 작은 빨간 원 */
+          var dot = c.id !== q.cats[0].id && !catSeen(qid, c.id) ? '<i class="ih-cat-dot" aria-hidden="true"></i>' : '';
           return '<button type="button" role="tab" aria-selected="' + on + '" class="ih-cat-tab' + (on ? ' active' : '') + '" data-cattarget="' + esc(c.id) + '" data-qid="' + esc(qid) + '">' + esc(c.tab) + dot + '</button>';
         }).join('')
       + '</div>';
 
-    var articlesHtml = q.cats.map(function (c) {
-      return renderCategoryArticle(q, c, c.id === chosenId);
-    }).join('');
-
-    return '<section class="ih-sheet">'
-      + '<header class="ih-q-head">'
-      + '<h2><span class="accent">' + esc(q.qn) + '</span><span class="ih-qbar"></span>' + esc(q.title) + '</h2>'
-      + '<div class="ih-q-meta">' + esc(q.meta) + '</div>'
-      + q.desc.map(function (p) { return '<p class="ih-q-lead">' + p + '</p>'; }).join('')
-      + tipHtml
-      + '</header>'
-      + catTabsHtml
-      + articlesHtml
+    return '<section class="ih-sheet mg-spread">'
+      + '<div class="mg-q-left-top">'
+      +   '<div class="mg-run-hd"><b>QUESTION ' + paddedQ + '</b><span>' + esc(q.title) + '</span></div>'
+      +   '<header class="ih-q-head">'
+      +     '<h2>' + esc(paddedQ) + '번 문항 · <span class="mg-dark">' + esc(q.title) + '</span></h2>'
+      +     '<p class="mg-sub-h">' + esc(activeCat.num) + ' ' + esc(activeCat.title) + '</p>'
+      +     '<div class="ih-q-meta">' + esc(q.meta) + '</div>'
+      +     catTabsHtml
+      +     q.desc.map(function (p) { return '<p class="ih-q-lead">' + p + '</p>'; }).join('')
+      +     tipHtml
+      +   '</header>'
+      + '</div>'
+      + renderCategorySpreadArticle(q, activeCat)
       + '</section>';
   }
 
@@ -21419,9 +22817,7 @@ window.koOf = function (en) {
     });
   }
 
-  /* ---------- 2026-11-19 구매일 기준 순차 해금 ----------
-     구매 N일차 = 한국 시간 날짜 기준, 구매 당일이 1일차. 기준 시각은 76_cloud 의 licStartAt() (유효 이용권 중 가장 이른 시작).
-     관리자 · 테스트 모드 · 클라우드 꺼진 로컬 모드는 전부 공개. 체험(이용권 없음)은 1일차 분량만 보이고 잠긴 탭은 이용권 안내. */
+  /* ---------- 구매일 기준 순차 해금 ---------- */
   var KST = 9 * 3600e3;
   function kstDay(ms) { return Math.floor((ms + KST) / 864e5); }
   function purchaseDay() {
@@ -21436,7 +22832,6 @@ window.koOf = function (en) {
     try { if (window.isAdmin && window.isAdmin()) return true; } catch (e) {}
     return false;
   }
-  /* 잠긴 탭이면 { day: 열리는 일차, trial: 이용권 없음 }, 열려 있으면 null */
   function tabLock(id) {
     if (lockFree()) return null;
     var need = (window.GUIDE_UNLOCK_DAY || {})[id];
@@ -21452,11 +22847,10 @@ window.koOf = function (en) {
     if (purchaseDay() >= (window.GUIDE_MAP_FULL_DAY || 8)) return true;
     return coachDay() >= (window.GUIDE_MAP_FULL_COACH || 11);
   }
-  /* 구매 N일차가 시작되는 날짜 글자: "11월 20일 00시" */
   function unlockDateText(n) {
     var s = window.licStartAt ? window.licStartAt() : null;
     if (!s) return '';
-    var d = new Date((kstDay(s) + n - 1) * 864e5);   /* UTC 자정 = KST 09시, 날짜(월·일)만 쓰므로 그대로 읽는다 */
+    var d = new Date((kstDay(s) + n - 1) * 864e5);
     return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 00시';
   }
   var LOCK_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>';
@@ -21465,23 +22859,17 @@ window.koOf = function (en) {
     var tabs = (window.GUIDE_TABS || []).filter(function (t) { return !t.hidden && !tabLock(t.id); });
     return tabs.length ? tabs[tabs.length - 1].id : 'q0';
   }
-  /* 서베이 지도 8일차 전 잠금 안내 (2 · 3절 + 국룰 적용 버튼 자리) */
   function renderMapLockNotice() {
     var lk = tabLock('q13') || { day: window.GUIDE_MAP_FULL_DAY || 8, trial: purchaseDay() === 0 };
     var when = lk.trial ? '이용권 구매 ' + (window.GUIDE_MAP_FULL_DAY || 8) + '일차에' : '구매 ' + (window.GUIDE_MAP_FULL_DAY || 8) + '일차(' + esc(unlockDateText(window.GUIDE_MAP_FULL_DAY || 8)) + ')에';
-    return '<div class="ih-doc-section ih-map-lock">'
-      + '<h3 class="ih-sec-h3">' + LOCK_SVG + ' 2 · 3. 국룰 서베이 전략과 돌발 끼워 넣기 공식은 ' + when + ' 열립니다</h3>'
-      + '<p class="ih-sec-desc">서베이를 어떻게 고르고 돌발 질문을 어느 문항 틀에 끼워 넣을지는 02번부터 12번까지 문항 공식을 한 바퀴 돈 뒤에 읽어야 제대로 보입니다. 지금은 위의 번호별 출제 자리와 콤보 카드로 15문항이 어떤 순서로 나오는지 감만 잡아 두세요. 추천 국룰 서베이 적용은 오달이 첫날 코칭에서 버튼 한 번으로 할 수 있습니다.</p>'
-      + '</div>';
+    return '<p><strong>2 · 3. 국룰 서베이 전략과 돌발 끼워 넣기 공식은 ' + when + ' 열립니다.</strong></p>'
+      + '<p>서베이를 어떻게 고르고 돌발 질문을 어느 문항 틀에 끼워 넣을지는 02번부터 12번까지 문항 공식을 한 바퀴 돈 뒤에 읽어야 제대로 보입니다. 지금은 왼쪽 번호별 출제 자리와 콤보 카드로 15문항 순서를 먼저 익혀 두세요. 추천 국룰 서베이 적용은 오달이 첫날 코칭에서 버튼 한 번으로 할 수 있습니다.</p>';
   }
-  /* 잠긴 탭은 화면 대신 토스트 한 줄 */
-  /* 2026-11-26 지령서 TASK #010 과제 4: 잠긴 교안을 누르면 화면 · 스크롤은 그대로 두고 왜 안 열리는지 토스트로 */
   function lockToast(lk, id) {
     if (!window.toast) return;
     var nm = id ? tabName(id) : '이';
-    window.toast('🔒 ' + nm + ' 교안은 ' + (lk.trial ? '이용권 시작 후 ' + lk.day + '일차에 해금됩니다.' : '구매 ' + lk.day + '일차(또는 해당 오달이 코칭 도달 시)에 순차 해금됩니다.'));
+    window.toast(nm + ' 교안은 ' + (lk.trial ? '이용권 시작 후 ' + lk.day + '일차에 해금됩니다.' : '구매 ' + lk.day + '일차(또는 해당 오달이 코칭 도달 시)에 순차 해금됩니다.'));
   }
-  /* 모든 교재 탭 이동(본문 버튼 · 서베이 지도 미리보기 · 위 목차 · PC 왼쪽 목차)은 여기로: 잠겼으면 토스트만, 열렸을 때만 이동 + 맨 위로 */
   function goTab(id, how) {
     var lk = tabLock(id);
     if (lk) { lockToast(lk, id); return; }
@@ -21494,7 +22882,7 @@ window.koOf = function (en) {
   }
   window.guideTabLock = tabLock;
   window.guidePurchaseDay = purchaseDay;
-  ['opic:license', 'opic:licstart'].forEach(function (ev) {   /* 이용권(구매 시각)이 늦게 오면 열려 있는 교재 화면을 다시 그린다 */
+  ['opic:license', 'opic:licstart'].forEach(function (ev) {
     document.addEventListener(ev, function () {
       var sc = $('sc-guide');
       if (sc && sc.classList.contains('on') && sc.dataset.mode !== 'toss' && window.renderGuide) window.renderGuide();
@@ -21525,25 +22913,25 @@ window.koOf = function (en) {
       };
     });
 
-    /* 세부 유형 탭 전환 */
+    /* 세부 유형 탭 전환 (매거진 2페이지 스프레드 재렌더 + 강조 표시 + 금지 기호 정리) */
     body.querySelectorAll('.ih-cat-tab').forEach(function (tab) {
       tab.onclick = function () {
         var targetId = tab.dataset.cattarget, qid = tab.dataset.qid;
+        if (curCatMap[qid] === targetId) return;
+        if (playingBtn) {
+          if (window.ttsCancel) window.ttsCancel();
+          playingBtn = null;
+        }
         curCatMap[qid] = targetId;
-        markCatSeen(qid, targetId); var dt = tab.querySelector('.ih-cat-dot'); if (dt) dt.remove();
-        body.querySelectorAll('.ih-cat-tab').forEach(function (t) {
-          var on = t.dataset.cattarget === targetId;
-          t.classList.toggle('active', on);
-          t.setAttribute('aria-selected', String(on));
-        });
-        body.querySelectorAll('article.ih-cat-article').forEach(function (art) {
-          art.classList.toggle('is-hidden', art.id !== targetId);
-        });
+        markCatSeen(qid, targetId);
+        body.innerHTML = renderQuestionSection(qid);
+        if (window.applyGuideMarks) window.applyGuideMarks(body, qid);
+        sanitizeGuideText(body);
+        wireBody(body);
       };
     });
 
     /* 모범답안 보기/닫기 */
-    var PLAY_TRI_HTML = '<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1.5l6.5 3.5L2 8.5z"/></svg>';
     body.querySelectorAll('.ih-ans-toggle').forEach(function (btn) {
       btn.onclick = function () {
         var p = $(btn.getAttribute('aria-controls'));
@@ -21556,8 +22944,7 @@ window.koOf = function (en) {
           playingBtn = null;
         }
         btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        if (open) btn.innerHTML = '<span>모범답안 보기</span>' + PLAY_TRI_HTML;
-        else btn.textContent = '모범답안 닫기';
+        btn.textContent = open ? '모범답안 보기' : '모범답안 닫기';
         p.hidden = open;
       };
     });
@@ -21573,7 +22960,7 @@ window.koOf = function (en) {
     body.querySelectorAll('[data-gofocus]').forEach(function (btn) {
       btn.onclick = function () {
         var fk = btn.dataset.gofocus;
-        if (window.focusCapped && window.focusCapped(fk)) { window.startFocusExam(fk); return; }   /* 2026-12-05 하루 3회를 다 썼으면 시작 확인창 없이 바로 «횟수를 다 썼어» 창 */
+        if (window.focusCapped && window.focusCapped(fk)) { window.startFocusExam(fk); return; }
         if (window.startFocusExam) {
           window.ask('해당 콤보를 실제 시험처럼 바로 풀어볼까요?\n질문을 듣고 답변하면 AI 채점 결과가 제공됩니다.', '시작', '취소').then(function (ok) {
             if (ok) window.startFocusExam(fk);
@@ -21600,6 +22987,7 @@ window.koOf = function (en) {
       var box = $('slotPreviewBox');
       if (box) {
         box.innerHTML = buildSlotPreviewInner(qNum);
+        sanitizeGuideText(box);
         box.querySelectorAll('[data-gtab]').forEach(function (b) {
           b.onclick = function () { goTab(b.dataset.gtab); };
         });
@@ -21611,6 +22999,7 @@ window.koOf = function (en) {
       var bw = $('smapBankWrap');
       if (bw && !bw.hidden) {
         bw.innerHTML = buildFullBankHTML();
+        sanitizeGuideText(bw);
         wireBankItems(bw);
       }
     }
@@ -21620,6 +23009,7 @@ window.koOf = function (en) {
         b.onclick = function () {
           smapItemId = b.dataset.smitem;
           container.innerHTML = buildFullBankHTML();
+          sanitizeGuideText(container);
           wireBankItems(container);
         };
       });
@@ -21633,7 +23023,6 @@ window.koOf = function (en) {
       card.onclick = function () { updateSlotMap(+card.dataset.repQ, true); };
     });
 
-    /* 2026-11-19 8일차 전 잠긴 문제은행 버튼: 안내만 */
     var lkBtn = $('bankLockBtn');
     if (lkBtn) lkBtn.onclick = function () {
       lockToast({ day: window.GUIDE_MAP_FULL_DAY || 8, trial: purchaseDay() === 0 });
@@ -21647,9 +23036,13 @@ window.koOf = function (en) {
         var applyBank = function () {
           if (bw) {
             bw.hidden = !bankOpen;
-            if (bankOpen) { bw.innerHTML = buildFullBankHTML(); wireBankItems(bw); }
+            if (bankOpen) {
+              bw.innerHTML = buildFullBankHTML();
+              sanitizeGuideText(bw);
+              wireBankItems(bw);
+            }
           }
-          tbBtn.textContent = bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기 ▶';
+          tbBtn.textContent = bankOpen ? '번호별 상세 기출 문제은행 닫기' : '번호별 서베이 상세 기출 문제은행 펼쳐보기';
         };
         if (bankOpen && window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('guide-bank', applyBank, { minHold: 220 });
         else applyBank();
@@ -21658,7 +23051,6 @@ window.koOf = function (en) {
     var bwInit = $('smapBankWrap');
     if (bwInit && !bwInit.hidden) wireBankItems(bwInit);
 
-    /* 국룰 서베이 내 설문 바로 적용 */
     var ap = $('gApply');
     if (ap) ap.onclick = function () {
       if (window.applyEasySurvey) window.applyEasySurvey();
@@ -21673,12 +23065,12 @@ window.koOf = function (en) {
       window.GUIDE_TABS[0].t = 'IM3탈출하기';
     }
     if (tab && LEGACY_MAP[tab]) tab = LEGACY_MAP[tab];
-    var lkReq = tab ? tabLock(tab) : null;   /* 2026-11-19 잠긴 탭을 고르면 토스트만, 화면은 그대로 */
+    var lkReq = tab ? tabLock(tab) : null;
     if (lkReq) { lockToast(lkReq, tab); tab = null; }
     if (tab) cur = tab;
     var valid = (window.GUIDE_TABS || []).some(function (t) { return t.id === cur; });
     if (!valid) cur = 'q0';
-    if (tabLock(cur)) cur = latestOpenTab();   /* 이용권 정보가 늦게 와서 지금 탭이 잠겼으면 가장 뒤의 열린 탭으로 */
+    if (tabLock(cur)) cur = latestOpenTab();
 
     var sc = $('sc-guide');
     if (sc) sc.classList.remove('noselect');
@@ -21686,7 +23078,7 @@ window.koOf = function (en) {
     var gTabs = $('gTabs');
     if (gTabs) {
       gTabs.innerHTML = '<span class="tabslabel">목차</span>' + (window.GUIDE_TABS || []).filter(function (t) { return !t.hidden; }).map(function (t) {
-        var lk = tabLock(t.id);   /* 2026-11-19 잠긴 탭도 전부 보이되 자물쇠 + 흐린 글자 */
+        var lk = tabLock(t.id);
         return '<button type="button" data-t="' + esc(t.id) + '" class="' + (t.id === cur ? 'on' : '') + (lk ? ' locked' : '') + '"' + (lk ? ' title="Day ' + lk.day + ' 부터 자동 해금"' : '') + '>' + (lk ? LOCK_SVG : '') + esc(t.t) + '</button>';
       }).join('');
       gTabs.querySelectorAll('button').forEach(function (b) {
@@ -21704,7 +23096,8 @@ window.koOf = function (en) {
     if (cur === 'q0') gBody.innerHTML = renderQ0();
     else if (cur === 'qmap') gBody.innerHTML = renderQMap();
     else gBody.innerHTML = renderQuestionSection(cur);
-    if (window.applyGuideMarks) window.applyGuideMarks(gBody, cur);   /* 2026-12-06 오달이 강조: 노란 하이라이트 · 굵은 글씨 (65d_guide_marks.js, 본문 글은 그대로) */
+    if (window.applyGuideMarks) window.applyGuideMarks(gBody, cur);
+    sanitizeGuideText(gBody);
 
     wireBody(gBody);
   };

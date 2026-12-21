@@ -122,7 +122,7 @@
   <header class="top">
     <div>
       <h1>오달이 시안 C (8자 스윙) 최종 개선 프리뷰</h1>
-      <p>잘린 뒷짐 팔을 분리해 통통한 3발가락 왼팔 레이어를 추가하고, 두 발은 바닥에 고정한 채 상체만 8자 스윙으로 움직입니다.</p>
+      <p>몸통 뒤 어두운 음영 왼팔(3발가락 손만 빼꼼)을 배치하고, 두 발은 바닥에 고정한 채 상체만 8자 스윙으로 움직입니다.</p>
     </div>
     <div class="ctl">
       <button type="button" class="pill" id="calBtn">달력 착용 보기</button>
@@ -135,8 +135,8 @@
       <div class="bub">안녕! 난 <b>오픽달인</b>이라서 오달이야! 앞으로 2주 동안 나랑 같이 공부하게 될거야.</div>
       <div class="stage" id="stageNew"></div>
       <div class="meta">
-        <div class="meta-hd"><span>시안 C 개선 완성본</span><span class="meta-tag">왼팔 완성 · 발 고정</span></div>
-        <p class="meta-d">스케치 비율에 맞춘 통통한 3발가락 왼팔을 몸통 위에 배치하고, 스파인 가중치 스키닝으로 두 발의 위치를 바닥에 고정했습니다.</p>
+        <div class="meta-hd"><span>시안 C v2 완성본</span><span class="meta-tag">어두운 뒷팔 · 손 빼꼼 · 발 고정</span></div>
+        <p class="meta-d">몸통 뒤 레이어에 어두운 음영의 왼팔을 두고 오른팔 비율에 맞춰 3발가락 손만 빼꼼 노출했으며, 스파인 가중치 스키닝으로 발을 바닥에 고정했습니다.</p>
       </div>
     </section>
 
@@ -161,19 +161,15 @@
   var TAIL = "M573.327 912.052C600.998 944.567 632.678 972.172 673.6 984.244C688.48 988.633 772.713 1006.71 741.824 1033.39C716.073 1055.63 627.359 1050.78 595.41 1050.66L558.19 1050.57C553.804 1050.55 544.698 1050.77 540.607 1050.38L495 1032L525 908L573.327 912.052Z";
   var LEG_SH = "M322.912 1003.88C324.569 970.324 332.056 937.482 343.673 905.876C351.57 884.389 366.082 854.324 393.419 854.978C400.137 855.139 407.264 858.187 411.779 863.427C431.146 889.322 435.767 937.182 434.549 968.163C434.167 977.859 431.457 991.855 429.713 1000.7C413.902 1012.06 406.678 1019.22 403.318 1039.67C403.097 1041.01 402.96 1042.36 402.909 1043.72C387.728 1043.25 371.335 1038.44 357.143 1033.29C351.533 1031.25 345.981 1027.89 340.287 1026.17C338.226 1018.15 329.151 1009.12 322.912 1003.88Z";
   var ARM_L_OLD = "M199.463 432.855L232 460L178 730L140.051 744.98C107.452 724.903 99.2783 666.82 102.408 632.433C108.674 563.605 147.293 478.541 199.463 432.855Z";
-  var ARM_L_NEW = "M212 434"
-    + "C170 438 126 492 96 568"
-    + "C76 620 68 672 74 712"
-    + "C76 726 80 736 84 744"
-    + "C71 756 75 780 92 782"
-    + "C102 783 108 777 111 770"
-    + "C115 790 137 792 145 774"
-    + "C148 767 148 760 146 754"
-    + "C159 758 171 741 161 724"
-    + "C156 715 149 711 145 709"
-    + "C156 672 166 618 178 564"
-    + "C188 518 206 474 224 452"
-    + "C230 444 222 433 212 434Z";
+  var ARM_L_NEW = "M200 432"
+    + "C158 462 116 530 99 596"
+    + "C90 632 95 668 109 689"
+    + "C96 692 90 706 98 719"
+    + "C90 731 99 747 115 744"
+    + "C122 756 138 757 148 745"
+    + "L184 686"
+    + "L226 456"
+    + "C228 442 214 430 200 432Z";
   var CHIN = "M172 215 C 158 262, 157 305, 164 343 C 178 433, 276 482, 396 482 C 516 482, 614 433, 628 343 C 635 305, 634 262, 620 215 Q 396 110, 172 215 Z";
   var HEAD_FUR = "M247.19 102.297C249.28 101.297 250.93 100 252.8 98.6016C261.6 92.1016 270.28 86.2031 280.08 81.2031C337.9 51 405.06 44.2031 467.75 62.1016C488.06 68.1016 505.83 76 523.92 86.8984C530.04 90.6016 540.52 98.8984 545.65 101.602C550.73 93 559.15 84.3984 569.08 81.7969C577.8 79.5 587.04 80.7969 594.82 85.2969C603.79 90.6016 611.49 100.398 613.95 110.5C616.12 119.797 614.53 129.398 609.53 137.5C605.32 144.102 599.72 148.898 592.7 152.297C594.58 157.898 601.73 165.398 604.15 170.703C609.81 183.102 622.71 208.5 623.27 221.703C621.14 224.602 613.63 229.102 610.49 231.102C582.12 248.5 550.82 260.703 518.11 267C519.44 271.102 519.99 273.398 520.82 277.398C521.53 280.797 524.08 292.797 518.57 305.703C516.77 308.297 512.15 315.898 510.49 317.297C504.15 322.703 494.86 327.5 486.72 328.898C471.75 331.297 456.44 327.703 444.12 318.898C439.45 315.5 435.31 311.5 431.83 307C429.56 308.703 426.9 311 424.67 312.898C424.76 322.398 429.83 376.703 411.44 362.5C407.24 359.297 409.25 322.898 409.26 315C401.87 311.297 396.1 306 390.15 300.398C375.81 325.5 350.26 336.602 322.97 324.102C319.69 322.102 316.31 318.602 314.86 316.797C312.03 313.398 311.94 313.398 309.5 307.102C308.87 305 308.01 297.703 307.99 297.703C307.59 286 309.2 278.602 313.11 267.898C269.82 264.398 224.24 257.203 186.01 236.398C181.07 233.703 171.29 229.102 167.47 225.5C167.87 221.797 170.24 215.5 171.49 211.797C178.57 190.602 187.49 171 200.51 152.703C198.02 151.602 196.88 151.203 194.74 149.5C188 145.898 182.36 140.602 178.79 133.797C174.44 125.602 173.59 116 176.45 107.102C186.72 75.2031 230.79 68.8984 247.19 102.297Z";
   var EAR_L = "M194.72 149.602C187.98 146 182.34 140.703 178.77 133.898C174.42 125.703 173.57 116.102 176.43 107.203C186.7 75.2969 230.77 69 247.17 102.398C237.63 109.102 220.92 128.297 212.57 137.102C210.64 139.102 208.92 142 206.93 144.102L200.49 152.797C198 151.703 196.86 151.297 194.72 149.602Z";
@@ -258,14 +254,15 @@
     '<svg viewBox="-45 -45 900 1150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
     + '<defs><clipPath id="rnClip"><rect x="548" y="250" width="275" height="460"/></clipPath>'
     + '<linearGradient id="rnTailG" gradientUnits="userSpaceOnUse" x1="545.7" y1="1054.4" x2="693.1" y2="946.3"><stop offset="0" stop-color="#43434E"/><stop offset="1" stop-color="#5B5C6A"/></linearGradient>'
+    + '<linearGradient id="rnArmLBackG" gradientUnits="userSpaceOnUse" x1="158" y1="590" x2="94" y2="590"><stop offset="0" stop-color="#444554"/><stop offset="0.55" stop-color="#505161"/><stop offset="1" stop-color="#595A6B"/></linearGradient>'
     + '<linearGradient id="rnChinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F8F8FD"/><stop offset="1" stop-color="#DFE1F2"/></linearGradient></defs>'
     + '<ellipse class="m-shadow" cx="405" cy="1064" rx="250" ry="25" fill="rgba(30,32,51,0.15)"/>'
     + '<path class="m-tail-path" fill="url(#rnTailG)" d="' + TAIL + '"/>'
+    + '<g class="m-upper-back"><g class="m-arm-l"><path fill="url(#rnArmLBackG)" d="' + ARM_L_NEW + '"/></g></g>'
     + '<path class="m-torso-path" fill="#676777" d="' + TORSO_NEW + '"/>'
     + '<path class="m-legsh-path" fill="#484956" d="' + LEG_SH + '"/>'
     + '<g class="m-upper">'
     +   '<g clip-path="url(#rnClip)"><g class="m-arm-r"><path fill="#676777" d="' + ARM_R + '"/></g></g>'
-    +   '<g class="m-arm-l"><path fill="#676777" d="' + ARM_L_NEW + '"/><path d="M148 704 C158 668 168 616 180 562 C188 524 202 486 218 462" fill="none" stroke="#484956" stroke-width="5" stroke-linecap="round" opacity="0.38"/></g>'
     +   headSVG('rn') + calSVG()
     + '</g></svg>';
 
@@ -287,6 +284,7 @@
   function qRig(el) {
     return {
       shadow: el.querySelector('.m-shadow'), root: el.querySelector('.m-root'),
+      upperBack: el.querySelector('.m-upper-back'),
       upper: el.querySelector('.m-upper'), torsoP: el.querySelector('.m-torso-path'),
       legShP: el.querySelector('.m-legsh-path'), tailP: el.querySelector('.m-tail-path'),
       tail: el.querySelector('.m-tail'), armL: el.querySelector('.m-arm-l'),
@@ -327,7 +325,9 @@
     var t = simTime, tc = t * 1.85, swX = Math.sin(tc), swY = Math.sin(tc * 2), brC = Math.sin(t * 2.25);
 
     var up = { ux: swX * 14.5, uy: swY * 3.6, deg: swX * 3.2, sx: 1 + brC * 0.013, sy: 1 - brC * 0.010 };
-    setT(rigNew.upper, upperTransform(up));
+    var upT = upperTransform(up);
+    setT(rigNew.upperBack, upT);
+    setT(rigNew.upper, upT);
     var skinFn = function (x, y) {
       var w = weight(y); if (w <= 0) return [x, y];
       var u = upperPt(x, y, up); return [x + w * (u[0] - x), y + w * (u[1] - y)];
@@ -342,9 +342,9 @@
       var fg = y >= 1045 ? 0 : Math.max(0, Math.min(1, (1045 - y) / 60));
       return [bx + wagX * tipW, by - Math.abs(swX) * 5.0 * tipW * fg];
     }));
-    var armL = 1.5 - Math.sin(tc - 0.45) * 3.8;
+    var armL = swX * 1.45 - Math.sin(tc - 0.45) * 0.85;
     setT(rigNew.armR, rot(7 + Math.sin(tc * 2 - 0.4) * 15, 590, 500));
-    setT(rigNew.armL, rot(armL, 196, 456));
+    setT(rigNew.armL, rot(armL, 199, 436));
     setT(rigNew.head, headT(swX * 2.5, swY * 2.2, Math.sin(tc - 0.55) * 3.8));
     setT(rigNew.feats, 'translate(' + (swX * 8.0).toFixed(2) + ' ' + (swY * 2.0).toFixed(2) + ')');
     setT(rigNew.earL, rot(-Math.sin(tc - 0.55) * 2.8, 212, 128));
