@@ -7997,7 +7997,7 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background:#FFFFFF!important}
   html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:block!important}
   body:has(#sc-learn.on.ocv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
-  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,0.92fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:22px;row-gap:16px;align-items:start;max-width:1060px;width:100%;margin:0 auto;padding:28px 34px 14px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
+  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(320px,0.95fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:28px;row-gap:16px;align-items:start;max-width:1200px;width:100%;margin:0 auto;padding:28px 40px 18px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
   html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-sh:0 0 0 1px var(--line)}
   #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 6px;padding:0}
   #ocv h1.octt{font-size:30px;font-weight:800;letter-spacing:-0.9px}
@@ -8391,6 +8391,104 @@ html body:has(#sc-title.on) .odfab{width:54px!important;height:54px!important;ma
 }
 @media (min-width:900px){
   html body:has(#sc-title.on) .odfab{right:14px!important;bottom:16px!important}
+}
+
+/* ===== 2026-12-22 홈(#sc-title) 시안 1 라이브 (오픽 모드 .thv-on) ===== */
+body:has(#sc-title.on.thv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
+body:has(#sc-title.on.thv-on) .appbg{display:none!important}
+html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
+#sc-title.thv-on{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#BB5F67!important;z-index:10}
+#sc-title.thv-on > .hm{display:none!important}
+#sc-title:not(.thv-on) > #thv{display:none!important}
+#sc-title.thv-on > #thv{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#thv .thv-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#thv .thv-vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px}
+#thv .thv-odari-hit{position:absolute;z-index:5;appearance:none;border:0;background:transparent;padding:0;margin:0;cursor:pointer}
+#thv button{font-family:inherit;cursor:pointer}
+#thv svg{display:block;flex:none}
+#thv .thv-warn{position:absolute;top:calc(126px + max(var(--safe-top,0px),env(safe-area-inset-top,0px)));left:16px;right:16px;z-index:11;pointer-events:auto;max-width:520px;margin:0 auto}
+#thv .thv-warn .note,#thv .thv-warn-bar{background:rgba(24,26,50,0.82)!important;color:#FFFFFF!important;border:0!important;font-size:12px!important;line-height:17px!important;font-weight:700!important;padding:9px 13px!important;border-radius:12px!important;margin:0 0 6px!important;text-align:left!important;box-shadow:0 6px 18px rgba(42,16,22,0.18)}
+#thv .thv-warn .note b,#thv .thv-warn .note a,#thv .thv-warn .note span{color:#FFFFFF!important}
+
+#thv .thv-circle{appearance:none;width:40px;height:40px;border-radius:999px;border:0;background:rgba(255,255,255,0.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:14px;font-weight:800;padding:0;flex:none}
+#thv .thv-circle svg{width:19px;height:19px}
+
+#thv .thv-streak{appearance:none;width:44px;height:44px;border-radius:999px;border:2px solid rgba(255,255,255,0.92);background:#5B44E8;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(42,16,22,0.24);flex:none;padding:0}
+#thv .thv-streak svg{width:14px;height:14px;color:#FFD166}
+#thv .thv-streak span{font-size:10px;line-height:11px;font-weight:800;margin-top:1px;white-space:nowrap}
+
+#thv .thv-pledge{background:#FFFFFF;border-radius:20px;border:0;overflow:hidden;box-shadow:0 14px 34px rgba(42,16,22,0.16)}
+#thv .thv-pledge-body{padding:15px 17px 14px 17px;cursor:pointer}
+#thv .thv-pledge-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#thv .thv-pledge-hdl{display:flex;align-items:center;gap:7px}
+#thv .thv-pledge-title{font-size:15px;line-height:20px;font-weight:800;letter-spacing:-0.35px;color:#181A32}
+#thv .thv-day-chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#F3F2EE;color:#4E5166;font-size:11px;line-height:14px;font-weight:700;white-space:nowrap}
+#thv .thv-stars{appearance:none;border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:2px}
+#thv .thv-st{color:#E3E1DB;display:inline-flex}
+#thv .thv-st.on{color:#FC6E0A}
+#thv .thv-st svg{width:13px;height:13px}
+#thv .thv-st-tx{font-size:12px;line-height:14px;font-weight:700;color:#6B7280;margin-left:3px;font-variant-numeric:tabular-nums}
+#thv .thv-pledge-tx{margin:8px 0 0;font-size:13.5px;line-height:21px;font-weight:700;letter-spacing:-0.25px;color:#25283E;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;overflow-y:auto;max-height:132px;text-overflow:clip}
+#thv .thv-pledge-tx.empty{color:#6B7280;font-weight:600}
+#thv .thv-strip{height:44px;display:flex;align-items:stretch;border-top:1px solid #ECEAE4}
+#thv .thv-strip-l{appearance:none;border:0;background:#181A32;color:#FFFFFF;padding:0 18px;font-size:13px;line-height:16px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#thv .thv-strip-r{appearance:none;border:0;flex:1;background:#FFFFFF;color:#5B44E8;padding:0 14px 0 16px;font-size:13.5px;line-height:16px;font-weight:800;letter-spacing:-0.25px;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
+#thv .thv-strip-r svg{width:16px;height:16px}
+
+#thv .thv-dock{height:64px;border-radius:999px;background:#FFFFFF;border:0;box-shadow:0 12px 30px rgba(42,16,22,0.16);display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:0 8px}
+#thv .thv-dock-it{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6B7280;font-size:10px;line-height:12px;font-weight:700;letter-spacing:-0.2px;white-space:nowrap;padding:4px 0}
+#thv .thv-dock-it.on{color:#5B44E8}
+#thv .thv-dock-it svg{width:20px;height:20px}
+#thv .thv-dock-cw{display:flex;align-items:center;justify-content:center}
+#thv .thv-dock-c{appearance:none;border:0;width:46px;height:46px;border-radius:999px;background:#5B44E8;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 18px rgba(91,68,232,0.36);padding:0}
+#thv .thv-dock-c svg{width:21px;height:21px}
+
+/* 모바일 (< 900px) */
+#thv .thv-mob-top{position:absolute;top:calc(16px + max(var(--safe-top,0px),env(safe-area-inset-top,0px)));left:16px;right:16px;z-index:12;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#thv .thv-mob-dday{appearance:none;border:0;background:transparent;padding:2px 6px 0;text-align:center;color:#FFFFFF;flex:1;min-width:0}
+#thv .thv-dday-num{font-size:38px;line-height:40px;font-weight:900;letter-spacing:-1.4px;text-shadow:0 2px 14px rgba(46,16,22,0.22)}
+#thv .thv-dday-date{margin-top:4px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:-0.2px;color:rgba(255,255,255,0.96);text-shadow:0 1px 8px rgba(46,16,22,0.2)}
+#thv .thv-dday-sub{margin-top:2px;font-size:12px;line-height:16px;font-weight:600;color:rgba(255,255,255,0.9);text-shadow:0 1px 8px rgba(46,16,22,0.18)}
+#thv .thv-pc-top,#thv .thv-pc-dday{display:none}
+#thv .thv-stack{position:absolute;left:16px;right:16px;bottom:calc(16px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:12;display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto}
+#thv .thv-quick-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#thv .thv-quick-left{display:flex;align-items:flex-start;gap:8px}
+#thv .thv-qbtn{appearance:none;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:54px}
+#thv .thv-qic{width:42px;height:42px;border-radius:999px;background:rgba(34,22,27,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+#thv .thv-qic svg{width:18px;height:18px}
+#thv .thv-qlb{font-size:10.5px;line-height:13px;font-weight:700;color:#2A1F24;letter-spacing:-0.3px;white-space:nowrap}
+
+/* 데스크톱 (>= 900px) */
+@media (min-width:900px){
+  #thv .thv-mob-top{display:none}
+  #thv .thv-pc-top{display:flex;align-items:center;justify-content:space-between;position:absolute;top:28px;left:48px;right:48px;z-index:12}
+  #thv .thv-pc-logo{background:transparent;border:0;padding:0;box-shadow:none;display:inline-flex;align-items:center}
+  #thv .thv-pc-logo img{height:30px;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(32,10,16,0.28))}
+  #thv .thv-pc-topr{display:flex;align-items:center;gap:10px}
+  #thv .thv-user-pill{appearance:none;border:0;height:40px;padding:0 15px 0 8px;border-radius:999px;background:rgba(255,255,255,0.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FFFFFF;display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:700}
+  #thv .thv-avatar{width:26px;height:26px;border-radius:999px;background:#FFFFFF;color:#181A32;font-size:12px;line-height:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  #thv .thv-pc-dday{display:block;appearance:none;border:0;background:transparent;padding:0;text-align:left;position:absolute;top:106px;left:50px;z-index:12;color:#FFFFFF}
+  #thv .thv-pc-dday-num{font-size:68px;line-height:70px;font-weight:900;letter-spacing:-2.4px;text-shadow:0 4px 20px rgba(46,16,22,0.24)}
+  #thv .thv-pc-dday-date{margin-top:10px;font-size:19px;line-height:26px;font-weight:800;letter-spacing:-0.4px;color:rgba(255,255,255,0.96);text-shadow:0 2px 10px rgba(46,16,22,0.2)}
+  #thv .thv-pc-dday-sub{margin-top:4px;font-size:15px;line-height:22px;font-weight:600;color:rgba(255,255,255,0.9);text-shadow:0 2px 10px rgba(46,16,22,0.18)}
+  #thv .thv-warn{top:270px;left:50px;right:auto;width:480px;max-width:480px;margin:0}
+  #thv .thv-stack{left:48px;right:auto;bottom:34px;width:524px;max-width:none;margin:0;gap:14px}
+  #thv .thv-quick-row{align-items:center;gap:10px}
+  #thv .thv-quick-left{gap:8px;flex-wrap:nowrap}
+  #thv .thv-qbtn{width:auto;height:40px;padding:0 14px 0 12px;border-radius:999px;flex-direction:row;align-items:center;gap:6px;background:rgba(34,22,27,0.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FFFFFF}
+  #thv .thv-qic{width:auto;height:auto;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #thv .thv-qic svg{width:15px;height:15px}
+  #thv .thv-qlb{font-size:12.5px;line-height:16px;color:#FFFFFF;letter-spacing:-0.25px}
+  #thv .thv-pledge-body{padding:18px 20px 17px 20px}
+  #thv .thv-pledge-title{font-size:16px;line-height:22px}
+  #thv .thv-pledge-tx{margin-top:9px;font-size:14.5px;line-height:23px;max-height:160px}
+  #thv .thv-strip{height:46px}
+  #thv .thv-strip-l{padding:0 22px;font-size:13.5px}
+  #thv .thv-strip-r{padding:0 18px 0 20px;font-size:14px}
+  #thv .thv-dock{height:68px;grid-template-columns:1fr 1fr 72px 1fr 1fr}
+  #thv .thv-dock-it{font-size:11px;line-height:14px;gap:4px}
+  #thv .thv-dock-c{width:50px;height:50px}
+  #thv .thv-dock-c svg{width:23px;height:23px}
 }
 </style>
 
@@ -21103,7 +21201,9 @@ window.koOf = function (en) {
     + '#resPcB .pcb-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:18px}'
     + '#resPcB .pcb-hd-l{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0}'
     + '#resPcB .pcb-hd-l > div{min-width:0}'
-    + '#resPcB .pcb-back{width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#1F2430;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#resPcB .pcb-back{appearance:none;width:26px;height:32px;margin-right:2px;border-radius:0px;background:transparent;border:0px;box-shadow:none;color:#111827;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px;transition:opacity 0.15s ease}'
+    + '#resPcB .pcb-back:hover{background:transparent;opacity:0.7}'
+    + '@media (min-width: 900px){#resPcB .pcb-back{display:none !important}}'
     + '#resPcB .pcb-t{font-size:22px;font-weight:800;color:#141622;line-height:28px;margin:0px;white-space:nowrap;word-break:keep-all;letter-spacing:-0.4px}'
     + '#resPcB .pcb-sub{font-size:13px;color:#6B7280;margin:2px 0px 0px;line-height:18px;word-break:keep-all}'
     + '#resPcB .pcb-hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}'
@@ -21243,7 +21343,8 @@ window.koOf = function (en) {
     + '}'
     /* Dark theme support */
     + 'html:not([data-theme="light"]) #resPcB{color:#F1F5F9}'
-    + 'html:not([data-theme="light"]) #resPcB .pcb-card,html:not([data-theme="light"]) #resPcB .pcb-qcard,html:not([data-theme="light"]) #resPcB .pcb-back,html:not([data-theme="light"]) #resPcB .pcb-ai,html:not([data-theme="light"]) #resPcB .pcb-toggle,html:not([data-theme="light"]) #resPcB .pcb-spk-btn:not(.on),html:not([data-theme="light"]) #resPcB .pcb-qact .s{background:#161B26;border-color:#263042;color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-card,html:not([data-theme="light"]) #resPcB .pcb-qcard,html:not([data-theme="light"]) #resPcB .pcb-ai,html:not([data-theme="light"]) #resPcB .pcb-toggle,html:not([data-theme="light"]) #resPcB .pcb-spk-btn:not(.on),html:not([data-theme="light"]) #resPcB .pcb-qact .s{background:#161B26;border-color:#263042;color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-back{background:transparent;border:0px;box-shadow:none;color:#F1F5F9}'
     + 'html:not([data-theme="light"]) #resPcB .pcb-t,html:not([data-theme="light"]) #resPcB .pcb-ch h3,html:not([data-theme="light"]) #resPcB .pcb-kpi b,html:not([data-theme="light"]) #resPcB .pcb-fam-n b,html:not([data-theme="light"]) #resPcB .pcb-fam-s b,html:not([data-theme="light"]) #resPcB .pcb-rx b,html:not([data-theme="light"]) #resPcB .pcb-sec-hd h3,html:not([data-theme="light"]) #resPcB .pcb-qtitle,html:not([data-theme="light"]) #resPcB .pcb-qen,html:not([data-theme="light"]) #resPcB .pcb-qtx:not(.empty),html:not([data-theme="light"]) #resPcB .pcb-mm b,html:not([data-theme="light"]) #resPcB .pcb-gap b,html:not([data-theme="light"]) #resPcB .pcb-fixp{color:#F1F5F9}'
     + 'html:not([data-theme="light"]) #resPcB .pcb-kpi,html:not([data-theme="light"]) #resPcB .pcb-rx,html:not([data-theme="light"]) #resPcB .pcb-qbox,html:not([data-theme="light"]) #resPcB .pcb-mm div,html:not([data-theme="light"]) #resPcB .oc-vbar{background:#1E2534;border-color:#263042}'
     + 'html:not([data-theme="light"]) #resPcB .pcb-qbox.fix{background:#162923}'
@@ -21959,7 +22060,9 @@ window.koOf = function (en) {
     + '#hBody .hv-root{color:#141622;font-size:13px;line-height:1.45;word-break:keep-all}'
     + '#hBody .hv-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}'
     + '#hBody .hv-hd-l{display:flex;align-items:center;gap:12px;min-width:0}'
-    + '#hBody .hv-back{width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#1F2430;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
+    + '#hBody .hv-back{appearance:none;width:26px;height:32px;margin-right:2px;border-radius:0px;background:transparent;border:0px;box-shadow:none;color:#111827;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px;transition:opacity 0.15s ease}'
+    + '#hBody .hv-back:hover{background:transparent;opacity:0.7}'
+    + '@media (min-width: 900px){#hBody .hv-back{display:none !important}}'
     + '#hBody .hv-t{font-size:21px;font-weight:800;color:#141622;line-height:27px;margin:0px;letter-spacing:-0.4px}'
     + '#hBody .hv-sub{font-size:12.5px;color:#6B7280;margin:2px 0px 0px;line-height:18px}'
     + '#hBody .hv-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}'
@@ -22102,7 +22205,8 @@ window.koOf = function (en) {
     + 'html:not([data-theme="light"]) #hBody .hv-ans-col p,html:not([data-theme="light"]) #hBody .hv-crit-row span,html:not([data-theme="light"]) #hBody .hv-rx-note p,html:not([data-theme="light"]) #hBody .hv-tp-line{color:#CBD5E1}'
     + 'html:not([data-theme="light"]) #hBody .hv-tab:not(.on){color:#94A3B8 !important}'
     + 'html:not([data-theme="light"]) #hBody .hv-tab:hover:not(.on){background-color:#1E2534 !important;color:#F8FAFC !important}'
-    + 'html:not([data-theme="light"]) #hBody .hv-back,html:not([data-theme="light"]) #hBody .hv-pgb{background:#161B26;border-color:#263042;color:#E2E8F0}'
+    + 'html:not([data-theme="light"]) #hBody .hv-back{background:transparent;border:0px;box-shadow:none;color:#E2E8F0}'
+    + 'html:not([data-theme="light"]) #hBody .hv-pgb{background:#161B26;border-color:#263042;color:#E2E8F0}'
     + 'html:not([data-theme="light"]) #hBody .hv-ring-col,html:not([data-theme="light"]) #hBody .hv-db-hd,html:not([data-theme="light"]) #hBody .hv-tp-line{border-color:#263042}'
     /* Motion transitions */
     + '#hBody .hv-bar-f{transition:width 0.85s cubic-bezier(0.22, 0.65, 0.25, 1)}'
@@ -30694,6 +30798,575 @@ window.OCV_ART = {
   try { paint(); } catch (e) {}
 })();
 
+/* ===== 97h_title_home.js ===== */
+/* ===== 홈(#sc-title) 시안 1 라이브 구현 (2026-12-22) =====
+   · 오픽 모드에서만 #sc-title.thv-on 활성 (토스 모드는 기존 .hm 유지)
+   · 기존 .hm 의 버튼(#btn-learn · #btn-start · #btn-recent · #btn-history · #btn-settings · #btn-ddmenu) 과
+     모든 리스너는 그대로 두고 #thv 에서 안전하게 프록시 클릭한다.
+   · 책 읽는 오달이 움직이는 배경(media/odari-wide-room.webm + odari-wide-room-poster.webp)을
+     캔버스에 그려 모바일 세로 / PC 가로 어느 비율에서도 이음매 없이 꽉 차게 표시한다. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var sc = $('sc-title');
+  if (!sc) return;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function isToss() {
+    try { return window.homeMode && window.homeMode() === 'toss'; } catch (e) { return false; }
+  }
+  window.thvOn = function () { return sc.classList.contains('thv-on'); };
+
+  /* ---- 아이콘 SVG ---- */
+  var IC = {
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>',
+    chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>'
+  };
+
+  /* ---- DOM 생성 ---- */
+  var root = document.createElement('div');
+  root.id = 'thv';
+  root.className = 'thv';
+  root.setAttribute('aria-label', '오캔스픽 홈');
+  root.innerHTML =
+    '<canvas id="thvCanvas" class="thv-canvas" aria-hidden="true"></canvas>'
+    + '<video id="thvVideo" class="thv-vid" muted loop playsinline autoplay preload="auto" poster="media/odari-wide-room-poster.webp" aria-hidden="true">'
+    +   '<source src="media/odari-wide-room.webm" type="video/webm">'
+    + '</video>'
+    + '<button type="button" id="thvOdariHit" class="thv-odari-hit" aria-label="과외쌤 오달이 대화 열기"></button>'
+    /* 배너/환경 알림 슬롯 */
+    + '<div id="thvWarn" class="thv-warn" style="display:none"></div>'
+    /* 모바일 상단 */
+    + '<header class="thv-mob-top">'
+    +   '<button type="button" id="thvMobUser" class="thv-circle" aria-label="내 프로필">나</button>'
+    +   '<button type="button" id="thvMobDday" class="thv-mob-dday" aria-label="시험일 설정">'
+    +     '<div class="thv-dday-num" id="thvMobDNum">D-day</div>'
+    +     '<div class="thv-dday-date" id="thvMobDDate">시험일을 설정해 주세요</div>'
+    +     '<div class="thv-dday-sub" id="thvMobDSub"></div>'
+    +   '</button>'
+    +   '<button type="button" id="thvMobSet" class="thv-circle" aria-label="설정">' + IC.gear + '</button>'
+    + '</header>'
+    /* PC 상단 (좌상단 알약 박스 제거 · 오캔스픽 워드마크 단독 확대) */
+    + '<header class="thv-pc-top">'
+    +   '<div class="thv-pc-logo" id="thvPcLogo"><img id="thvPcLogoImg" alt="OCansPic"></div>'
+    +   '<div class="thv-pc-topr">'
+    +     '<button type="button" id="thvPcUser" class="thv-user-pill" aria-label="내 정보 및 설정">'
+    +       '<span class="thv-avatar" id="thvPcAv">나</span>'
+    +       '<span id="thvPcUserTx">회원님</span>'
+    +     '</button>'
+    +     '<button type="button" id="thvPcSet" class="thv-circle" aria-label="설정">' + IC.gear + '</button>'
+    +   '</div>'
+    + '</header>'
+    /* PC 좌측 상단 D-day */
+    + '<button type="button" id="thvPcDday" class="thv-pc-dday" aria-label="시험일 설정">'
+    +   '<div class="thv-pc-dday-num" id="thvPcDNum">D-day</div>'
+    +   '<div class="thv-pc-dday-date" id="thvPcDDate">시험일을 설정해 주세요</div>'
+    +   '<div class="thv-pc-dday-sub" id="thvPcDSub"></div>'
+    + '</button>'
+    /* 하단 컨트롤 스택 (모바일 하단 전체폭 · PC 좌하단) */
+    + '<section class="thv-stack" aria-label="홈 주요 메뉴">'
+    +   '<div class="thv-quick-row">'
+    +     '<div class="thv-quick-left">'
+    +       '<button type="button" class="thv-qbtn" id="thvQDate">'
+    +         '<span class="thv-qic">' + IC.cal + '</span>'
+    +         '<span class="thv-qlb">시험일</span>'
+    +       '</button>'
+    +       '<button type="button" class="thv-qbtn" id="thvQGoals">'
+    +         '<span class="thv-qic">' + IC.list + '</span>'
+    +         '<span class="thv-qlb">다짐목록</span>'
+    +       '</button>'
+    +       '<button type="button" class="thv-qbtn" id="thvQRecent">'
+    +         '<span class="thv-qic">' + IC.chart + '</span>'
+    +         '<span class="thv-qlb">최근 모고</span>'
+    +       '</button>'
+    +       '<button type="button" class="thv-qbtn" id="thvQHistory">'
+    +         '<span class="thv-qic">' + IC.doc + '</span>'
+    +         '<span class="thv-qlb">시험결과</span>'
+    +       '</button>'
+    +     '</div>'
+    +     '<button type="button" class="thv-streak" id="thvStreak" aria-label="연속 학습 일수">'
+    +       IC.star
+    +       '<span id="thvStreakTx">0일</span>'
+    +     '</button>'
+    +   '</div>'
+    +   '<article class="thv-pledge" aria-label="오늘의 다짐">'
+    +     '<div class="thv-pledge-body" id="thvPledgeBody">'
+    +       '<div class="thv-pledge-hd">'
+    +         '<div class="thv-pledge-hdl">'
+    +           '<span class="thv-pledge-title">오늘의 다짐</span>'
+    +           '<span class="thv-day-chip" id="thvDayChip" style="display:none"></span>'
+    +         '</div>'
+    +         '<button type="button" class="thv-stars" id="thvStars" aria-label="다짐 달성 별점" style="display:none"></button>'
+    +       '</div>'
+    +       '<p class="thv-pledge-tx" id="thvPledgeTx"></p>'
+    +     '</div>'
+    +     '<div class="thv-strip">'
+    +       '<button type="button" class="thv-strip-l" id="thvWriteGoal">다짐 쓰기</button>'
+    +       '<button type="button" class="thv-strip-r" id="thvGoLearn">'
+    +         '<span>OC Training Center 입장하기</span>'
+    +         IC.chevR
+    +       '</button>'
+    +     '</div>'
+    +   '</article>'
+    +   '<nav class="thv-dock" aria-label="하단 내비게이션">'
+    +     '<button type="button" class="thv-dock-it on" id="thvNavHome">' + IC.home + '<span>홈</span></button>'
+    +     '<button type="button" class="thv-dock-it" id="thvNavOctc">' + IC.book + '<span>OCTC</span></button>'
+    +     '<div class="thv-dock-cw">'
+    +       '<button type="button" class="thv-dock-c" id="thvNavMic" aria-label="오픽 모의고사 바로 응시">' + IC.mic + '</button>'
+    +     '</div>'
+    +     '<button type="button" class="thv-dock-it" id="thvNavConsult">' + IC.chart + '<span>맞춤 컨설팅</span></button>'
+    +     '<button type="button" class="thv-dock-it" id="thvNavSet">' + IC.gear + '<span>설정</span></button>'
+    +   '</nav>'
+    + '</section>';
+
+  sc.appendChild(root);
+
+  /* ---- 버튼 바인딩 (기존 리스너 프록시) ---- */
+  function clickId(id) { var el = $(id); if (el) el.click(); }
+  function openSettings() { clickId('btn-settings'); }
+  function openDate() { clickId('btn-ddmenu'); }
+  function openLearn() { clickId('btn-learn'); }
+  function openRecent() { clickId('btn-recent'); }
+  function openHistory() { clickId('btn-history'); }
+  function openExam() { clickId('btn-start'); }
+  function openGoals() {
+    if (window.openGoalFeed) window.openGoalFeed();
+  }
+  function openWriteGoal() {
+    if (window.openGoalPopup) window.openGoalPopup();
+  }
+  function openTrack() {
+    if (window.renderConsult && window.navScreen) {
+      window.renderConsult('track');
+      window.navScreen('sc-consult');
+    }
+  }
+  function openConsult() {
+    if (window.renderConsult && window.navScreen) {
+      window.renderConsult('report');
+      window.navScreen('sc-consult');
+    }
+  }
+
+  $('thvMobUser').onclick = openSettings;
+  $('thvMobSet').onclick = openSettings;
+  $('thvPcUser').onclick = openSettings;
+  $('thvPcSet').onclick = openSettings;
+  $('thvMobDday').onclick = openDate;
+  $('thvPcDday').onclick = openDate;
+  $('thvQDate').onclick = openDate;
+  $('thvQGoals').onclick = openGoals;
+  $('thvQRecent').onclick = openRecent;
+  $('thvQHistory').onclick = openHistory;
+  $('thvStreak').onclick = openTrack;
+  $('thvWriteGoal').onclick = openWriteGoal;
+  $('thvGoLearn').onclick = openLearn;
+  $('thvNavHome').onclick = function () { if (!sc.classList.contains('on') && window.navScreen) window.navScreen('sc-title'); };
+  $('thvNavOctc').onclick = openLearn;
+  $('thvNavMic').onclick = openExam;
+  $('thvNavConsult').onclick = openConsult;
+  $('thvNavSet').onclick = openSettings;
+  $('thvOdariHit').onclick = function () {
+    if (window.odalOpen) window.odalOpen();
+  };
+  $('thvStars').onclick = function (e) {
+    e.stopPropagation();
+    openGoals();
+  };
+  $('thvPledgeBody').onclick = function () {
+    var g = window.latestMyGoal ? window.latestMyGoal() : null;
+    if (g && g.body) openGoals();
+    else openWriteGoal();
+  };
+
+  /* ---- PC 좌상단 로고 소스 결정 (어두운 배경용 공식 워드마크 우선) ---- */
+  function syncLogo() {
+    var img = $('thvPcLogoImg');
+    if (!img) return;
+    var wmDark = document.querySelector('#sc-login img.wm-dark');
+    var src = (wmDark && wmDark.getAttribute('src')) || '';
+    if (!src) {
+      var hm = $('hmLogo');
+      if (hm && hm.getAttribute('src')) src = hm.getAttribute('src');
+    }
+    if (src && img.getAttribute('src') !== src) img.src = src;
+  }
+
+  /* ---- 상태값 읽기 & 화면 갱신 ---- */
+  function getNick() {
+    try {
+      var g = window.goalsNick && window.goalsNick.current && window.goalsNick.current();
+      if (g) return String(g).trim();
+    } catch (e) {}
+    try {
+      var a = window.auth && window.auth.name && window.auth.name();
+      if (a) return String(a).trim();
+    } catch (e2) {}
+    try {
+      var s = window.store && window.store.s && window.store.s();
+      if (s && (s.userName || s.nick)) return String(s.userName || s.nick).trim();
+    } catch (e3) {}
+    return '';
+  }
+  function getGrade() {
+    try {
+      var s = window.store && window.store.s && window.store.s();
+      if (s && (s.targetGrade || s.goalGrade || s.targetLevel)) return String(s.targetGrade || s.goalGrade || s.targetLevel);
+    } catch (e) {}
+    return 'IH';
+  }
+  function getStreak() {
+    try {
+      if (window.studyTime && typeof window.studyTime.streak === 'function') return Math.max(0, +window.studyTime.streak() || 0);
+    } catch (e) {}
+    return 0;
+  }
+  function parseExamDate() {
+    var raw = '';
+    try { raw = (window.dday && window.dday.get && window.dday.get()) || ''; } catch (e) {}
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+
+  function starsSvgRow(rating) {
+    var r = Math.max(0, Math.min(5, Math.round(+rating || 0)));
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += '<span class="thv-st' + (i <= r ? ' on' : '') + '">' + IC.star + '</span>';
+    }
+    return out + '<span class="thv-st-tx">' + r + '/5</span>';
+  }
+
+  function syncBanner() {
+    var w = $('thvWarn');
+    if (!w) return;
+    var parts = [];
+    var env = $('envWarn');
+    if (env && env.innerHTML && env.textContent.trim()) {
+      parts.push(env.innerHTML.replace(/→|->/g, '·'));
+    }
+    var cb = sc.querySelector('.hm .cloud-ban');
+    if (cb && cb.textContent.trim()) {
+      parts.push('<div class="thv-warn-bar">' + esc(cb.textContent.trim()) + '</div>');
+    }
+    if (parts.length) {
+      w.innerHTML = parts.join('');
+      w.style.display = 'block';
+    } else {
+      w.innerHTML = '';
+      w.style.display = 'none';
+    }
+  }
+
+  function paintThv() {
+    var use = !isToss();
+    sc.classList.toggle('thv-on', use);
+    if (!use) {
+      stopAnim();
+      return;
+    }
+
+    syncLogo();
+
+    var nick = getNick();
+    var initial = nick ? nick.charAt(0) : '나';
+    var grade = getGrade();
+    var nickDisp = nick ? nick + '님' : '회원님';
+
+    $('thvMobUser').textContent = initial;
+    $('thvPcAv').textContent = initial;
+    $('thvPcUserTx').textContent = nickDisp + ' · 목표 ' + grade;
+
+    var dDays = null, dTier = null, dDate = parseExamDate();
+    try {
+      if (window.dday && window.dday.days) dDays = window.dday.days();
+      if (window.dday && window.dday.tier && dDays != null) dTier = window.dday.tier(dDays);
+    } catch (e) {}
+
+    var dNumText = dTier ? dTier.t : 'D-day';
+    var dDateText = dDate ? (dDate.getFullYear() + '년 ' + (dDate.getMonth() + 1) + '월 ' + dDate.getDate() + '일 오픽 시험') : '시험일을 설정해 주세요';
+    var dDatePcText = dDate ? (dDate.getFullYear() + '년 ' + (dDate.getMonth() + 1) + '월 ' + dDate.getDate() + '일 오픽 정기시험') : '목표 시험일을 설정해 주세요';
+
+    $('thvMobDNum').textContent = dNumText;
+    $('thvMobDDate').textContent = dDateText;
+    $('thvMobDSub').textContent = nickDisp + ' · 목표 등급 ' + grade;
+
+    $('thvPcDNum').textContent = dNumText;
+    $('thvPcDDate').textContent = dDatePcText;
+    $('thvPcDSub').textContent = nickDisp + ' · 목표 등급 ' + grade + ' · 14일 완성 코스 진행 중';
+
+    var streak = getStreak();
+    $('thvStreakTx').textContent = streak + '일';
+    $('thvStreak').setAttribute('aria-label', '연속 학습 ' + streak + '일');
+
+    var g = null;
+    try { g = window.latestMyGoal ? window.latestMyGoal() : null; } catch (e2) {}
+    var body = g && g.body ? String(g.body).replace(/\r/g, '').trim() : '';
+    var dayChip = $('thvDayChip');
+    var starsEl = $('thvStars');
+    var txEl = $('thvPledgeTx');
+
+    var dayVal = (g && g.day_no != null && g.day_no !== '') ? g.day_no : '';
+    if (!dayVal) {
+      try { if (window.quest && window.quest.dayIndex) dayVal = window.quest.dayIndex(); } catch (e3) {}
+    }
+    if (dayVal) {
+      dayChip.textContent = 'Day ' + dayVal;
+      dayChip.style.display = 'inline-flex';
+    } else {
+      dayChip.style.display = 'none';
+    }
+
+    if (body) {
+      txEl.textContent = body;
+      txEl.classList.remove('empty');
+      if (g && g.self_rating != null && g.self_rating > 0) {
+        starsEl.innerHTML = starsSvgRow(g.self_rating);
+        starsEl.style.display = 'inline-flex';
+      } else {
+        starsEl.innerHTML = '';
+        starsEl.style.display = 'none';
+      }
+    } else {
+      txEl.textContent = '오늘의 학습 다짐을 적고 오달이와 첫 문장부터 입을 열어 보세요.';
+      txEl.classList.add('empty');
+      starsEl.innerHTML = '';
+      starsEl.style.display = 'none';
+    }
+
+    syncBanner();
+    resizeCanvas();
+    if (sc.classList.contains('on')) startAnim();
+    else stopAnim();
+  }
+  window.paintTitleHome = paintThv;
+
+  /* ---- 책 읽는 오달이 움직이는 캔버스 배경 ---- */
+  var canvas = $('thvCanvas');
+  var ctx = canvas.getContext('2d');
+  var video = $('thvVideo');
+  var poster = new Image();
+  var posterReady = false;
+  var rafId = 0;
+  var lastDrawTs = 0;
+  var offTop = document.createElement('canvas');
+  var offTopCtx = offTop.getContext('2d');
+  var offBot = document.createElement('canvas');
+  var offBotCtx = offBot.getContext('2d');
+  var W = 0, H = 0, vw = 0, vh = 0, dpr = 1;
+  var reduced = false;
+  try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function resizeCanvas() {
+    var rect = root.getBoundingClientRect();
+    var nw = Math.round(rect.width || window.innerWidth || 390);
+    var nh = Math.round(rect.height || window.innerHeight || 844);
+    var ndpr = Math.min(2, window.devicePixelRatio || 1);
+    if (nw === vw && nh === vh && ndpr === dpr && W > 0) return;
+    vw = nw; vh = nh; dpr = ndpr;
+    W = Math.max(1, Math.round(vw * dpr));
+    H = Math.max(1, Math.round(vh * dpr));
+    canvas.width = W;
+    canvas.height = H;
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    positionOdariHit();
+    drawBest();
+  }
+
+  function frameGeom(sw, sh) {
+    if (vw < 900) {
+      var refW = 780;
+      var unit = W / refW;
+      var scale = (W * 1.92) / sw;
+      var maxScale = (H * 0.62) / sh;
+      if (vw >= 560) scale = Math.min(scale, maxScale * 1.18);
+      var dw = Math.round(sw * scale);
+      var dh = Math.round(sh * scale);
+      var dx = Math.round(W - dw + 14 * unit);
+      var dy = Math.round(Math.max(115 * dpr, Math.min(H * 0.24, H - dh - 268 * dpr)));
+      return { mode: 'mob', dx: dx, dy: dy, dw: dw, dh: dh };
+    }
+    var pScale = Math.max(W / sw, H / sh);
+    var pdw = Math.round(sw * pScale);
+    var pdh = Math.round(sh * pScale);
+    var pdx = Math.round(W - pdw);
+    var pdy = Math.round((H - pdh) / 2);
+    return { mode: 'pc', dx: pdx, dy: pdy, dw: pdw, dh: pdh };
+  }
+
+  function positionOdariHit() {
+    var hit = $('thvOdariHit');
+    if (!hit) return;
+    var g = frameGeom(1920, 1080);
+    // 오달이는 원본 1920x1080 기준 대략 x: 0.75~0.94, y: 0.50~0.95 위치
+    var x1 = (g.dx + g.dw * 0.74) / dpr;
+    var y1 = (g.dy + g.dh * 0.48) / dpr;
+    var bw = (g.dw * 0.20) / dpr;
+    var bh = (g.dh * 0.47) / dpr;
+    hit.style.left = Math.max(0, Math.round(x1)) + 'px';
+    hit.style.top = Math.max(0, Math.round(y1)) + 'px';
+    hit.style.width = Math.max(60, Math.round(bw)) + 'px';
+    hit.style.height = Math.max(80, Math.round(bh)) + 'px';
+  }
+
+  function drawScene(src, sw, sh) {
+    if (!ctx || !W || !H || !sw || !sh) return;
+    ctx.fillStyle = '#BB5F67';
+    ctx.fillRect(0, 0, W, H);
+    var g = frameGeom(sw, sh);
+
+    if (g.mode === 'mob') {
+      var dx = g.dx, dy = g.dy, dw = g.dw, dh = g.dh;
+      if (dy > 0) {
+        offTop.width = dw; offTop.height = 1;
+        offTopCtx.drawImage(src, 0, 2, sw, 1, 0, 0, dw, 1);
+        ctx.drawImage(offTop, 0, 0, dw, 1, dx, 0, dw, dy + 4);
+        if (dx > 0) ctx.drawImage(offTop, 0, 0, 2, 1, 0, 0, dx + 2, dy + 4);
+        if (dx + dw < W) ctx.drawImage(offTop, dw - 2, 0, 2, 1, dx + dw - 2, 0, W - (dx + dw) + 2, dy + 4);
+      }
+      if (dx > 0) ctx.drawImage(src, 0, 0, 2, sh, 0, dy, dx + 2, dh);
+      ctx.drawImage(src, 0, 0, sw, sh, dx, dy, dw, dh);
+      var botY = dy + dh;
+      if (botY < H) {
+        offBot.width = dw; offBot.height = 1;
+        offBotCtx.drawImage(src, 0, sh - 3, sw, 1, 0, 0, dw, 1);
+        ctx.drawImage(offBot, 0, 0, dw, 1, dx, botY - 2, dw, H - botY + 2);
+        if (dx > 0) ctx.drawImage(offBot, 0, 0, 2, 1, 0, botY - 2, dx + 2, H - botY + 2);
+        if (dx + dw < W) ctx.drawImage(offBot, dw - 2, 0, 2, 1, dx + dw - 2, botY - 2, W - (dx + dw) + 2, H - botY + 2);
+      }
+      var tgrad = ctx.createLinearGradient(0, 0, 0, Math.round(H * 0.24));
+      tgrad.addColorStop(0, 'rgba(64, 24, 32, 0.22)');
+      tgrad.addColorStop(1, 'rgba(64, 24, 32, 0)');
+      ctx.fillStyle = tgrad;
+      ctx.fillRect(0, 0, W, Math.round(H * 0.24));
+    } else {
+      ctx.drawImage(src, 0, 0, sw, sh, g.dx, g.dy, g.dw, g.dh);
+      var rad = Math.round(Math.max(W, H) * 0.42);
+      var pcGrad = ctx.createRadialGradient(Math.round(W * 0.14), Math.round(H * 0.16), 20 * dpr, Math.round(W * 0.18), Math.round(H * 0.22), rad);
+      pcGrad.addColorStop(0, 'rgba(62, 22, 30, 0.24)');
+      pcGrad.addColorStop(0.62, 'rgba(62, 22, 30, 0.08)');
+      pcGrad.addColorStop(1, 'rgba(62, 22, 30, 0)');
+      ctx.fillStyle = pcGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function drawBest() {
+    if (video && video.readyState >= 2 && video.videoWidth > 0) {
+      drawScene(video, video.videoWidth, video.videoHeight);
+    } else if (posterReady && poster.naturalWidth > 0) {
+      drawScene(poster, poster.naturalWidth, poster.naturalHeight);
+    }
+  }
+
+  function tick(ts) {
+    rafId = 0;
+    if (!sc.classList.contains('on') || !sc.classList.contains('thv-on') || document.hidden) return;
+    if (!lastDrawTs || ts - lastDrawTs >= 32) {
+      lastDrawTs = ts;
+      drawBest();
+    }
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function startAnim() {
+    if (!sc.classList.contains('on') || !sc.classList.contains('thv-on') || document.hidden) return;
+    drawBest();
+    if (reduced) return;
+    try {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  }
+
+  function stopAnim() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    try { video.pause(); } catch (e) {}
+  }
+
+  poster.onload = function () {
+    posterReady = true;
+    drawBest();
+  };
+  poster.src = 'media/odari-wide-room-poster.webp';
+
+  video.addEventListener('loadeddata', drawBest);
+  video.addEventListener('playing', function () {
+    if (sc.classList.contains('on') && sc.classList.contains('thv-on') && !rafId && !reduced) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (sc.classList.contains('on') && sc.classList.contains('thv-on')) resizeCanvas();
+    }).observe(sc);
+  } else {
+    window.addEventListener('resize', resizeCanvas);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAnim();
+    else if (sc.classList.contains('on') && sc.classList.contains('thv-on')) startAnim();
+  });
+
+  /* ---- 앱 이벤트 후킹 (실시간 동기화) ---- */
+  document.addEventListener('opic:nav', function (e) {
+    if (e.detail && e.detail.id === 'sc-title') {
+      paintThv();
+    } else {
+      stopAnim();
+    }
+  });
+  document.addEventListener('goal:updated', paintThv);
+  document.addEventListener('app:signedin', function () { setTimeout(paintThv, 500); });
+  window.addEventListener('storage', paintThv);
+
+  function hookFn(obj, name) {
+    if (!obj || typeof obj[name] !== 'function' || obj[name].__thvWrapped) return;
+    var orig = obj[name];
+    var wrapped = function () {
+      var res = orig.apply(this, arguments);
+      try { paintThv(); } catch (e) {}
+      return res;
+    };
+    wrapped.__thvWrapped = true;
+    obj[name] = wrapped;
+  }
+
+  function installHooks() {
+    hookFn(window.dday, 'paint');
+    hookFn(window, 'paintHello');
+    hookFn(window, 'paintHomeGoal');
+    hookFn(window, 'switchHomeMode');
+  }
+
+  installHooks();
+  setTimeout(function () { installHooks(); paintThv(); }, 0);
+  setTimeout(function () { installHooks(); paintThv(); }, 600);
+  setInterval(function () {
+    if (sc.classList.contains('on') && sc.classList.contains('thv-on')) paintThv();
+  }, 60000);
+  paintThv();
+})();
+
 /* ===== 96f_track.js ===== */
 /* ===== 학습 추적 (2026-11-07) =====
    전략 · 개인 맞춤 컨설팅의 “학습 추적” 탭 (오픽 · 토스 둘 다, 진단 리포트 바로 옆). 산타 “학습 현황”처럼: 위 = 연속 일수 · 오늘 공부 동그라미(반시계) / 아래 연회색 구역 = 이번 달 달력 · 일간 · 주간 · 월간 기록.
@@ -31984,9 +32657,9 @@ window.OCV_ART = {
     if (isTossOb() && sc === 'sc-title') return { target: '#btn-learn', pos: 'above', k: k,
       body: any ? '<p>이어서 가 보자! <b>토익스피킹 트레이닝 > 전략 개인 맞춤 컨설팅</b>에 다음 퀘스트가 기다리고 있어.</p>'
         : '<p>' + esc(nmB()) + '여기가 홈 화면이야. 토익스피킹 탭으로 맞춰 뒀어.</p><p>먼저 <b>전략 개인 맞춤 컨설팅</b>에서 오늘 할 일을 받아 보자.</p>', hint: '토익스피킹 트레이닝을 눌러 줘' };
-    if (sc === 'sc-title') return { target: '#btn-learn', pos: 'above', k: k,
-      body: any ? '<p>이어서 가 보자! <b>오픽 학습 트레이닝 > 오늘의 퀘스트</b>에 다음 퀘스트가 기다리고 있어.</p>'
-        : '<p>' + esc(nmB()) + '여기가 홈 화면이야. 앞으로 매일 여기서 시작하게 될 거야.</p><p>먼저 <b>오늘의 퀘스트</b>에서 오늘 할 일을 받아 보자.</p>', hint: '오픽 학습 트레이닝을 눌러 줘' };
+    if (sc === 'sc-title') return { target: (window.thvOn && window.thvOn() ? '#thvGoLearn' : '#btn-learn'), pos: 'above', k: k,
+      body: any ? '<p>이어서 가 보자! <b>오픽 학습 트레이닝 · 오늘의 퀘스트</b>에 다음 퀘스트가 기다리고 있어.</p>'
+        : '<p>' + esc(nmB()) + '여기가 홈 화면이야. 앞으로 매일 여기서 시작하게 될 거야.</p><p>먼저 <b>오늘의 퀘스트</b>에서 오늘 할 일을 받아 보자.</p>', hint: (window.thvOn && window.thvOn() ? 'OC Training Center 입장하기를 눌러 줘' : '오픽 학습 트레이닝을 눌러 줘') };
     /* 2026-11-14 오늘의 퀘스트는 컨설팅 탭이 아니라 OCTC 메인 카드로만 연다 */
     var ocvQ = !isTossOb() && sc === 'sc-learn' && window.ocvOn && window.ocvOn();   /* 2026-12-06 오픽 새 OCTC 첫 화면: 퀘스트 줄 하나하나에 바로 말풍선 (예전 퀘스트 페이지 1단계 생략) */
     if (sc === 'sc-learn' && !ocvQ) return { target: window.ocvOn && window.ocvOn() ? '#ocvQ' : '#lcQuest', pos: window.ocvOn && window.ocvOn() ? 'above' : 'below', k: k,   /* 2026-12-05 새 OCTC 첫 화면이면 오늘의 퀘스트 줄 묶음 */
