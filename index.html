@@ -19701,6 +19701,8 @@ window.koOf = function (en) {
     + '.oc-vbar-time{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#4B5563;flex:none;min-width:68px;text-align:right}'
     + '#resPcB{display:none}'
     + '@media (max-width: 899.98px){#resPcB{display:none !important}}'
+    + 'html[data-theme="light"].res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
+    + 'html[data-theme="light"].res-pcb-on body::before,html[data-theme="light"].res-pcb-on body::after,html[data-theme="light"].res-pcb-on .appbg{display:none !important}'
     + '@media (min-width: 900px){'
     + 'html.res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html.res-pcb-on body::before,html.res-pcb-on body::after,html.res-pcb-on .appbg{display:none !important}'
@@ -28269,7 +28271,7 @@ window.OCV_ART = {
   /* ---------- 모양 (PC 값 = 시안 실측 그대로 · 폰 값 = @media 아래) ---------- */
   var CSS = ''
     + 'html.rp2-on body{background:var(--r2bg)!important;background-image:none!important}html.rp2-on body::before,html.rp2-on body::after{display:none!important}'
-    + 'html.rp2-on{--r2bg:#FFFFFF;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#4F515C;--r2pp:#441A7A;--r2ln:#EAEAEC;--r2ln2:#E4E4EA;--r2trk:#E2E0EE;--r2bar:#CFC6E3;--r2day:#25233B}'
+    + 'html.rp2-on{--r2bg:#F7F8FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#4F515C;--r2pp:#441A7A;--r2ln:#EAEAEC;--r2ln2:#E4E4EA;--r2trk:#E2E0EE;--r2bar:#CFC6E3;--r2day:#25233B}'
     + 'html.rp2-on:not([data-theme="light"]){--r2bg:var(--bg);--r2card:var(--panel);--r2tx:var(--tx);--r2mut:var(--mut);--r2pp:var(--ac);--r2ln:var(--line);--r2ln2:var(--line);--r2trk:var(--line);--r2bar:rgba(255,255,255,.22);--r2day:#ECEAF8;--r2al:var(--tx)}'
     + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:0!important;border-radius:11px!important;box-shadow:0 1px 2px rgba(23,24,43,.04),0 4px 11px rgba(35,36,50,.086)!important}'   /* 2026-12-05 49차 11: 흰 바탕 + 문제 집중 공략하기 카드와 같은 그림자, 테두리 없음 (사용자 확정) */
     + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0 0 48px!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
