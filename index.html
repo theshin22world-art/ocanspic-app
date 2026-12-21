@@ -8435,13 +8435,34 @@ html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
 #thv .thv-strip-r{appearance:none;border:0;flex:1;background:#FFFFFF;color:#5B44E8;padding:0 14px 0 16px;font-size:13.5px;line-height:16px;font-weight:800;letter-spacing:-0.25px;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
 #thv .thv-strip-r svg{width:16px;height:16px}
 
-#thv .thv-dock{height:64px;border-radius:999px;background:#FFFFFF;border:0;box-shadow:0 12px 30px rgba(42,16,22,0.16);display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:0 8px}
-#thv .thv-dock-it{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6B7280;font-size:10px;line-height:12px;font-weight:700;letter-spacing:-0.2px;white-space:nowrap;padding:4px 0}
-#thv .thv-dock-it.on{color:#5B44E8}
-#thv .thv-dock-it svg{width:20px;height:20px}
-#thv .thv-dock-cw{display:flex;align-items:center;justify-content:center}
-#thv .thv-dock-c{appearance:none;border:0;width:46px;height:46px;border-radius:999px;background:#5B44E8;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 18px rgba(91,68,232,0.36);padding:0}
-#thv .thv-dock-c svg{width:21px;height:21px}
+.thv-dock{position:relative;height:64px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,0.52) 0%,rgba(255,255,255,0.28) 50%,rgba(255,255,255,0.46) 100%);backdrop-filter:blur(28px) saturate(200%) brightness(1.06);-webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.06);border:1px solid rgba(255,255,255,0.78);box-shadow:0 16px 38px -8px rgba(28,18,46,0.24),0 4px 14px rgba(28,18,46,0.09),inset 0 1.5px 1px rgba(255,255,255,0.94),inset 0 -1.5px 2px rgba(255,255,255,0.38);display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;padding:0 8px;overflow:visible;box-sizing:border-box}
+.thv-dock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,0.44) 0%,rgba(255,255,255,0.08) 46%,rgba(255,255,255,0) 54%);pointer-events:none;z-index:0}
+.thv-dock > *{position:relative;z-index:1}
+.thv-dock button{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer}
+.thv-dock svg{display:block;flex:none}
+.thv-dock-it{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#2E3146;font-size:10.5px;line-height:12px;font-weight:750;letter-spacing:-0.2px;white-space:nowrap;padding:4px 0;text-shadow:0 1px 0 rgba(255,255,255,0.45)}
+.thv-dock-it.on{color:#5B44E8;font-weight:800}
+.thv-dock-it svg{width:20px;height:20px}
+.thv-dock-cw{display:flex;align-items:center;justify-content:center}
+.thv-dock-c{appearance:none;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.52);background:linear-gradient(180deg,#6E57FA 0%,#543CE3 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(91,68,232,0.46),inset 0 1.5px 1px rgba(255,255,255,0.46);padding:0}
+.thv-dock-c svg{width:21px;height:21px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.thv-dock{background:rgba(255,255,255,0.88)}}
+#ocvDock{display:none}
+@media (max-width:899px){
+  body:has(#sc-learn.on.ocv-on) #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:55}
+  body:has(#sc-learn.on.ocv-on) #tabbar{opacity:0!important;pointer-events:none!important}
+  html.shell body:has(#sc-learn.on.ocv-on){padding-bottom:calc(96px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html.shell body:has(#sc-learn.on.ocv-on) :is(.fab,.odfab,#goalFab,#misFab){margin-bottom:calc(82px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html:not([data-theme="light"]) body:has(#sc-learn.on.ocv-on) #ocvDock{background:linear-gradient(135deg,rgba(36,39,58,0.64) 0%,rgba(24,26,42,0.44) 52%,rgba(34,37,56,0.58) 100%);border-color:rgba(255,255,255,0.22);box-shadow:0 16px 38px -8px rgba(0,0,0,0.48),inset 0 1px 1px rgba(255,255,255,0.22)}
+  html:not([data-theme="light"]) body:has(#sc-learn.on.ocv-on) #ocvDock::before{background:linear-gradient(180deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0) 52%)}
+  html:not([data-theme="light"]) body:has(#sc-learn.on.ocv-on) #ocvDock .thv-dock-it{color:#D2D5E6;text-shadow:none}
+  html:not([data-theme="light"]) body:has(#sc-learn.on.ocv-on) #ocvDock .thv-dock-it.on{color:#A99CFF}
+}
+html #dlgMask.micask .micask-cnt{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 15px;border-radius:999px;background:#F2F0FF;color:#5B44E8;font-size:14.5px;font-weight:800;letter-spacing:-0.2px;font-variant-numeric:tabular-nums}
+html #dlgMask.micask .ocp .popact{width:100%;margin:22px 0 0!important}
+html #dlgMask.micask .ocp #dlgYes{background:#5B44E8!important;color:#FFFFFF!important;border-radius:10px!important;font-size:14px!important;font-weight:750!important}
+html #dlgMask.micask .ocp #dlgYes:active{background:#4B35D1!important}
+html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,122,255,0.18);color:#C4BAFF}
 
 /* 모바일 (< 900px) */
 #thv .thv-mob-top{position:absolute;top:calc(16px + max(var(--safe-top,0px),env(safe-area-inset-top,0px)));left:16px;right:16px;z-index:12;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -8464,34 +8485,40 @@ html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
   #thv .thv-canvas{display:none!important}
   #thv .thv-vid{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;opacity:1;object-fit:cover;object-position:right bottom;display:block;z-index:0;pointer-events:none}
   #thv .thv-mob-top{display:none}
-  #thv .thv-pc-top{display:flex;align-items:center;justify-content:space-between;position:absolute;top:28px;left:48px;right:48px;z-index:12}
+  #thv .thv-pc-top{display:flex;align-items:center;justify-content:space-between;position:absolute;top:28px;left:44px;right:44px;z-index:12}
   #thv .thv-pc-logo{background:transparent;border:0;padding:0;box-shadow:none;display:inline-flex;align-items:center}
   #thv .thv-pc-logo img{height:30px;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(32,10,16,0.28))}
   #thv .thv-pc-topr{display:flex;align-items:center;gap:10px}
   #thv .thv-user-pill{appearance:none;border:0;height:40px;padding:0 15px 0 8px;border-radius:999px;background:rgba(255,255,255,0.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FFFFFF;display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:18px;font-weight:700}
   #thv .thv-avatar{width:26px;height:26px;border-radius:999px;background:#FFFFFF;color:#181A32;font-size:12px;line-height:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
-  #thv .thv-pc-dday{display:block;appearance:none;border:0;background:transparent;padding:0;text-align:left;position:absolute;top:106px;left:50px;z-index:12;color:#FFFFFF}
-  #thv .thv-pc-dday-num{font-size:68px;line-height:70px;font-weight:900;letter-spacing:-2.4px;text-shadow:0 4px 20px rgba(46,16,22,0.24)}
-  #thv .thv-pc-dday-date{margin-top:10px;font-size:19px;line-height:26px;font-weight:800;letter-spacing:-0.4px;color:rgba(255,255,255,0.96);text-shadow:0 2px 10px rgba(46,16,22,0.2)}
-  #thv .thv-pc-dday-sub{margin-top:4px;font-size:15px;line-height:22px;font-weight:600;color:rgba(255,255,255,0.9);text-shadow:0 2px 10px rgba(46,16,22,0.18)}
-  #thv .thv-warn{top:270px;left:50px;right:auto;width:480px;max-width:480px;margin:0}
-  #thv .thv-stack{left:48px;right:auto;bottom:34px;width:524px;max-width:none;margin:0;gap:14px}
-  #thv .thv-quick-row{align-items:center;gap:10px}
-  #thv .thv-quick-left{gap:8px;flex-wrap:nowrap}
-  #thv .thv-qbtn{width:auto;height:40px;padding:0 14px 0 12px;border-radius:999px;flex-direction:row;align-items:center;gap:6px;background:rgba(34,22,27,0.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#FFFFFF}
+  #thv .thv-warn{top:74px;left:clamp(48px,6.5vw,128px);right:auto;width:clamp(476px,32vw,616px);max-width:calc(55vw - 48px);margin:0}
+  #thv .thv-stack{position:absolute;left:clamp(48px,6.5vw,128px);right:auto;top:64px;bottom:52px;width:clamp(476px,32vw,616px);max-width:calc(55vw - 48px);margin:0;display:flex;flex-direction:column;justify-content:center;gap:15px}
+  #thv .thv-pc-dday{position:static;display:flex;align-items:center;gap:22px;width:100%;margin:0 0 18px;padding:0;appearance:none;border:0;background:transparent;text-align:left;color:#FFFFFF}
+  #thv .thv-pc-dday-num{font-size:clamp(68px,4.75vw,90px);line-height:0.94;font-weight:900;letter-spacing:-3px;text-shadow:0 4px 20px rgba(46,16,22,0.22);flex:none}
+  #thv .thv-pc-dday-meta{display:flex;flex-direction:column;gap:5px;min-width:0}
+  #thv .thv-pc-dday-date{margin:0;font-size:clamp(18px,1.26vw,23px);line-height:1.28;font-weight:800;letter-spacing:-0.45px;color:rgba(255,255,255,0.97);text-shadow:0 2px 10px rgba(46,16,22,0.2)}
+  #thv .thv-pc-dday-sub{margin:0;font-size:clamp(12.5px,0.82vw,15px);line-height:1.38;font-weight:600;color:rgba(255,255,255,0.9);text-shadow:0 2px 10px rgba(46,16,22,0.18)}
+  #thv .thv-quick-row{display:block;width:100%}
+  #thv .thv-quick-row > .thv-streak{display:none}
+  #thv .thv-quick-left{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+  #thv .thv-qbtn{width:100%;height:44px;padding:0 10px;border-radius:13px;border:1px solid rgba(255,255,255,0.14);flex-direction:row;align-items:center;justify-content:center;gap:7px;background:rgba(72,33,39,0.50);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#FFFFFF;box-shadow:0 6px 16px rgba(42,16,22,0.12)}
   #thv .thv-qic{width:auto;height:auto;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-  #thv .thv-qic svg{width:15px;height:15px}
-  #thv .thv-qlb{font-size:12.5px;line-height:16px;color:#FFFFFF;letter-spacing:-0.25px}
-  #thv .thv-pledge-body{padding:18px 20px 17px 20px}
-  #thv .thv-pledge-title{font-size:16px;line-height:22px}
-  #thv .thv-pledge-tx{margin-top:9px;font-size:14.5px;line-height:23px;max-height:160px}
-  #thv .thv-strip{height:46px}
-  #thv .thv-strip-l{padding:0 22px;font-size:13.5px}
-  #thv .thv-strip-r{padding:0 18px 0 20px;font-size:14px}
-  #thv .thv-dock{height:68px;grid-template-columns:1fr 1fr 72px 1fr 1fr}
-  #thv .thv-dock-it{font-size:11px;line-height:14px;gap:4px}
-  #thv .thv-dock-c{width:50px;height:50px}
-  #thv .thv-dock-c svg{width:23px;height:23px}
+  #thv .thv-qic svg{width:16px;height:16px}
+  #thv .thv-qlb{font-size:13.5px;line-height:17px;font-weight:700;color:#FFFFFF;letter-spacing:-0.25px}
+  #thv .thv-pledge{border-radius:24px;box-shadow:0 16px 38px rgba(42,16,22,0.16)}
+  #thv .thv-pledge-body{padding:23px 26px 21px}
+  #thv .thv-pledge-title{font-size:18px;line-height:24px}
+  #thv .thv-day-chip{height:23px;padding:0 10px;font-size:12px}
+  #thv .thv-pledge-tx{margin-top:12px;min-height:48px;font-size:15.5px;line-height:25px;max-height:168px}
+  #thv .thv-strip{height:52px}
+  #thv .thv-strip-l{padding:0 26px;font-size:14.5px}
+  #thv .thv-strip-r{padding:0 20px 0 24px;font-size:15px}
+  #thv .thv-strip-r svg{width:17px;height:17px}
+  #thv .thv-dock{width:100%;height:74px;grid-template-columns:1fr 1fr 78px 1fr 1fr;padding:0 10px}
+  #thv .thv-dock-it{font-size:11.5px;line-height:14px;gap:4px}
+  #thv .thv-dock-it svg{width:21px;height:21px}
+  #thv .thv-dock-c{width:52px;height:52px}
+  #thv .thv-dock-c svg{width:24px;height:24px}
 }
 </style>
 
@@ -30932,14 +30959,15 @@ window.OCV_ART = {
     +     '<button type="button" id="thvPcSet" class="thv-circle" aria-label="설정">' + IC.gear + '</button>'
     +   '</div>'
     + '</header>'
-    /* PC 좌측 상단 D-day */
-    + '<button type="button" id="thvPcDday" class="thv-pc-dday" aria-label="시험일 설정">'
-    +   '<div class="thv-pc-dday-num" id="thvPcDNum">D-day</div>'
-    +   '<div class="thv-pc-dday-date" id="thvPcDDate">시험일을 설정해 주세요</div>'
-    +   '<div class="thv-pc-dday-sub" id="thvPcDSub"></div>'
-    + '</button>'
-    /* 하단 컨트롤 스택 (모바일 하단 전체폭 · PC 좌하단) */
+    /* 하단 컨트롤 스택 (모바일 하단 전체폭 · PC 좌측 수직 중앙 통합 컬럼) */
     + '<section class="thv-stack" aria-label="홈 주요 메뉴">'
+    +   '<button type="button" id="thvPcDday" class="thv-pc-dday" aria-label="시험일 설정">'
+    +     '<div class="thv-pc-dday-num" id="thvPcDNum">D-day</div>'
+    +     '<div class="thv-pc-dday-meta">'
+    +       '<div class="thv-pc-dday-date" id="thvPcDDate">시험일을 설정해 주세요</div>'
+    +       '<div class="thv-pc-dday-sub" id="thvPcDSub"></div>'
+    +     '</div>'
+    +   '</button>'
     +   '<div class="thv-quick-row">'
     +     '<div class="thv-quick-left">'
     +       '<button type="button" class="thv-qbtn" id="thvQDate">'
@@ -30996,6 +31024,24 @@ window.OCV_ART = {
 
   sc.appendChild(root);
 
+  /* ---- 모바일 OCTC 하단 글래스모피즘 캡슐 독 ---- */
+  var ocvDock = $('ocvDock');
+  if (!ocvDock) {
+    ocvDock = document.createElement('nav');
+    ocvDock.id = 'ocvDock';
+    ocvDock.className = 'thv-dock ocv-dock';
+    ocvDock.setAttribute('aria-label', 'OCTC 하단 내비게이션');
+    ocvDock.innerHTML =
+      '<button type="button" class="thv-dock-it" id="ocvNavHome">' + IC.home + '<span>홈</span></button>'
+      + '<button type="button" class="thv-dock-it on" id="ocvNavOctc">' + IC.book + '<span>OCTC</span></button>'
+      + '<div class="thv-dock-cw">'
+      +   '<button type="button" class="thv-dock-c" id="ocvNavMic" aria-label="오픽 모의고사 응시">' + IC.mic + '</button>'
+      + '</div>'
+      + '<button type="button" class="thv-dock-it" id="ocvNavConsult">' + IC.chart + '<span>맞춤 컨설팅</span></button>'
+      + '<button type="button" class="thv-dock-it" id="ocvNavSet">' + IC.gear + '<span>설정</span></button>';
+    document.body.appendChild(ocvDock);
+  }
+
   /* ---- 버튼 바인딩 (기존 리스너 프록시) ---- */
   function clickId(id) { var el = $(id); if (el) el.click(); }
   function openSettings() { clickId('btn-settings'); }
@@ -31003,7 +31049,55 @@ window.OCV_ART = {
   function openLearn() { clickId('btn-learn'); }
   function openRecent() { clickId('btn-recent'); }
   function openHistory() { clickId('btn-history'); }
-  function openExam() { clickId('btn-start'); }
+  function getMockQuotaText() {
+    var cap = 0;
+    try { cap = (window.mockCap && window.mockCap.cap && window.mockCap.cap()) || 0; } catch (e) {}
+    if (!cap) {
+      var pl = '';
+      try { pl = (window.cloud && window.cloud.lic && window.cloud.lic.plan) || (window.planTier && window.planTier()) || ''; } catch (e2) {}
+      if (pl === 'pass14') cap = 3;
+      else if (pl === 'plus' || pl === 'pass28') cap = 7;
+      else cap = 30;
+    }
+    var u = null;
+    try { if (window.mockCap && typeof window.mockCap.used === 'function') u = window.mockCap.used(); } catch (e3) {}
+    if (u === null || isNaN(u)) {
+      u = 0;
+      try {
+        var db = window.store && window.store.get ? window.store.get() : null;
+        var ss = (db && Array.isArray(db.sessions)) ? db.sessions : [];
+        u = ss.filter(function (s) {
+          return !!(s && !s.focus && !s.free7 && s.mode === 'full' && Array.isArray(s.items) && s.items.length >= 12);
+        }).length;
+      } catch (e4) {}
+    }
+    var nextNo = Math.min(cap, Math.max(1, (Number(u) || 0) + 1));
+    return nextNo + '/' + cap;
+  }
+  function confirmOpenExam() {
+    if (isToss()) { clickId('btn-start'); return; }
+    try {
+      if (window.isPro && window.isPro() && window.mockCap && window.mockCap.blocked && window.mockCap.blocked('full')) {
+        window.mockCap.modal();
+        return;
+      }
+    } catch (e) {}
+    var ratio = getMockQuotaText();
+    if (typeof window.ask === 'function') {
+      var p = window.ask('모의고사를 시작하겠습니까?', '시작하기', '취소', {
+        html: '<div class="micask-cnt">' + esc(ratio) + '</div>',
+        small: true
+      });
+      var dm = $('dlgMask');
+      if (dm) dm.classList.add('micask');
+      p.then(function (ok) {
+        if (ok === true) clickId('btn-start');
+      });
+    } else {
+      clickId('btn-start');
+    }
+  }
+  window.confirmAndOpenMockExam = confirmOpenExam;
   function openGoals() {
     if (window.openGoalFeed) window.openGoalFeed();
   }
@@ -31038,9 +31132,24 @@ window.OCV_ART = {
   $('thvGoLearn').onclick = openLearn;
   $('thvNavHome').onclick = function () { if (!sc.classList.contains('on') && window.navScreen) window.navScreen('sc-title'); };
   $('thvNavOctc').onclick = openLearn;
-  $('thvNavMic').onclick = openExam;
+  $('thvNavMic').onclick = confirmOpenExam;
   $('thvNavConsult').onclick = openConsult;
   $('thvNavSet').onclick = openSettings;
+  $('ocvNavHome').onclick = function () {
+    document.documentElement.classList.remove('shell');
+    if (window.navScreen) window.navScreen('sc-title');
+  };
+  $('ocvNavOctc').onclick = function () {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  };
+  $('ocvNavMic').onclick = confirmOpenExam;
+  $('ocvNavConsult').onclick = function () {
+    if (window.renderConsult && window.navScreen) {
+      window.renderConsult('diag');
+      window.navScreen('sc-consult');
+    }
+  };
+  $('ocvNavSet').onclick = openSettings;
   $('thvOdariHit').onclick = function () {
     if (window.odalOpen) window.odalOpen();
   };
