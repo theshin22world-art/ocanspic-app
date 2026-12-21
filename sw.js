@@ -1,11 +1,11 @@
-﻿/* ?ㅼ틪?ㅽ뵿 PWA ?쒕퉬???뚯빱 : ??猿띾뜲湲곕쭔 罹먯떆. ??蹂몃Ц(index.html)? ??긽 ?ㅽ듃?뚰겕 ?곗꽑(??踰꾩쟾 利됱떆 諛섏쁺), ?ㅽ봽?쇱씤?대㈃ 罹먯떆. */
-const VER = 'ocan-v96';
+/* ?????? PWA ???????? : ???????? ???. ?????(index.html)?� ??? ?????? ???(????? ??? ???), ????????? ???. */
+const VER = 'ocan-v97';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/media/odari-lounge-poster.webp?v=175'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VER).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VER).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;           // Supabase쨌?좎뒪 ???몃? ?붿껌? 嫄대뱶由ъ? ?딅뒗??  if (e.request.headers.has('range') || /\.(webm|mp4)$/i.test(u.pathname)) return;  // 206 Partial Content 鍮꾨뵒???ㅽ듃由щ컢 蹂댄샇
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;           // Supabase???? ????? ????� ?????? ?????  if (e.request.headers.has('range') || /\.(webm|mp4)$/i.test(u.pathname)) return;  // 206 Partial Content ??????????? ???
   if (e.request.mode === 'navigate' || u.pathname === '/' || u.pathname.endsWith('.html')) {
     e.respondWith(fetch(e.request).then((r) => { const cp = r.clone(); caches.open(VER).then((c) => c.put('/', cp)); return r; }).catch(() => caches.match('/')));
     return;
@@ -13,10 +13,10 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { const cp = r.clone(); caches.open(VER).then((c) => c.put(e.request, cp)); return r; })));
 });
 
-/* ---- ?뱁뫖??---- */
+/* ---- ?????---- */
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || '?ㅼ틪?ㅽ뵿', {
+  e.waitUntil(self.registration.showNotification(d.title || '??????', {
     body: d.body || '', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: d.tag || 'ocan-daily', renotify: true, data: { url: d.url || '/?src=twa' }
   }));
 });
