@@ -10446,10 +10446,57 @@ window.surpriseTopics = function () {
 
   /**
    * 세트 조립
-   * mode: 'full'(15문항) | 'short'(7문항) | 'onboard'(5문항 첫 진단)
+   * mode: 'full'(15문항) | 'short'(7문항) | 'onboard'(3문항 첫 진단: 2 · 10 · 11번 고정)
    * difficulty: 4 | 5
    */
   window.buildExam = function (survey, mode, difficulty) {
+    if (mode === 'onboard') {
+      var t2 = window.TOPICS.sp_apartment, q2 = t2.q.describe[0];
+      var t10 = window.TOPICS.sp_transportation, q10 = t10.q.past[0];
+      var rp11 = (window.ROLEPLAY || []).filter(function (x) { return x.id === 'rp_movie_ticket'; })[0] || window.ROLEPLAY[0];
+      return [
+        {
+          no: 2,
+          qid: 'sp_apartment|describe|0',
+          topic: 'sp_apartment',
+          type: 'describe',
+          en: q2.en,
+          ko: q2.ko,
+          d: q2.d || 4,
+          topicKo: t2.ko,
+          topicEn: t2.en,
+          section: '공간 묘사 · ' + t2.ko,
+          guide: 90
+        },
+        {
+          no: 10,
+          qid: 'sp_transportation|past|0',
+          topic: 'sp_transportation',
+          type: 'past',
+          en: q10.en,
+          ko: q10.ko,
+          d: q10.d || 4,
+          topicKo: t10.ko,
+          topicEn: t10.en,
+          section: '돌발 경험 · ' + t10.ko,
+          guide: 90
+        },
+        {
+          no: 11,
+          qid: 'rp|' + rp11.id + '|q11',
+          topic: rp11.id,
+          type: 'rp_ask',
+          en: rp11.q11.en,
+          ko: rp11.q11.ko,
+          d: rp11.q11.d || 4,
+          topicKo: rp11.ko,
+          topicEn: rp11.ko,
+          roleplay: true,
+          section: '롤플레이 · ' + rp11.ko,
+          guide: 60
+        }
+      ];
+    }
     recent = null;
     var pool = window.surveyTopics(survey || window.EASY_SURVEY || {});
     var r = rankSurvey(pool);
@@ -18412,7 +18459,7 @@ window.koOf = function (en) {
     var mn = $('lvModeNote');
     if (mn) {
       var m = window.__modeOnce || S.s().mode;
-      var mTxt = m === 'onboard' ? '5문항 첫 진단 · 12분' : (m === 'short' ? '7문항 축약 · 약 10분' : '15문항 풀세트 · 약 40분');
+      var mTxt = m === 'onboard' ? '3문항 첫 진단 · 8분' : (m === 'short' ? '7문항 축약 · 약 10분' : '15문항 풀세트 · 약 40분');
       mn.innerHTML = '이번 응시: <b>' + mTxt + '</b>'
         + (window.__modeOnce && m !== 'onboard' ? ' <span style="color:var(--dim)">(컨설팅 바로가기: 설정은 그대로)</span>' : '');
     }
@@ -18598,7 +18645,7 @@ window.koOf = function (en) {
     var f7 = !focus && !single && mode === 'onboard' && !!window.free7 && !(window.isPro && window.isPro());
     if (f7 && window.free7.intercept()) return;
     f7 = f7 && window.free7.eligible();
-    if (!f7 && window.requirePro && !window.requirePro(focus ? '문제 집중 공략하기' : (mode === 'full' ? '15문항 풀세트 모의고사' : (mode === 'onboard' ? '5문항 첫 진단 모의고사' : '7문항 축약 모의고사')), { momentum: window.inTrial && window.inTrial() })) return;
+    if (!f7 && window.requirePro && !window.requirePro(focus ? '문제 집중 공략하기' : (mode === 'full' ? '15문항 풀세트 모의고사' : (mode === 'onboard' ? '3문항 첫 진단 모의고사' : '7문항 축약 모의고사')), { momentum: window.inTrial && window.inTrial() })) return;
     if (!focus && !single && window.mockCap && window.mockCap.blocked(mode)) { window.mockCap.modal(); nav('sc-title'); return; }   /* 2026-11-14 신규 오캔플러스: 15문항 실전 7회 */
     if (window.aiConsentFirst && window.aiConsentFirst(function () { window.__singleQuestionOnce = single; startExam(); })) return;   /* 2026-11-14 첫 시험 전 AI 동의 1회 · (codex P2) 지정 문항 유지 */
     /* 2026-12-03 갤럭시: 모의고사 녹음은 서버 받아쓰기로만 글자가 된다 (녹음 중 기기 인식을 같이 켤 수 없음). 동의 전이면 시작 전에 동의 창,
@@ -18642,7 +18689,7 @@ window.koOf = function (en) {
     EX = {
       id: 'S' + Date.now(), items: items, i: 0, mode: focus ? 'focus' : (single && items.length === 1 ? 'single' : mode), focus: focus, single: !!single, difficulty: st.difficulty,   /* 2026-11-13 단문항은 mode 'single' */
       startedAt: new Date().toISOString(),
-      totalLimit: single ? 150 * items.length : (focus ? items.length * 150 : (mode === 'full' ? 40 : (mode === 'onboard' ? 12 : 25)) * 60),   // 15문항 40분 · 7문항 축약 25분 · 5문항 첫 진단 12분 · 집중 공략은 문항당 2분 30초
+      totalLimit: single ? 150 * items.length : (focus ? items.length * 150 : (mode === 'full' ? 40 : (mode === 'onboard' ? 8 : 25)) * 60),   // 15문항 40분 · 7문항 축약 25분 · 3문항 첫 진단 8분 · 집중 공략은 문항당 2분 30초
       onboard: obEx, packReady: packReady, free7: f7,
       t0: Date.now(), replayUsed: false, running: true
     };
@@ -18707,8 +18754,9 @@ window.koOf = function (en) {
     var st = S.s();
     EX.replayUsed = false;
     var p2 = function (n) { return (n < 10 ? '0' : '') + n; };   /* 2026-11-14 시안: 01 / 03 */
-    $('exNo').innerHTML = p2(EX.focus || EX.single ? EX.i + 1 : it.no) + ' <span>/ ' + p2(EX.items.length) + '</span>';
-    $('exSect').textContent = (EX.focus || EX.single ? it.no + '번 · ' : '') + it.section;   /* 집중 공략: 몇 번째인지 + 실제 시험 번호 */
+    var useSeqNo = EX.focus || EX.single || EX.mode === 'onboard';
+    $('exNo').innerHTML = p2(useSeqNo ? EX.i + 1 : it.no) + ' <span>/ ' + p2(EX.items.length) + '</span>';
+    $('exSect').textContent = (useSeqNo ? it.no + '번 · ' : '') + it.section;   /* 집중 공략 · 첫 진단: 몇 번째인지 + 실제 시험 번호 */
     $('exProg').style.width = (EX.i / EX.items.length * 100) + '%';
     $('exText').textContent = it.en;
     $('exKo').textContent = it.ko;
@@ -18855,7 +18903,7 @@ window.koOf = function (en) {
   $('exQuit').onclick = function () {
     if (EX && EX.onboard) { window.tell('아무말이라도 해보세요!\n아니면 무슨 질문을 하나 끝까지 듣기라도 해보세요.'); return; }
     if (EX && EX.free7) {   /* 무료 첫 진단: 끝까지 답하지 않으면 보관하지 않고, 무료 1회도 그대로 남는다 */
-      var nReq = (EX && EX.items && EX.items.length) || 5;
+      var nReq = (EX && EX.items && EX.items.length) || 3;
       window.ask('시험을 중단하시겠습니까?\n' + nReq + '문항을 끝까지 답해야 진단 답변이 보관돼요. 무료 응시 기회는 그대로 남아요.', '중단하기', '계속 응시', { foot: true, emNo: true })
         .then(function (ok) { if (ok && EX) { EX.quit = true; finishExam(true); } });
       return;
@@ -19098,13 +19146,13 @@ window.koOf = function (en) {
       /* (codex 퍼널 P2-4 · 2차 P2-5) 7문항을 다 답하지 않고 끝나면(직접 중단 · 제한 시간 끝) 보관 · 무료 1회 차감 없이 처음으로 */
       /* (codex 퍼널 3차 P1-3) 녹음은 됐는데 받아쓰기만 실패한 문항(hasAudio)은 «답함» 으로 본다: 답변을 버리지 않는다 */
       if (EX.quit || sess.items.some(function (it) { return !it.transcript && !it.skipped && !it.hasAudio; })) {
-        var wasQuit = EX.quit, timeUp = Date.now() - EX.t0 >= EX.totalLimit * 1000, nReq2 = (sess.items && sess.items.length) || 5; window.free7.release();
+        var wasQuit = EX.quit, timeUp = Date.now() - EX.t0 >= EX.totalLimit * 1000, nReq2 = (sess.items && sess.items.length) || 3; window.free7.release();
         EX = null; refreshTitle(); nav('sc-title');
         if (!wasQuit) window.tell((timeUp ? '제한 시간이 끝났어요.' : '답하지 않은 문항이 있어요.')+String.fromCharCode(10)+nReq2+'문항을 끝까지 답해야 진단 답변이 보관돼요. 무료 응시 기회는 그대로 남아요.');
         return;
       }
       /* (codex 퍼널 4차 1) 자기소개 말고 받아 적힌 답이 하나도 없으면(받아쓰기 전부 실패) 결제를 권하지 않는다: 보관 · 차감 없이 안내 */
-      if (!sess.items.some(function (it) { return it.no > 1 && it.transcript && String(it.transcript).trim(); })) {
+      if (!sess.items.some(function (it) { return it.type !== 'intro' && it.transcript && String(it.transcript).trim(); })) {
         window.free7.release();
         EX = null; refreshTitle(); nav('sc-title');
         window.tell('답변을 글자로 받아 적지 못했어요.'+String.fromCharCode(10)+'마이크와 인터넷 연결을 확인한 뒤 다시 응시해 주세요. 무료 응시 기회는 그대로 남아요.');
@@ -19180,7 +19228,7 @@ window.koOf = function (en) {
     var tip = window.qtipHTML || function () { return ''; };
     var sc = window.sessScore(sess), lv = sc.level, ov = sc.overall;   /* 2026-11-13 대표 점수 하나로: AI 우선, 없으면 기기 */
     var nItems = sess.items.length, nonIntro = sess.items.filter(function (it) { return it.type !== 'intro'; });
-    var title = nItems === 1 ? '오픽 단문항 실전 결과' : (nItems <= 4 ? '오픽 집중 공략 결과' : '오픽 모의고사 결과');
+    var title = nItems === 1 ? '오픽 단문항 실전 결과' : (sess.mode !== 'onboard' && nItems <= 4 ? '오픽 집중 공략 결과' : '오픽 모의고사 결과');
     var denom = nonIntro.length ? '채점 ' + nonIntro.filter(function (it) { return !!it.result && !it.skipped; }).length + '/' + nonIntro.length + '문항' : '워밍업 1/1문항 (자기소개 체험)';
     var h = '<div class="tsr-head"><button type="button" class="tsr-back" id="resBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
       + '<div><p class="tsr-date">' + d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }) + ' ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
@@ -19516,10 +19564,11 @@ window.koOf = function (en) {
   /* 2026-11-13 응시 형태: 저장된 문항 수로도 판별 (예전 기록 호환) */
   window.sessModeLabel = function (x) {
     var its = x.items || [];
-    if (x.mode === 'single' || its.length === 1) return '단문항 실전 (' + (its[0] ? its[0].no : '') + '번)';
-    if (x.mode === 'focus' || (its.length >= 2 && its.length <= 4)) return '집중 공략 (' + its.map(function (i) { return i.no; }).join('·') + '번)';
-    if (x.mode === 'onboard' || its.length === 5) return '5문항 첫 진단';
-    if (x.mode === 'short' || its.length === 7) return '7문항 워밍업';
+    if (x.single || its.length === 1) return '단문항 실전 (' + (x.singleNo || (its[0] && its[0].no) || '?') + '번)';
+    if (x.mode === 'onboard') return (its.length || 3) + '문항 첫 진단';
+    if (x.mode === 'focus' || (its.length >= 2 && its.length <= 4)) return '집중 공략 (' + (x.combo || its.map(function (i) { return i.no; }).join('·')) + '번)';
+    if (its.length === 5) return '5문항 첫 진단';
+    if (x.mode === 'short' || its.length <= 8) return '7문항 축약';
     return '15문항 풀세트';
   };
   window.startQuickExam = function (mode) {
@@ -21931,13 +21980,18 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     try {
       var op = !!window.odalPlan && (window.homeMode ? window.homeMode() : 'opic') !== 'toss';
       var a = touchVisit();
-      on = op && ((a.length === 2 && a[1] === kstDay()) || localStorage.getItem('ocan_qa_ring2') === '1');   /* ocan_qa_ring2: QA 리모컨 「2번째 접속일 링 미리보기」 */
+      var dn = op ? window.odalPlan.day() : 0;
+      var fin = op && !!window.odalPlan.st(14).main;
+      var pend = op && !fin && !window.odalPlan.st(dn).main;
+      var obOk = !!(window.quest && window.quest.obDone && window.quest.obDone());
+      on = op && ((obOk && pend) || (a.length === 2 && a[1] === kstDay()) || localStorage.getItem('ocan_qa_ring2') === '1');   /* ocan_qa_ring2: QA 리모컨 미리보기 · 온보딩 완료 및 새 Day 미완료 시 링 */
     } catch (e) {}
     od.classList.toggle('oc-ring2', on);
     var hl = od.querySelector('.ochl');
     if (on && !hl) { hl = document.createElement('span'); hl.className = 'ochl'; hl.setAttribute('aria-hidden', 'true'); od.appendChild(hl); }
     if (!on && hl) hl.remove();
   }
+  window.syncOdalRing = ring2;
   function questClock() {
     var el = $('lcQDate'); if (!el) return;
     var d = new Date();
@@ -27910,7 +27964,8 @@ window.OCV_ART = {
       dialEl.style.background = 'conic-gradient(var(--ocv-dial) ' + pct + '%,var(--ocv-track) 0)';
     }
     root.querySelector('.count').innerHTML = (fin ? 14 : dn) + ' / 14<small>(' + Math.round(pct) + '%)</small>';
-    var cc = root.querySelector('.coaching'), ring = !!($('lcOdal') && $('lcOdal').classList.contains('oc-ring2')), hl = cc.querySelector('.ochl');   /* 2번째 접속일 하이라이트 링 (96_learn_ui ring2) */
+    if (window.syncOdalRing) { try { window.syncOdalRing(); } catch (e) {} }
+    var cc = root.querySelector('.coaching'), ring = !!($('lcOdal') && $('lcOdal').classList.contains('oc-ring2')), hl = cc.querySelector('.ochl');   /* 온보딩 완료 · 새 Day 업데이트 하이라이트 링 (96_learn_ui ring2) */
     if (ring && !hl) { hl = document.createElement('span'); hl.className = 'ochl'; hl.setAttribute('aria-hidden', 'true'); cc.appendChild(hl); }
     if (!ring && hl) hl.remove();
     /* 훈련 카드 (예전 카드가 숨겨진 것은 빼고) */
@@ -28001,6 +28056,7 @@ window.OCV_ART = {
   document.addEventListener('opic:mode', function () { setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('opic:commit', function () { if (window.ocvOn()) setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('opic:sync', function () { if (window.ocvOn()) setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
+  document.addEventListener('opic:obdone', function () { if (window.ocvOn()) setTimeout(function () { try { paint(); } catch (x) {} }, 0); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && window.ocvOn()) { try { paint(); } catch (x) {} } });
   try { paint(); } catch (e) {}
 })();
@@ -28741,7 +28797,7 @@ window.OCV_ART = {
     { id: 'guide', t: '오캔오픽 2주스퍼트 핵심 공식 훑어보기', p: '5분. 통째로 외우면 왜 망하는지, 콤보와 시제 공식만 눈으로 보고 오세요.' },
     { id: 'pre', t: '내 오픽 배경 서베이 골라 보기', p: '실제 시험 첫 화면과 같은 설문. 여기서 고른 항목이 내 문제 은행이 됩니다.' },
     { id: 'intro', t: '1번 문제, 30초 자기소개 조립하기', p: '1번은 항상 자기소개. 세 가지만 고르면 내 대본이 바로 완성되고 «내 대본 말하기»에 저장됩니다.' },
-    { id: 'exam7', t: '진단: 5문항 첫 진단 모의고사', p: '현재 위치를 알아야 처방이 정확해집니다. 제한시간 12분.' }
+    { id: 'exam7', t: '진단: 3문항 첫 진단 모의고사', p: '현재 위치를 알아야 처방이 정확해집니다. 제한시간 8분.' }
   ];
   /* 2026-11-01: 상담실에서 “토익스피킹 먼저”를 고르면 첫날 시스템 안내도 토스 버전 */
   var BAIT_TOSS = [
@@ -29028,7 +29084,7 @@ window.OCV_ART = {
     if (g === 'intro') { openIntro(); return; }
     if (g === 'exam7') {
       if (window.free7 && window.free7.intercept()) return;   /* 2026-12-03 이미 무료 진단을 마치고 결제 전이면 재응시 없이 오달이 예고창 */
-      if (!(window.free7 && window.free7.eligible()) && window.requirePro && !window.requirePro('첫 모의고사(5문항)', { momentum: true })) return;
+      if (!(window.free7 && window.free7.eligible()) && window.requirePro && !window.requirePro('첫 모의고사(3문항)', { momentum: true })) return;
       d.base.sess = (window.store.get().sessions || []).length; save(d);
       window.__obExamOnce = !obDone();   // 첫날 온보딩의 첫 시험: 중간에 나갈 수 없다
       if (d.done.exam7 && obDone()) { window.startQuickExam('short'); return; }
@@ -29063,10 +29119,10 @@ window.OCV_ART = {
   }
   function closeModal() { $('qsMask').classList.remove('on'); refresh(); }
 
-  /* 5문항 첫 진단 전 설득 (별도 재응시 공간 없음 안내 정합화) */
+  /* 3문항 첫 진단 전 설득 (별도 재응시 공간 없음 안내 정합화) */
   function gateModal(go) {
-    modal('<h3 style="margin:0 0 8px">5문항 첫 진단 테스트를 시작할게!</h3>'
-      + '<p style="font-size:14.5px;line-height:1.7;margin:0">갑자기 시험이라 부담되지? 그래도 문제라도 끝까지 들어 본다는 생각으로 편하게 해 줘. 지금 딱 한 번 보는 첫 진단(제한시간 12분)이라 솔직하게 말해 줘야 내가 제대로 챙겨 줄 수 있거든!</p>'
+    modal('<h3 style="margin:0 0 8px">3문항 첫 진단 테스트를 시작할게!</h3>'
+      + '<p style="font-size:14.5px;line-height:1.7;margin:0">갑자기 시험이라 부담되지? 그래도 문제라도 끝까지 들어 본다는 생각으로 편하게 해 줘. 지금 딱 한 번 보는 첫 진단(제한시간 8분)이라 솔직하게 말해 줘야 내가 제대로 챙겨 줄 수 있거든!</p>'
       + '<div class="dctl" style="margin-top:18px"><button class="btn" id="qsGo">체험 시작, 끝까지 가 볼게</button></div>');
     $('qsGo').onclick = function () { closeModal(); go(); };
   }
@@ -29200,7 +29256,7 @@ window.OCV_ART = {
         }
         var aiNote = s && s.ai && s.ai.summary ? '<p style="color:var(--mut);font-size:13.5px;line-height:1.65;margin:12px 0 0;text-align:left">' + esc(s.ai.summary) + '</p>' : '';
         var ddayTxt = window.dday && window.dday.days() != null ? 'D-' + window.dday.days() : 'D-14';
-        var diagCnt = (s && s.items && s.items.length) || 5;
+        var diagCnt = (s && s.items && s.items.length) || 3;
         modal('<div class="ia fan" id="qsCelStep2"><div class="fan-face">' + face + '</div>'
           + '<h3 style="font-size:21px;margin:6px 0 4px">' + diagCnt + '문항 첫 진단 요약</h3>'
           + (rows.length ? '<ul class="ia-done">' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></li>'; }).join('') + '</ul>' : '')
@@ -29265,9 +29321,9 @@ window.OCV_ART = {
     modal('<div class="ia fan"><div class="fan-face">' + face + '</div><h3>여기까지 정말 잘 따라왔어</h3>'
       + '<p class="ia-sub">' + (ts ? '답변 틀도 입에 붙였고, 네 목소리로 지문도 녹음해 봤어.' : '오늘 만든 것들은 전부 네 계정에 저장돼 있어.') + '</p>'
       + (rows.length ? '<ul class="ia-done">' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></li>'; }).join('') + '</ul>' : '')
-      + '<p class="ia-sub" style="margin-top:14px">본격적인 수업은 <b>' + (ts ? '토스 모의고사(11문항)' : '진단 모의고사(5문항, 12분)') + '</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>'
+      + '<p class="ia-sub" style="margin-top:14px">본격적인 수업은 <b>' + (ts ? '토스 모의고사(11문항)' : '진단 모의고사(3문항, 8분)') + '</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>'
       + '<div class="ia-ft"><button type="button" class="btn ghost" id="qsPayLater">나중에</button><button type="button" class="btn" id="qsPayGo">이용권 구매하기</button></div></div>');
-    $('qsPayGo').onclick = function () { closeModal(); if (window.requirePro) window.requirePro(ts ? '토스 모의고사(11문항)' : '첫 모의고사(5문항)', { momentum: true }); };
+    $('qsPayGo').onclick = function () { closeModal(); if (window.requirePro) window.requirePro(ts ? '토스 모의고사(11문항)' : '첫 모의고사(3문항)', { momentum: true }); };
     $('qsPayLater').onclick = function () { var x = load(); x.payLater = Date.now(); save(x); closeModal(); };   /* 2026-11-27 TASK #014 @1 «나중에»: 스포트라이트 막을 완전히 끈다 (5단계 행을 누르면 이용권 창) */
   }
 
@@ -29313,7 +29369,7 @@ window.OCV_ART = {
           ? { body: '<p>공식 봤지? <b>배경 설문</b>은 이미 골라 둔 게 있어. 한 번 확인만 하고 넘어가자.</p>', hint: '배경 서베이: 확인하기' }
           : { body: '<p>공식 봤지? 이번엔 실제 시험 첫 화면이랑 똑같은 <b>배경 설문</b>이야. 일단 실제 시험 보듯이 골라 봐.</p>', hint: '배경 서베이: 바로 가기' }; })(),
         intro: { body: '<p>15문항 중 1번은 언제나 <b>자기소개</b>야. 세 가지만 고르면 30초짜리 내 대본이 바로 완성돼.</p>', hint: '30초 자기소개 조립: 바로 가기' },
-        exam7: { body: '<p>드디어 마지막 퀘스트야. 이걸 해야 내가 너한테 딱 맞춰서 챙겨 줄 수 있어.</p><p>5문항, 제한시간 12분이면 충분해. 지금 바로 눌러 줘!</p>', hint: '5문항 첫 진단 모의고사: 바로 가기' }
+        exam7: { body: '<p>드디어 마지막 퀘스트야. 이걸 해야 내가 너한테 딱 맞춰서 챙겨 줄 수 있어.</p><p>3문항, 제한시간 8분이면 충분해. 지금 바로 눌러 줘!</p>', hint: '3문항 첫 진단 모의고사: 바로 가기' }
       };
       var cp = COPY[nx];
       /* 1/6 내 노트 탭 안: 적기 전엔 종이, 적은 뒤엔 “오늘의 퀘스트” 탭으로 */
@@ -29340,7 +29396,7 @@ window.OCV_ART = {
       if ((nx === 'exam7' || nx === 'texam') && window.isPro && !window.isPro() && !(nx === 'exam7' && window.free7 && window.free7.eligible())) {   /* 2026-12-03 무료 7문항이 남아 있으면 결제 안내 없이 평소 안내 */
         if (!d.payNote) { setTimeout(payFanfare, 0); return null; }
         cp = nx === 'texam' ? { body: '<p>본격적인 수업은 <b>토스 모의고사(11문항, 약 20분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '토스 모의고사: 이용권으로 시작' }
-          : { body: '<p>본격적인 수업은 <b>첫 모의고사(5문항, 12분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '첫 모의고사: 이용권으로 시작' };
+          : { body: '<p>본격적인 수업은 <b>첫 모의고사(3문항, 8분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '첫 모의고사: 이용권으로 시작' };
       }
       return { target: qBox + ' [data-go="q:' + nx + '"]', pos: 'above', k: k, body: (ocvQ && !any ? '<p>' + esc(nmB()) + '여기 <b>오늘의 퀘스트</b>에 오늘 할 일이 순서대로 있어. 반짝이는 줄을 누르면 바로 시작돼.</p>' : '') + cp.body, hint: cp.hint };
     }
@@ -32460,7 +32516,7 @@ window.OCV_ART = {
     var _q = window.startQuickExam;
     if (_q && !_q.__mcWrapped) {
       var wq = function (mode) { if (mode === 'onboard' && window.free7 && !window.isPro()) { if (window.free7.intercept()) return; if (window.free7.eligible()) return _q.call(this, 'onboard'); }   /* 2026-12-13 최초 온보딩에서만 무료 5문항 첫 진단 1회 (별도 응시 공간 없음) */
-        if (!window.requirePro(mode === 'full' ? '15문항 풀세트 모의고사' : (mode === 'onboard' ? '5문항 첫 진단 모의고사' : '7문항 축약 모의고사'), { momentum: window.inTrial() })) return; if (window.mockCap.blocked(mode)) { window.mockCap.modal(); return; } return _q.apply(this, arguments); };
+        if (!window.requirePro(mode === 'full' ? '15문항 풀세트 모의고사' : (mode === 'onboard' ? '3문항 첫 진단 모의고사' : '7문항 축약 모의고사'), { momentum: window.inTrial() })) return; if (window.mockCap.blocked(mode)) { window.mockCap.modal(); return; } return _q.apply(this, arguments); };
       wq.__mcWrapped = true; window.startQuickExam = wq;
     }
     var _f = window.startFocusExam;   /* 2026-11-07 문제 집중 공략하기: 시험 자체는 90_ui startExam 이 이미 이용권을 본다. 여기서는 설문을 채우기 전에 먼저 막는다 */
@@ -38604,7 +38660,7 @@ window.DEFAV = [
     bridge: function (kept) {
       if (!window.upPopup) return;
       var face = $('odSmileTpl') ? $('odSmileTpl').innerHTML : '';
-      var p0 = pending(), n0 = (p0 && p0.sess && p0.sess.items && p0.sess.items.length) || 5;
+      var p0 = pending(), n0 = (p0 && p0.sess && p0.sess.items && p0.sess.items.length) || 3;
       /* 2026-12-05 48차 3 사용자 지시: 규격(.ocp) 적용 · 오달이 얼굴(조금 더 작게) · 빨간 버튼 유지. 제목 2줄 이하라 셋째 줄부터 본문으로(글자 그대로) · X 대신 아래 줄 닫기 */
       window.upPopup('<div class="ocp-in f7br">'
         + (face ? '<div class="fan-face">' + face + '</div>' : '')
@@ -38620,7 +38676,7 @@ window.DEFAV = [
       commit();   /* 결제 화면으로 가기 전에 보관 답변을 한 번 더 서버로 */
       /* 아이폰 앱은 실제 청구액(160,000원)을 가장 크게 보여 주는 요금제 창 · 구매 복원을 먼저 (hound 7차 경미-1, CLAUDE.md iOS 규칙) */
       if (!window.IS_IOS_APP && window.storeBuyDirect && window.storeBuyDirect()) return;
-      var p1 = pending(), n1 = (p1 && p1.sess && p1.sess.items && p1.sess.items.length) || 5;
+      var p1 = pending(), n1 = (p1 && p1.sess && p1.sess.items && p1.sess.items.length) || 3;
       if (window.paywall) window.paywall(n1 + '문항 진단 결과', { momentum: true });
     },
     /* 결제 확인 뒤: 보관한 답변 → 시험 기록 → 결과 화면 (같은 기록이 이미 있으면 옮기지 않는다) */
@@ -38969,7 +39025,7 @@ window.DEFAV = [
     var its = (sess.items || []).filter(function (it) { return it.type !== 'intro' && !it.skipped; });
     var met = its.map(function (it) { var m = (it.result && it.result.metrics) || {}; var f = window.pauseFacts ? window.pauseFacts(m, it.wTiming) : {}; return { it: it, m: m, f: f || {} }; });
     var off = its.filter(function (it) { return it.result && it.result.offTopic; });
-    var totCnt = (sess.items && sess.items.length) || 5;
+    var totCnt = (sess.items && sess.items.length) || 3;
     if (off.length) return { k: 'task', t: '과제 적합도 · 질문 의도 이탈 감지', d: totCnt + '문항 중 ' + off.length + '문항이 질문이 묻는 대상에서 벗어났어요. 오픽은 유창해도 질문에 답하지 않으면 등급을 묶어 둬요. 첫 문장에서 질문 대상을 그대로 받아 주는 습관이 먼저예요.' };
     var p3 = 0, mx = 0, nP = 0;
     met.forEach(function (x) { if (x.f.pause3Count != null) { p3 += x.f.pause3Count; nP++; } if (x.f.maxPauseSec != null && x.f.maxPauseSec > mx) mx = x.f.maxPauseSec; });
@@ -39710,7 +39766,8 @@ window.DEFAV = [
     var scored = allNonIntro.filter(function (it) { return !it.skipped; });
     if (!scored.length) scored = allNonIntro;
 
-    var totalCnt = (sess.items && sess.items.length) || 5;
+    var totalCnt = (sess.items && sess.items.length) || 3;
+    var hasIntro = (sess.items || []).some(function (it) { return it && it.type === 'intro'; });
 
     /* 2x2 실측 핵심 지표 계산 */
     var sub = {
@@ -39887,7 +39944,7 @@ window.DEFAV = [
       + '<div class="fr5-tip-box">' + esc(w.d) + '</div>'
       + '</div></section>'
       + '<section class="fr5-card anim-group">'
-      + '<div class="fr5-head-row"><h3 class="fr5-sec-t">문항별 예상 점수 분포</h3><span class="fr5-pill-tag">Q1 자기소개 채점 제외</span></div>'
+      + '<div class="fr5-head-row"><h3 class="fr5-sec-t">문항별 예상 점수 분포</h3><span class="fr5-pill-tag">' + (hasIntro ? 'Q1 자기소개 채점 제외' : '실전 핵심 2 · 10 · 11번') + '</span></div>'
       + '<p class="fr5-sec-d">' + (lowQ ? 'Q' + esc(lowQ.no) + ' ' + esc(lowQ.topicKo || lowQ.topic || '') + ' 문항(' + lowQScore + '점)에서 목표 점수 대비 보완 폭이 가장 컸어요.' : '문항별 발화 밀도와 목표 합격선 격차를 확인해 보세요.') + '</p>'
       + buildQuestionBarsSVG(scored, sc, goalLv, goalMin)
       + '</section></div>'
@@ -40330,7 +40387,7 @@ window.DEFAV = [
 
   function buy() {
     stopAllAudioAndMic();
-    var totB = (cur && cur.items && cur.items.length) || 5;
+    var totB = (cur && cur.items && cur.items.length) || 3;
     if (store()) { if (window.paywall) window.paywall(totB + '문항 진단 결과', { momentum: true }); return; }
     if (window.goBuy) window.goBuy('dyn');
   }
@@ -40976,7 +41033,7 @@ window.DEFAV = [
       real: false, sessionId: '', level: 'IM2', score: 66, targetLevel: 'IH', targetScore: 76,
       wpm: 112, fluency: 68, maxSilence: '4.2초', avgWords: 48,
       criteria: { fluency: 68, grammar: 62, vocab: 66, delivery: 73, content: 65, natural: 61 },
-      qs: [{ q: 'Q2', s: 72 }, { q: 'Q3', s: 64 }, { q: 'Q4', s: 61 }, { q: 'Q5', s: 70 }, { q: 'Q6', s: 66 }]
+      qs: [{ q: 'Q2', s: 72 }, { q: 'Q10', s: 61 }, { q: 'Q11', s: 66 }]
     };
     var sess = null;
     try {
@@ -41015,7 +41072,7 @@ window.DEFAV = [
         n++;
         if ((m.maxPauseSec || 0) > mp) mp = m.maxPauseSec;
         var v = Math.round(sc && sc.itemScore ? sc.itemScore(it) : ((it.result && it.result.overall) || 0));
-        qs.push({ q: 'Q' + (idx + 1), s: Math.max(0, Math.min(100, v)) });
+        qs.push({ q: 'Q' + (it.no || (idx + 1)), s: Math.max(0, Math.min(100, v)) });
       });
       if (wp.length) D.wpm = Math.round(wp.reduce(function (s, v) { return s + v; }, 0) / wp.length);
       if (n) D.avgWords = Math.round(wc / n);
@@ -42573,19 +42630,19 @@ window.DEFAV = [
   }
   function openNextOK() { var d = P.load(); if (!payGate(Math.max(d.cur, d.max))) return false; P.openNext(); return true; }
   function lvRank(l) { var B = window.LEVEL_BANDS || []; for (var i = 0; i < B.length; i++) if (B[i].l === l) return i; return 99; }
-  function passMinLv(n) { return (n >= 4 && n <= 13 && n !== 10) ? 'IH' : 'IM3'; }
-  function passMinScore(n) { return (n >= 4 && n <= 13 && n !== 10) ? 76 : 68; }
+  function passMinLv(n) { return (n >= 5 && n <= 13 && n !== 10) ? 'IH' : 'IM3'; }
+  function passMinScore(n) { return (n >= 5 && n <= 13 && n !== 10) ? 76 : 68; }
   function goodLv(l, n) { return lvRank(l) <= lvRank(passMinLv(n == null ? cur : n)); }
   window.odalPassRule = { minLv: passMinLv, minScore: passMinScore, goodLv: goodLv };
 
-  /* ---------- 2026-12-13 일일 실전 AI 평가(오늘의 메인 성취 미션) 3회 도전 + 오답 후 20분 재응시 쿨타임 ---------- */
-  var DAILY_MAX_TRIES = 3, DAILY_CD_MS = 20 * 60 * 1000, cdTickIv = null, cdModalIv = null;
+  /* ---------- 2026-12-13 일일 실전 AI 평가(오늘의 메인 성취 미션) 3회 도전 + 오답 후 10분 재응시 쿨타임 ---------- */
+  var DAILY_MAX_TRIES = 3, DAILY_CD_MS = 10 * 60 * 1000, cdTickIv = null, cdModalIv = null;
   function pad2(v) { v = Math.max(0, Math.floor(v || 0)); return (v < 10 ? '0' : '') + v; }
   function cooldownRemainMs(n) {
     if (n == null || !DAYS[n] || DAYS[n].eveGold) return 0;
     var st = P.st(n);
     if (!st || st.main || st.rescue || !st.cooldownUntil) return 0;
-    var left = st.cooldownUntil - Date.now();
+    var left = Math.min(DAILY_CD_MS, st.cooldownUntil - Date.now());
     return left > 0 ? left : 0;
   }
   function cooldownInlineText(ms) {
@@ -42627,7 +42684,7 @@ window.DEFAV = [
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-labelledby', 'ocCdTitle');
     m.innerHTML = '<div class="occd-card">'
-      + '<h3 class="occd-t" id="ocCdTitle">다음 시험은 20분 뒤에 치를 수 있어요</h3>'
+      + '<h3 class="occd-t" id="ocCdTitle">다음 시험은 10분 뒤에 치를 수 있어요</h3>'
       + '<p class="occd-sub" id="ocCdLeft">' + esc(cooldownPopupTimeText(ms)) + '</p>'
       + '<button type="button" class="occd-btn" id="ocCdOk">확인</button>'
       + '</div>';
@@ -43610,7 +43667,7 @@ window.DEFAV = [
     else if (n === 14) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else if (n === 6) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else if (n === 10) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n >= 4 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n >= 5 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     var p2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
     return p1 + '<br><br>' + p2;
@@ -44473,7 +44530,7 @@ window.DEFAV = [
     }
     return r;
   };
-  /* 2026-12-13 AI 채점이 끝난 코칭 평가: 기기 점수로 미달이었어도 해당 일차 패스 기준(Day 1~3 · Day 10 IM3 68점+ / 나머지 Day 4~13 IH 76점+) 이상이면 쿨타임을 풀고 골드로 올린다 */
+  /* 2026-12-13 AI 채점이 끝난 코칭 평가: 기기 점수로 미달이었어도 해당 일차 패스 기준(Day 1~4 · Day 10 IM3 68점+ / 나머지 Day 5~13 IH 76점+) 이상이면 쿨타임을 풀고 골드로 올린다 */
   window.odalAiUpgrade = function (sess) {
     if (!sess || sess.coachingDay == null || sess.coachingKind === 'trial' || !sess.ai || !sess.ai.level) return false;
     var n = sess.coachingDay, st = P.st(n);
@@ -44499,7 +44556,7 @@ window.DEFAV = [
     var failMsg = p.rescue
       ? '오달이: 으앙 아까워ㅠ 오늘 패스 기준은 ' + passMinLv(p.n) + '(' + passMinScore(p.n) + '점) 이상인데 ' + p.lv + '이었어! 패자부활 보충 훈련 받으러 와'
       : '오달이: 으앙 아까워ㅠ 오늘 패스 기준은 ' + passMinLv(p.n) + '(' + passMinScore(p.n) + '점) 이상인데 ' + p.lv + '이었어! 라운지에서 더 다지고 다시 도전해 보쟈 (남은 기회 ' + (p.retryLeft || 1) + '회)';
-    var msg = p.sttRetry ? '오달이: 방금 내 목소리는 녹음됐는데 음성 인식 연결이 잠시 흔들려서 글자로 안 적혔어ㅠ 도전 횟수 차감이나 20분 대기 없이 바로 다시 측정해 줄게!' : p.trial ? '오달이: 1번 실전 체험 끝!! 이제 Day 1 코칭 열러 가쟈' : p.more ? '오달이: 한 판 더! ' + p.more + '번만 더 완주하면 오늘 진도 끝이얌' : (p.gold ? window.odalFill(L.gold) : failMsg);
+    var msg = p.sttRetry ? '오달이: 방금 내 목소리는 녹음됐는데 음성 인식 연결이 잠시 흔들려서 글자로 안 적혔어ㅠ 도전 횟수 차감이나 10분 대기 없이 바로 다시 측정해 줄게!' : p.trial ? '오달이: 1번 실전 체험 끝!! 이제 Day 1 코칭 열러 가쟈' : p.more ? '오달이: 한 판 더! ' + p.more + '번만 더 완주하면 오늘 진도 끝이얌' : (p.gold ? window.odalFill(L.gold) : failMsg);
     el.innerHTML = '<b style="font-size:14px;flex:1;min-width:200px">' + esc(msg) + '</b><button type="button" class="btn pill pill sm">' + (p.gold || p.more || p.trial || !p.rescue ? '오달이한테 돌아가기' : '오달이 패자부활 찬스 받기') + '</button>';
     el.querySelector('button').onclick = function () { pend = null; el.remove(); forceLesson = true; open(); };
     top.parentNode.insertBefore(el, top);

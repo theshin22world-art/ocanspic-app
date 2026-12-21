@@ -1,5 +1,5 @@
 ﻿/* ?ㅼ틪?ㅽ뵿 PWA ?쒕퉬???뚯빱 : ??猿띾뜲湲곕쭔 罹먯떆. ??蹂몃Ц(index.html)? ??긽 ?ㅽ듃?뚰겕 ?곗꽑(??踰꾩쟾 利됱떆 諛섏쁺), ?ㅽ봽?쇱씤?대㈃ 罹먯떆. */
-const VER = 'ocan-v87';
+const VER = 'ocan-v88';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/media/odari-lounge-poster.webp?v=175'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VER).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VER).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
