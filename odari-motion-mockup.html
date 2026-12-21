@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오달이 디즈니 스타일 전신 모션 시안 비교</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F4F5F8;
+    color: #1B1D26;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    padding: 28px 20px 56px;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #1B1D26;
+    margin-bottom: 24px;
+  }
+  .top h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+  .top p { font-size: 13.5px; color: #6B7280; margin-top: 6px; }
+  .ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid #D1D5DB;
+    background: #FFFFFF;
+    color: #1B1D26;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.on { background: #1E2033; color: #FFFFFF; border-color: #1E2033; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 24px rgba(24, 27, 46, 0.06);
+  }
+  .bub {
+    background: #F6F7FB;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #1E2033;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .bub::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: #F6F7FB;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+  }
+  .stage {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .stage svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .meta {
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #ECEEF3;
+  }
+  .meta-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1B1D26;
+  }
+  .meta-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5B44E8;
+  }
+  .meta-d {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #6B7280;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>오달이 디즈니 스타일 전신 모션 시안 3종</h1>
+      <p>변경된 인사말("안녕! 난 오픽달인이라서 오달이야!")과 함께 기존 팔만 흔드는 모션을 나란히 비교합니다.</p>
+    </div>
+    <div class="ctl">
+      <button type="button" class="pill" id="calBtn">달력 착용 보기</button>
+      <button type="button" class="pill on" id="replayBtn">시안 B 등장 다시보기</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ARM_R = "M692.345 324.101C703.377 324.324 710.504 328.598 715.709 338.143C722.65 335.314 727.873 333.693 735.392 336.64C741.405 339.054 746.194 343.786 748.679 349.769C751.692 357.077 750.717 363.274 747.772 370.265C767.799 386.573 762.756 409.626 741.594 422.287C737.565 424.697 733.874 425.934 729.49 427.519C719.286 457.374 712.765 473.593 691.803 498.687C671.691 522.676 647.168 542.59 619.561 557.349C611.525 561.744 598.437 566.597 591.735 571.353C569.223 587.328 546.856 602.662 523.224 617.003C414.258 683.129 304.09 737.621 175.322 749.086C120.823 750.545 94.5148 690.505 100.659 643.297C104.348 614.954 117.079 582.946 143.428 568.541C149.902 565.015 156.901 562.555 164.158 561.255C172.472 559.804 184.606 561.134 193.994 560.367C219.624 558.274 241.666 554.505 266.65 548.905C300.362 541.397 333.63 532.022 366.301 520.821C412.092 504.639 457.987 482.743 501.128 460.553C534.759 443.254 564.192 423.276 599.606 408.991C619.629 400.915 644.741 381.366 661.987 367.495C662.185 346.735 668.563 326.591 692.345 324.101Z";
+  var TORSO = "M199.463 432.855C210.248 423.831 210.438 419.628 217.951 408.136C222.518 401.262 227.494 394.67 232.852 388.394C250.787 367.59 273.761 351.237 299.663 341.6C379.529 311.886 481.65 326.111 538.029 394.151C550.746 409.498 560.769 427.337 569.227 445.279C596.32 501.628 601.694 556.825 605.994 618.642C609.878 669.842 609.562 721.274 605.048 772.422C600.793 817.111 590.702 870.512 573.327 912.052C568.188 921.062 563.96 931.731 559.127 940.366C547.275 961.541 529.216 989.789 511.787 1006.34C527.115 1017.7 543.103 1028.33 540.607 1050.38C538.05 1053.23 534.957 1056.1 531.64 1057.94C508.64 1070.7 437.001 1064.64 412.477 1057.62C408.729 1054.08 405.581 1048.22 402.909 1043.72C387.728 1043.25 371.335 1038.44 357.143 1033.29C351.533 1031.25 345.981 1027.89 340.287 1026.17C342.194 1032.02 344.588 1037.79 343.523 1044.04C340.286 1063.03 315.172 1061.97 300.695 1063.09C278.62 1064.8 256.158 1067.44 234.23 1064.19C222.435 1062.44 202.1 1056.19 205.255 1040.79C208.919 1024.85 224.68 1013.88 237.662 1005.53C175.965 946.17 150.68 868.781 143.533 785.186C142.941 778.268 142.68 748.962 140.051 744.98C141.484 740.075 141.257 696.549 141.597 687.68C142.525 665.003 144.501 642.381 147.518 619.886C154.535 567.629 166.756 513.609 188.416 465.297C192.271 456.697 197.174 448.483 199.463 432.855Z";
+  var TAIL = "M573.327 912.052C600.998 944.567 632.678 972.172 673.6 984.244C688.48 988.633 772.713 1006.71 741.824 1033.39C716.073 1055.63 627.359 1050.78 595.41 1050.66L558.19 1050.57C553.804 1050.55 544.698 1050.77 540.607 1050.38L495 1032L525 908L573.327 912.052Z";
+  var LEG_SH = "M322.912 1003.88C324.569 970.324 332.056 937.482 343.673 905.876C351.57 884.389 366.082 854.324 393.419 854.978C400.137 855.139 407.264 858.187 411.779 863.427C431.146 889.322 435.767 937.182 434.549 968.163C434.167 977.859 431.457 991.855 429.713 1000.7C413.902 1012.06 406.678 1019.22 403.318 1039.67C403.097 1041.01 402.96 1042.36 402.909 1043.72C387.728 1043.25 371.335 1038.44 357.143 1033.29C351.533 1031.25 345.981 1027.89 340.287 1026.17C338.226 1018.15 329.151 1009.12 322.912 1003.88Z";
+  var ARM_L = "M199.463 432.855L232 460L178 730L140.051 744.98C107.452 724.903 99.2783 666.82 102.408 632.433C108.674 563.605 147.293 478.541 199.463 432.855Z";
+  var CHIN = "M172 215 C 158 262, 157 305, 164 343 C 178 433, 276 482, 396 482 C 516 482, 614 433, 628 343 C 635 305, 634 262, 620 215 Q 396 110, 172 215 Z";
+  var HEAD_FUR = "M247.19 102.297C249.28 101.297 250.93 100 252.8 98.6016C261.6 92.1016 270.28 86.2031 280.08 81.2031C337.9 51 405.06 44.2031 467.75 62.1016C488.06 68.1016 505.83 76 523.92 86.8984C530.04 90.6016 540.52 98.8984 545.65 101.602C550.73 93 559.15 84.3984 569.08 81.7969C577.8 79.5 587.04 80.7969 594.82 85.2969C603.79 90.6016 611.49 100.398 613.95 110.5C616.12 119.797 614.53 129.398 609.53 137.5C605.32 144.102 599.72 148.898 592.7 152.297C594.58 157.898 601.73 165.398 604.15 170.703C609.81 183.102 622.71 208.5 623.27 221.703C621.14 224.602 613.63 229.102 610.49 231.102C582.12 248.5 550.82 260.703 518.11 267C519.44 271.102 519.99 273.398 520.82 277.398C521.53 280.797 524.08 292.797 518.57 305.703C516.77 308.297 512.15 315.898 510.49 317.297C504.15 322.703 494.86 327.5 486.72 328.898C471.75 331.297 456.44 327.703 444.12 318.898C439.45 315.5 435.31 311.5 431.83 307C429.56 308.703 426.9 311 424.67 312.898C424.76 322.398 429.83 376.703 411.44 362.5C407.24 359.297 409.25 322.898 409.26 315C401.87 311.297 396.1 306 390.15 300.398C375.81 325.5 350.26 336.602 322.97 324.102C319.69 322.102 316.31 318.602 314.86 316.797C312.03 313.398 311.94 313.398 309.5 307.102C308.87 305 308.01 297.703 307.99 297.703C307.59 286 309.2 278.602 313.11 267.898C269.82 264.398 224.24 257.203 186.01 236.398C181.07 233.703 171.29 229.102 167.47 225.5C167.87 221.797 170.24 215.5 171.49 211.797C178.57 190.602 187.49 171 200.51 152.703C198.02 151.602 196.88 151.203 194.74 149.5C188 145.898 182.36 140.602 178.79 133.797C174.44 125.602 173.59 116 176.45 107.102C186.72 75.2031 230.79 68.8984 247.19 102.297Z";
+  var EAR_L = "M194.72 149.602C187.98 146 182.34 140.703 178.77 133.898C174.42 125.703 173.57 116.102 176.43 107.203C186.7 75.2969 230.77 69 247.17 102.398C237.63 109.102 220.92 128.297 212.57 137.102C210.64 139.102 208.92 142 206.93 144.102L200.49 152.797C198 151.703 196.86 151.297 194.72 149.602Z";
+  var EAR_R = "M545.63 101.703C550.71 93.1016 559.13 84.5 569.06 81.8984C577.78 79.6016 587.02 80.8984 594.8 85.3984C603.77 90.7031 611.47 100.5 613.93 110.602C616.1 119.898 614.51 129.5 609.51 137.602C605.3 144.203 599.7 149 592.68 152.398C588.63 148 585.1 141.5 581.27 137.203C570.17 124.602 558.14 112.797 545.63 101.703Z";
+  var NOSE = "M390.13 300.5C385.19 295.703 379.66 291.602 387.17 285.297C390.32 282.703 394.91 283.398 397.94 285.797C404.08 290.703 409.43 296.898 415.01 302.398C421.11 295.102 431.57 277.5 442.34 285.398C443.35 286.203 443.98 287.398 444.07 288.602C444.63 295.602 435.77 302.203 431.81 307.102C429.54 308.797 426.88 311.102 424.65 313C424.74 322.5 429.81 376.797 411.42 362.602C407.22 359.398 409.23 323 409.24 315.102C401.85 311.398 396.08 306.102 390.13 300.5Z";
+  var EYE_L = "M334.23 218.203C345.56 216.602 353.25 219.5 362.21 227.797C367.78 230.602 377.71 254.398 364.3 252.297C352.76 250.398 357.32 234.102 339.81 231.602C320.47 233.398 326.83 250.398 315.6 258.898C302.03 255.203 307.55 243 312.68 233.898C317.05 226.102 325.48 220.203 334.23 218.203Z";
+  var EYE_R = "M488.83 217.203C525.74 216.703 532.77 270.102 509.36 253.297C508.2 244.297 505.75 238.398 498.58 232.797C475.89 224.797 475.5 254.898 463.48 252.297C461.4 250.703 461.17 250.102 459.95 247.797C459.33 242.898 462.12 237.203 464.62 233.102C470.87 223.203 478.07 219.797 488.83 217.203Z";
+  var WL1 = "M310.81 279.203C314.78 278.602 321.65 278.5 321.58 284C321.18 284.703 320.33 286.297 319.81 286.703C315.95 287.602 312.96 288.297 309.01 288.703L309.2 289C271.92 295 235.15 303.797 199.21 315.398C183.95 320.398 166.83 327.297 152.21 334.102C141.78 339 133.72 335.5 138.88 324.203C140.19 321.297 158.24 314.398 161.74 313.102C197.18 299.203 234.02 289.102 271.63 283.203C282.26 281.398 300.03 279 310.81 279.203Z";
+  var WR1 = "M515.52 281.398C527.58 280.703 539.53 280.297 551.62 280.5C566.67 280.898 659.1 286.703 664.23 291.5C665.49 292.602 666.11 294.297 666.15 296C666.2 297.797 665.79 299.203 664.46 300.398C660.95 303.602 655.08 303.203 650.71 302.797C641.83 302 620.21 299.703 618.35 299.703Q544.11 290.898 511.5 290.898C508.25 290.102 506.12 289.602 505.06 286.203C506.36 281.5 511.58 281.602 515.52 281.398Z";
+  var WR2 = "M503.68 302.5C512.5 302.102 542.85 312.602 552.98 315.602C580.28 323.898 607.86 331.297 635.3 339.102C641.93 341 650.92 345.703 642.87 353.102C628.66 355.898 525.45 320.297 506.75 312.602C504.08 311.5 502.51 310.703 501.46 307.898C501.25 305.703 502.45 304.398 503.68 302.5Z";
+  var WL2 = "M311.47 303.5C315.99 303.5 319.16 299.102 323.87 300.797C329.67 306.297 323.75 309 319.21 311C311.67 315.203 302.18 319 294.26 323.102C281.64 329.602 268.76 336.5 256.6 343.898C247.25 349.5 237.47 356.898 228.37 363C223.07 366.898 218.3 370.602 212.6 373.797C206.22 377.398 200.32 369.5 203.29 364.297C206.82 358.203 215.76 354.203 221.68 350.102C248.74 331.5 280.26 314.203 311.47 303.5Z";
+
+  var CARDS = [
+    { key: 'orig', label: '기존', tag: '팔만 왕복', desc: '몸과 머리는 고정된 채 오른팔만 일정 속도로 흔듭니다.' },
+    { key: 'a', label: '시안 A', tag: '통통 탄성', desc: '부피 보존 스쿼시 & 스트레치, 시차 머리 기울기, 꼬리 · 왼팔 반동, 눈웃음 수축이 함께 들어갑니다.' },
+    { key: 'b', label: '시안 B', tag: '폴짝 등장', desc: '웅크림 예비동작 뒤 폴짝 점프, 착지 탄성, 2연타 반가운 인사 후 잔잔한 호흡 인사로 이어집니다.' },
+    { key: 'c', label: '시안 C', tag: '8자 스윙', desc: '두 발 사이로 무게 중심이 8자 궤적으로 흐르고 2.5D 얼굴 시차 회전과 부드러운 호흡이 살아 있습니다.' }
+  ];
+
+  function buildSVG(p) {
+    return '<svg viewBox="-20 -45 875 1150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<defs>'
+      + '<clipPath id="' + p + 'Clip"><rect x="548" y="250" width="275" height="460"/></clipPath>'
+      + '<linearGradient id="' + p + 'TailG" gradientUnits="userSpaceOnUse" x1="545.7" y1="1054.4" x2="693.1" y2="946.3"><stop offset="0" stop-color="#43434E"/><stop offset="1" stop-color="#5B5C6A"/></linearGradient>'
+      + '<linearGradient id="' + p + 'ArmLG" gradientUnits="userSpaceOnUse" x1="190.1" y1="590.2" x2="106.1" y2="585"><stop offset="0" stop-color="#4E4E5F"/><stop offset="1" stop-color="#6A6977"/></linearGradient>'
+      + '<linearGradient id="' + p + 'ChinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F8F8FD"/><stop offset="1" stop-color="#DFE1F2"/></linearGradient>'
+      + '</defs>'
+      + '<ellipse class="m-shadow" cx="405" cy="1064" rx="250" ry="27" fill="rgba(30,32,51,0.14)"/>'
+      + '<g class="m-root">'
+      +   '<g class="m-tail"><path fill="url(#' + p + 'TailG)" d="' + TAIL + '"/></g>'
+      +   '<g class="m-arm-l"><path fill="url(#' + p + 'ArmLG)" d="' + ARM_L + '"/></g>'
+      +   '<g clip-path="url(#' + p + 'Clip)"><g class="m-arm-r"><path fill="#676777" d="' + ARM_R + '"/></g></g>'
+      +   '<g class="m-torso"><path fill="#676777" d="' + TORSO + '"/><path fill="#484956" d="' + LEG_SH + '"/></g>'
+      +   '<g class="m-head"><g transform="translate(396 478) scale(0.93) translate(-396 -478)">'
+      +     '<path fill="url(#' + p + 'ChinG)" stroke="#E2E4EF" stroke-width="3" d="' + CHIN + '"/>'
+      +     '<g class="m-face">'
+      +       '<path fill="#686A7C" d="' + HEAD_FUR + '"/>'
+      +       '<g class="m-ear-l"><path fill="#4A4C5C" d="' + EAR_L + '"/></g>'
+      +       '<g class="m-ear-r"><path fill="#4A4C5C" d="' + EAR_R + '"/></g>'
+      +       '<g class="m-feats">'
+      +         '<path fill="#373741" d="' + NOSE + '"/>'
+      +         '<g class="m-eyes"><path fill="#373741" d="' + EYE_L + '"/><path fill="#373741" d="' + EYE_R + '"/></g>'
+      +         '<g class="m-wl1"><path fill="#373741" d="' + WL1 + '"/></g>'
+      +         '<g class="m-wl2"><path fill="#373741" d="' + WL2 + '"/></g>'
+      +         '<g class="m-wr1"><path fill="#373741" d="' + WR1 + '"/></g>'
+      +         '<g class="m-wr2"><path fill="#373741" d="' + WR2 + '"/></g>'
+      +       '</g>'
+      +     '</g>'
+      +   '</g></g>'
+      +   '<g class="m-cal" style="display:none" transform="rotate(-10 175 725)">'
+      +     '<rect x="78" y="625" width="194" height="176" rx="24" fill="#FFFFFF" stroke="#DCDFF2" stroke-width="5"/>'
+      +     '<path d="M78 666 H272 V649 A24 24 0 0 0 248 625 H102 A24 24 0 0 0 78 649 Z" fill="#E3E6FB"/>'
+      +     '<rect x="114" y="608" width="14" height="32" rx="7" fill="#2B2C3E"/>'
+      +     '<rect x="222" y="608" width="14" height="32" rx="7" fill="#2B2C3E"/>'
+      +     '<text x="175" y="742" text-anchor="middle" font-size="52" font-weight="800" fill="#20213B">D-14</text>'
+      +   '</g>'
+      + '</g>'
+      + '</svg>';
+  }
+
+  var grid = document.getElementById('grid');
+  var rigs = {};
+  CARDS.forEach(function (c, i) {
+    var el = document.createElement('section');
+    el.className = 'card';
+    el.innerHTML = '<div class="bub">안녕! 난 <b>오픽달인</b>이라서 오달이야! 앞으로 2주 동안 나랑 같이 공부하게 될거야.</div>'
+      + '<div class="stage">' + buildSVG('mk' + i) + '</div>'
+      + '<div class="meta"><div class="meta-hd"><span>' + c.label + '</span><span class="meta-tag">' + c.tag + '</span></div>'
+      + '<p class="meta-d">' + c.desc + '</p></div>';
+    grid.appendChild(el);
+    var svg = el.querySelector('svg');
+    rigs[c.key] = {
+      shadow: svg.querySelector('.m-shadow'),
+      root: svg.querySelector('.m-root'),
+      tail: svg.querySelector('.m-tail'),
+      armL: svg.querySelector('.m-arm-l'),
+      armR: svg.querySelector('.m-arm-r'),
+      head: svg.querySelector('.m-head'),
+      feats: svg.querySelector('.m-feats'),
+      earL: svg.querySelector('.m-ear-l'),
+      earR: svg.querySelector('.m-ear-r'),
+      eyes: svg.querySelector('.m-eyes'),
+      wl1: svg.querySelector('.m-wl1'),
+      wl2: svg.querySelector('.m-wl2'),
+      wr1: svg.querySelector('.m-wr1'),
+      wr2: svg.querySelector('.m-wr2'),
+      cal: svg.querySelector('.m-cal')
+    };
+  });
+
+  var calOn = false, hopEpoch = performance.now();
+  document.getElementById('calBtn').addEventListener('click', function () {
+    calOn = !calOn;
+    this.classList.toggle('on', calOn);
+    this.textContent = calOn ? '맨손 원본 보기' : '달력 착용 보기';
+    CARDS.forEach(function (c) { rigs[c.key].cal.style.display = calOn ? '' : 'none'; });
+  });
+  document.getElementById('replayBtn').addEventListener('click', function () {
+    hopEpoch = performance.now();
+  });
+
+  function setT(el, s) { if (el) el.setAttribute('transform', s); }
+  function rot(deg, cx, cy) { return 'rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')'; }
+  function rootT(tx, ty, lean, sx, sy) {
+    return 'translate(' + (385 + tx).toFixed(2) + ' ' + (1055 + ty).toFixed(2) + ') rotate(' + lean.toFixed(2) + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) + ') translate(-385 -1055)';
+  }
+  function headT(tx, ty, deg) {
+    return 'translate(' + (396 + tx).toFixed(2) + ' ' + (465 + ty).toFixed(2) + ') rotate(' + deg.toFixed(2) + ') translate(-396 -465)';
+  }
+  function eyeS(sy) {
+    return 'translate(415 238) scale(1 ' + sy.toFixed(3) + ') translate(-415 -238)';
+  }
+  function shd(tx, rxScale, op) { return { tx: tx, rx: 250 * rxScale, op: op }; }
+  function apply(r, p) {
+    setT(r.root, rootT(p.tx || 0, p.ty || 0, p.lean || 0, p.sx || 1, p.sy || 1));
+    setT(r.head, headT(p.hx || 0, p.hy || 0, p.hRot || 0));
+    setT(r.feats, 'translate(' + (p.fx || 0).toFixed(2) + ' ' + (p.fy || 0).toFixed(2) + ')');
+    setT(r.armR, rot(p.armR || 0, 590, 500));
+    setT(r.armL, rot(p.armL || 0, 198, 445));
+    setT(r.tail, rot(p.tail || 0, 535, 975));
+    setT(r.earL, rot(p.earL || 0, 212, 128));
+    setT(r.earR, rot(p.earR || 0, 578, 122));
+    setT(r.eyes, eyeS(p.eyeSy == null ? 1 : p.eyeSy));
+    setT(r.wl1, rot(p.wl || 0, 311, 284));
+    setT(r.wl2, rot((p.wl || 0) * 0.85, 316, 306));
+    setT(r.wr1, rot(p.wr || 0, 508, 286));
+    setT(r.wr2, rot((p.wr || 0) * 0.85, 503, 305));
+    setT(r.cal, 'translate(0 ' + (p.calY || 0).toFixed(2) + ') rotate(' + (-10 + (p.armL || 0) * 0.9).toFixed(2) + ' 175 725)');
+    var s = p.sh || shd(0, 1, 0.14);
+    r.shadow.setAttribute('cx', (405 + s.tx).toFixed(1));
+    r.shadow.setAttribute('rx', s.rx.toFixed(1));
+    r.shadow.setAttribute('fill', 'rgba(30,32,51,' + s.op.toFixed(3) + ')');
+  }
+  function easeInOut(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+
+  function frame(now) {
+    var t = now / 1000;
+    var ow = (Math.sin(t * 4.48 - Math.PI / 2) + 1) / 2;
+    apply(rigs.orig, { armR: -8 + 30 * ow, wl: Math.sin(t * 9) * 0.6, wr: -Math.sin(t * 9) * 0.6 });
+
+    var ph = t * 4.6, bounce = Math.abs(Math.sin(ph)), bSq = Math.cos(ph * 2);
+    var syA = 1 + 0.048 * bSq, sxA = 1 / Math.sqrt(syA);
+    var leanA = Math.sin(ph * 0.5) * 4.2, headLagA = Math.sin(ph * 0.5 - 0.55) * 5.6;
+    apply(rigs.a, {
+      tx: Math.sin(ph * 0.5) * 7, ty: -bounce * 14, lean: leanA, sx: sxA, sy: syA,
+      hRot: headLagA, hy: -bounce * 5, fx: Math.sin(ph * 0.5 - 0.4) * 5, fy: -bounce * 2.5,
+      armR: 10 + Math.sin(ph - 0.25) * 19, armL: -leanA * 1.45,
+      tail: -Math.sin(ph * 0.5 - 0.5) * 12,
+      earL: -headLagA * 0.8 + bSq * 4, earR: -headLagA * 0.8 - bSq * 4,
+      eyeSy: 1 - Math.max(0, bSq) * 0.14,
+      wl: Math.sin(ph - 0.4) * 4.2, wr: -Math.sin(ph - 0.4) * 4.2, calY: -bounce * 4,
+      sh: shd(Math.sin(ph * 0.5) * 7, 1.03 - bounce * 0.1, 0.16 - bounce * 0.05)
+    });
+
+    var bt = ((now - hopEpoch) / 1000) % 5.6;
+    var pB = { tx: 0, ty: 0, lean: 0, sx: 1, sy: 1, hRot: 0, hy: 0, fx: 0, fy: 0, armR: 4, armL: 0, tail: 0, earL: 0, earR: 0, eyeSy: 1, wl: 0, wr: 0, sh: shd(0, 1, 0.14) };
+    if (bt < 0.34) {
+      var u = easeInOut(bt / 0.34);
+      pB.sy = 1 - 0.14 * u; pB.sx = 1 / Math.sqrt(pB.sy);
+      pB.lean = -2.2 * u; pB.hRot = -3.5 * u; pB.armR = -16 * u; pB.armL = 9 * u; pB.tail = -10 * u;
+      pB.earL = -6 * u; pB.earR = 6 * u; pB.eyeSy = 1 - 0.12 * u;
+      pB.sh = shd(0, 1 + 0.12 * u, 0.17);
+    } else if (bt < 0.92) {
+      var u2 = (bt - 0.34) / 0.58, arc = 4 * u2 * (1 - u2);
+      pB.ty = -arc * 58; pB.sy = 1 + 0.11 * Math.sin(u2 * Math.PI); pB.sx = 1 / Math.sqrt(pB.sy);
+      pB.lean = Math.sin(u2 * Math.PI) * 3.5; pB.hRot = Math.sin(u2 * Math.PI) * 4.5;
+      pB.armR = -14 + u2 * 40; pB.armL = -11 * arc; pB.tail = 14 * arc;
+      pB.earL = 10 * arc; pB.earR = -10 * arc;
+      pB.sh = shd(pB.lean * 1.4, 1 - arc * 0.28, 0.14 - arc * 0.07);
+    } else if (bt < 1.38) {
+      var u3 = (bt - 0.92) / 0.46, damp = Math.exp(-5.2 * u3) * Math.cos(u3 * Math.PI * 2.5);
+      pB.sy = 1 - 0.13 * damp; pB.sx = 1 / Math.sqrt(pB.sy);
+      pB.lean = 2.5 * damp; pB.hRot = 5 * damp;
+      pB.armR = 24 + damp * 6; pB.armL = -4 * damp; pB.tail = -14 * damp;
+      pB.earL = -12 * damp; pB.earR = 12 * damp; pB.eyeSy = 1 - Math.abs(damp) * 0.16;
+      pB.sh = shd(0, 1 + 0.11 * damp, 0.17);
+    } else if (bt < 2.7) {
+      var u4 = bt - 1.38, env = Math.sin((u4 / 1.32) * Math.PI), wv = Math.sin(u4 * 12.2);
+      pB.lean = 3.2 * env + wv * 2.8 * env; pB.hRot = -2.2 * env + Math.sin(u4 * 12.2 - 0.5) * 4.5 * env;
+      pB.sy = 1 + 0.025 * Math.abs(wv) * env; pB.sx = 1 / Math.sqrt(pB.sy);
+      pB.ty = -Math.abs(wv) * 6 * env; pB.armR = 12 + wv * 21; pB.armL = -wv * 6 * env;
+      pB.tail = -wv * 13 * env; pB.fx = wv * 4.5 * env; pB.wl = wv * 5 * env; pB.wr = -wv * 5 * env;
+      pB.eyeSy = 1 - 0.1 * env; pB.sh = shd(pB.lean * 1.2, 1 - Math.abs(wv) * 0.04, 0.14);
+    } else {
+      var u5 = bt - 2.7, br = Math.sin(u5 * 2.9);
+      pB.sy = 1 + 0.018 * br; pB.sx = 1 / Math.sqrt(pB.sy);
+      pB.lean = Math.sin(u5 * 1.8) * 1.8; pB.hRot = Math.sin(u5 * 1.8 - 0.4) * 2.6;
+      pB.armR = 6 + Math.sin(u5 * 3.8) * 12; pB.tail = -Math.sin(u5 * 1.8 - 0.5) * 7;
+      pB.wl = Math.sin(u5 * 3.5) * 2; pB.wr = -Math.sin(u5 * 3.5) * 2;
+    }
+    apply(rigs.b, pB);
+
+    var tc = t * 1.9, swX = Math.sin(tc), swY = Math.sin(tc * 2), brC = Math.sin(t * 2.3);
+    apply(rigs.c, {
+      tx: swX * 13, ty: swY * 4.5, lean: swX * 3.6, sx: 1 + brC * 0.014, sy: 1 - brC * 0.012,
+      hx: swX * 3, hy: swY * 3.5, hRot: Math.sin(tc - 0.55) * 4.4, fx: swX * 8.5, fy: swY * 2.5,
+      armR: 7 + Math.sin(tc * 2 - 0.4) * 15, armL: -swX * 5.2,
+      tail: -Math.sin(tc - 0.65) * 11, earL: -Math.sin(tc - 0.55) * 3.2, earR: -Math.sin(tc - 0.55) * 3.2,
+      eyeSy: 1 - Math.max(0, brC) * 0.06,
+      wl: Math.sin(tc * 2 - 0.5) * 2.8, wr: -Math.sin(tc * 2 - 0.5) * 2.8, calY: swY * 2,
+      sh: shd(swX * 13, 1 + swY * 0.02, 0.14)
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
