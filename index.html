@@ -20806,6 +20806,7 @@ window.koOf = function (en) {
     return h + '</svg><div class="hr-lgd"><span><i class="hr-me"></i>내 실력</span><span><i class="hr-ih"></i>IH 기준 76</span><span><i class="hr-al"></i>AL 기준 88</span></div>';
   }
   function renderHistory() {
+    if (window.__renderHistoryV3) return window.__renderHistoryV3();
     /* 2026-11-08 토스 모아보기(94c)와 같은 틀: 꺽쇠 + 큰 제목 · 숫자 띠 · 영역별 평균 · 등급 추이 · 회차별 결과 목록 */
     var ss = S.get().sessions.slice().reverse();
     var name = (window.auth && window.auth.name && window.auth.name()) || '';
@@ -21653,6 +21654,786 @@ window.koOf = function (en) {
     syncOn(); setTimeout(syncOn, 60);
     if (e && e.detail && e.detail.id && e.detail.id !== 'sc-result') stopCur(true);
   });
+})();
+
+/* ===== 90c_history_v3.js ===== */
+/* 90c_history_v3.js : 시험 결과 모아보기 v3 (회차 최상단 + 꺾은선 추이 + 인페이지 회차 전환 + 사진2 탭 디자인)
+   - 왼쪽 사이드바(#tabbar)는 93d_shell.js 기존 코드를 1바이트도 수정하지 않고 그대로 유지한다.
+   - 90_ui.js renderHistory() 에서 window.__renderHistoryV3() 를 호출해 모든 진입 경로를 통합한다. */
+(function () {
+  'use strict';
+
+  var SUBLABEL = { fluency: '유창성', delivery: '발음 명료도', vocab: '어휘', grammar: '구조 · 문법', content: '내용 전개', natural: '자연스러움' };
+  var KEYS = ['fluency', 'delivery', 'vocab', 'grammar', 'content', 'natural'];
+  var FAMS = [
+    { n: '콤보 묘사', sub: '2 · 5 · 8번', t: ['describe'] },
+    { n: '롤플레이', sub: '11 · 12 · 13번', t: ['rp_ask', 'rp_solve', 'rp_exp'] },
+    { n: '경향 · 루틴', sub: '3 · 6 · 9번', t: ['routine'] },
+    { n: '과거 경험', sub: '4 · 7 · 10번', t: ['past'] },
+    { n: '돌발 · 비교', sub: '14 · 15번', t: ['compare', 'issue'] }
+  ];
+  var TYPE_NAME = { intro: '자기소개', describe: '묘사', routine: '루틴', past: '과거 경험', compare: '비교 · 변화', issue: '이슈 · 의견', rp_ask: '질문하기', rp_solve: '문제해결', rp_exp: '연계 경험' };
+  var STARTER = {
+    intro: 'Hi, my name is ... and I usually ...',
+    describe: 'Let me walk you through what it looks like.',
+    routine: 'These days, I usually ...',
+    past: 'The most memorable time was when ...',
+    compare: 'Compared to the past, things have changed a lot.',
+    issue: 'In my opinion, the biggest issue is ...',
+    rp_ask: 'Excuse me, could I ask you a few questions about ...',
+    rp_solve: 'I am sorry to hear that. Here is what I would suggest.',
+    rp_exp: 'That reminds me of a time when ...'
+  };
+  var PRESCRIBE = {
+    fluency: '한 호흡을 4초 이상으로 이어 말하고, 쉬는 자리에도 자연스러운 연결어를 넣어 보세요.',
+    delivery: '문장 끝까지 또렷하게 발음하고, 핵심 단어에 강세를 실어 보세요.',
+    vocab: '같은 표현을 반복하지 말고 주제 어휘와 구어체 표현을 두 개씩 바꿔 써 보세요.',
+    grammar: '질문의 시제를 먼저 고정하고, 접속사로 두 문장을 자연스럽게 묶어 보세요.',
+    content: '주장 뒤에 이유와 구체적인 예시를 한 문장씩 꼭 붙여 보세요.',
+    natural: '외운 티를 빼고 내 실제 경험을 풀어 말하며 구어체 추임새를 섞어 보세요.'
+  };
+
+  var CHEV_L = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var CHEV_R = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+  var ICON_RETRY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  var ICON_SPK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+  var ICON_PLAY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>';
+  var ICON_PAUSE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+  var CSS = ''
+    + 'html[data-theme="light"].hist-v3-on body{background:#F7F8FA !important;background-image:none !important}'
+    + 'html[data-theme="light"].hist-v3-on body::before,html[data-theme="light"].hist-v3-on body::after,html[data-theme="light"].hist-v3-on .appbg{display:none !important}'
+    + '@media (min-width: 900px){'
+    + 'html.shell-consult.hist-v3-on #sc-history{max-width:1080px !important;width:100% !important;margin:0px auto !important;padding:26px 32px 56px !important}'
+    + 'html.shell-consult.hist-v3-on #sc-history > #hBody.tsr{max-width:none !important;padding:0px !important;margin:0px !important}'
+    + '}'
+    + '@media (max-width: 899.98px){'
+    + 'html.hist-v3-on #sc-history > #hBody.tsr{padding:16px 14px 40px !important}'
+    + '}'
+    + '#hBody .hv-root{color:#141622;font-size:13px;line-height:1.45;word-break:keep-all}'
+    + '#hBody .hv-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}'
+    + '#hBody .hv-hd-l{display:flex;align-items:center;gap:12px;min-width:0}'
+    + '#hBody .hv-back{width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#1F2430;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
+    + '#hBody .hv-t{font-size:21px;font-weight:800;color:#141622;line-height:27px;margin:0px;letter-spacing:-0.4px}'
+    + '#hBody .hv-sub{font-size:12.5px;color:#6B7280;margin:2px 0px 0px;line-height:18px}'
+    + '#hBody .hv-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}'
+    + '#hBody .hv-back-db{height:36px;padding:0px 15px;border-radius:999px;background:#20213B;color:#FFFFFF;border:0px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}'
+    /* Image-2 Tabs: solid 7px rounded-rect active chip + borderless/backgroundless text inactive tabs */
+    + '#hBody .hv-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}'
+    + '#hBody .hv-tab{border:0px !important;border-radius:7px !important;background-color:transparent !important;color:#71717A !important;padding:6px 12px !important;font-size:12.5px !important;font-weight:600 !important;box-shadow:none !important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:18px;transition:background-color 0.14s ease,color 0.14s ease}'
+    + '#hBody .hv-tab:hover:not(.on){background-color:#ECEEF4 !important;color:#141622 !important}'
+    + '#hBody .hv-tab.on{background-color:#5B44E8 !important;color:#FFFFFF !important;font-weight:700 !important;padding:6px 14px !important;border:0px !important;border-radius:7px !important;box-shadow:none !important}'
+    + '#hBody .hv-tab span{font-size:11.5px;font-weight:700;opacity:0.86}'
+    /* White cards */
+    + '#hBody .hv-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04)}'
+    + '#hBody .hv-pad{padding:20px 22px}'
+    + '#hBody .hv-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:0px;font-size:11px;font-weight:700;line-height:15px;white-space:nowrap}'
+    + '#hBody .hv-pill.g{background:#ECFDF5;color:#0F8A5F}'
+    + '#hBody .hv-pill.r{background:#FEF2F2;color:#D9483B}'
+    + '#hBody .hv-pill.n{background:#F3F4F6;color:#4B5563}'
+    /* Section 1: TOP session records */
+    + '#hBody .hv-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}'
+    + '#hBody .hv-sec-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
+    + '#hBody .hv-sec-hd h2{font-size:16px;font-weight:800;color:#141622;margin:0px;letter-spacing:-0.3px}'
+    + '#hBody .hv-sec-sub{font-size:12px;color:#6B7280}'
+    + '#hBody .hv-sec-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
+    + '#hBody .hv-pager{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#4B5563}'
+    + '#hBody .hv-pgb{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0px}'
+    + '#hBody .hv-pgb:disabled{opacity:0.35;cursor:default}'
+    + '#hBody .hv-sess-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;margin-bottom:22px}'
+    + '#hBody .hv-sess{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:13px 16px;box-shadow:0px 2px 8px rgba(15, 23, 42, 0.03);display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:inherit;cursor:pointer;font:inherit}'
+    + '#hBody .hv-sess:hover{border-color:#5B44E8}'
+    + '#hBody .hv-lvp{min-width:46px;height:28px;padding:0px 10px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}'
+    + '#hBody .hv-lvp.im{background:#5B44E8}'
+    + '#hBody .hv-lvp.hi{background:#0F8A5F}'
+    + '#hBody .hv-lvp.lo{background:#E25548}'
+    + '#hBody .hv-sess-tx{flex:1;min-width:0}'
+    + '#hBody .hv-sess-tx b{display:block;font-size:13px;font-weight:700;color:#141622;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '#hBody .hv-sess-tx small{display:block;font-size:11.5px;color:#6B7280;margin-top:1px}'
+    + '#hBody .hv-sess-sc{text-align:right;flex:none}'
+    + '#hBody .hv-sess-sc b{display:block;font-size:16px;font-weight:900;color:#141622;line-height:20px;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-sess-sc span{font-size:10.5px;font-weight:700;color:#6B7280}'
+    + '#hBody .st-hi{color:#0F8A5F !important}'
+    + '#hBody .st-lo{color:#D9483B !important}'
+    + '#hBody .hv-chev{color:#9CA3AF;flex:none;display:inline-flex}'
+    /* Section 2: Cumulative Database */
+    + '#hBody .hv-db-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0px 12px;padding-top:16px;border-top:1px solid #E5E7EB;flex-wrap:wrap}'
+    + '#hBody .hv-db-hd h2{font-size:16px;font-weight:800;color:#141622;margin:0px}'
+    + '#hBody .hv-db-hd span{font-size:12px;color:#6B7280}'
+    + '#hBody .hv-kpi4{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-bottom:14px}'
+    + '#hBody .hv-kpi{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:14px 16px;box-shadow:0px 2px 8px rgba(15, 23, 42, 0.03)}'
+    + '#hBody .hv-kpi small{display:block;font-size:11.5px;font-weight:600;color:#6B7280;line-height:16px}'
+    + '#hBody .hv-kpi b{display:block;font-size:21px;font-weight:900;color:#141622;line-height:28px;margin-top:2px;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-kpi b.ac{color:#5B44E8}'
+    + '#hBody .hv-kpi b.gn{color:#0F8A5F}'
+    + '#hBody .hv-kpi i{font-style:normal;font-size:12px;font-weight:600;color:#6B7280;margin-left:3px}'
+    + '#hBody .hv-kpi span{display:block;font-size:11px;color:#6B7280;margin-top:2px}'
+    + '#hBody .hv-line-card{margin-bottom:14px}'
+    + '#hBody .hv-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}'
+    + '#hBody .hv-ch h3{font-size:15px;font-weight:800;color:#141622;margin:0px}'
+    + '#hBody .hv-ch span{font-size:11.5px;color:#6B7280}'
+    + '#hBody .hv-line-lgd{display:flex;align-items:center;gap:14px;font-size:11.5px;color:#4B5563}'
+    + '#hBody .hv-line-lgd span{display:inline-flex;align-items:center;gap:6px}'
+    + '#hBody .hv-line-lgd i{display:inline-block;width:16px;height:0px}'
+    + '#hBody .hv-svg-line{width:100%;height:auto;display:block}'
+    + '#hBody .hv-dot-hit{cursor:pointer}'
+    + '#hBody .hv-g2{display:grid;grid-template-columns:1.08fr 0.92fr;gap:14px}'
+    + '#hBody .hv-row{display:grid;grid-template-columns:92px 1fr 94px;align-items:center;gap:12px;margin-bottom:14px}'
+    + '#hBody .hv-row:last-of-type{margin-bottom:0px}'
+    + '#hBody .hv-row-n b{display:block;font-size:12.5px;font-weight:700;color:#1F2430;line-height:16px}'
+    + '#hBody .hv-row-n small{font-size:10.5px;color:#9CA3AF}'
+    + '#hBody .hv-bar{position:relative;height:9px;background:#ECEEF2;border-radius:999px}'
+    + '#hBody .hv-bar-f{height:9px;border-radius:999px;background:#5B44E8}'
+    + '#hBody .hv-bar-f.hi{background:#0F8A5F}'
+    + '#hBody .hv-bar-f.lo{background:#E25548}'
+    + '#hBody .hv-bar-f.mid{background:#7A56E6}'
+    + '#hBody .hv-tick-ih{position:absolute;left:76%;top:-4px;height:17px;border-left:1.5px dashed #0F8A5F}'
+    + '#hBody .hv-row-s{text-align:right;font-size:11.5px;font-weight:700;color:#4B5563;white-space:nowrap}'
+    + '#hBody .hv-row-s b{font-size:14.5px;font-weight:900;color:#141622;margin-right:3px;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-radar{display:block;margin:0px auto;max-width:250px;width:100%;height:auto}'
+    + '#hBody .hv-lgd{display:flex;justify-content:center;gap:14px;margin-top:4px;font-size:11px;color:#6B7280}'
+    + '#hBody .hv-lgd span{display:inline-flex;align-items:center;gap:5px}'
+    + '#hBody .hv-lgd i{display:inline-block;width:10px;height:10px;border-radius:2px}'
+    + '#hBody .hv-topic-box{background:#F7F8FA;border:0px;border-radius:0px;padding:12px 14px;margin-top:14px}'
+    + '#hBody .hv-topic-box b{display:block;font-size:12px;font-weight:800;color:#141622;margin-bottom:8px}'
+    + '#hBody .hv-topic-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
+    + '#hBody .hv-tp-col small{display:block;font-size:11px;font-weight:700;color:#6B7280;margin-bottom:4px}'
+    + '#hBody .hv-tp-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#1F2430;padding:3px 0px;border-bottom:1px solid #E5E7EB}'
+    + '#hBody .hv-tp-line span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '#hBody .hv-tp-line:last-child{border-bottom:0px}'
+    /* Detail View (in-page replacement) */
+    + '#hBody .hv-sw-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}'
+    + '#hBody .hv-det-hero{display:grid;grid-template-columns:256px 1fr;margin-bottom:14px}'
+    + '#hBody .hv-ring-col{display:flex;align-items:center;gap:14px;padding:20px 18px;border-right:1px solid #ECEEF2}'
+    + '#hBody .hv-ring{position:relative;width:104px;height:104px;flex:none}'
+    + '#hBody .hv-ring svg{display:block;width:104px;height:104px}'
+    + '#hBody .hv-ring-c{position:absolute;left:0px;top:0px;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}'
+    + '#hBody .hv-ring-c small{font-size:10px;color:#6B7280;line-height:13px}'
+    + '#hBody .hv-ring-c b{font-size:24px;font-weight:900;color:#5B44E8;line-height:28px}'
+    + '#hBody .hv-ring-c span{font-size:10.5px;color:#6B7280;line-height:13px}'
+    + '#hBody .hv-det-meta{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px}'
+    + '#hBody .hv-det-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}'
+    + '#hBody .hv-det-title h2{font-size:18px;font-weight:800;color:#141622;margin:0px}'
+    + '#hBody .hv-det-title span{font-size:12px;color:#111827;font-weight:800}'
+    + '#hBody .hv-det-kpis{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px}'
+    + '#hBody .hv-dkpi{background:#F7F8FA;border:0px;border-radius:0px;padding:10px 12px}'
+    + '#hBody .hv-dkpi small{display:block;font-size:11px;color:#6B7280}'
+    + '#hBody .hv-dkpi b{display:block;font-size:18px;font-weight:800;color:#141622;margin-top:2px;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-dkpi i{font-style:normal;font-size:11px;font-weight:600;color:#6B7280;margin-left:2px}'
+    + '#hBody .hv-det-qgrid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:14px}'
+    + '#hBody .hv-qtabs-wrap{margin-bottom:12px}'
+    + '#hBody .hv-qprompt{background:#F7F8FA;border:0px;border-radius:0px;padding:14px 16px;margin-bottom:14px}'
+    + '#hBody .hv-qprompt-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}'
+    + '#hBody .hv-qprompt b{display:block;font-size:13px;font-weight:700;color:#141622;line-height:20px}'
+    + '#hBody .hv-qprompt p{margin:6px 0px 0px;font-size:12px;color:#4B5563;line-height:18px}'
+    + '#hBody .hv-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#5B44E8;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#hBody .hv-spk-btn.on{background:#5B44E8;color:#FFFFFF}'
+    + '#hBody .hv-ans-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}'
+    + '#hBody .hv-ans-col{padding-top:12px;border-top:1px solid #E5E7EB}'
+    + '#hBody .hv-ans-col.good{border-top-color:#0F8A5F}'
+    + '#hBody .hv-ans-col h4{font-size:12.5px;font-weight:800;color:#141622;margin:0px 0px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}'
+    + '#hBody .hv-ans-col p{margin:0px;font-size:12.5px;color:#374151;line-height:20px;word-break:break-word}'
+    + '#hBody .hv-ans-col p.empty{color:#9CA3AF}'
+    + '#hBody .hv-vbar{display:flex;align-items:center;gap:10px;background:#F7F8FA;border:0px;border-radius:0px;padding:8px 10px;margin-top:10px}'
+    + '#hBody .hv-vbtn{width:28px;height:28px;border-radius:50%;background:#5B44E8;color:#FFFFFF;border:0px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
+    + '#hBody .hv-vbtn.off{background:#D1D5DB;color:#6B7280}'
+    + '#hBody .hv-vtrk{flex:1;height:5px;border-radius:999px;background:#D5D8E0;position:relative;overflow:hidden;cursor:pointer}'
+    + '#hBody .hv-vfill{position:absolute;left:0px;top:0px;bottom:0px;width:0%;background:#5B44E8;border-radius:999px}'
+    + '#hBody .hv-vtime{font-size:11px;font-weight:700;color:#4B5563;font-variant-numeric:tabular-nums;white-space:nowrap}'
+    + '#hBody .hv-crit-row{display:grid;grid-template-columns:76px 1fr 38px;align-items:center;gap:10px;margin-bottom:11px}'
+    + '#hBody .hv-crit-row:last-child{margin-bottom:0px}'
+    + '#hBody .hv-crit-row span{font-size:12px;font-weight:700;color:#374151}'
+    + '#hBody .hv-crit-row b{font-size:12.5px;font-weight:800;color:#141622;text-align:right;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-rx-note{background:#F7F8FA;border:0px;border-radius:0px;padding:11px 13px;margin-top:14px}'
+    + '#hBody .hv-rx-note small{display:block;font-size:10.5px;font-weight:800;color:#D9483B}'
+    + '#hBody .hv-rx-note p{margin:4px 0px 0px;font-size:12px;color:#374151;line-height:17px}'
+    + '#hBody .hv-empty{padding:44px 20px;text-align:center;color:#6B7280;font-size:13.5px;line-height:1.65}'
+    /* Dark theme support */
+    + 'html:not([data-theme="light"]) #hBody .hv-root{color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #hBody .hv-card,html:not([data-theme="light"]) #hBody .hv-sess,html:not([data-theme="light"]) #hBody .hv-kpi{background:#161B26;border-color:#263042;color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #hBody .hv-t,html:not([data-theme="light"]) #hBody .hv-sec-hd h2,html:not([data-theme="light"]) #hBody .hv-db-hd h2,html:not([data-theme="light"]) #hBody .hv-ch h3,html:not([data-theme="light"]) #hBody .hv-kpi b,html:not([data-theme="light"]) #hBody .hv-sess-tx b,html:not([data-theme="light"]) #hBody .hv-sess-sc b,html:not([data-theme="light"]) #hBody .hv-det-title h2,html:not([data-theme="light"]) #hBody .hv-det-title span,html:not([data-theme="light"]) #hBody .hv-dkpi b,html:not([data-theme="light"]) #hBody .hv-qprompt b,html:not([data-theme="light"]) #hBody .hv-ans-col h4,html:not([data-theme="light"]) #hBody .hv-crit-row b,html:not([data-theme="light"]) #hBody .hv-row-n b,html:not([data-theme="light"]) #hBody .hv-row-s b,html:not([data-theme="light"]) #hBody .hv-topic-box b{color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #hBody .hv-topic-box,html:not([data-theme="light"]) #hBody .hv-dkpi,html:not([data-theme="light"]) #hBody .hv-qprompt,html:not([data-theme="light"]) #hBody .hv-rx-note,html:not([data-theme="light"]) #hBody .hv-vbar{background:#1E2534}'
+    + 'html:not([data-theme="light"]) #hBody .hv-ans-col p,html:not([data-theme="light"]) #hBody .hv-crit-row span,html:not([data-theme="light"]) #hBody .hv-rx-note p,html:not([data-theme="light"]) #hBody .hv-tp-line{color:#CBD5E1}'
+    + 'html:not([data-theme="light"]) #hBody .hv-tab:not(.on){color:#94A3B8 !important}'
+    + 'html:not([data-theme="light"]) #hBody .hv-tab:hover:not(.on){background-color:#1E2534 !important;color:#F8FAFC !important}'
+    + 'html:not([data-theme="light"]) #hBody .hv-back,html:not([data-theme="light"]) #hBody .hv-pgb{background:#161B26;border-color:#263042;color:#E2E8F0}'
+    + 'html:not([data-theme="light"]) #hBody .hv-ring-col,html:not([data-theme="light"]) #hBody .hv-db-hd,html:not([data-theme="light"]) #hBody .hv-tp-line{border-color:#263042}'
+    /* Responsive */
+    + '@media (max-width: 860px){'
+    + '#hBody .hv-g2,#hBody .hv-det-qgrid,#hBody .hv-det-hero{grid-template-columns:1fr}'
+    + '#hBody .hv-ring-col{border-right:0px;border-bottom:1px solid #ECEEF2}'
+    + '#hBody .hv-kpi4,#hBody .hv-det-kpis{grid-template-columns:repeat(2, minmax(0, 1fr))}'
+    + '}'
+    + '@media (max-width: 700px){'
+    + '#hBody .hv-sess-grid,#hBody .hv-ans-pair,#hBody .hv-topic-row{grid-template-columns:1fr}'
+    + '#hBody .hv-t{font-size:19px}'
+    + '#hBody .hv-tab{padding:5px 10px !important;font-size:11.5px !important}'
+    + '#hBody .hv-tab.on{padding:5px 12px !important}'
+    + '#hBody .hv-row{grid-template-columns:78px 1fr 82px;gap:8px}'
+    + '}';
+
+  (function () {
+    if (document.getElementById('histV3Css')) return;
+    var st = document.createElement('style');
+    st.id = 'histV3Css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  })();
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function fmtMMSS(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtDateFull(raw) {
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }) + ' ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtDateShort(raw) {
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }) + ' ' + d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  function lvCls(lv) {
+    if (lv === 'IH' || lv === 'AL') return 'hi';
+    if (lv === 'NL' || lv === 'NM' || lv === 'NH' || lv === 'IL') return 'lo';
+    return 'im';
+  }
+  function SC(x) { return window.sessScore ? window.sessScore(x) : { overall: 0, level: 'IL', sub: {} }; }
+  function modeLabel(x) { return window.sessModeLabel ? window.sessModeLabel(x) : '모의고사'; }
+  function isFullSet(x) {
+    var its = x.items || [];
+    return !x.single && x.mode !== 'onboard' && x.mode !== 'focus' && x.mode !== 'short' && its.length >= 9;
+  }
+  function famOf(t) {
+    for (var i = 0; i < FAMS.length; i++) if (FAMS[i].t.indexOf(t) >= 0) return FAMS[i].n;
+    return TYPE_NAME[t] || t || '기타';
+  }
+
+  /* State */
+  var state = { filter: 'all', page: 0, selectedId: null, qIdx: 0, swPage: 0 };
+  var PAGE_SIZE = 6;
+  var SW_SIZE = 8;
+
+  /* Audio Playback Bar */
+  var clips = {}, curPlay = null, rafId = 0, speakBtn = null;
+  function stopAudio(reset) {
+    if (!curPlay) return;
+    var p = curPlay; curPlay = null;
+    try { p.clip.audio.pause(); } catch (e) {}
+    var btn = p.bar.querySelector('.hv-vbtn'); if (btn) btn.innerHTML = ICON_PLAY;
+    if (reset) {
+      try { p.clip.audio.currentTime = 0; } catch (e2) {}
+      paintBar(p.bar, 0, p.clip.dur || Number(p.bar.dataset.dur) || 0);
+    }
+  }
+  function paintBar(bar, c, d) {
+    var f = bar.querySelector('.hv-vfill'), tm = bar.querySelector('.hv-vtime');
+    if (f) f.style.width = (d > 0 ? Math.min(100, (c / d) * 100) : 0) + '%';
+    if (tm) tm.textContent = fmtMMSS(c) + ' / ' + fmtMMSS(d);
+  }
+  function tickBar() {
+    if (!curPlay) { rafId = 0; return; }
+    var d = (curPlay.clip.audio.duration && isFinite(curPlay.clip.audio.duration)) ? curPlay.clip.audio.duration : (curPlay.clip.dur || Number(curPlay.bar.dataset.dur) || 0);
+    paintBar(curPlay.bar, curPlay.clip.audio.currentTime || 0, d);
+    rafId = requestAnimationFrame(tickBar);
+  }
+  function getClip(bar) {
+    var k = bar.dataset.sess + '#' + bar.dataset.no;
+    if (clips[k]) return Promise.resolve(clips[k]);
+    if (!window.audioDB || !window.audioDB.get) return Promise.resolve(null);
+    return window.audioDB.get(bar.dataset.sess, +bar.dataset.no).then(function (blob) {
+      if (!blob) return null;
+      var a = new Audio(); a.preload = 'auto'; a.src = URL.createObjectURL(blob);
+      var clip = { audio: a, dur: Number(bar.dataset.dur) || 0 };
+      a.addEventListener('ended', function () {
+        if (curPlay && curPlay.clip === clip) {
+          var b = curPlay.bar; curPlay = null;
+          var bt = b.querySelector('.hv-vbtn'); if (bt) bt.innerHTML = ICON_PLAY;
+          a.currentTime = 0; paintBar(b, 0, clip.dur || Number(b.dataset.dur) || 0);
+        }
+      });
+      clips[k] = clip;
+      return clip;
+    }).catch(function () { return null; });
+  }
+  function toggleAudio(bar) {
+    if (curPlay && curPlay.bar === bar) { stopAudio(false); return; }
+    stopAudio(true);
+    try { if (window.ttsCancel) window.ttsCancel(); } catch (e) {}
+    getClip(bar).then(function (clip) {
+      if (!clip) { if (window.toast) window.toast('이 기기에 저장된 원본 음성 파일이 없습니다.'); return; }
+      stopAudio(true);
+      curPlay = { bar: bar, clip: clip };
+      var bt = bar.querySelector('.hv-vbtn'); if (bt) bt.innerHTML = ICON_PAUSE;
+      var pr = clip.audio.play();
+      if (pr && pr.catch) pr.catch(function () { stopAudio(false); });
+      if (!rafId) rafId = requestAnimationFrame(tickBar);
+    });
+  }
+
+  /* SVG Helpers */
+  function ringSVG(pct, col) {
+    var r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
+    return '<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="' + r + '" fill="none" stroke="#ECEEF2" stroke-width="8"/>'
+      + '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>';
+  }
+  function lineChartSVG(rows, latestId) {
+    var W = 960, H = 228, L = 48, R = 28, T = 28, B = 40;
+    if (!rows.length) return '';
+    var minY = 25, maxY = 98;
+    var vals = rows.map(function (r) { return r.ov; });
+    minY = Math.min(35, Math.floor((Math.min.apply(null, vals) - 8) / 5) * 5);
+    maxY = Math.max(92, Math.ceil((Math.max.apply(null, vals) + 8) / 5) * 5);
+    function sx(i) { return rows.length === 1 ? (L + W - R) / 2 : L + (W - L - R) * (i / (rows.length - 1)); }
+    function sy(v) { return T + (H - T - B) * (1 - (v - minY) / (maxY - minY)); }
+    var peakV = Math.max.apply(null, vals);
+    var coords = rows.map(function (r, i) { return { x: sx(i), y: sy(r.ov), r: r }; });
+    var lineD = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c.x.toFixed(1) + ' ' + c.y.toFixed(1); }).join(' ');
+    var areaD = rows.length > 1 ? (lineD + ' L' + coords[coords.length - 1].x.toFixed(1) + ' ' + (H - B) + ' L' + coords[0].x.toFixed(1) + ' ' + (H - B) + ' Z') : '';
+    var yIh = sy(76), yAl = sy(88);
+    var grids = [40, 60, 76, 90].filter(function (v) { return v >= minY && v <= maxY; }).map(function (val) {
+      var y = sy(val), isIh = val === 76;
+      return '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="' + (isIh ? '#0F8A5F' : '#ECEEF2') + '" stroke-width="' + (isIh ? '1.5' : '1') + '"' + (isIh ? ' stroke-dasharray="6 4"' : '') + '/>'
+        + '<text x="' + (L - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="' + (isIh ? '800' : '600') + '" fill="' + (isIh ? '#0F8A5F' : '#9CA3AF') + '">' + val + (isIh ? ' IH' : '') + '</text>';
+    }).join('');
+    var band = '<text x="' + (L + 6) + '" y="' + (yIh - 7).toFixed(1) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="#0F8A5F">IH 합격선 (76점)</text>'
+      + (yAl >= T ? '<line x1="' + L + '" y1="' + yAl.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yAl.toFixed(1) + '" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="2 4" opacity="0.45"/>' : '');
+    var dots = coords.map(function (c) {
+      var isPeak = c.r.ov === peakV && rows.length > 1;
+      var isCur = c.r.sess.id === latestId;
+      var col = isPeak ? '#0F8A5F' : '#5B44E8';
+      var rr = (isPeak || isCur) ? 6 : 4.5;
+      return '<g class="hv-dot-hit" data-open-id="' + esc(c.r.sess.id) + '">'
+        + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="14" fill="transparent"/>'
+        + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + rr + '" fill="' + (isCur ? col : '#FFFFFF') + '" stroke="' + col + '" stroke-width="2.5"/>'
+        + '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 13).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + col + '">' + c.r.ov + '점</text>'
+        + '<text x="' + c.x.toFixed(1) + '" y="' + (H - 16).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="' + (isCur ? '800' : '600') + '" fill="' + (isCur ? '#141622' : '#6B7280') + '">' + c.r.no + '회</text>'
+        + '<text x="' + c.x.toFixed(1) + '" y="' + (H - 2).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#9CA3AF">' + esc(c.r.lv) + '</text></g>';
+    }).join('');
+    return '<svg class="hv-svg-line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 회차별 종합 점수 꺾은선 그래프">'
+      + '<defs><linearGradient id="hvAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5B44E8" stop-opacity="0.16"/><stop offset="100%" stop-color="#5B44E8" stop-opacity="0.01"/></linearGradient></defs>'
+      + grids + band
+      + (areaD ? '<path d="' + areaD + '" fill="url(#hvAreaG)"/>' : '')
+      + (rows.length > 1 ? '<path d="' + lineD + '" fill="none" stroke="#5B44E8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
+      + dots + '</svg>';
+  }
+  function radarSVG(agg) {
+    var cx = 135, cy = 122, R = 76;
+    function pt(i, v) { var a = -Math.PI / 2 + i * Math.PI / 3; return [cx + R * v / 100 * Math.cos(a), cy + R * v / 100 * Math.sin(a)]; }
+    function poly(fn) { return [0, 1, 2, 3, 4, 5].map(function (i) { return pt(i, fn(i)).map(function (n) { return n.toFixed(1); }).join(','); }).join(' '); }
+    var h = '<svg class="hv-radar" viewBox="0 0 270 242">';
+    [25, 50, 75, 100].forEach(function (v) { h += '<polygon points="' + poly(function () { return v; }) + '" fill="none" stroke="#E5E7EB" stroke-width="1"/>'; });
+    for (var i = 0; i < 6; i++) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E5E7EB" stroke-width="1"/>'; }
+    h += '<polygon points="' + poly(function () { return 88; }) + '" fill="none" stroke="#374151" stroke-width="1" stroke-opacity="0.45"/>';
+    h += '<polygon points="' + poly(function () { return 76; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.3" stroke-dasharray="4 3"/>';
+    h += '<polygon points="' + poly(function (idx) { return Math.max(0, Math.min(100, agg[KEYS[idx]] || 0)); }) + '" fill="rgba(91, 68, 232, 0.16)" stroke="#5B44E8" stroke-width="2"/>';
+    for (var j = 0; j < 6; j++) {
+      var val = Math.max(0, Math.min(100, agg[KEYS[j]] || 0));
+      var q = pt(j, val);
+      h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="#5B44E8"/>';
+      var lp = pt(j, 123), dx = (j === 1 || j === 2) ? 10 : (j === 4 || j === 5) ? -10 : 0, dy = (j === 0) ? -3 : (j === 3) ? 4 : 0;
+      var scCol = val < 58 ? '#D9483B' : '#5B44E8';
+      h += '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">' + SUBLABEL[KEYS[j]] + '</text>'
+        + '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val + '</text>';
+    }
+    return h + '</svg>';
+  }
+
+  function buildMeta(sessionsChron) {
+    return sessionsChron.map(function (s, idx) {
+      var sc = SC(s);
+      var prev = idx > 0 ? SC(sessionsChron[idx - 1]).overall : null;
+      var delta = prev == null ? null : (sc.overall - prev);
+      return { sess: s, no: idx + 1, sc: sc, ov: sc.overall || 0, lv: sc.level || 'IL', delta: delta, full: isFullSet(s) };
+    });
+  }
+
+  function buildFeedbackHTML(it, sess) {
+    var out = '', a = sess.ai, f = null;
+    if (a && a.items) f = a.items.filter(function (x) { return +x.no === +it.no; })[0] || null;
+    if (typeof it.aiRefined === 'string' && it.aiRefined) out += '<p>' + esc(it.aiRefined) + '</p>';
+    if (f) {
+      if (f.fix) out += '<p><b>고칠 곳 :</b> ' + esc(f.fix) + '</p>';
+      if (f.better) out += '<p><b>교정 문장 :</b> ' + esc(f.better) + '</p>';
+      if (f.note) out += '<p>' + esc(f.note) + '</p>';
+    }
+    if (!out && it.result && window.buildFeedback) {
+      try {
+        var fb = window.buildFeedback(it, it.result), rows = (fb.bad || []).slice(0, 2);
+        if (!rows.length) rows = (fb.good || []).slice(0, 1);
+        rows.forEach(function (t) { out += '<p>' + esc(t) + '</p>'; });
+      } catch (e) {}
+    }
+    if (!out) out = '<p>' + (it.result ? '큰 감점 요소는 없습니다. 아래 시작 문장을 활용해 구어체 표현을 더해 보세요.' : '답변을 녹음하면 문항별 교정 가이드가 채워집니다.') + '</p>';
+    out += '<p style="margin-top:8px;font-size:11.5px;color:#0F8A5F"><b>입 떼기 한마디 :</b> "' + esc(STARTER[it.type] || STARTER.describe) + '"</p>';
+    return out;
+  }
+
+  function sessMetrics(sess) {
+    var items = (sess.items || []).filter(function (it) { return it.type !== 'intro' && it.result && !it.skipped; });
+    var wpmSum = 0, wpmN = 0, words = 0, secs = 0;
+    items.forEach(function (it) {
+      var m = it.result.metrics || {};
+      if (m.wpm) { wpmSum += m.wpm; wpmN++; }
+      words += m.wc || 0;
+      secs += m.totalSec || it.durationSec || 0;
+    });
+    return { wpm: wpmN ? Math.round(wpmSum / wpmN) : 0, words: words, secs: secs, count: items.length };
+  }
+
+  function renderOverview(allChron, host) {
+    var desc = buildMeta(allChron).reverse();
+    var name = (window.auth && window.auth.name && window.auth.name()) || '';
+    var goal = (window.goalNeed && window.goalNeed()) || { l: 'IH', min: 76 };
+
+    var fullN = desc.filter(function (x) { return x.full; }).length;
+    var shortN = desc.length - fullN;
+    var filtered = state.filter === 'full' ? desc.filter(function (x) { return x.full; })
+      : (state.filter === 'short' ? desc.filter(function (x) { return !x.full; }) : desc);
+    var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (state.page >= totalPages) state.page = totalPages - 1;
+    if (state.page < 0) state.page = 0;
+    var slice = filtered.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+
+    var best = desc.reduce(function (a, b) { return b.ov > a.ov ? b : a; });
+    var recent5 = desc.slice(0, 5);
+    var avg5 = Math.round(recent5.reduce(function (a, b) { return a + b.ov; }, 0) / recent5.length);
+    var prev5 = desc.slice(5, 10);
+    var avg5Diff = prev5.length ? avg5 - Math.round(prev5.reduce(function (a, b) { return a + b.ov; }, 0) / prev5.length) : null;
+    var hitN = desc.filter(function (x) { return x.ov >= goal.min; }).length;
+    var hitPct = Math.round((hitN / desc.length) * 100);
+
+    var agg = {};
+    KEYS.forEach(function (k) { agg[k] = Math.round(desc.reduce(function (a, x) { return a + (x.sc.sub[k] || 0); }, 0) / desc.length); });
+
+    /* 5-family average & topic strength/weakness from real answered items */
+    var famScores = {}; FAMS.forEach(function (f) { famScores[f.n] = []; });
+    var topicMap = {};
+    allChron.forEach(function (s) {
+      var sc = SC(s);
+      (s.items || []).forEach(function (it) {
+        if (it.type === 'intro' || !it.result || it.skipped) return;
+        var val = sc.itemScore ? sc.itemScore(it) : null;
+        if (val == null || !isFinite(val)) return;
+        var fn = famOf(it.type);
+        if (famScores[fn]) famScores[fn].push(val);
+        var tp = (it.topic || it.section || fn).trim();
+        if (!topicMap[tp]) topicMap[tp] = [];
+        topicMap[tp].push(val);
+      });
+    });
+    var famRows = FAMS.map(function (f) {
+      var arr = famScores[f.n];
+      var avg = arr.length ? Math.round(arr.reduce(function (a, b) { return a + b; }, 0) / arr.length) : null;
+      return { n: f.n, sub: f.sub, avg: avg };
+    });
+    var topicArr = Object.keys(topicMap).map(function (k) {
+      var arr = topicMap[k];
+      return { k: k, avg: Math.round(arr.reduce(function (a, b) { return a + b; }, 0) / arr.length), cnt: arr.length };
+    });
+    var topStrong = topicArr.slice().sort(function (a, b) { return b.avg - a.avg; }).slice(0, 2);
+    var topWeak = topicArr.slice().sort(function (a, b) { return a.avg - b.avg; }).slice(0, 2);
+
+    /* First vs Latest speech physicals */
+    var mFirst = sessMetrics(allChron[0]);
+    var mLast = sessMetrics(allChron[allChron.length - 1]);
+    var avgWFirst = mFirst.count ? Math.round(mFirst.words / mFirst.count) : 0;
+    var avgWLast = mLast.count ? Math.round(mLast.words / mLast.count) : 0;
+
+    var lineRows = buildMeta(allChron).slice(-10);
+
+    var sessCards = slice.map(function (x) {
+      var deltaTxt = x.delta == null ? '기준 회차' : (x.ov === best.ov && desc.length > 1 ? '최고 기록' : ((x.delta >= 0 ? '+' : '') + x.delta + '점'));
+      var deltaCls = x.delta == null ? '' : (x.delta >= 0 ? 'st-hi' : 'st-lo');
+      return '<button type="button" class="hv-sess" data-open-id="' + esc(x.sess.id) + '">'
+        + '<span class="hv-lvp ' + lvCls(x.lv) + '">' + esc(x.lv) + '</span>'
+        + '<div class="hv-sess-tx"><b>' + x.no + '회 · ' + esc(fmtDateFull(x.sess.date)) + '</b><small>' + esc(modeLabel(x.sess)) + (x.sess.early ? ' · 중단' : '') + '</small></div>'
+        + '<div class="hv-sess-sc"><b>' + x.ov + '점</b><span class="' + deltaCls + '">' + esc(deltaTxt) + '</span></div>'
+        + '<span class="hv-chev">' + CHEV_R + '</span></button>';
+    }).join('');
+
+    var html = '<div class="hv-root">'
+      + '<header class="hv-hd">'
+      +   '<div class="hv-hd-l"><button type="button" class="hv-back" id="hBack" aria-label="뒤로">' + CHEV_L + '</button>'
+      +   '<div><h1 class="hv-t">시험 결과 모아보기</h1><p class="hv-sub">' + (name ? esc(name) + '님 · ' : '') + '누적 응시 ' + desc.length + '회 · 최근 ' + esc(desc[0].lv) + ' (' + desc[0].ov + '점)</p></div></div>'
+      +   '<button type="button" class="hv-cta" id="hGo">' + ICON_RETRY + '<span>새 모의고사 응시</span></button>'
+      + '</header>'
+
+      + '<div class="hv-sec-hd">'
+      +   '<div class="hv-sec-l"><h2>회차별 응시 기록</h2><span class="hv-sec-sub">회차를 누르면 이 화면 안에서 바로 열립니다</span></div>'
+      +   '<div class="hv-sec-r">'
+      +     '<div class="hv-tabs" role="tablist" aria-label="응시 유형 필터">'
+      +       '<button type="button" class="hv-tab' + (state.filter === 'all' ? ' on' : '') + '" data-hfilt="all">전체 ' + desc.length + '</button>'
+      +       '<button type="button" class="hv-tab' + (state.filter === 'full' ? ' on' : '') + '" data-hfilt="full">풀세트 ' + fullN + '</button>'
+      +       '<button type="button" class="hv-tab' + (state.filter === 'short' ? ' on' : '') + '" data-hfilt="short">단문항 · 집중 ' + shortN + '</button>'
+      +     '</div>'
+      +     '<div class="hv-pager">'
+      +       '<button type="button" class="hv-pgb" id="hPrevP"' + (state.page <= 0 ? ' disabled' : '') + ' aria-label="이전 페이지">' + CHEV_L + '</button>'
+      +       '<span>' + (state.page + 1) + ' / ' + totalPages + '</span>'
+      +       '<button type="button" class="hv-pgb" id="hNextP"' + (state.page >= totalPages - 1 ? ' disabled' : '') + ' aria-label="다음 페이지">' + CHEV_R + '</button>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '<section class="hv-sess-grid">' + (sessCards || '<div class="hv-card hv-empty" style="grid-column:1 / -1">해당 조건의 응시 기록이 없습니다.</div>') + '</section>'
+
+      + '<div class="hv-db-hd"><h2>누적 실력 데이터베이스 (전체 ' + desc.length + '회 종합)</h2><span>회차가 쌓일수록 성장 추이와 반복 약점이 선명하게 보입니다</span></div>'
+      + '<section class="hv-kpi4">'
+      +   '<div class="hv-kpi"><small>총 누적 응시</small><b>' + desc.length + '<i>회</i></b><span>풀세트 ' + fullN + '회 · 단문항/집중 ' + shortN + '회</span></div>'
+      +   '<div class="hv-kpi"><small>역대 최고 기록</small><b class="ac">' + esc(best.lv) + ' · ' + best.ov + '<i>점</i></b><span>제' + best.no + '회 ' + esc(modeLabel(best.sess)) + '</span></div>'
+      +   '<div class="hv-kpi"><small>최근 ' + recent5.length + '회 평균</small><b>' + avg5 + '<i>점</i></b><span>' + (avg5Diff == null ? '누적 5회 이상 시 비교' : ('직전 5회 대비 ' + (avg5Diff >= 0 ? '+' : '') + avg5Diff + '점')) + '</span></div>'
+      +   '<div class="hv-kpi"><small>' + esc(goal.l) + ' 목표 도달률</small><b class="gn">' + hitPct + '<i>%</i></b><span>전체 ' + desc.length + '회 중 ' + hitN + '회 달성</span></div>'
+      + '</section>'
+
+      + '<section class="hv-card hv-pad hv-line-card">'
+      +   '<div class="hv-ch"><h3>최근 ' + lineRows.length + '회 종합 점수 추이 (꺾은선 그래프)</h3>'
+      +   '<div class="hv-line-lgd"><span><i style="border-top:2.5px solid #5B44E8"></i>회차별 점수</span><span><i style="border-top:2px dashed #0F8A5F"></i>IH 합격 기준 (76점)</span></div></div>'
+      +   lineChartSVG(lineRows, desc[0].sess.id)
+      + '</section>'
+
+      + '<section class="hv-g2">'
+      +   '<div class="hv-card hv-pad">'
+      +     '<div class="hv-ch"><h3>5대 출제 유형 누적 평균</h3><span>세로 점선 : IH 기준 (76점)</span></div>'
+      +     famRows.map(function (f) {
+              var cls = f.avg == null ? '' : (f.avg >= 76 ? 'hi' : (f.avg < 62 ? 'lo' : 'mid'));
+              var stTxt = f.avg == null ? '데이터 없음' : (f.avg >= 76 ? 'IH권' : (f.avg < 62 ? '보완 필요' : '안정 진입'));
+              return '<div class="hv-row"><div class="hv-row-n"><b>' + esc(f.n) + '</b><small>' + esc(f.sub) + '</small></div>'
+                + '<div class="hv-bar"><div class="hv-bar-f ' + cls + '" style="width:' + (f.avg == null ? 0 : Math.min(100, f.avg)) + '%"></div><span class="hv-tick-ih"></span></div>'
+                + '<div class="hv-row-s">' + (f.avg == null ? '<span>' + stTxt + '</span>' : ('<b>' + f.avg + '</b><span class="' + (cls === 'hi' ? 'st-hi' : (cls === 'lo' ? 'st-lo' : '')) + '">' + stTxt + '</span>')) + '</div></div>';
+            }).join('')
+      +     '<div class="hv-topic-box"><b>누적 주제별 강점 · 약점 TOP 2</b>'
+      +       '<div class="hv-topic-row">'
+      +         '<div class="hv-tp-col"><small>강점 주제</small>' + (topStrong.length ? topStrong.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-hi">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
+      +         '<div class="hv-tp-col"><small>약점 주제</small>' + (topWeak.length ? topWeak.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-lo">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
+      +       '</div></div>'
+      +   '</div>'
+      +   '<div class="hv-card hv-pad">'
+      +     '<div class="hv-ch"><h3>6대 채점 기준 누적 균형도</h3><span>누적 평균 vs 목표 IH</span></div>'
+      +     radarSVG(agg)
+      +     '<div class="hv-lgd"><span><i style="background:rgba(91,68,232,0.28);border:1.5px solid #5B44E8"></i>내 평균</span><span><i style="border:1.5px dashed #0F8A5F"></i>IH 76</span><span><i style="border:1.5px solid #374151"></i>AL 88</span></div>'
+      +     '<div class="hv-topic-box"><b>발화 피지컬 누적 변화 (첫 회차 대비 최근)</b>'
+      +       '<div class="hv-topic-row">'
+      +         '<div class="hv-tp-col"><small>평균 발화 속도</small><div class="hv-tp-line"><span>첫 회 ' + mFirst.wpm + ' wpm</span><b class="' + (mLast.wpm >= mFirst.wpm ? 'st-hi' : '') + '">' + mLast.wpm + ' wpm</b></div></div>'
+      +         '<div class="hv-tp-col"><small>문항당 평균 단어</small><div class="hv-tp-line"><span>첫 회 ' + avgWFirst + '단어</span><b class="' + (avgWLast >= avgWFirst ? 'st-hi' : '') + '">' + avgWLast + '단어</b></div></div>'
+      +       '</div></div>'
+      +   '</div>'
+      + '</section></div>';
+
+    host.innerHTML = html;
+  }
+
+  function renderDetail(allChron, host) {
+    var metas = buildMeta(allChron);
+    var desc = metas.slice().reverse();
+    var target = desc.filter(function (x) { return x.sess.id === state.selectedId; })[0];
+    if (!target) { state.selectedId = null; renderOverview(allChron, host); return; }
+
+    var name = (window.auth && window.auth.name && window.auth.name()) || '';
+    var goal = (window.goalNeed && window.goalNeed()) || { l: 'IH', min: 76 };
+    var sess = target.sess;
+    var items = sess.items || [];
+    if (state.qIdx >= items.length) state.qIdx = 0;
+    if (state.qIdx < 0) state.qIdx = 0;
+    var it = items[state.qIdx] || null;
+    var itScore = (it && it.result && target.sc.itemScore) ? target.sc.itemScore(it) : null;
+    var mm = sessMetrics(sess);
+
+    var swTotal = Math.max(1, Math.ceil(desc.length / SW_SIZE));
+    var selPos = desc.indexOf(target);
+    if (selPos >= 0) {
+      var expectedSw = Math.floor(selPos / SW_SIZE);
+      if (state.swPage !== expectedSw && !state._manualSw) state.swPage = expectedSw;
+    }
+    state._manualSw = false;
+    var swSlice = desc.slice(state.swPage * SW_SIZE, (state.swPage + 1) * SW_SIZE);
+
+    var deltaPill = target.delta == null ? '<span class="hv-pill n">기준 회차</span>'
+      : '<span class="hv-pill ' + (target.delta >= 0 ? 'g' : 'r') + '">직전 대비 ' + (target.delta >= 0 ? '+' : '') + target.delta + '점</span>';
+    var gapTxt = target.ov >= goal.min ? '목표 ' + esc(goal.l) + ' 달성권 진입'
+      : esc(goal.l) + ' 합격선까지<br><b>' + (goal.min - target.ov) + '점</b> 남았어요';
+
+    var weakK = KEYS.slice().sort(function (a, b) { return (target.sc.sub[a] || 0) - (target.sc.sub[b] || 0); })[0];
+    var knownDur = it ? Math.max(0, Number(((it.result && it.result.metrics && it.result.metrics.totalSec) || it.durationSec || 0))) : 0;
+    var hasAudio = !!(it && (it.hasAudio || knownDur > 0));
+
+    var qTabsHtml = items.length > 1
+      ? '<div class="hv-qtabs-wrap"><div class="hv-tabs" role="tablist" aria-label="문항 선택">'
+        + items.map(function (q, i) {
+            return '<button type="button" class="hv-tab' + (i === state.qIdx ? ' on' : '') + '" data-qidx="' + i + '">Q' + esc(q.no) + ' <span>' + esc(TYPE_NAME[q.type] || '') + '</span></button>';
+          }).join('') + '</div></div>'
+      : '';
+
+    var html = '<div class="hv-root">'
+      + '<header class="hv-hd">'
+      +   '<div class="hv-hd-l"><button type="button" class="hv-back" id="hBack" aria-label="모아보기 통계로 돌아가기">' + CHEV_L + '</button>'
+      +   '<div><h1 class="hv-t">시험 결과 모아보기</h1><p class="hv-sub">' + (name ? esc(name) + '님 · ' : '') + '선택한 회차 결과를 이 화면 안에서 바로 보고 있어요</p></div></div>'
+      +   '<button type="button" class="hv-back-db" id="hToOverview">' + CHEV_L + '<span>모아보기 통계로 돌아가기</span></button>'
+      + '</header>'
+
+      + '<div class="hv-sw-bar">'
+      +   '<div class="hv-tabs" role="tablist" aria-label="회차 전환">'
+      +     swSlice.map(function (x) {
+              return '<button type="button" class="hv-tab' + (x.sess.id === target.sess.id ? ' on' : '') + '" data-open-id="' + esc(x.sess.id) + '">' + x.no + '회 <span>' + esc(x.lv) + ' ' + x.ov + '점</span></button>';
+            }).join('')
+      +   '</div>'
+      +   (swTotal > 1 ? '<div class="hv-pager">'
+          + '<button type="button" class="hv-pgb" id="hSwPrev"' + (state.swPage <= 0 ? ' disabled' : '') + ' aria-label="최신 회차">' + CHEV_L + '</button>'
+          + '<span>' + (state.swPage + 1) + ' / ' + swTotal + '</span>'
+          + '<button type="button" class="hv-pgb" id="hSwNext"' + (state.swPage >= swTotal - 1 ? ' disabled' : '') + ' aria-label="이전 회차">' + CHEV_R + '</button></div>' : '')
+      + '</div>'
+
+      + '<section class="hv-card hv-det-hero">'
+      +   '<div class="hv-ring-col"><div class="hv-ring">' + ringSVG(target.ov / 100, '#5B44E8')
+      +     '<div class="hv-ring-c"><small>' + target.no + '회차 등급</small><b>' + esc(target.lv) + '</b><span>' + target.ov + ' / 100점</span></div></div>'
+      +     '<div>' + deltaPill + '<p style="margin:8px 0px 0px;font-size:12px;color:#4B5563;line-height:17px">' + gapTxt + '</p></div></div>'
+      +   '<div class="hv-det-meta">'
+      +     '<div class="hv-det-title"><h2>제' + target.no + '회 · ' + esc(modeLabel(sess)) + '</h2><span>' + esc(fmtDateFull(sess.date)) + '</span></div>'
+      +     '<div class="hv-det-kpis">'
+      +       '<div class="hv-dkpi"><small>발화 속도</small><b>' + mm.wpm + '<i>wpm</i></b></div>'
+      +       '<div class="hv-dkpi"><small>유창성</small><b>' + (target.sc.sub.fluency || 0) + '<i>%</i></b></div>'
+      +       '<div class="hv-dkpi"><small>총 발화 단어</small><b>' + mm.words + '<i>단어</i></b></div>'
+      +       '<div class="hv-dkpi"><small>발화 시간</small><b>' + fmtMMSS(mm.secs) + '</b></div>'
+      +     '</div></div>'
+      + '</section>'
+
+      + '<section class="hv-det-qgrid">'
+      +   '<div class="hv-card hv-pad">'
+      +     '<div class="hv-ch"><h3>문항별 교정 노트' + (it ? ' (Q' + esc(it.no) + ' · ' + esc(it.topic || TYPE_NAME[it.type] || '') + ')' : '') + '</h3>'
+      +       (it ? (it.type === 'intro' ? '<span class="hv-pill n">채점 제외</span>' : (itScore == null ? '<span class="hv-pill n">미응답</span>' : '<span class="hv-pill ' + (itScore >= 76 ? 'g' : (itScore < 64 ? 'r' : 'n')) + '">' + itScore + '점</span>')) : '')
+      +     '</div>'
+      +     qTabsHtml
+      +     (it ? '<div class="hv-qprompt"><div class="hv-qprompt-hd"><b>' + esc(it.en || '') + '</b>'
+              + '<button type="button" class="hv-spk-btn" id="hSpkQ" aria-label="질문 듣기">' + ICON_SPK + '</button></div>'
+              + (it.ko ? '<p>' + esc(it.ko) + '</p>' : '') + '</div>'
+              + '<div class="hv-ans-pair">'
+              +   '<div class="hv-ans-col"><h4><span>내 원래 답변</span><span style="font-size:11px;color:#6B7280;font-weight:600">' + (hasAudio ? '녹음 재생 가능' : '음성 없음') + '</span></h4>'
+              +     '<p' + (it.transcript ? '' : ' class="empty"') + '>' + (it.transcript ? esc(it.transcript) : '(녹음된 답변 텍스트가 없습니다)') + '</p>'
+              +     '<div class="hv-vbar" data-sess="' + esc(sess.id) + '" data-no="' + esc(it.no) + '" data-dur="' + knownDur + '">'
+              +       '<button type="button" class="hv-vbtn' + (hasAudio ? '' : ' off') + '" aria-label="내 답변 재생">' + ICON_PLAY + '</button>'
+              +       '<div class="hv-vtrk"><div class="hv-vfill"></div></div>'
+              +       '<span class="hv-vtime">00:00 / ' + fmtMMSS(knownDur) + '</span>'
+              +     '</div>'
+              +   '</div>'
+              +   '<div class="hv-ans-col good"><h4><span>오달이 IH 원어민 교정</span><span class="hv-pill g" style="padding:2px 8px;font-size:10px">구어체 가이드</span></h4>'
+              +     buildFeedbackHTML(it, sess)
+              +   '</div>'
+              + '</div>'
+            : '<div class="hv-empty">표시할 문항 데이터가 없습니다.</div>')
+      +   '</div>'
+
+      +   '<div class="hv-card hv-pad">'
+      +     '<div class="hv-ch"><h3>이 회차 6대 채점 기준</h3><span>목표 IH 76점</span></div>'
+      +     KEYS.map(function (k) {
+              var v = Math.max(0, Math.min(100, target.sc.sub[k] || 0));
+              var col = v >= 76 ? '#0F8A5F' : (v < 60 ? '#E25548' : '#5B44E8');
+              return '<div class="hv-crit-row"><span>' + SUBLABEL[k] + '</span>'
+                + '<div class="hv-bar"><div class="hv-bar-f" style="width:' + v + '%;background:' + col + '"></div><span class="hv-tick-ih"></span></div>'
+                + '<b>' + v + '</b></div>';
+            }).join('')
+      +     '<div class="hv-rx-note"><small>최우선 보완 포인트</small>'
+      +       '<p>' + SUBLABEL[weakK] + ' ' + (target.sc.sub[weakK] || 0) + '점. ' + PRESCRIBE[weakK] + '</p></div>'
+      +   '</div>'
+      + '</section></div>';
+
+    host.innerHTML = html;
+    var spk = document.getElementById('hSpkQ');
+    if (spk && it) {
+      spk.onclick = function () {
+        try { if (window.ttsCancel) window.ttsCancel(); } catch (e) {}
+        stopAudio(false);
+        var wasOn = spk.classList.contains('on');
+        if (speakBtn) { speakBtn.classList.remove('on'); speakBtn = null; }
+        if (wasOn || !window.ttsSpeak) return;
+        spk.classList.add('on'); speakBtn = spk;
+        var done = function () { spk.classList.remove('on'); if (speakBtn === spk) speakBtn = null; };
+        try { Promise.resolve(window.ttsSpeak(it.en)).then(done, done); } catch (e2) { done(); }
+      };
+    }
+  }
+
+  function render() {
+    var host = document.getElementById('hBody');
+    if (!host) return;
+    stopAudio(true);
+    var allChron = (window.store && window.store.get && window.store.get().sessions) || [];
+    if (!allChron.length) {
+      var name = (window.auth && window.auth.name && window.auth.name()) || '';
+      host.innerHTML = '<div class="hv-root">'
+        + '<header class="hv-hd"><div class="hv-hd-l"><button type="button" class="hv-back" id="hBack" aria-label="뒤로">' + CHEV_L + '</button>'
+        + '<div><h1 class="hv-t">시험 결과 모아보기</h1><p class="hv-sub">' + (name ? esc(name) + '님 · ' : '') + '오픽 모의고사 응시 기록</p></div></div></header>'
+        + '<div class="hv-card hv-empty">아직 응시 기록이 없어요.<br>모의고사를 한 번 보면 등급과 성장 추이가 여기에 쌓여요.'
+        + '<div style="margin-top:16px"><button type="button" class="hv-cta" id="hGo">모의고사 보러 가기</button></div></div></div>';
+      wire(host, allChron);
+      syncOn();
+      return;
+    }
+    if (state.selectedId) renderDetail(allChron, host);
+    else renderOverview(allChron, host);
+    wire(host, allChron);
+    syncOn();
+  }
+
+  function wire(host, allChron) {
+    var back = document.getElementById('hBack');
+    if (back) back.onclick = function () {
+      if (state.selectedId) { state.selectedId = null; state.qIdx = 0; render(); window.scrollTo(0, 0); return; }
+      if (window.navScreen) window.navScreen(document.documentElement.classList.contains('shell-consult') ? 'sc-consult' : 'sc-title');
+    };
+    var toOv = document.getElementById('hToOverview');
+    if (toOv) toOv.onclick = function () { state.selectedId = null; state.qIdx = 0; render(); window.scrollTo(0, 0); };
+    var go = document.getElementById('hGo');
+    if (go) go.onclick = function () { if (window.renderLevels) window.renderLevels(); if (window.navScreen) window.navScreen('sc-level'); };
+    var pPrev = document.getElementById('hPrevP'), pNext = document.getElementById('hNextP');
+    if (pPrev) pPrev.onclick = function () { state.page = Math.max(0, state.page - 1); render(); };
+    if (pNext) pNext.onclick = function () { state.page++; render(); };
+    var sPrev = document.getElementById('hSwPrev'), sNext = document.getElementById('hSwNext');
+    if (sPrev) sPrev.onclick = function () { state.swPage = Math.max(0, state.swPage - 1); state._manualSw = true; render(); };
+    if (sNext) sNext.onclick = function () { state.swPage++; state._manualSw = true; render(); };
+
+    host.querySelectorAll('[data-hfilt]').forEach(function (b) {
+      b.onclick = function () { state.filter = b.dataset.hfilt; state.page = 0; render(); };
+    });
+    host.querySelectorAll('[data-open-id]').forEach(function (el) {
+      el.onclick = function () {
+        state.selectedId = el.dataset.openId;
+        state.qIdx = 0;
+        render();
+        window.scrollTo(0, 0);
+      };
+    });
+    host.querySelectorAll('[data-qidx]').forEach(function (b) {
+      b.onclick = function () { state.qIdx = +b.dataset.qidx; render(); };
+    });
+    host.querySelectorAll('.hv-vbar').forEach(function (bar) {
+      var btn = bar.querySelector('.hv-vbtn'), trk = bar.querySelector('.hv-vtrk');
+      if (btn) btn.onclick = function () { toggleAudio(bar); };
+      if (trk) trk.onclick = function (e) {
+        var r = trk.getBoundingClientRect();
+        var ratio = r.width ? Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) : 0;
+        getClip(bar).then(function (clip) {
+          if (!clip) return;
+          var d = (clip.audio.duration && isFinite(clip.audio.duration)) ? clip.audio.duration : (clip.dur || Number(bar.dataset.dur) || 0);
+          if (!d) return;
+          try { clip.audio.currentTime = ratio * d; } catch (ex) {}
+          paintBar(bar, ratio * d, d);
+          if (!curPlay || curPlay.bar !== bar) toggleAudio(bar);
+        });
+      };
+    });
+  }
+
+  function syncOn() {
+    var sc = document.getElementById('sc-history');
+    var on = !!(sc && sc.classList.contains('on'));
+    document.documentElement.classList.toggle('hist-v3-on', on);
+    if (!on) stopAudio(true);
+  }
+  document.addEventListener('opic:nav', function () { syncOn(); setTimeout(syncOn, 60); });
+
+  window.__renderHistoryV3 = render;
+  window.renderHistoryV3Reset = function () { state.selectedId = null; state.qIdx = 0; state.page = 0; };
 })();
 
 /* ===== 91_sound.js ===== */
@@ -31343,6 +32124,254 @@ window.OCV_ART = {
 
   /* 기기 뒤로 가기(79d_back): 한 화면 뒤로 갔으면 true, 첫 화면이면 false */
   window.obConsult = { back: function () { if (step > 0) { show(step - 1); return true; } return false; }, step: function () { return step; }, go: function (i) { show(i); } };
+})();
+
+/* ===== 73c_ob_odari.js ===== */
+/* 73c_ob_odari.js : 상담실 온보딩 첫 인사(#sc-ob #ob0) 오달이 시안 C v4 (8자 스윙 · 발 바닥 고정 · 자연스러운 뒷팔/수달 손 · 0.7초 수염 꿈실) */
+(function () {
+  'use strict';
+
+  var ARM_R = "M692.345 324.101C703.377 324.324 710.504 328.598 715.709 338.143C722.65 335.314 727.873 333.693 735.392 336.64C741.405 339.054 746.194 343.786 748.679 349.769C751.692 357.077 750.717 363.274 747.772 370.265C767.799 386.573 762.756 409.626 741.594 422.287C737.565 424.697 733.874 425.934 729.49 427.519C719.286 457.374 712.765 473.593 691.803 498.687C671.691 522.676 647.168 542.59 619.561 557.349C611.525 561.744 598.437 566.597 591.735 571.353C569.223 587.328 546.856 602.662 523.224 617.003C414.258 683.129 304.09 737.621 175.322 749.086C120.823 750.545 94.5148 690.505 100.659 643.297C104.348 614.954 117.079 582.946 143.428 568.541C149.902 565.015 156.901 562.555 164.158 561.255C172.472 559.804 184.606 561.134 193.994 560.367C219.624 558.274 241.666 554.505 266.65 548.905C300.362 541.397 333.63 532.022 366.301 520.821C412.092 504.639 457.987 482.743 501.128 460.553C534.759 443.254 564.192 423.276 599.606 408.991C619.629 400.915 644.741 381.366 661.987 367.495C662.185 346.735 668.563 326.591 692.345 324.101Z";
+  var TORSO_NEW = "M199.463 432.855C210.248 423.831 210.438 419.628 217.951 408.136C222.518 401.262 227.494 394.67 232.852 388.394C250.787 367.59 273.761 351.237 299.663 341.6C379.529 311.886 481.65 326.111 538.029 394.151C550.746 409.498 560.769 427.337 569.227 445.279C596.32 501.628 601.694 556.825 605.994 618.642C609.878 669.842 609.562 721.274 605.048 772.422C600.793 817.111 590.702 870.512 573.327 912.052C568.188 921.062 563.96 931.731 559.127 940.366C547.275 961.541 529.216 989.789 511.787 1006.34C527.115 1017.7 543.103 1028.33 540.607 1050.38C538.05 1053.23 534.957 1056.1 531.64 1057.94C508.64 1070.7 437.001 1064.64 412.477 1057.62C408.729 1054.08 405.581 1048.22 402.909 1043.72C387.728 1043.25 371.335 1038.44 357.143 1033.29C351.533 1031.25 345.981 1027.89 340.287 1026.17C342.194 1032.02 344.588 1037.79 343.523 1044.04C340.286 1063.03 315.172 1061.97 300.695 1063.09C278.62 1064.8 256.158 1067.44 234.23 1064.19C222.435 1062.44 202.1 1056.19 205.255 1040.79C208.919 1024.85 224.68 1013.88 237.662 1005.53C175.965 946.17 150.68 868.781 143.533 785.186C141.8 752.5 141.1 719.8 141.597 687.68C142.525 665.003 144.501 642.381 147.518 619.886C154.535 567.629 166.756 513.609 188.416 465.297C192.271 456.697 197.174 448.483 199.463 432.855Z";
+  var TAIL = "M573.327 912.052C600.998 944.567 632.678 972.172 673.6 984.244C688.48 988.633 772.713 1006.71 741.824 1033.39C716.073 1055.63 627.359 1050.78 595.41 1050.66L558.19 1050.57C553.804 1050.55 544.698 1050.77 540.607 1050.38L495 1032L525 908L573.327 912.052Z";
+  var LEG_SH = "M322.912 1003.88C324.569 970.324 332.056 937.482 343.673 905.876C351.57 884.389 366.082 854.324 393.419 854.978C400.137 855.139 407.264 858.187 411.779 863.427C431.146 889.322 435.767 937.182 434.549 968.163C434.167 977.859 431.457 991.855 429.713 1000.7C413.902 1012.06 406.678 1019.22 403.318 1039.67C403.097 1041.01 402.96 1042.36 402.909 1043.72C387.728 1043.25 371.335 1038.44 357.143 1033.29C351.533 1031.25 345.981 1027.89 340.287 1026.17C338.226 1018.15 329.151 1009.12 322.912 1003.88Z";
+  var ARM_L_PEEK = "M204 426"
+    + "C192 436 172 458 152 490"
+    + "C118 544 86 608 83 664"
+    + "C81 698 85 722 91 736"
+    + "C77 744 79 766 95 766"
+    + "C100 781 119 784 128 771"
+    + "C134 776 144 768 143 752"
+    + "L182 656"
+    + "L222 446"
+    + "C222 431 214 422 204 426Z";
+  var CHIN = "M172 215 C 158 262, 157 305, 164 343 C 178 433, 276 482, 396 482 C 516 482, 614 433, 628 343 C 635 305, 634 262, 620 215 Q 396 110, 172 215 Z";
+  var HEAD_FUR = "M247.19 102.297C249.28 101.297 250.93 100 252.8 98.6016C261.6 92.1016 270.28 86.2031 280.08 81.2031C337.9 51 405.06 44.2031 467.75 62.1016C488.06 68.1016 505.83 76 523.92 86.8984C530.04 90.6016 540.52 98.8984 545.65 101.602C550.73 93 559.15 84.3984 569.08 81.7969C577.8 79.5 587.04 80.7969 594.82 85.2969C603.79 90.6016 611.49 100.398 613.95 110.5C616.12 119.797 614.53 129.398 609.53 137.5C605.32 144.102 599.72 148.898 592.7 152.297C594.58 157.898 601.73 165.398 604.15 170.703C609.81 183.102 622.71 208.5 623.27 221.703C621.14 224.602 613.63 229.102 610.49 231.102C582.12 248.5 550.82 260.703 518.11 267C519.44 271.102 519.99 273.398 520.82 277.398C521.53 280.797 524.08 292.797 518.57 305.703C516.77 308.297 512.15 315.898 510.49 317.297C504.15 322.703 494.86 327.5 486.72 328.898C471.75 331.297 456.44 327.703 444.12 318.898C439.45 315.5 435.31 311.5 431.83 307C429.56 308.703 426.9 311 424.67 312.898C424.76 322.398 429.83 376.703 411.44 362.5C407.24 359.297 409.25 322.898 409.26 315C401.87 311.297 396.1 306 390.15 300.398C375.81 325.5 350.26 336.602 322.97 324.102C319.69 322.102 316.31 318.602 314.86 316.797C312.03 313.398 311.94 313.398 309.5 307.102C308.87 305 308.01 297.703 307.99 297.703C307.59 286 309.2 278.602 313.11 267.898C269.82 264.398 224.24 257.203 186.01 236.398C181.07 233.703 171.29 229.102 167.47 225.5C167.87 221.797 170.24 215.5 171.49 211.797C178.57 190.602 187.49 171 200.51 152.703C198.02 151.602 196.88 151.203 194.74 149.5C188 145.898 182.36 140.602 178.79 133.797C174.44 125.602 173.59 116 176.45 107.102C186.72 75.2031 230.79 68.8984 247.19 102.297Z";
+  var EAR_L = "M194.72 149.602C187.98 146 182.34 140.703 178.77 133.898C174.42 125.703 173.57 116.102 176.43 107.203C186.7 75.2969 230.77 69 247.17 102.398C237.63 109.102 220.92 128.297 212.57 137.102C210.64 139.102 208.92 142 206.93 144.102L200.49 152.797C198 151.703 196.86 151.297 194.72 149.602Z";
+  var EAR_R = "M545.63 101.703C550.71 93.1016 559.13 84.5 569.06 81.8984C577.78 79.6016 587.02 80.8984 594.8 85.3984C603.77 90.7031 611.47 100.5 613.93 110.602C616.1 119.898 614.51 129.5 609.51 137.602C605.3 144.203 599.7 149 592.68 152.398C588.63 148 585.1 141.5 581.27 137.203C570.17 124.602 558.14 112.797 545.63 101.703Z";
+  var NOSE = "M390.13 300.5C385.19 295.703 379.66 291.602 387.17 285.297C390.32 282.703 394.91 283.398 397.94 285.797C404.08 290.703 409.43 296.898 415.01 302.398C421.11 295.102 431.57 277.5 442.34 285.398C443.35 286.203 443.98 287.398 444.07 288.602C444.63 295.602 435.77 302.203 431.81 307.102C429.54 308.797 426.88 311.102 424.65 313C424.74 322.5 429.81 376.797 411.42 362.602C407.22 359.398 409.23 323 409.24 315.102C401.85 311.398 396.08 306.102 390.13 300.5Z";
+  var EYE_L = "M334.23 218.203C345.56 216.602 353.25 219.5 362.21 227.797C367.78 230.602 377.71 254.398 364.3 252.297C352.76 250.398 357.32 234.102 339.81 231.602C320.47 233.398 326.83 250.398 315.6 258.898C302.03 255.203 307.55 243 312.68 233.898C317.05 226.102 325.48 220.203 334.23 218.203Z";
+  var EYE_R = "M488.83 217.203C525.74 216.703 532.77 270.102 509.36 253.297C508.2 244.297 505.75 238.398 498.58 232.797C475.89 224.797 475.5 254.898 463.48 252.297C461.4 250.703 461.17 250.102 459.95 247.797C459.33 242.898 462.12 237.203 464.62 233.102C470.87 223.203 478.07 219.797 488.83 217.203Z";
+  var WL1 = "M310.81 279.203C314.78 278.602 321.65 278.5 321.58 284C321.18 284.703 320.33 286.297 319.81 286.703C315.95 287.602 312.96 288.297 309.01 288.703L309.2 289C271.92 295 235.15 303.797 199.21 315.398C183.95 320.398 166.83 327.297 152.21 334.102C141.78 339 133.72 335.5 138.88 324.203C140.19 321.297 158.24 314.398 161.74 313.102C197.18 299.203 234.02 289.102 271.63 283.203C282.26 281.398 300.03 279 310.81 279.203Z";
+  var WR1 = "M515.52 281.398C527.58 280.703 539.53 280.297 551.62 280.5C566.67 280.898 659.1 286.703 664.23 291.5C665.49 292.602 666.11 294.297 666.15 296C666.2 297.797 665.79 299.203 664.46 300.398C660.95 303.602 655.08 303.203 650.71 302.797C641.83 302 620.21 299.703 618.35 299.703Q544.11 290.898 511.5 290.898C508.25 290.102 506.12 289.602 505.06 286.203C506.36 281.5 511.58 281.602 515.52 281.398Z";
+  var WR2 = "M503.68 302.5C512.5 302.102 542.85 312.602 552.98 315.602C580.28 323.898 607.86 331.297 635.3 339.102C641.93 341 650.92 345.703 642.87 353.102C628.66 355.898 525.45 320.297 506.75 312.602C504.08 311.5 502.51 310.703 501.46 307.898C501.25 305.703 502.45 304.398 503.68 302.5Z";
+  var WL2 = "M311.47 303.5C315.99 303.5 319.16 299.102 323.87 300.797C329.67 306.297 323.75 309 319.21 311C311.67 315.203 302.18 319 294.26 323.102C281.64 329.602 268.76 336.5 256.6 343.898C247.25 349.5 237.47 356.898 228.37 363C223.07 366.898 218.3 370.602 212.6 373.797C206.22 377.398 200.32 369.5 203.29 364.297C206.82 358.203 215.76 354.203 221.68 350.102C248.74 331.5 280.26 314.203 311.47 303.5Z";
+
+  function parsePath(d) {
+    var tokens = d.match(/[MCLZ]|-?\d*\.?\d+/g);
+    var segs = [], i = 0;
+    while (i < tokens.length) {
+      var cmd = tokens[i++];
+      if (cmd === 'Z') { segs.push({ c: 'Z', pts: [] }); continue; }
+      var n = cmd === 'C' ? 3 : 1, pts = [];
+      for (var k = 0; k < n; k++) pts.push([parseFloat(tokens[i++]), parseFloat(tokens[i++])]);
+      segs.push({ c: cmd, pts: pts });
+    }
+    return segs;
+  }
+  function deformPath(segs, fn) {
+    var out = '';
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      out += s.c;
+      for (var k = 0; k < s.pts.length; k++) {
+        var r = fn(s.pts[k][0], s.pts[k][1]);
+        if (k > 0) out += ' ';
+        out += r[0].toFixed(2) + ' ' + r[1].toFixed(2);
+      }
+    }
+    return out;
+  }
+
+  var parsedTorso = parsePath(TORSO_NEW);
+  var parsedLegSh = parsePath(LEG_SH);
+  var parsedTail = parsePath(TAIL);
+  var PIV_X = 385, PIV_Y = 560, Y_LOCK = 1022, Y_FULL = 490;
+
+  function weight(y) {
+    if (y >= Y_LOCK) return 0;
+    if (y <= Y_FULL) return 1;
+    var u = (Y_LOCK - y) / (Y_LOCK - Y_FULL);
+    return u * u * (3 - 2 * u);
+  }
+  function upperPt(x, y, up) {
+    var dx = (x - PIV_X) * up.sx, dy = (y - PIV_Y) * up.sy;
+    var rad = up.deg * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+    return [PIV_X + up.ux + dx * cs - dy * sn, PIV_Y + up.uy + dx * sn + dy * cs];
+  }
+  function upperTransform(up) {
+    return 'translate(' + (PIV_X + up.ux).toFixed(2) + ' ' + (PIV_Y + up.uy).toFixed(2)
+      + ') rotate(' + up.deg.toFixed(2) + ') scale(' + up.sx.toFixed(4) + ' ' + up.sy.toFixed(4)
+      + ') translate(' + (-PIV_X) + ' ' + (-PIV_Y) + ')';
+  }
+  function rot(deg, cx, cy) { return 'rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')'; }
+  function headT(tx, ty, deg) {
+    return 'translate(' + (396 + tx).toFixed(2) + ' ' + (465 + ty).toFixed(2) + ') rotate(' + deg.toFixed(2) + ') translate(-396 -465)';
+  }
+  function eyeS(sy) {
+    return 'translate(415 238) scale(1 ' + sy.toFixed(3) + ') translate(-415 -238)';
+  }
+  function whiskerAngle(t, delay) {
+    var local = t - 0.7 - (delay || 0);
+    if (local < 0) return 0;
+    var p = (local % 3.6) / 3.6;
+    if (p >= 0.18) return 0;
+    var kf = [[0, 0], [0.03, 4], [0.06, -3.5], [0.09, 3], [0.12, -2], [0.15, 0.6], [0.18, 0]];
+    for (var i = 0; i < kf.length - 1; i++) {
+      if (p >= kf[i][0] && p <= kf[i + 1][0]) {
+        var u = (p - kf[i][0]) / (kf[i + 1][0] - kf[i][0]);
+        var s = u * u * (3 - 2 * u);
+        return kf[i][1] + (kf[i + 1][1] - kf[i][1]) * s;
+      }
+    }
+    return 0;
+  }
+
+  var rig = null, rafId = 0, t0 = 0, wired = false;
+
+  function buildMarkup(svg) {
+    var calNode = svg.querySelector('.cal');
+    var calInner = calNode ? calNode.outerHTML : '';
+    svg.setAttribute('viewBox', '-25 -20 860 1120');
+    svg.innerHTML = ''
+      + '<defs>'
+      + '<clipPath id="obArmClipV4"><rect x="548" y="250" width="275" height="460"/></clipPath>'
+      + '<linearGradient id="obTailGV4" gradientUnits="userSpaceOnUse" x1="545.7" y1="1054.4" x2="693.1" y2="946.3"><stop offset="0" stop-color="#43434E"/><stop offset="1" stop-color="#5B5C6A"/></linearGradient>'
+      + '<linearGradient id="obArmLBackGV4" gradientUnits="userSpaceOnUse" x1="168" y1="590" x2="94" y2="585"><stop offset="0" stop-color="#4B4C5D"/><stop offset="0.45" stop-color="#58596A"/><stop offset="1" stop-color="#646575"/></linearGradient>'
+      + '<linearGradient id="obChinGV4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F8F8FD"/><stop offset="1" stop-color="#DFE1F2"/></linearGradient>'
+      + '</defs>'
+      + '<ellipse class="m-shadow" cx="405" cy="1064" rx="250" ry="25" fill="rgba(30,32,51,0.14)"/>'
+      + '<path class="m-tail-path" fill="url(#obTailGV4)" d="' + TAIL + '"/>'
+      + '<g class="m-upper-back"><g class="m-arm-l"><path fill="url(#obArmLBackGV4)" d="' + ARM_L_PEEK + '"/></g></g>'
+      + '<path class="m-torso-path" fill="#676777" d="' + TORSO_NEW + '"/>'
+      + '<path class="m-legsh-path" fill="#484956" d="' + LEG_SH + '"/>'
+      + '<g class="m-upper">'
+      +   '<g clip-path="url(#obArmClipV4)"><g class="m-arm-r"><path fill="#676777" d="' + ARM_R + '"/></g></g>'
+      +   '<g class="m-head"><g transform="translate(396 478) scale(0.93) translate(-396 -478)">'
+      +     '<path fill="url(#obChinGV4)" stroke="#E2E4EF" stroke-width="3" d="' + CHIN + '"/>'
+      +     '<g class="m-face">'
+      +       '<path fill="#686A7C" d="' + HEAD_FUR + '"/>'
+      +       '<g class="m-ear-l"><path fill="#4A4C5C" d="' + EAR_L + '"/></g>'
+      +       '<g class="m-ear-r"><path fill="#4A4C5C" d="' + EAR_R + '"/></g>'
+      +       '<g class="m-feats">'
+      +         '<path fill="#373741" d="' + NOSE + '"/>'
+      +         '<g class="m-eyes"><path fill="#373741" d="' + EYE_L + '"/><path fill="#373741" d="' + EYE_R + '"/></g>'
+      +         '<g class="m-wl1"><path fill="#373741" d="' + WL1 + '"/></g>'
+      +         '<g class="m-wl2"><path fill="#373741" d="' + WL2 + '"/></g>'
+      +         '<g class="m-wr1"><path fill="#373741" d="' + WR1 + '"/></g>'
+      +         '<g class="m-wr2"><path fill="#373741" d="' + WR2 + '"/></g>'
+      +       '</g>'
+      +     '</g>'
+      +   '</g></g>'
+      +   calInner
+      + '</g>';
+    svg.dataset.odariV4 = '1';
+    rig = {
+      svg: svg,
+      shadow: svg.querySelector('.m-shadow'),
+      upperBack: svg.querySelector('.m-upper-back'),
+      upper: svg.querySelector('.m-upper'),
+      torsoP: svg.querySelector('.m-torso-path'),
+      legShP: svg.querySelector('.m-legsh-path'),
+      tailP: svg.querySelector('.m-tail-path'),
+      armL: svg.querySelector('.m-arm-l'),
+      armR: svg.querySelector('.m-arm-r'),
+      head: svg.querySelector('.m-head'),
+      feats: svg.querySelector('.m-feats'),
+      earL: svg.querySelector('.m-ear-l'),
+      earR: svg.querySelector('.m-ear-r'),
+      eyes: svg.querySelector('.m-eyes'),
+      wl1: svg.querySelector('.m-wl1'),
+      wl2: svg.querySelector('.m-wl2'),
+      wr1: svg.querySelector('.m-wr1'),
+      wr2: svg.querySelector('.m-wr2'),
+      cal: svg.querySelector('.cal')
+    };
+  }
+
+  function setT(el, s) { if (el) el.setAttribute('transform', s); }
+  function applyPose(t) {
+    if (!rig) return;
+    var tc = t * 1.85;
+    var swX = Math.sin(tc), swY = Math.sin(tc * 2), brC = Math.sin(t * 2.25);
+    var up = { ux: swX * 14.5, uy: swY * 3.6, deg: swX * 3.2, sx: 1 + brC * 0.013, sy: 1 - brC * 0.010 };
+    var upT = upperTransform(up);
+    setT(rig.upperBack, upT);
+    setT(rig.upper, upT);
+    var skinFn = function (x, y) {
+      var w = weight(y);
+      if (w <= 0) return [x, y];
+      var u = upperPt(x, y, up);
+      return [x + w * (u[0] - x), y + w * (u[1] - y)];
+    };
+    rig.torsoP.setAttribute('d', deformPath(parsedTorso, skinFn));
+    rig.legShP.setAttribute('d', deformPath(parsedLegSh, skinFn));
+    var wagX = -Math.sin(tc - 0.65) * 9.0;
+    rig.tailP.setAttribute('d', deformPath(parsedTail, function (x, y) {
+      var w = weight(y), u = w > 0 ? upperPt(x, y, up) : [x, y];
+      var bx = x + w * (u[0] - x), by = y + w * (u[1] - y);
+      var tipW = Math.max(0, Math.min(1, (x - 550) / 195));
+      var floorGuard = y >= 1045 ? 0 : Math.max(0, Math.min(1, (1045 - y) / 60));
+      return [bx + wagX * tipW, by - Math.abs(swX) * 5.0 * tipW * floorGuard];
+    }));
+    var armL = swX * 1.15 - Math.sin(tc - 0.45) * 0.65;
+    var armR = 7 + Math.sin(tc * 2 - 0.4) * 15;
+    var hRot = Math.sin(tc - 0.55) * 1.6;
+    setT(rig.armR, rot(armR, 590, 500));
+    setT(rig.armL, rot(armL, 204, 426));
+    setT(rig.head, headT(swX * 0.8, swY * 1.2 + Math.abs(hRot) * 1.4, hRot));
+    setT(rig.feats, 'translate(' + (swX * 6.5).toFixed(2) + ' ' + (swY * 1.6).toFixed(2) + ')');
+    setT(rig.earL, rot(-Math.sin(tc - 0.55) * 2.4, 212, 128));
+    setT(rig.earR, rot(-Math.sin(tc - 0.55) * 2.4, 578, 122));
+    setT(rig.eyes, eyeS(1 - Math.max(0, brC) * 0.06));
+    var wL1 = whiskerAngle(t, 0), wL2 = whiskerAngle(t, 0.08);
+    setT(rig.wl1, rot(wL1, 311, 284));
+    setT(rig.wl2, rot(wL2, 316, 306));
+    setT(rig.wr1, rot(-wL1, 508, 286));
+    setT(rig.wr2, rot(-wL2, 503, 305));
+    setT(rig.cal, 'rotate(' + (-10 + armL * 1.1).toFixed(2) + ' 185 720)');
+    rig.shadow.setAttribute('cx', (405 + swX * 3.5).toFixed(1));
+  }
+
+  function isActive() {
+    var sc = document.getElementById('sc-ob'), ob0 = document.getElementById('ob0');
+    return !!(sc && sc.classList.contains('on') && ob0 && ob0.classList.contains('on'));
+  }
+  function stop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+  function tick(now) {
+    if (!isActive()) { rafId = 0; return; }
+    applyPose((now - t0) / 1000);
+    rafId = requestAnimationFrame(tick);
+  }
+  function sync() {
+    var svg = document.querySelector('#sc-ob #ob0 svg.obodal');
+    if (!svg) return;
+    if (!svg.dataset.odariV4) buildMarkup(svg);
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (!isActive()) { stop(); return; }
+    if (reduce) { stop(); applyPose(0); return; }
+    if (!rafId) { t0 = performance.now(); rafId = requestAnimationFrame(tick); }
+  }
+  function init() {
+    if (wired) return;
+    wired = true;
+    var svg = document.querySelector('#sc-ob #ob0 svg.obodal');
+    if (svg && !svg.dataset.odariV4) buildMarkup(svg);
+    document.addEventListener('opic:nav', sync);
+    document.addEventListener('opic:obstep', sync);
+    sync();
+  }
+  window.__setObOdariTime = function (t) {
+    stop();
+    var svg = document.querySelector('#sc-ob #ob0 svg.obodal');
+    if (svg && !svg.dataset.odariV4) buildMarkup(svg);
+    applyPose(t);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 
 /* ===== 74_auth.js ===== */
