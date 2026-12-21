@@ -4562,7 +4562,7 @@ html:not([data-theme="light"]) #gBody .ih-cat-tab.active {
   }
 }
 
-/* ===== 오캔스픽 2주 스퍼트 전자교재 매거진 2페이지 스프레드 (ocan-v91) ===== */
+/* ===== 오캔스픽 2주 스퍼트 전자교재 매거진 2페이지 스프레드 (ocan-v92) ===== */
 html[data-theme="light"] body:has(#sc-guide.on[data-mode="opic"]) {
   background-color: #E9EDF2;
 }
@@ -4654,6 +4654,7 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
 }
 #gBody .mg-page-l {
   grid-column: 1;
+  grid-row: 1 / span 2;
 }
 #gBody .mg-page-r {
   grid-column: 2;
@@ -4677,6 +4678,7 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
 }
 #gBody .mg-page-im3-l {
   grid-column: 1;
+  grid-row: 1 / span 2;
   padding: 0px;
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr);
@@ -4689,6 +4691,8 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
   background-color: #0F3443;
 }
 #gBody .mg-im3-strip img {
+  position: absolute;
+  inset: 0px;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -5025,9 +5029,12 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
 }
 #gBody .mg-p6-top {
   width: 100%;
-  height: 146px;
+  height: 120px;
   overflow: hidden;
   background-color: #DCE6EC;
+}
+#gBody .mg-p6[data-mag-p6="1"] .mg-p6-top {
+  height: 158px;
 }
 #gBody .mg-p6-top img {
   width: 100%;
@@ -5037,7 +5044,7 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
 }
 #gBody .mg-p6-low {
   position: relative;
-  padding: 16px 18px 18px;
+  padding: 13px 16px 14px;
   overflow: hidden;
   background-color: #F7FAFC;
 }
@@ -5178,12 +5185,12 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   color: #FFFFFF;
   font-weight: 700;
   text-align: left;
-  padding: 7px 9px;
+  padding: 6px 8px;
   border-bottom: 1px solid #136781;
   white-space: nowrap;
 }
 #gBody .mg-tbl td {
-  padding: 7px 9px;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--mg-line);
   vertical-align: top;
   color: var(--mg-sub);
@@ -5263,11 +5270,19 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   font-weight: 800;
   color: var(--mg-ink);
 }
+#gBody .mg-chk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0px 16px;
+}
 #gBody .mg-chk-box .ih-check-row {
   padding: 9px 4px;
   background-color: transparent !important;
   border-bottom: 1px solid var(--mg-line);
   gap: 10px;
+}
+#gBody .mg-chk-grid .ih-check-row:nth-last-child(-n+2) {
+  border-bottom: 0px;
 }
 #gBody .mg-chk-box .ih-check-row:last-child {
   border-bottom: 0px;
@@ -5314,8 +5329,8 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   font-size: 10px;
 }
 #gBody .mg-slot-preview {
-  margin-top: 12px;
-  padding: 14px 16px;
+  margin-top: 9px;
+  padding: 11px 14px;
   background-color: var(--mg-tint);
   border: 0px !important;
   border-radius: 0px !important;
@@ -5323,11 +5338,11 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
 #gBody .mg-combo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  gap: 8px;
+  margin-top: 9px;
 }
 #gBody .mg-combo-card {
-  padding: 10px 12px;
+  padding: 8px 11px;
   border: 1px solid var(--mg-line);
   border-radius: 0px;
   background-color: var(--mg-paper);
@@ -5364,8 +5379,8 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   color: var(--mg-sub);
 }
 #gBody .mg-combo-foot {
-  margin-top: 8px;
-  padding-top: 6px;
+  margin-top: 6px;
+  padding-top: 5px;
   border-top: 1px solid var(--mg-line);
   display: flex;
   align-items: center;
@@ -5375,41 +5390,50 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   color: var(--mg-muted);
 }
 
-/* Question pages: sub-category pill tabs */
+/* Question pages: sub-category tabs (Image-2 style: solid rounded-rect active chip + borderless text inactive tabs) */
 #gBody .mg-spread .ih-category-tabs {
-  padding: 0px !important;
-  margin: 10px 0px 8px 0px !important;
-  border-bottom: 0px !important;
+  padding: 2px 0px !important;
+  margin: 8px 0px 10px 0px !important;
+  border: 0px !important;
   background-color: transparent !important;
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 5px !important;
+  align-items: center !important;
+  gap: 4px 6px !important;
   overflow: visible !important;
 }
 #gBody .mg-spread .ih-cat-tab {
   flex: 0 0 auto !important;
   min-width: 0px !important;
-  padding: 4px 10px !important;
-  border: 1px solid var(--mg-line-strong) !important;
-  border-radius: 999px !important;
-  background-color: var(--mg-paper) !important;
-  color: var(--mg-sub) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
+  padding: 6px 11px !important;
+  border: 0px !important;
+  border-radius: 7px !important;
+  background-color: transparent !important;
+  color: #71717A !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
   text-align: center !important;
   box-shadow: none !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: 5px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+html:not([data-theme="light"]) #gBody .mg-spread .ih-cat-tab:not(.active) {
+  color: #94A3B8 !important;
 }
 #gBody .mg-spread .ih-cat-tab:hover:not(.active) {
-  border-color: var(--mg-teal) !important;
-  color: var(--mg-teal-deep) !important;
+  background-color: var(--mg-tint) !important;
+  color: var(--mg-ink) !important;
+  border: 0px !important;
 }
 #gBody .mg-spread .ih-cat-tab.active {
   background-color: var(--mg-teal) !important;
-  border-color: var(--mg-teal) !important;
+  border: 0px !important;
+  border-radius: 7px !important;
   color: #FFFFFF !important;
+  font-weight: 700 !important;
+  padding: 6px 13px !important;
   box-shadow: none !important;
 }
 #gBody .mg-spread .ih-cat-dot {
@@ -5427,7 +5451,18 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   grid-template-columns: 148px minmax(0, 1fr);
   gap: 14px;
   align-items: stretch;
-  margin: 12px 0px 14px 0px;
+  margin: 10px 0px 12px 0px;
+}
+#gBody .mg-fq.mg-fq-r {
+  margin: 0px 0px 11px 0px;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+}
+#gBody .mg-fq.mg-fq-r .mg-fq-ph {
+  min-height: 92px;
+}
+#gBody .mg-fq.mg-fq-r .mg-fq-body {
+  padding: 9px 12px;
 }
 #gBody .mg-fq-ph {
   overflow: hidden;
@@ -5740,6 +5775,66 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
   text-underline-offset: 3px;
 }
 
+#gBody .mg-r-summary {
+  margin-top: 14px;
+  padding: 11px 14px;
+  background-color: var(--mg-tint);
+  border: 0px;
+  border-radius: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#gBody .mg-r-summary .mg-bonus {
+  margin-top: 0px;
+  padding: 0px;
+  background-color: transparent;
+  border: 0px;
+  font-size: 11.2px;
+  line-height: 1.56;
+  color: var(--mg-sub);
+}
+#gBody .mg-r-summary .mg-mnem {
+  margin-top: 0px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mg-line);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+
+@media (min-width: 1100px) {
+  #gBody .mg-im3-col .mg-3pt {
+    margin-bottom: 42px;
+  }
+  #gBody .mg-im3-col .mg-p5 {
+    margin-top: auto;
+  }
+  #gBody .mg-map-next {
+    margin-top: auto;
+  }
+  #gBody .mg-ans-grid:not(:has(.ih-ans-panel[hidden])) {
+    flex: 1;
+    align-items: stretch;
+  }
+  #gBody .mg-ans-grid:not(:has(.ih-ans-panel[hidden])) .mg-ans-main,
+  #gBody .mg-ans-grid:not(:has(.ih-ans-panel[hidden])) .ih-ans-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  #gBody .mg-ans-grid:not(:has(.ih-ans-panel[hidden])) .ih-ans-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+  }
+  #gBody .mg-q-left-bot .mg-step-grid {
+    flex: 1;
+    align-content: stretch;
+  }
+}
+
 /* Tablet & Mobile Responsive Stack */
 @media (max-width: 1099px) {
   #gBody .mg-spread {
@@ -5797,7 +5892,29 @@ html:not([data-theme="light"]) #gBody .mg-cmp-box.im {
     padding-top: 0px;
     text-align: left;
   }
+  #gBody .mg-spread .ih-category-tabs {
+    gap: 4px 4px !important;
+    margin: 6px 0px 8px 0px !important;
+  }
+  #gBody .mg-spread .ih-cat-tab {
+    min-width: 0px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+  #gBody .mg-spread .ih-cat-tab.active {
+    padding: 5px 10px !important;
+  }
+  #gBody .mg-chk-grid {
+    grid-template-columns: 1fr;
+  }
+  #gBody .mg-chk-grid .ih-check-row:nth-last-child(-n+2) {
+    border-bottom: 1px solid var(--mg-line);
+  }
+  #gBody .mg-chk-grid .ih-check-row:last-child {
+    border-bottom: 0px;
+  }
   #gBody .mg-fq,
+  #gBody .mg-fq.mg-fq-r,
   #gBody .mg-ans-grid,
   #gBody .mg-cheat-g2,
   #gBody .mg-combo-grid,
@@ -21850,7 +21967,7 @@ window.koOf = function (en) {
 })();
 
 /* ===== 95_guide_ui.js ===== */
-/* ===== 오캔스픽 OPIc IH 전자교재 · 서베이 지도 매거진 스프레드 렌더러 (ocan-v91) ===== */
+/* ===== 오캔스픽 OPIc IH 전자교재 · 서베이 지도 매거진 스프레드 렌더러 (ocan-v92) ===== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -22244,7 +22361,7 @@ window.koOf = function (en) {
       +   '<h3 class="mg-sec-t"><span class="mg-sec-num">04</span>실전 답변 4대 체크리스트 (말하기 직후 점검)</h3>'
       +   '<div class="mg-chk-box">'
       +     '<div class="mg-chk-head"><span>실전 답변 4대 체크리스트</span><span id="ihCheckProgress" style="font-size:11px;font-weight:700;color:var(--mg-teal)">' + checkedCnt + ' / 4 점검 완료</span></div>'
-      +     '<div>' + chkRows + '</div>'
+      +     '<div class="mg-chk-grid">' + chkRows + '</div>'
       +   '</div>'
 
       +   '<div class="mg-folio"><span></span><button type="button" class="ih-btn-text" data-gtab="qmap">다음 장 · 서베이 지도</button><span class="mg-folio-line">02<i></i></span></div>'
@@ -22418,10 +22535,10 @@ window.koOf = function (en) {
               }).join('')
           + '</div>'
           + '<div class="mg-cheat-g2">'
-          +   '<div class="mg-cheat-card" style="padding:11px 12px"><div class="mg-cheat-card-b" style="padding:0px"><b>돌발 [식당 · 외식] 묘사 출제 시</b>5번 카페 묘사에서 익힌 아늑한 조명 + 깔끔한 인테리어 + 스트레스 해소 표현을 메뉴 단어만 바꿔 그대로 적용합니다.</div></div>'
-          +   '<div class="mg-cheat-card" style="padding:11px 12px"><div class="mg-cheat-card-b" style="padding:0px"><b>돌발 [교통 · 약속 · 날씨] 사건 출제 시</b>10번 폭우 트러블에서 연습한 갑자기 비가 쏟아져 지연됐지만 침착하게 해결한 스토리를 그대로 가져다 씁니다.</div></div>'
+          +   '<div class="mg-cheat-card"><img src="' + magImgSrc('feel') + '" alt=""><div class="mg-cheat-card-b"><b>돌발 [식당 · 외식] 묘사 출제 시</b>5번 카페 묘사에서 익힌 아늑한 조명 + 깔끔한 인테리어 + 스트레스 해소 표현을 메뉴 단어만 바꿔 그대로 적용합니다.</div></div>'
+          +   '<div class="mg-cheat-card"><img src="' + magImgSrc('rp_solve') + '" alt=""><div class="mg-cheat-card-b"><b>돌발 [교통 · 약속 · 날씨] 사건 출제 시</b>10번 폭우 트러블에서 연습한 갑자기 비가 쏟아져 지연됐지만 침착하게 해결한 스토리를 그대로 가져다 씁니다.</div></div>'
           + '</div>'
-          + '<div class="mg-callout" style="margin-top:12px"><p class="mg-callout-t">다음 단계 안내</p><div class="mg-callout-b"><p>국룰 서베이 적용을 마쳤다면 02번 문항(장소 · 인물 · 사물 묘사)부터 시작해 1콤보 첫 단추 4단 조립 구조를 입에 붙여 보세요.</p></div></div>'
+          + '<div class="mg-callout mg-map-next" style="margin-top:12px"><p class="mg-callout-t">다음 단계 안내</p><div class="mg-callout-b"><p>국룰 서베이 적용을 마쳤다면 02번 문항(장소 · 인물 · 사물 묘사)부터 시작해 1콤보 첫 단추 4단 조립 구조를 입에 붙여 보세요.</p></div></div>'
           : '')
 
       +   '<div class="mg-folio"><span></span><button type="button" class="ih-btn-text" data-gtab="q2">다음 장 · 02번 문항</button><span class="mg-folio-line">04<i></i></span></div>'
@@ -22616,10 +22733,8 @@ window.koOf = function (en) {
     var nextTab = q.no < 15 ? 'q' + (q.no + 1) : null;
     var nextLbl = q.no < 15 ? '다음 장 · ' + (q.no + 1 < 10 ? '0' + (q.no + 1) : (q.no + 1)) + '번 문항' : 'IM3탈출하기 다시 보기';
 
-    return '<article id="' + esc(c.id) + '" class="ih-cat-article mg-cat-contents">'
-      /* LEFT PAGE BODY */
-      + '<div class="mg-q-left-bot">'
-      +   '<div class="mg-fq">'
+    var fqOnRight = (q.id === 'q7' || q.id === 'q12' || q.id === 'q15');
+    var fqHtml = '<div class="mg-fq' + (fqOnRight ? ' mg-fq-r' : '') + '">'
       +     '<div class="mg-fq-ph"><img src="' + magImgSrc(artKey) + '" alt=""></div>'
       +     '<div class="mg-fq-body">'
       +       '<div>'
@@ -22629,7 +22744,12 @@ window.koOf = function (en) {
       +       '</div>'
       +       '<div class="mg-crit-tag"><strong>' + esc(c.criteria.k) + '</strong><span>' + esc(c.criteria.v) + '</span></div>'
       +     '</div>'
-      +   '</div>'
+      +   '</div>';
+
+    return '<article id="' + esc(c.id) + '" class="ih-cat-article mg-cat-contents">'
+      /* LEFT PAGE BODY */
+      + '<div class="mg-q-left-bot">'
+      +   (fqOnRight ? '' : fqHtml)
 
       +   '<h3 class="mg-sec-t first"><span class="mg-sec-num">01</span>출제 포인트</h3>'
       +   '<div class="mg-sec-desc">'
@@ -22645,6 +22765,7 @@ window.koOf = function (en) {
       /* RIGHT PAGE FULL */
       + '<div class="mg-page mg-page-r">'
       +   '<div class="mg-run-hd"><b>오캔오픽 2주 스퍼트 전자교재</b><span>MODEL SCRIPT &amp; KEY CHUNKS</span></div>'
+      +   (fqOnRight ? fqHtml : '')
 
       +   '<h3 class="mg-ans-h">모범답안 완전체 대본</h3>'
       +   '<p class="mg-ans-sub">' + esc(c.ans.note) + '</p>'
@@ -22668,9 +22789,12 @@ window.koOf = function (en) {
       +     '<aside class="mg-side">'
       +       '<h4 class="mg-side-t">핵심 표현 블록</h4>'
       +       '<div class="ih-key-thread">' + keysHtml + '</div>'
-      +       '<div class="mg-bonus"><b class="mg-b-hd">IH 가산점 포인트</b>' + c.bonus + '</div>'
-      +       mnemHtml
       +     '</aside>'
+      +   '</div>'
+
+      +   '<div class="mg-r-summary">'
+      +     '<div class="mg-bonus"><b class="mg-b-hd">IH 가산점 포인트</b>' + c.bonus + '</div>'
+      +     mnemHtml
       +   '</div>'
 
       +   '<div class="ih-foot-nav">'
