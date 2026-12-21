@@ -4746,6 +4746,11 @@ html:not([data-theme="light"]) #gBody .mg-spread::after {
   font-weight: 800;
   letter-spacing: 0.6px;
 }
+@media (max-width: 899.98px) {
+  #gBody .mg-run-hd {
+    display: none !important;
+  }
+}
 #gBody .mg-folio {
   margin-top: auto;
   padding-top: 16px;
@@ -20996,9 +21001,9 @@ window.koOf = function (en) {
 })();
 
 /* ===== 90b_result_pc.js ===== */
-/* 90b_result_pc.js : 시험 결과 화면 PC 컨셉 B 대시보드 + 음성 재생 진행 바
-   - 모바일(899px 이하) DOM 은 90_ui.js 가 그린 그대로 두고, PC(900px 이상)에서만 #resPcB 를 보여 준다.
-   - 왼쪽 사이드바(#tabbar)는 93d_shell.js 가 관리하므로 여기서 만들지 않는다. */
+/* 90b_result_pc.js : 오픽 모의고사 결과 통합 대시보드 (PC · 좁은 PC · 모바일) + 모션 + 문항별 교정 노트 접기/펼치기 + 음성 재생 진행 바
+   - 왼쪽 사이드바(#tabbar)는 93d_shell.js 가 관리하므로 여기서 수정하지 않는다.
+   - #resTop · #resItems · #resRow 는 DOM 에 유지해 #resBack · #resAgain · #aiRun · #resBlogReward 연동을 100% 보존한다. */
 (function () {
   'use strict';
   var origRender = window.renderResult;
@@ -21057,6 +21062,13 @@ window.koOf = function (en) {
   function toast(msg) { if (window.toast) window.toast(msg); else if (window.tell) window.tell(msg); }
   function typeName(t) { return TYPE_NAME[t] || t || ''; }
   function famOf(t) { for (var i = 0; i < FAMS.length; i++) if (FAMS[i].t.indexOf(t) >= 0) return FAMS[i].n; return typeName(t); }
+  function topicLabel(it) {
+    if (!it) return '';
+    if (it.topicKo) return it.topicKo;
+    if (window.TOPICS && it.topic && window.TOPICS[it.topic] && window.TOPICS[it.topic].ko) return window.TOPICS[it.topic].ko;
+    if (it.section) return it.section;
+    return it.topic || '';
+  }
   function knownDurOf(it) {
     var m = it && it.result && it.result.metrics;
     return Math.max(0, Number((m && m.totalSec) || (it && (it.durationSec || it.sec || it.dur)) || 0) || 0);
@@ -21065,6 +21077,9 @@ window.koOf = function (en) {
     if (!lv) return -1;
     if (lv === 'NM' || lv === 'NH' || lv === 'NL') return 0;
     return LAD.indexOf(lv);
+  }
+  function isReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
   }
 
   /* ================= CSS ================= */
@@ -21075,40 +21090,38 @@ window.koOf = function (en) {
     + '.oc-vbar-trk{flex:1;height:6px;border-radius:999px;background:#E5E7EB;position:relative;cursor:pointer;overflow:hidden}'
     + '.oc-vbar-fill{height:100%;width:0%;border-radius:999px;background:#5B44E8}'
     + '.oc-vbar-time{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#4B5563;flex:none;min-width:68px;text-align:right}'
-    + '#resPcB{display:none}'
-    + '@media (max-width: 899.98px){#resPcB{display:none !important}}'
+    /* Unified #resPcB across PC, narrow PC, and mobile */
     + 'html[data-theme="light"].res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html[data-theme="light"].res-pcb-on body::before,html[data-theme="light"].res-pcb-on body::after,html[data-theme="light"].res-pcb-on .appbg{display:none !important}'
-    + '@media (min-width: 900px){'
-    + 'html.res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
-    + 'html.res-pcb-on body::before,html.res-pcb-on body::after,html.res-pcb-on .appbg{display:none !important}'
     + 'html.res-pcb-on .wrap{max-width:none !important;padding:0px 0px 48px !important;margin:0px !important}'
     + 'html.res-pcb-on #sc-result{max-width:none !important}'
-    + '#sc-result > .tsr{max-width:1180px;margin:0px auto;padding:26px 32px 56px}'
+    + '#sc-result > .tsr{max-width:1180px;margin:0px auto;padding:26px 32px 84px}'
     + '#sc-result > .tsr > #resTop,#sc-result > .tsr > .tsr-card,#sc-result > .tsr > .tsr-row{display:none !important}'
-    + '#resPcB{display:block;color:#141622;font-size:13px}'
+    + '#resPcB{display:block;color:#141622;font-size:13px;word-break:keep-all}'
     + '#sc-result #resBlogReward .bdr-card{margin-top:18px;border:1px solid #E5E7EB;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04);border-radius:16px}'
-    + '}'
-    + '#resPcB .pcb-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}'
-    + '#resPcB .pcb-hd-l{display:flex;align-items:center;gap:14px;min-width:0}'
+    /* Header */
+    + '#resPcB .pcb-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:18px}'
+    + '#resPcB .pcb-hd-l{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0}'
+    + '#resPcB .pcb-hd-l > div{min-width:0}'
     + '#resPcB .pcb-back{width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#1F2430;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
-    + '#resPcB .pcb-t{font-size:22px;font-weight:800;color:#141622;line-height:28px;margin:0px}'
-    + '#resPcB .pcb-sub{font-size:13px;color:#6B7280;margin:2px 0px 0px;line-height:18px}'
-    + '#resPcB .pcb-hd-r{display:flex;align-items:center;gap:10px;flex:none}'
-    + '#resPcB .pcb-seg{display:inline-flex;background:#ECEEF2;padding:3px;border-radius:999px}'
-    + '#resPcB .pcb-seg button{height:32px;padding:0px 14px;border-radius:999px;border:0px;background:transparent;color:#4B5563;font-size:12.5px;font-weight:700;cursor:pointer}'
+    + '#resPcB .pcb-t{font-size:22px;font-weight:800;color:#141622;line-height:28px;margin:0px;white-space:nowrap;word-break:keep-all;letter-spacing:-0.4px}'
+    + '#resPcB .pcb-sub{font-size:13px;color:#6B7280;margin:2px 0px 0px;line-height:18px;word-break:keep-all}'
+    + '#resPcB .pcb-hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}'
+    + '#resPcB .pcb-seg{display:inline-flex;background:#ECEEF2;padding:3px;border-radius:999px;max-width:100%}'
+    + '#resPcB .pcb-seg button{height:32px;padding:0px 14px;border-radius:999px;border:0px;background:transparent;color:#4B5563;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color 0.16s ease,color 0.16s ease}'
     + '#resPcB .pcb-seg button.on{background:#FFFFFF;color:#141622;box-shadow:0px 1px 3px rgba(15, 23, 42, 0.08)}'
-    + '#resPcB .pcb-ai{height:38px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D5D8E0;color:#1F2430;font-size:13px;font-weight:700;cursor:pointer}'
-    + '#resPcB .pcb-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}'
+    + '#resPcB .pcb-ai{height:38px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D5D8E0;color:#1F2430;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}'
+    + '#resPcB .pcb-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}'
+    /* Cards & Hero Strip */
     + '#resPcB .pcb-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04)}'
-    + '#resPcB .pcb-hero-strip{display:grid;grid-template-columns:278px 1fr 310px;margin-bottom:16px}'
-    + '#resPcB .pcb-ring-col{display:flex;align-items:center;gap:12px;padding:20px 16px;border-right:1px solid #ECEEF2}'
+    + '#resPcB .pcb-hero-strip{display:grid;grid-template-columns:268px minmax(320px, 1fr) 296px;margin-bottom:16px;overflow:hidden}'
+    + '#resPcB .pcb-ring-col{display:flex;align-items:center;gap:12px;padding:20px 16px;border-right:1px solid #ECEEF2;min-width:0}'
     + '#resPcB .pcb-ring{position:relative;width:112px;height:112px;flex:none}'
-    + '#resPcB .pcb-ring svg{display:block}'
+    + '#resPcB .pcb-ring svg{display:block;width:112px;height:112px}'
     + '#resPcB .pcb-ring-c{position:absolute;left:0px;top:0px;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}'
     + '#resPcB .pcb-ring-c small{font-size:10px;color:#6B7280;line-height:14px}'
     + '#resPcB .pcb-ring-c b{font-size:26px;font-weight:900;color:#5B44E8;line-height:30px}'
-    + '#resPcB .pcb-ring-c span{font-size:11px;color:#6B7280;line-height:15px}'
+    + '#resPcB .pcb-ring-c span{font-size:11px;color:#6B7280;line-height:15px;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-ring-i{min-width:0;display:flex;flex-direction:column;gap:8px}'
     + '#resPcB .pcb-delta{display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:999px;border:0px;font-size:11px;font-weight:700;line-height:15px;background:#ECFDF5;color:#0F8A5F;white-space:nowrap}'
     + '#resPcB .pcb-delta.n{background:#F3F4F6;color:#4B5563}'
@@ -21117,51 +21130,52 @@ window.koOf = function (en) {
     + '#resPcB .pcb-ladder-col{padding:20px 22px;border-right:1px solid #ECEEF2;min-width:0}'
     + '#resPcB .pcb-lad-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}'
     + '#resPcB .pcb-lad-hd b{font-size:12px;font-weight:700;color:#4B5563}'
-    + '#resPcB .pcb-lad-hd span{font-size:12px;color:#6B7280}'
-    + '#resPcB .pcb-lad{position:relative;display:grid;grid-template-columns:repeat(7,1fr)}'
+    + '#resPcB .pcb-lad-hd span{font-size:12px;color:#6B7280;white-space:nowrap}'
+    + '#resPcB .pcb-lad{position:relative;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr))}'
     + '#resPcB .pcb-lad-trk{position:absolute;left:7.142857%;right:7.142857%;top:9px;height:4px;background:#E5E7EB;border-radius:999px}'
     + '#resPcB .pcb-lad-fill{height:4px;background:#5B44E8;border-radius:999px}'
-    + '#resPcB .pcb-lad-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px}'
+    + '#resPcB .pcb-lad-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}'
     + '#resPcB .pcb-lad-d{height:22px;display:flex;align-items:center;justify-content:center}'
     + '#resPcB .pcb-lad-d i{display:block;border-radius:50%;box-sizing:border-box}'
     + '#resPcB .pcb-lad-n.pass .pcb-lad-d i{width:14px;height:14px;background:#5B44E8}'
     + '#resPcB .pcb-lad-n.cur .pcb-lad-d i{width:22px;height:22px;background:#FFFFFF;border:6px solid #5B44E8;box-shadow:0px 0px 0px 4px rgba(91, 68, 232, 0.14)}'
     + '#resPcB .pcb-lad-n.goal .pcb-lad-d i{width:16px;height:16px;background:#FFFFFF;border:2px dashed #0F8A5F}'
     + '#resPcB .pcb-lad-n.fut .pcb-lad-d i{width:14px;height:14px;background:#FFFFFF;border:2px solid #D1D5DB}'
-    + '#resPcB .pcb-lad-n span{font-size:11.5px;font-weight:700;color:#9CA3AF}'
+    + '#resPcB .pcb-lad-n span{font-size:11.5px;font-weight:700;color:#9CA3AF;white-space:nowrap}'
     + '#resPcB .pcb-lad-n.pass span{color:#4B5563}'
     + '#resPcB .pcb-lad-n.cur span{color:#5B44E8;font-weight:900}'
     + '#resPcB .pcb-lad-n.goal span{color:#0F8A5F}'
-    + '#resPcB .pcb-hist{font-size:12px;color:#6B7280;margin:16px 0px 0px;line-height:18px}'
-    + '#resPcB .pcb-kpi4{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}'
-    + '#resPcB .pcb-kpi{background:#F7F8FA;border:0px;border-radius:12px;padding:11px 14px}'
+    + '#resPcB .pcb-hist{font-size:12px;color:#6B7280;margin:16px 0px 0px;line-height:18px;word-break:keep-all}'
+    + '#resPcB .pcb-kpi4{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;min-width:0}'
+    + '#resPcB .pcb-kpi{background:#F7F8FA;border:0px;border-radius:12px;padding:11px 14px;min-width:0}'
     + '#resPcB .pcb-kpi small{display:block;font-size:11px;color:#6B7280;line-height:15px}'
     + '#resPcB .pcb-kpi b{font-size:20px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums;line-height:26px}'
     + '#resPcB .pcb-kpi i{font-style:normal;font-size:11px;color:#6B7280;margin-left:3px}'
-    + '#resPcB .pcb-mid-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;margin-bottom:26px}'
-    + '#resPcB .pcb-pad{padding:20px 22px}'
-    + '#resPcB .pcb-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}'
+    /* Mid Grid */
+    + '#resPcB .pcb-mid-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;margin-bottom:0px}'
+    + '#resPcB .pcb-pad{padding:20px 22px;min-width:0}'
+    + '#resPcB .pcb-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}'
     + '#resPcB .pcb-ch h3{font-size:15px;font-weight:800;color:#141622;margin:0px}'
     + '#resPcB .pcb-ch span{font-size:11.5px;color:#6B7280}'
     + '#resPcB .pcb-fam{display:grid;grid-template-columns:96px 1fr 98px;align-items:center;gap:12px;margin-bottom:13px}'
     + '#resPcB .pcb-fam-n b{display:block;font-size:13px;font-weight:700;color:#1F2430;line-height:17px}'
     + '#resPcB .pcb-fam-n small{font-size:11px;color:#9CA3AF}'
-    + '#resPcB .pcb-fam-bar{position:relative;height:9px;background:#ECEEF2;border-radius:999px}'
+    + '#resPcB .pcb-fam-bar{position:relative;height:9px;background:#ECEEF2;border-radius:999px;overflow:visible}'
     + '#resPcB .pcb-fam-fill{height:9px;border-radius:999px;background:#5B44E8}'
     + '#resPcB .pcb-fam-fill.lo{background:#E25548}'
     + '#resPcB .pcb-tick{position:absolute;left:76%;top:-4px;height:17px;border-left:1.5px dashed #0F8A5F}'
-    + '#resPcB .pcb-fam-s{text-align:right;font-size:12px;font-weight:700;line-height:16px;color:#4B5563}'
+    + '#resPcB .pcb-fam-s{text-align:right;font-size:12px;font-weight:700;line-height:16px;color:#4B5563;white-space:nowrap}'
     + '#resPcB .pcb-fam-s b{font-size:15px;font-weight:900;color:#141622;margin-right:4px;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-fam-s .st-hi{color:#0F8A5F}'
     + '#resPcB .pcb-fam-s .st-lo{color:#D9483B}'
     + '#resPcB .pcb-spk-sec{border-top:1px solid #ECEEF2;margin-top:18px;padding-top:14px}'
-    + '#resPcB .pcb-spk-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}'
+    + '#resPcB .pcb-spk-hd{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px;flex-wrap:wrap}'
     + '#resPcB .pcb-spk-hd b{font-size:12px;font-weight:700;color:#4B5563}'
     + '#resPcB .pcb-spk-hd span{font-size:11.5px;color:#6B7280}'
     + '#resPcB .pcb-spk{display:flex;align-items:flex-end;gap:6px;height:112px;border-bottom:1px solid #E5E7EB}'
     + '#resPcB .pcb-spk-c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;cursor:pointer;background:transparent;border:0px;padding:0px}'
     + '#resPcB .pcb-spk-c em{font-style:normal;font-size:10px;font-variant-numeric:tabular-nums;color:#4B5563;line-height:13px}'
-    + '#resPcB .pcb-spk-c i{display:block;width:100%;max-width:26px;border-radius:6px 6px 0px 0px;background:#6E59EB}'
+    + '#resPcB .pcb-spk-c i{display:block;width:100%;max-width:26px;border-radius:6px 6px 0px 0px;background:#6E59EB;transform-origin:center bottom}'
     + '#resPcB .pcb-spk-c i.lo{background:#E25548}'
     + '#resPcB .pcb-spk-c i.hi{background:#0F8A5F}'
     + '#resPcB .pcb-spk-c i.z{background:#D1D5DB}'
@@ -21170,14 +21184,18 @@ window.koOf = function (en) {
     + '#resPcB .pcb-radar{display:block;margin:0px auto;max-width:286px;width:100%;height:auto}'
     + '#resPcB .pcb-rx{background:#F7F8FA;border:0px;border-radius:12px;padding:11px 14px;margin-top:10px}'
     + '#resPcB .pcb-rx small{display:block;font-size:11px;font-weight:800;color:#6B7280;line-height:15px}'
-    + '#resPcB .pcb-rx b{font-size:13px;font-weight:800;color:#141622}'
+    + '#resPcB .pcb-rx b{font-size:13px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-rx p{margin:3px 0px 0px;font-size:12px;color:#4B5563;line-height:17px}'
-    + '#resPcB .pcb-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}'
-    + '#resPcB .pcb-sec-hd-l{display:flex;align-items:center;gap:12px;flex-wrap:wrap}'
+    /* Collapsible Question Notes Section */
+    + '#resPcB #pcbQSec{margin-top:24px}'
+    + '#resPcB #pcbQSec.pcb-sec-open{animation:pcbSecIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both}'
+    + '@keyframes pcbSecIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0px)}}'
+    + '#resPcB .pcb-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}'
+    + '#resPcB .pcb-sec-hd-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
     + '#resPcB .pcb-sec-hd h3{font-size:17px;font-weight:800;color:#141622;margin:0px}'
     + '#resPcB .pcb-badge{background:#F3F4F6;color:#4B5563;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}'
     + '#resPcB .pcb-toggle{height:36px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D5D8E0;font-size:12.5px;font-weight:700;color:#1F2430;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}'
-    + '#resPcB .pcb-q-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}'
+    + '#resPcB .pcb-q-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}'
     + '#resPcB #pcbMoreGrid{margin-top:16px}'
     + '#resPcB .pcb-qcard{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:20px 22px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04);display:flex;flex-direction:column;gap:12px;min-width:0}'
     + '#resPcB .pcb-qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}'
@@ -21202,22 +21220,98 @@ window.koOf = function (en) {
     + '#resPcB .pcb-qtx.empty{color:#9CA3AF}'
     + '#resPcB .pcb-fixp{margin:0px 0px 4px;font-size:12.5px;color:#1F2430;line-height:19px}'
     + '#resPcB .pcb-fixp b{color:#0F8A5F}'
-    + '#resPcB .pcb-mm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}'
+    + '#resPcB .pcb-mm{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px}'
     + '#resPcB .pcb-mm div{background:#F7F8FA;border:0px;border-radius:10px;padding:9px 8px;text-align:center}'
     + '#resPcB .pcb-mm small{display:block;font-size:10.5px;color:#6B7280;line-height:14px}'
     + '#resPcB .pcb-mm b{font-size:13px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-qact{display:flex;gap:8px}'
-    + '#resPcB .pcb-qact .p{flex:1;height:36px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;cursor:pointer}'
-    + '#resPcB .pcb-qact .s{height:36px;padding:0px 14px;border-radius:999px;background:#FFFFFF;color:#374151;border:1px solid #D5D8E0;font-size:12.5px;font-weight:700;cursor:pointer}';
+    + '#resPcB .pcb-qact .p{flex:1;height:36px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0px 14px}'
+    + '#resPcB .pcb-qact .s{height:36px;padding:0px 14px;border-radius:999px;background:#FFFFFF;color:#374151;border:1px solid #D5D8E0;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}'
+    /* Motion states */
+    + '#resPcB .pcb-anim-card{opacity:0;transform:translateY(16px);transition:opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)}'
+    + '#resPcB .pcb-anim-card.in{opacity:1;transform:translateY(0px)}'
+    + '#resPcB .pcb-ring-arc{transition:stroke-dashoffset 1.05s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#resPcB .pcb-lad-fill{transition:width 0.92s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#resPcB .pcb-fam-fill{transition:width 0.92s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#resPcB .pcb-spk-c i{transition:transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)}'
+    + '#resPcB .pcb-spk-c i.pcb-bar-pre{transform:scaleY(0)}'
+    + '#resPcB .pcb-radar-user{transform-origin:145px 112px;transition:opacity 0.72s ease,transform 0.88s cubic-bezier(0.22, 1, 0.36, 1)}'
+    + '#resPcB .pcb-radar-user.pcb-rad-pre{opacity:0;transform:scale(0.12)}'
+    + '@media (prefers-reduced-motion: reduce){'
+    + '#resPcB .pcb-anim-card,#resPcB .pcb-ring-arc,#resPcB .pcb-lad-fill,#resPcB .pcb-fam-fill,#resPcB .pcb-spk-c i,#resPcB .pcb-radar-user{transition:none !important;opacity:1 !important;transform:none !important}'
+    + '#resPcB #pcbQSec.pcb-sec-open{animation:none !important}'
+    + '}'
+    /* Dark theme support */
+    + 'html:not([data-theme="light"]) #resPcB{color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-card,html:not([data-theme="light"]) #resPcB .pcb-qcard,html:not([data-theme="light"]) #resPcB .pcb-back,html:not([data-theme="light"]) #resPcB .pcb-ai,html:not([data-theme="light"]) #resPcB .pcb-toggle,html:not([data-theme="light"]) #resPcB .pcb-spk-btn:not(.on),html:not([data-theme="light"]) #resPcB .pcb-qact .s{background:#161B26;border-color:#263042;color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-t,html:not([data-theme="light"]) #resPcB .pcb-ch h3,html:not([data-theme="light"]) #resPcB .pcb-kpi b,html:not([data-theme="light"]) #resPcB .pcb-fam-n b,html:not([data-theme="light"]) #resPcB .pcb-fam-s b,html:not([data-theme="light"]) #resPcB .pcb-rx b,html:not([data-theme="light"]) #resPcB .pcb-sec-hd h3,html:not([data-theme="light"]) #resPcB .pcb-qtitle,html:not([data-theme="light"]) #resPcB .pcb-qen,html:not([data-theme="light"]) #resPcB .pcb-qtx:not(.empty),html:not([data-theme="light"]) #resPcB .pcb-mm b,html:not([data-theme="light"]) #resPcB .pcb-gap b,html:not([data-theme="light"]) #resPcB .pcb-fixp{color:#F1F5F9}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-kpi,html:not([data-theme="light"]) #resPcB .pcb-rx,html:not([data-theme="light"]) #resPcB .pcb-qbox,html:not([data-theme="light"]) #resPcB .pcb-mm div,html:not([data-theme="light"]) #resPcB .oc-vbar{background:#1E2534;border-color:#263042}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-qbox.fix{background:#162923}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-seg{background:#1E2534}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-seg button{color:#94A3B8}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-seg button.on{background:#313C52;color:#FFFFFF}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-ring-col,html:not([data-theme="light"]) #resPcB .pcb-ladder-col,html:not([data-theme="light"]) #resPcB .pcb-kpi4,html:not([data-theme="light"]) #resPcB .pcb-spk-sec,html:not([data-theme="light"]) #resPcB .pcb-spk{border-color:#263042}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-fam-bar,html:not([data-theme="light"]) #resPcB .pcb-lad-trk,html:not([data-theme="light"]) .oc-vbar-trk{background:#2A3446}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-badge,html:not([data-theme="light"]) #resPcB .pcb-qpill:not(.weak),html:not([data-theme="light"]) #resPcB .pcb-delta.n{background:#1E2534;color:#CBD5E1}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-sub,html:not([data-theme="light"]) #resPcB .pcb-gap,html:not([data-theme="light"]) #resPcB .pcb-hist,html:not([data-theme="light"]) #resPcB .pcb-rx p,html:not([data-theme="light"]) #resPcB .pcb-qko,html:not([data-theme="light"]) #resPcB .pcb-lad-hd b,html:not([data-theme="light"]) #resPcB .pcb-spk-hd b{color:#CBD5E1}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-radar text.pcb-rad-lbl{fill:#CBD5E1}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-radar polygon.pcb-rad-grid{stroke:#2A3446}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-radar line.pcb-rad-axis{stroke:#2A3446}'
+    + 'html:not([data-theme="light"]) #resPcB .pcb-ring-track{stroke:#2A3446}'
+    /* Intermediate Narrow PC (900px ~ 1259.98px, with 230px #tabbar sidebar) & Tablet Portrait (640px ~ 899.98px) */
+    + '@media (min-width: 900px) and (max-width: 1259.98px){'
+    + '#sc-result > .tsr{padding:22px 22px 84px}'
+    + '#resPcB .pcb-hero-strip{grid-template-columns:minmax(236px, 0.95fr) minmax(256px, 1.05fr)}'
+    + '#resPcB .pcb-ring-col{grid-column:1;grid-row:1;border-right:1px solid #ECEEF2;border-bottom:1px solid #ECEEF2}'
+    + '#resPcB .pcb-kpi4{grid-column:2;grid-row:1;border-bottom:1px solid #ECEEF2}'
+    + '#resPcB .pcb-ladder-col{grid-column:1 / -1;grid-row:2;border-right:0px;padding:18px 20px}'
+    + '}'
+    + '@media (min-width: 640px) and (max-width: 899.98px){'
+    + '#resPcB .pcb-hero-strip{grid-template-columns:minmax(236px, 0.95fr) minmax(256px, 1.05fr)}'
+    + '#resPcB .pcb-ring-col{grid-column:1;grid-row:1;border-right:1px solid #ECEEF2;border-bottom:1px solid #ECEEF2}'
+    + '#resPcB .pcb-kpi4{grid-column:2;grid-row:1;border-bottom:1px solid #ECEEF2}'
+    + '#resPcB .pcb-ladder-col{grid-column:1 / -1;grid-row:2;border-right:0px;padding:18px 20px}'
+    + '}'
+    + '@media (max-width: 1119.98px){'
+    + '#resPcB .pcb-mid-grid,#resPcB .pcb-q-grid{grid-template-columns:1fr}'
+    + '}'
+    /* Mobile & Phone */
+    + '@media (max-width: 899.98px){'
+    + '#sc-result > .tsr{max-width:none;margin:0px;padding:16px 14px 88px}'
+    + '#resPcB .pcb-t{font-size:20px;line-height:26px}'
+    + '#resPcB .pcb-sub{font-size:12px;line-height:17px}'
+    + '#resPcB .pcb-pad{padding:16px}'
+    + '#resPcB .pcb-qcard{padding:16px}'
+    + '}'
+    + '@media (max-width: 639.98px){'
+    + '#resPcB .pcb-hero-strip{grid-template-columns:1fr}'
+    + '#resPcB .pcb-ring-col{grid-column:1;grid-row:auto;border-right:0px;border-bottom:1px solid #ECEEF2;padding:16px}'
+    + '#resPcB .pcb-ladder-col{grid-column:1;grid-row:auto;border-right:0px;border-bottom:1px solid #ECEEF2;padding:16px}'
+    + '#resPcB .pcb-lad-hd{flex-wrap:wrap;gap:4px 10px;margin-bottom:14px}'
+    + '#resPcB .pcb-kpi4{grid-column:1;grid-row:auto;border-bottom:0px;padding:14px}'
+    + '#resPcB .pcb-seg button{padding:0px 11px;font-size:12px}'
+    + '#resPcB .pcb-cta,#resPcB .pcb-ai{height:36px;padding:0px 14px;font-size:12px}'
+    + '#resPcB .pcb-fam{grid-template-columns:78px 1fr 84px;gap:8px}'
+    + '#resPcB .pcb-fam-s{font-size:11px}'
+    + '#resPcB .pcb-fam-s b{font-size:14px}'
+    + '#resPcB .pcb-spk{gap:3px}'
+    + '#resPcB .pcb-spk-l{gap:3px}'
+    + '#resPcB .pcb-spk-l span{font-size:10px}'
+    + '#resPcB .pcb-mm{grid-template-columns:repeat(2, minmax(0, 1fr))}'
+    + '#resPcB .pcb-qact{flex-wrap:wrap}'
+    + '#resPcB .pcb-qact .p{min-width:160px}'
+    + '}';
+
   (function () {
-    if (document.getElementById('resPcbCss')) return;
+    var old = document.getElementById('resPcbCss');
+    if (old) { old.textContent = CSS; return; }
     var st = document.createElement('style'); st.id = 'resPcbCss'; st.textContent = CSS;
     document.head.appendChild(st);
   })();
 
   /* ================= 음성 재생 진행 바 ================= */
-  var clips = {};      /* 'sessId#no' : { audio, dur, state } */
-  var cur = null;      /* { bar, clip } 재생 중인 하나 */
+  var clips = {};
+  var cur = null;
   var raf = 0;
 
   function vbarHTML(it, sessId) {
@@ -21327,32 +21421,155 @@ window.koOf = function (en) {
     if (btn) { e.stopPropagation(); toggleBar(btn.closest('.oc-vbar')); }
   }, true);
 
-  /* 모바일 문항 카드: 기본 audio 컨트롤 대신 같은 진행 바 */
   function enhanceMobile(sess) {
     var list = document.querySelectorAll('#resItems .qitem');
     Array.prototype.forEach.call(list, function (q, idx) {
       var it = sess.items[idx]; if (!it || !it.result) return;
-      var blks = q.querySelectorAll('.blk'), host = null;
-      Array.prototype.forEach.call(blks, function (b) { var h = b.querySelector('h4'); if (!host && h && /^내 답변/.test(h.textContent || '')) host = b; });
-      if (!host || host.querySelector('.oc-vbar')) return;
-      var clip = host.querySelector('.clip'); if (clip && clip.parentNode) clip.parentNode.removeChild(clip);
-      host.insertAdjacentHTML('beforeend', vbarHTML(it, sess.id));
+      var blks = q.querySelectorAll('.blk'), hostEl = null;
+      Array.prototype.forEach.call(blks, function (b) { var h = b.querySelector('h4'); if (!hostEl && h && /^내 답변/.test(h.textContent || '')) hostEl = b; });
+      if (!hostEl || hostEl.querySelector('.oc-vbar')) return;
+      var clip = hostEl.querySelector('.clip'); if (clip && clip.parentNode) clip.parentNode.removeChild(clip);
+      hostEl.insertAdjacentHTML('beforeend', vbarHTML(it, sess.id));
     });
   }
 
-  /* ================= PC 대시보드 ================= */
+  /* ================= 카운터 & 모션 ================= */
+  var activeIOs = [];
+  function clearIOs() {
+    activeIOs.forEach(function (io) { try { io.disconnect(); } catch (e) {} });
+    activeIOs = [];
+  }
+  function countText(el, target, mode, dur) {
+    if (!el || isReduced()) return;
+    target = Number(target) || 0;
+    if (target === 0) return;
+    var start = null;
+    dur = dur || 750;
+    function format(v) {
+      if (mode === 'mmss') return pad2MMSS(v);
+      if (mode === 'score100') return Math.round(v) + ' / 100점';
+      if (mode === 'pt') return Math.round(v) + '점';
+      return String(Math.round(v));
+    }
+    el.textContent = format(0);
+    function step(now) {
+      if (start === null) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = format(p >= 1 ? target : target * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function countScope(scope) {
+    if (!scope || isReduced()) return;
+    scope.querySelectorAll('[data-cnt]').forEach(function (el) {
+      if (el.__pcbCntDone) return;
+      el.__pcbCntDone = true;
+      countText(el, Number(el.dataset.cnt) || 0, el.dataset.cntMode || 'int', 750);
+    });
+  }
+  function observeOnce(el, fn) {
+    if (!el) return;
+    if (isReduced() || !('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          io.disconnect();
+          fn();
+          return;
+        }
+      }
+    }, { threshold: 0.1 });
+    io.observe(el);
+    activeIOs.push(io);
+  }
+  function runPcbMotion(root) {
+    clearIOs();
+    if (!root || isReduced()) return;
+    /* 1) Cards fade-up */
+    var cards = root.querySelectorAll('.pcb-hero-strip, .pcb-mid-grid > .pcb-card');
+    cards.forEach(function (c, i) {
+      c.classList.add('pcb-anim-card');
+      c.style.transitionDelay = (i * 70) + 'ms';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { c.classList.add('in'); });
+      });
+    });
+    /* 2) Hero ring stroke + score count + ladder fill + 4 KPI counters */
+    var arc = root.querySelector('.pcb-ring-arc');
+    if (arc && arc.dataset.off != null) {
+      var fullC = arc.dataset.c || '301.59';
+      arc.style.strokeDashoffset = fullC;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { arc.style.strokeDashoffset = arc.dataset.off; });
+      });
+    }
+    var ladFill = root.querySelector('.pcb-lad-fill');
+    if (ladFill && ladFill.dataset.targetW != null) {
+      ladFill.style.width = '0%';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { ladFill.style.width = ladFill.dataset.targetW + '%'; });
+      });
+    }
+    var hero = root.querySelector('.pcb-hero-strip');
+    if (hero) countScope(hero);
+    /* 3) 5-family bars + scores */
+    var famCard = root.querySelector('.pcb-fam-wrap');
+    if (famCard) {
+      famCard.querySelectorAll('.pcb-fam-fill').forEach(function (b) { b.style.width = '0%'; });
+      observeOnce(famCard, function () {
+        requestAnimationFrame(function () {
+          famCard.querySelectorAll('.pcb-fam-fill').forEach(function (b, idx) {
+            b.style.transitionDelay = (idx * 55) + 'ms';
+            b.style.width = (b.dataset.targetW || 0) + '%';
+          });
+        });
+        countScope(famCard);
+      });
+    }
+    /* 4) Spark bars */
+    var spkSec = root.querySelector('.pcb-spk-sec');
+    if (spkSec) {
+      spkSec.querySelectorAll('.pcb-spk-c i').forEach(function (b) { b.classList.add('pcb-bar-pre'); });
+      observeOnce(spkSec, function () {
+        requestAnimationFrame(function () {
+          spkSec.querySelectorAll('.pcb-spk-c i').forEach(function (b, idx) {
+            b.style.transitionDelay = (idx * 35) + 'ms';
+            b.classList.remove('pcb-bar-pre');
+          });
+        });
+        countScope(spkSec);
+      });
+    }
+    /* 5) 6-axis radar + prescription */
+    var radCard = root.querySelector('.pcb-rad-card');
+    if (radCard) {
+      var radUser = radCard.querySelector('.pcb-radar-user');
+      if (radUser) radUser.classList.add('pcb-rad-pre');
+      observeOnce(radCard, function () {
+        requestAnimationFrame(function () {
+          if (radUser) radUser.classList.remove('pcb-rad-pre');
+        });
+        countScope(radCard);
+      });
+    }
+  }
+
+  /* ================= 대시보드 HTML ================= */
   function sessionsAll() { try { return (window.store && window.store.get().sessions) || []; } catch (e) { return []; } }
   function itemScore(sc, it) { return it && it.result ? sc.itemScore(it) : null; }
 
   function ringHTML(ov, lv) {
     var C = 2 * Math.PI * 48, off = C * (1 - Math.max(0, Math.min(100, ov || 0)) / 100);
-    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#ECEEF2" stroke-width="9"/>'
-      + '<circle cx="56" cy="56" r="48" fill="none" stroke="#5B44E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
-      + '<div class="pcb-ring-c"><small>예상 등급</small><b>' + (lv ? esc(lv) : '미산출') + '</b><span>' + (ov || 0) + ' / 100점</span></div></div>';
+    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="pcb-ring-track" cx="56" cy="56" r="48" fill="none" stroke="#ECEEF2" stroke-width="9"/>'
+      + '<circle class="pcb-ring-arc" cx="56" cy="56" r="48" fill="none" stroke="#5B44E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" data-c="' + C.toFixed(2) + '" data-off="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
+      + '<div class="pcb-ring-c"><small>예상 등급</small><b>' + (lv ? esc(lv) : '미산출') + '</b><span data-cnt="' + (ov || 0) + '" data-cnt-mode="score100">' + (ov || 0) + ' / 100점</span></div></div>';
   }
   function ladderHTML(lv, goalL) {
     var ci = levelIdx(lv), gi = LAD.indexOf(goalL);
-    var h = '<div class="pcb-lad"><div class="pcb-lad-trk"><div class="pcb-lad-fill" style="width:' + (ci > 0 ? (ci / 6 * 100).toFixed(2) : 0) + '%"></div></div>';
+    var pct = ci > 0 ? (ci / 6 * 100).toFixed(2) : '0';
+    var h = '<div class="pcb-lad"><div class="pcb-lad-trk"><div class="pcb-lad-fill" data-target-w="' + pct + '" style="width:' + pct + '%"></div></div>';
     LAD.forEach(function (n, i) {
       var cls = i === ci ? 'cur' : (i < ci ? 'pass' : (i === gi ? 'goal' : 'fut'));
       h += '<div class="pcb-lad-n ' + cls + '"><div class="pcb-lad-d"><i></i></div><span>' + n + '</span></div>';
@@ -21364,17 +21581,21 @@ window.koOf = function (en) {
     var pt = function (i, v, rr) { var a = -Math.PI / 2 + i * 2 * Math.PI / n, r = (rr || R) * v / 100; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
     var poly = function (f) { return KEYS.map(function (k, i) { var p = pt(i, f(k)); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
     var h = '<svg class="pcb-radar" viewBox="0 0 290 224" role="img" aria-label="6대 채점 기준 균형도">';
-    [33, 66, 100].forEach(function (v) { h += '<polygon points="' + poly(function () { return v; }) + '" fill="none" stroke="#E5E7EB" stroke-width="1"/>'; });
-    KEYS.forEach(function (k, i) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#ECEEF2" stroke-width="1"/>'; });
+    [33, 66, 100].forEach(function (v) { h += '<polygon class="pcb-rad-grid" points="' + poly(function () { return v; }) + '" fill="none" stroke="#E5E7EB" stroke-width="1"/>'; });
+    KEYS.forEach(function (k, i) { var p = pt(i, 100); h += '<line class="pcb-rad-axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#ECEEF2" stroke-width="1"/>'; });
     h += '<polygon points="' + poly(function () { return 76; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    h += '<polygon points="' + poly(function (k) { return Math.max(0, Math.min(100, sub[k] || 0)); }) + '" fill="rgba(91, 68, 232, 0.14)" stroke="#5B44E8" stroke-width="2.2" stroke-linejoin="round"/>';
+    h += '<g class="pcb-radar-user"><polygon points="' + poly(function (k) { return Math.max(0, Math.min(100, sub[k] || 0)); }) + '" fill="rgba(91, 68, 232, 0.14)" stroke="#5B44E8" stroke-width="2.2" stroke-linejoin="round"/>';
     KEYS.forEach(function (k, i) {
       var p = pt(i, Math.max(0, Math.min(100, sub[k] || 0)));
       h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + (k === weakK ? '#E25548' : '#5B44E8') + '"/>';
+    });
+    h += '</g>';
+    KEYS.forEach(function (k, i) {
+      var v = sub[k] || 0;
       var lp = pt(i, 100, R + 16), anchor = Math.abs(lp[0] - cx) < 6 ? 'middle' : (lp[0] > cx ? 'start' : 'end');
       var ty = lp[1] + (i === 0 ? -8 : (i === 3 ? 6 : -2));
-      h += '<text x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#374151">' + esc(SUBLABEL[k]) + '</text>'
-        + '<text x="' + lp[0].toFixed(1) + '" y="' + (ty + 13).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#5B44E8') + '">' + (sub[k] || 0) + '</text>';
+      h += '<text class="pcb-rad-lbl" x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#374151">' + esc(SUBLABEL[k]) + '</text>'
+        + '<text class="pcb-radar-num" data-cnt="' + v + '" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#5B44E8') + '">' + v + '</text>';
     });
     return h + '</svg>';
   }
@@ -21405,11 +21626,14 @@ window.koOf = function (en) {
     var scoreCls = 'pcb-qscore', scoreTxt;
     if (isIntro) { scoreCls += ' na'; scoreTxt = '채점 제외'; }
     else if (s == null) { scoreCls += ' na'; scoreTxt = '미응답'; }
-    else { scoreCls += s < 68 ? ' lo' : (s >= 78 ? ' hi' : ''); scoreTxt = '<b>' + s + '</b><span> / 100점</span>'; }
+    else { scoreCls += s < 68 ? ' lo' : (s >= 78 ? ' hi' : ''); scoreTxt = '<b data-cnt="' + s + '">' + s + '</b><span> / 100점</span>'; }
     var pill = tag ? ('Q' + it.no + ' · ' + tag) : ('Q' + it.no + ' · ' + (isIntro ? '자기소개' : famOf(it.type)));
+    var tLbl = topicLabel(it);
+    var ty = typeName(it.type);
+    var qTitle = tLbl && tLbl.indexOf('·') >= 0 ? tLbl : [tLbl, ty].filter(Boolean).join(' · ');
     var h = '<div class="pcb-qcard" id="pcb-q-' + esc(it.no) + '">'
       + '<div class="pcb-qtop"><div class="pcb-qtop-l"><span class="pcb-qpill' + (tag ? ' weak' : '') + '">' + esc(pill) + '</span>'
-      + '<p class="pcb-qtitle">' + esc((it.topic || it.section || '') + ' · ' + typeName(it.type)) + '</p></div><div class="' + scoreCls + '">' + scoreTxt + '</div></div>'
+      + '<p class="pcb-qtitle">' + esc(qTitle) + '</p></div><div class="' + scoreCls + '">' + scoreTxt + '</div></div>'
       + '<div class="pcb-qbox"><div class="pcb-qen"><span>' + esc(it.en) + '</span><button type="button" class="pcb-spk-btn" data-act="spk" data-no="' + esc(it.no) + '" aria-label="질문 듣기">' + ICON_SPK + '</button></div>'
       + (it.ko ? '<div class="pcb-qko">' + esc(it.ko) + '</div>' : '') + '</div>'
       + '<div class="pcb-qbox"><small>내 원래 답변</small><div class="pcb-qtx' + (it.transcript ? '' : ' empty') + '">' + (it.transcript ? esc(it.transcript) : '(녹음된 답변 텍스트가 없습니다)') + '</div>' + vbarHTML(it, sess.id) + '</div>'
@@ -21439,7 +21663,6 @@ window.koOf = function (en) {
     var subLine = [numLabel, modeLbl, dateTxt, '채점 ' + answered.length + ' / ' + nonIntro.length + '문항'].filter(Boolean).join(' · ');
     var hasAi = !!document.getElementById('aiRun');
 
-    /* 이전 회차 */
     var prevList = [];
     all.forEach(function (x, i) {
       if (x.id === sess.id || !x.summary) return;
@@ -21464,17 +21687,17 @@ window.koOf = function (en) {
       histLine = '최근 성적 추이 : ' + hp.join(' · ');
     }
 
-    /* KPI */
     var wpmSum = 0, wpmN = 0, words = 0, secs = 0;
     answered.forEach(function (it) { var m = it.result.metrics || {}; if (m.wpm) { wpmSum += m.wpm; wpmN++; } words += m.wc || 0; secs += m.totalSec || it.durationSec || 0; });
+    var avgWpm = wpmN ? Math.round(wpmSum / wpmN) : 0;
+    var fluVal = sc.sub.fluency || 0;
     var kpi = [
-      ['발화 속도', '<b>' + (wpmN ? Math.round(wpmSum / wpmN) : 0) + '</b><i>wpm</i>'],
-      ['유창성', '<b>' + (sc.sub.fluency || 0) + '</b><i>%</i>'],
-      ['총 발화 단어', '<b>' + words + '</b><i>단어</i>'],
-      ['총 발화 시간', '<b>' + pad2MMSS(secs) + '</b>']
+      ['발화 속도', '<b data-cnt="' + avgWpm + '">' + avgWpm + '</b><i>wpm</i>'],
+      ['유창성', '<b data-cnt="' + fluVal + '">' + fluVal + '</b><i>%</i>'],
+      ['총 발화 단어', '<b data-cnt="' + words + '">' + words + '</b><i>단어</i>'],
+      ['총 발화 시간', '<b data-cnt="' + Math.round(secs) + '" data-cnt-mode="mmss">' + pad2MMSS(secs) + '</b>']
     ];
 
-    /* 유형별 */
     var famRows = FAMS.map(function (f) {
       var its = nonIntro.filter(function (it) { return f.t.indexOf(it.type) >= 0; });
       var got = its.filter(function (it) { return !!it.result; });
@@ -21486,33 +21709,30 @@ window.koOf = function (en) {
       if (r.avg == null) st = '<span>' + (r.has ? '미응답' : '미출제') + '</span>';
       else {
         w = Math.max(0, Math.min(100, r.avg));
-        if (r.avg >= 76) st = '<b>' + r.avg + '</b><span class="st-hi">안정 · IH권</span>';
-        else if (r.avg >= 68) st = '<b>' + r.avg + '</b><span>보통 · 유지</span>';
-        else { st = '<b>' + r.avg + '</b><span class="st-lo">집중 보완</span>'; fillCls = ' lo'; }
+        if (r.avg >= 76) st = '<b data-cnt="' + r.avg + '">' + r.avg + '</b><span class="st-hi">안정 · IH권</span>';
+        else if (r.avg >= 68) st = '<b data-cnt="' + r.avg + '">' + r.avg + '</b><span>보통 · 유지</span>';
+        else { st = '<b data-cnt="' + r.avg + '">' + r.avg + '</b><span class="st-lo">집중 보완</span>'; fillCls = ' lo'; }
       }
       return '<div class="pcb-fam"><div class="pcb-fam-n"><b>' + r.n + '</b><small>' + r.label + '</small></div>'
-        + '<div class="pcb-fam-bar"><div class="pcb-fam-fill' + fillCls + '" style="width:' + w + '%"></div><i class="pcb-tick"></i></div>'
+        + '<div class="pcb-fam-bar"><div class="pcb-fam-fill' + fillCls + '" data-target-w="' + w + '" style="width:' + w + '%"></div><i class="pcb-tick"></i></div>'
         + '<div class="pcb-fam-s">' + st + '</div></div>';
     }).join('');
 
-    /* 스파크 바 */
     var scored = nonIntro.map(function (it) { return { it: it, s: itemScore(sc, it) }; });
     var low2 = scored.filter(function (x) { return x.s != null; }).sort(function (a, b) { return a.s - b.s; }).slice(0, 2).map(function (x) { return x.it.no; });
     var spkBars = scored.map(function (x) {
       var s = x.s, cls = '', hgt = 4;
       if (s == null) cls = 'z';
       else { hgt = Math.max(4, Math.round(s / 100 * 80)); cls = low2.indexOf(x.it.no) >= 0 ? 'lo' : (s >= 80 ? 'hi' : ''); }
-      return '<button type="button" class="pcb-spk-c" data-act="goq" data-no="' + esc(x.it.no) + '"><em>' + (s == null ? '-' : s) + '</em><i class="' + cls + '" style="height:' + hgt + 'px"></i></button>';
+      return '<button type="button" class="pcb-spk-c" data-act="goq" data-no="' + esc(x.it.no) + '"><em' + (s == null ? '' : ' data-cnt="' + s + '"') + '>' + (s == null ? '-' : s) + '</em><i class="' + cls + '" style="height:' + hgt + 'px"></i></button>';
     }).join('');
     var spkLbl = scored.map(function (x) { return '<span>Q' + esc(x.it.no) + '</span>'; }).join('');
     var spkRange = scored.length ? 'Q' + scored[0].it.no + ' ~ Q' + scored[scored.length - 1].it.no : '';
 
-    /* 레이더 처방 */
     var sorted = KEYS.slice().sort(function (a, b) { return (sc.sub[a] || 0) - (sc.sub[b] || 0); });
     var weakK = sorted[0], strongK = sorted[sorted.length - 1], hasSub = !!(sess.summary && sess.summary.totalWords) || ov > 0;
     var strongNote = (sc.sub[strongK] || 0) >= 76 ? '이 기준은 IH 합격선을 이미 넘었어요. 지금 흐름을 그대로 유지하세요.' : '가장 안정적인 기준이에요. 이 강점을 답변 전체로 넓혀 보세요.';
 
-    /* TOP2 */
     var ans2 = nonIntro.filter(function (it) { return !!it.result; }).sort(function (a, b) { return sc.itemScore(a) - sc.itemScore(b); });
     var rest2 = nonIntro.filter(function (it) { return !it.result; });
     var topItems = ans2.concat(rest2).slice(0, 2);
@@ -21531,20 +21751,20 @@ window.koOf = function (en) {
       + '<div class="pcb-ladder-col"><div class="pcb-lad-hd"><b>ACTFL 등급 스펙트럼 진행도</b><span>IH 합격 기준 76점 · AL 88점</span></div>' + ladderHTML(lv, goal.l) + '<p class="pcb-hist">' + histLine + '</p></div>'
       + '<div class="pcb-kpi4">' + kpi.map(function (k) { return '<div class="pcb-kpi"><small>' + k[0] + '</small>' + k[1] + '</div>'; }).join('') + '</div></div>';
 
-    h += '<div class="pcb-mid-grid"><div class="pcb-card pcb-pad"><div class="pcb-ch"><h3>5대 출제 유형별 득점 분석</h3><span>세로 점선 : IH 기준선 (76점)</span></div>' + famHTML
-      + '<div class="pcb-spk-sec"><div class="pcb-spk-hd"><b>문항별 점수 스파크 바' + (spkRange ? ' (' + spkRange + ')' : '') + '</b><span>낮은 점수 2문항은 아래에서 집중 교정</span></div>'
+    h += '<div class="pcb-mid-grid"><div class="pcb-card pcb-pad pcb-fam-wrap"><div class="pcb-ch"><h3>5대 출제 유형별 득점 분석</h3><span>세로 점선 : IH 기준선 (76점)</span></div>' + famHTML
+      + '<div class="pcb-spk-sec"><div class="pcb-spk-hd"><b>문항별 점수 스파크 바' + (spkRange ? ' (' + spkRange + ')' : '') + '</b><span>막대 또는 상단 문항별 교정 노트를 누르면 아래에 펼쳐집니다</span></div>'
       + '<div class="pcb-spk">' + spkBars + '</div><div class="pcb-spk-l">' + spkLbl + '</div></div></div>'
-      + '<div class="pcb-card pcb-pad"><div class="pcb-ch"><h3>6대 채점 기준 균형도 및 핵심 처방</h3><span>내 점수 vs 목표 IH</span></div>'
+      + '<div class="pcb-card pcb-pad pcb-rad-card"><div class="pcb-ch"><h3>6대 채점 기준 균형도 및 핵심 처방</h3><span>내 점수 vs 목표 IH</span></div>'
       + radarHTML(sc.sub, hasSub ? weakK : '')
-      + (hasSub ? '<div class="pcb-rx"><small>최강점 항목</small><b>' + SUBLABEL[strongK] + ' ' + (sc.sub[strongK] || 0) + '점</b><p>' + strongNote + '</p></div>'
-        + '<div class="pcb-rx"><small>최우선 보완 항목</small><b>' + SUBLABEL[weakK] + ' ' + (sc.sub[weakK] || 0) + '점</b><p>' + PRESCRIBE[weakK] + '</p></div>' : '')
+      + (hasSub ? '<div class="pcb-rx"><small>최강점 항목</small><b>' + SUBLABEL[strongK] + ' <span data-cnt="' + (sc.sub[strongK] || 0) + '" data-cnt-mode="pt">' + (sc.sub[strongK] || 0) + '점</span></b><p>' + strongNote + '</p></div>'
+        + '<div class="pcb-rx"><small>최우선 보완 항목</small><b>' + SUBLABEL[weakK] + ' <span data-cnt="' + (sc.sub[weakK] || 0) + '" data-cnt-mode="pt">' + (sc.sub[weakK] || 0) + '점</span></b><p>' + PRESCRIBE[weakK] + '</p></div>' : '')
       + '</div></div>';
 
-    h += '<div id="pcbQSec"><div class="pcb-sec-hd"><div class="pcb-sec-hd-l"><h3>' + (noTop ? '문항별 교정 노트' : '우선 복습 필수 : 취약 문항 TOP 2 집중 교정') + '</h3>'
+    h += '<div id="pcbQSec" style="display:none"><div class="pcb-sec-hd"><div class="pcb-sec-hd-l"><h3>' + (noTop ? '문항별 교정 노트' : '우선 복습 필수 : 취약 문항 TOP 2 집중 교정') + '</h3>'
       + (noTop ? '' : '<span class="pcb-badge">점수가 가장 낮은 2문항부터 교정하면 등급이 가장 빠르게 오릅니다</span>') + '</div>'
-      + (others.length ? '<button type="button" class="pcb-toggle" id="pcbToggleAll" data-act="toggle" data-total="' + items.length + '"><span>전체 문항 교정 노트 펼치기 (총 ' + items.length + '문항)</span>' + ICON_DOWN + '</button>' : '') + '</div>'
+      + (others.length ? '<button type="button" class="pcb-toggle" id="pcbToggleAll" data-act="toggle" data-total="' + items.length + '"><span>전체 문항 교정 노트 접기</span>' + ICON_UP + '</button>' : '') + '</div>'
       + '<div class="pcb-q-grid">' + topItems.map(function (it, i) { return qcardHTML(it, sess, sc, noTop || it.type === 'intro' ? '' : '취약 ' + (i + 1) + '순위'); }).join('') + '</div>'
-      + '<div class="pcb-q-grid" id="pcbMoreGrid" style="display:none">' + others.map(function (it) { return qcardHTML(it, sess, sc, ''); }).join('') + '</div></div>';
+      + '<div class="pcb-q-grid" id="pcbMoreGrid" style="display:grid">' + others.map(function (it) { return qcardHTML(it, sess, sc, ''); }).join('') + '</div></div>';
     return h;
   }
 
@@ -21569,6 +21789,32 @@ window.koOf = function (en) {
     if (b) b.innerHTML = '<span>' + (on ? '전체 문항 교정 노트 접기' : '전체 문항 교정 노트 펼치기 (총 ' + b.dataset.total + '문항)') + '</span>' + (on ? ICON_UP : ICON_DOWN);
   }
   function isExpanded() { var g = document.getElementById('pcbMoreGrid'); return !!(g && g.style.display !== 'none'); }
+  function setNotesVisible(open, opts) {
+    var sec = document.getElementById('pcbQSec');
+    if (!sec) return;
+    var segTop = host && host.querySelector('.pcb-seg [data-act="top"]');
+    var segNotes = host && host.querySelector('.pcb-seg [data-act="notes"]');
+    if (open) {
+      sec.style.display = 'block';
+      sec.classList.remove('pcb-sec-open');
+      void sec.offsetHeight;
+      sec.classList.add('pcb-sec-open');
+      if (segTop) segTop.classList.remove('on');
+      if (segNotes) segNotes.classList.add('on');
+      setExpanded(true);
+      countScope(sec);
+      if (!opts || !opts.noScroll) scrollToEl((opts && opts.targetEl) || sec);
+    } else {
+      sec.style.display = 'none';
+      sec.classList.remove('pcb-sec-open');
+      if (segTop) segTop.classList.add('on');
+      if (segNotes) segNotes.classList.remove('on');
+    }
+  }
+  function isNotesVisible() {
+    var sec = document.getElementById('pcbQSec');
+    return !!(sec && sec.style.display !== 'none');
+  }
   function itemByNo(no) { return lastSess && lastSess.items.filter(function (x) { return String(x.no) === String(no); })[0]; }
   function speakQ(btn, it) {
     try { if (window.ttsCancel) window.ttsCancel(); } catch (e) {}
@@ -21599,15 +21845,13 @@ window.koOf = function (en) {
     else if (act === 'again') { var ra = document.getElementById('resAgain'); if (ra) ra.click(); }
     else if (act === 'ai') { var ar = document.getElementById('aiRun'); if (ar) ar.click(); }
     else if (act === 'top') {
-      Array.prototype.forEach.call(host.querySelectorAll('.pcb-seg button'), function (b) { b.classList.toggle('on', b === t); });
+      setNotesVisible(false);
       scrollToEl(host);
     } else if (act === 'notes') {
-      Array.prototype.forEach.call(host.querySelectorAll('.pcb-seg button'), function (b) { b.classList.toggle('on', b === t); });
-      setExpanded(true); scrollToEl(document.getElementById('pcbQSec'));
+      setNotesVisible(!isNotesVisible());
     } else if (act === 'toggle') setExpanded(!isExpanded());
     else if (act === 'goq') {
-      setExpanded(true);
-      var el = document.getElementById('pcb-q-' + t.dataset.no); scrollToEl(el);
+      setNotesVisible(true, { targetEl: document.getElementById('pcb-q-' + t.dataset.no) });
     } else if (act === 'spk') { it = itemByNo(t.dataset.no); if (it) speakQ(t, it); }
     else if (act === 'drill') { it = itemByNo(t.dataset.no); if (it) speakQ(t, it); }
     else if (act === 'note') { it = itemByNo(t.dataset.no); if (it) saveNote(it); }
@@ -21623,7 +21867,10 @@ window.koOf = function (en) {
     try {
       stopCur(true);
       var h = ensureHost();
-      if (h) h.innerHTML = buildHTML(sess, lastFrom);
+      if (h) {
+        h.innerHTML = buildHTML(sess, lastFrom);
+        runPcbMotion(h);
+      }
       enhanceMobile(sess);
     } catch (err) { try { console.warn('result pc render', err); } catch (e) {} }
     syncOn();
@@ -21638,7 +21885,6 @@ window.koOf = function (en) {
     return r;
   };
 
-  /* 90_ui.js 안에서 자기 자신을 직접 부르는 경로(AI 채점 후 다시 그리기 · 기록 열기)도 잡는다 */
   function wrapAiWire() {
     var w = window.aiGradeWire;
     if (typeof w !== 'function' || w.__pcb) return;
@@ -21652,7 +21898,7 @@ window.koOf = function (en) {
 
   document.addEventListener('opic:nav', function (e) {
     syncOn(); setTimeout(syncOn, 60);
-    if (e && e.detail && e.detail.id && e.detail.id !== 'sc-result') stopCur(true);
+    if (e && e.detail && e.detail.id && e.detail.id !== 'sc-result') { stopCur(true); clearIOs(); }
   });
 })();
 
@@ -21767,7 +22013,7 @@ window.koOf = function (en) {
     + '#hBody .hv-kpi b.ac{color:#5B44E8}'
     + '#hBody .hv-kpi b.gn{color:#0F8A5F}'
     + '#hBody .hv-kpi i{font-style:normal;font-size:12px;font-weight:600;color:#6B7280;margin-left:3px}'
-    + '#hBody .hv-kpi span{display:block;font-size:11px;color:#6B7280;margin-top:2px}'
+    + '#hBody .hv-kpi > span{display:block;font-size:11px;color:#6B7280;margin-top:2px}'
     + '#hBody .hv-line-card{margin-bottom:14px}'
     + '#hBody .hv-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}'
     + '#hBody .hv-ch h3{font-size:15px;font-weight:800;color:#141622;margin:0px}'
@@ -21858,7 +22104,24 @@ window.koOf = function (en) {
     + 'html:not([data-theme="light"]) #hBody .hv-tab:hover:not(.on){background-color:#1E2534 !important;color:#F8FAFC !important}'
     + 'html:not([data-theme="light"]) #hBody .hv-back,html:not([data-theme="light"]) #hBody .hv-pgb{background:#161B26;border-color:#263042;color:#E2E8F0}'
     + 'html:not([data-theme="light"]) #hBody .hv-ring-col,html:not([data-theme="light"]) #hBody .hv-db-hd,html:not([data-theme="light"]) #hBody .hv-tp-line{border-color:#263042}'
+    /* Motion transitions */
+    + '#hBody .hv-bar-f{transition:width 0.85s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#hBody .hv-ring-arc{transition:stroke-dashoffset 0.95s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#hBody .hv-line-path{transition:stroke-dashoffset 1.05s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#hBody .hv-rad-user{transform-origin:135px 122px;transition:opacity 0.68s ease,transform 0.82s cubic-bezier(0.22, 1, 0.36, 1)}'
+    + '#hBody .hv-rad-user.hv-rad-pre{opacity:0;transform:scale(0.12)}'
+    + '@media (prefers-reduced-motion: reduce){#hBody .hv-bar-f,#hBody .hv-ring-arc,#hBody .hv-line-path,#hBody .hv-rad-user{transition:none !important;opacity:1 !important;transform:none !important}}'
     /* Responsive */
+    + '@media (min-width: 900px) and (max-width: 1140px){'
+    + 'html.shell-consult.hist-v3-on #sc-history{padding:22px 22px 80px !important}'
+    + '#hBody .hv-g2,#hBody .hv-det-qgrid,#hBody .hv-det-hero{grid-template-columns:1fr}'
+    + '#hBody .hv-ring-col{border-right:0px;border-bottom:1px solid #ECEEF2}'
+    + 'html:not([data-theme="light"]) #hBody .hv-ring-col{border-bottom-color:#263042}'
+    + '#hBody .hv-kpi4,#hBody .hv-det-kpis{grid-template-columns:repeat(2, minmax(0, 1fr))}'
+    + '}'
+    + '@media (min-width: 900px) and (max-width: 1020px){'
+    + '#hBody .hv-sess-grid,#hBody .hv-ans-pair{grid-template-columns:1fr}'
+    + '}'
     + '@media (max-width: 860px){'
     + '#hBody .hv-g2,#hBody .hv-det-qgrid,#hBody .hv-det-hero{grid-template-columns:1fr}'
     + '#hBody .hv-ring-col{border-right:0px;border-bottom:1px solid #ECEEF2}'
@@ -21910,6 +22173,70 @@ window.koOf = function (en) {
   function famOf(t) {
     for (var i = 0; i < FAMS.length; i++) if (FAMS[i].t.indexOf(t) >= 0) return FAMS[i].n;
     return TYPE_NAME[t] || t || '기타';
+  }
+  function topicLabel(it, fallback) {
+    if (!it) return fallback || '';
+    if (it.topicKo) return it.topicKo;
+    if (window.TOPICS && it.topic && window.TOPICS[it.topic] && window.TOPICS[it.topic].ko) return window.TOPICS[it.topic].ko;
+    if (it.section) return it.section;
+    return it.topic || fallback || '';
+  }
+  function isReduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function hvCountEl(el, target, mode) {
+    if (!el || isReduced() || !target) return;
+    var start = null, dur = 700;
+    function fmt(v) {
+      if (mode === 'mmss') return fmtMMSS(v);
+      return String(Math.round(v));
+    }
+    el.textContent = fmt(0);
+    function step(now) {
+      if (start === null) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(p >= 1 ? target : target * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function runHistMotion(host, isQSwitch) {
+    if (!host || isReduced() || isQSwitch) return;
+    var bars = host.querySelectorAll('.hv-bar-f');
+    bars.forEach(function (b) {
+      var w = b.style.width;
+      if (!w || w === '0%') return;
+      b.dataset.tw = w;
+      b.style.width = '0%';
+    });
+    var arc = host.querySelector('.hv-ring-arc');
+    if (arc && arc.dataset.off != null) arc.style.strokeDashoffset = arc.dataset.c || '276.5';
+    var lp = host.querySelector('.hv-line-path');
+    if (lp && lp.getTotalLength) {
+      try {
+        var len = lp.getTotalLength();
+        lp.style.strokeDasharray = len.toFixed(1);
+        lp.style.strokeDashoffset = len.toFixed(1);
+      } catch (e) {}
+    }
+    var ru = host.querySelector('.hv-rad-user');
+    if (ru) ru.classList.add('hv-rad-pre');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        bars.forEach(function (b, idx) {
+          if (!b.dataset.tw) return;
+          b.style.transitionDelay = (Math.min(idx, 8) * 40) + 'ms';
+          b.style.width = b.dataset.tw;
+        });
+        if (arc && arc.dataset.off != null) arc.style.strokeDashoffset = arc.dataset.off;
+        if (lp) lp.style.strokeDashoffset = '0';
+        if (ru) ru.classList.remove('hv-rad-pre');
+      });
+    });
+    host.querySelectorAll('[data-hcnt]').forEach(function (el) {
+      hvCountEl(el, Number(el.dataset.hcnt) || 0, el.dataset.hcntMode || 'int');
+    });
   }
 
   /* State */
@@ -21978,7 +22305,7 @@ window.koOf = function (en) {
   function ringSVG(pct, col) {
     var r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
     return '<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="' + r + '" fill="none" stroke="#ECEEF2" stroke-width="8"/>'
-      + '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>';
+      + '<circle class="hv-ring-arc" cx="52" cy="52" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" data-c="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>';
   }
   function lineChartSVG(rows, latestId) {
     var W = 960, H = 228, L = 48, R = 28, T = 28, B = 40;
@@ -22017,7 +22344,7 @@ window.koOf = function (en) {
       + '<defs><linearGradient id="hvAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5B44E8" stop-opacity="0.16"/><stop offset="100%" stop-color="#5B44E8" stop-opacity="0.01"/></linearGradient></defs>'
       + grids + band
       + (areaD ? '<path d="' + areaD + '" fill="url(#hvAreaG)"/>' : '')
-      + (rows.length > 1 ? '<path d="' + lineD + '" fill="none" stroke="#5B44E8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
+      + (rows.length > 1 ? '<path class="hv-line-path" d="' + lineD + '" fill="none" stroke="#5B44E8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
       + dots + '</svg>';
   }
   function radarSVG(agg) {
@@ -22029,15 +22356,19 @@ window.koOf = function (en) {
     for (var i = 0; i < 6; i++) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E5E7EB" stroke-width="1"/>'; }
     h += '<polygon points="' + poly(function () { return 88; }) + '" fill="none" stroke="#374151" stroke-width="1" stroke-opacity="0.45"/>';
     h += '<polygon points="' + poly(function () { return 76; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.3" stroke-dasharray="4 3"/>';
-    h += '<polygon points="' + poly(function (idx) { return Math.max(0, Math.min(100, agg[KEYS[idx]] || 0)); }) + '" fill="rgba(91, 68, 232, 0.16)" stroke="#5B44E8" stroke-width="2"/>';
+    h += '<g class="hv-rad-user"><polygon points="' + poly(function (idx) { return Math.max(0, Math.min(100, agg[KEYS[idx]] || 0)); }) + '" fill="rgba(91, 68, 232, 0.16)" stroke="#5B44E8" stroke-width="2"/>';
     for (var j = 0; j < 6; j++) {
       var val = Math.max(0, Math.min(100, agg[KEYS[j]] || 0));
       var q = pt(j, val);
       h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="#5B44E8"/>';
-      var lp = pt(j, 123), dx = (j === 1 || j === 2) ? 10 : (j === 4 || j === 5) ? -10 : 0, dy = (j === 0) ? -3 : (j === 3) ? 4 : 0;
-      var scCol = val < 58 ? '#D9483B' : '#5B44E8';
-      h += '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">' + SUBLABEL[KEYS[j]] + '</text>'
-        + '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val + '</text>';
+    }
+    h += '</g>';
+    for (var j2 = 0; j2 < 6; j2++) {
+      var val2 = Math.max(0, Math.min(100, agg[KEYS[j2]] || 0));
+      var lp = pt(j2, 123), dx = (j2 === 1 || j2 === 2) ? 10 : (j2 === 4 || j2 === 5) ? -10 : 0, dy = (j2 === 0) ? -3 : (j2 === 3) ? 4 : 0;
+      var scCol = val2 < 58 ? '#D9483B' : '#5B44E8';
+      h += '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">' + SUBLABEL[KEYS[j2]] + '</text>'
+        + '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val2 + '</text>';
     }
     return h + '</svg>';
   }
@@ -22120,7 +22451,7 @@ window.koOf = function (en) {
         if (val == null || !isFinite(val)) return;
         var fn = famOf(it.type);
         if (famScores[fn]) famScores[fn].push(val);
-        var tp = (it.topic || it.section || fn).trim();
+        var tp = topicLabel(it, fn).trim();
         if (!topicMap[tp]) topicMap[tp] = [];
         topicMap[tp].push(val);
       });
@@ -22181,10 +22512,10 @@ window.koOf = function (en) {
 
       + '<div class="hv-db-hd"><h2>누적 실력 데이터베이스 (전체 ' + desc.length + '회 종합)</h2><span>회차가 쌓일수록 성장 추이와 반복 약점이 선명하게 보입니다</span></div>'
       + '<section class="hv-kpi4">'
-      +   '<div class="hv-kpi"><small>총 누적 응시</small><b>' + desc.length + '<i>회</i></b><span>풀세트 ' + fullN + '회 · 단문항/집중 ' + shortN + '회</span></div>'
-      +   '<div class="hv-kpi"><small>역대 최고 기록</small><b class="ac">' + esc(best.lv) + ' · ' + best.ov + '<i>점</i></b><span>제' + best.no + '회 ' + esc(modeLabel(best.sess)) + '</span></div>'
-      +   '<div class="hv-kpi"><small>최근 ' + recent5.length + '회 평균</small><b>' + avg5 + '<i>점</i></b><span>' + (avg5Diff == null ? '누적 5회 이상 시 비교' : ('직전 5회 대비 ' + (avg5Diff >= 0 ? '+' : '') + avg5Diff + '점')) + '</span></div>'
-      +   '<div class="hv-kpi"><small>' + esc(goal.l) + ' 목표 도달률</small><b class="gn">' + hitPct + '<i>%</i></b><span>전체 ' + desc.length + '회 중 ' + hitN + '회 달성</span></div>'
+      +   '<div class="hv-kpi"><small>총 누적 응시</small><b><span data-hcnt="' + desc.length + '">' + desc.length + '</span><i>회</i></b><span>풀세트 ' + fullN + '회 · 단문항/집중 ' + shortN + '회</span></div>'
+      +   '<div class="hv-kpi"><small>역대 최고 기록</small><b class="ac">' + esc(best.lv) + ' · <span data-hcnt="' + best.ov + '">' + best.ov + '</span><i>점</i></b><span>제' + best.no + '회 ' + esc(modeLabel(best.sess)) + '</span></div>'
+      +   '<div class="hv-kpi"><small>최근 ' + recent5.length + '회 평균</small><b><span data-hcnt="' + avg5 + '">' + avg5 + '</span><i>점</i></b><span>' + (avg5Diff == null ? '누적 5회 이상 시 비교' : ('직전 5회 대비 ' + (avg5Diff >= 0 ? '+' : '') + avg5Diff + '점')) + '</span></div>'
+      +   '<div class="hv-kpi"><small>' + esc(goal.l) + ' 목표 도달률</small><b class="gn"><span data-hcnt="' + hitPct + '">' + hitPct + '</span><i>%</i></b><span>전체 ' + desc.length + '회 중 ' + hitN + '회 달성</span></div>'
       + '</section>'
 
       + '<section class="hv-card hv-pad hv-line-card">'
@@ -22291,16 +22622,16 @@ window.koOf = function (en) {
       +   '<div class="hv-det-meta">'
       +     '<div class="hv-det-title"><h2>제' + target.no + '회 · ' + esc(modeLabel(sess)) + '</h2><span>' + esc(fmtDateFull(sess.date)) + '</span></div>'
       +     '<div class="hv-det-kpis">'
-      +       '<div class="hv-dkpi"><small>발화 속도</small><b>' + mm.wpm + '<i>wpm</i></b></div>'
-      +       '<div class="hv-dkpi"><small>유창성</small><b>' + (target.sc.sub.fluency || 0) + '<i>%</i></b></div>'
-      +       '<div class="hv-dkpi"><small>총 발화 단어</small><b>' + mm.words + '<i>단어</i></b></div>'
-      +       '<div class="hv-dkpi"><small>발화 시간</small><b>' + fmtMMSS(mm.secs) + '</b></div>'
+      +       '<div class="hv-dkpi"><small>발화 속도</small><b><span data-hcnt="' + mm.wpm + '">' + mm.wpm + '</span><i>wpm</i></b></div>'
+      +       '<div class="hv-dkpi"><small>유창성</small><b><span data-hcnt="' + (target.sc.sub.fluency || 0) + '">' + (target.sc.sub.fluency || 0) + '</span><i>%</i></b></div>'
+      +       '<div class="hv-dkpi"><small>총 발화 단어</small><b><span data-hcnt="' + mm.words + '">' + mm.words + '</span><i>단어</i></b></div>'
+      +       '<div class="hv-dkpi"><small>발화 시간</small><b data-hcnt="' + Math.round(mm.secs) + '" data-hcnt-mode="mmss">' + fmtMMSS(mm.secs) + '</b></div>'
       +     '</div></div>'
       + '</section>'
 
       + '<section class="hv-det-qgrid">'
       +   '<div class="hv-card hv-pad">'
-      +     '<div class="hv-ch"><h3>문항별 교정 노트' + (it ? ' (Q' + esc(it.no) + ' · ' + esc(it.topic || TYPE_NAME[it.type] || '') + ')' : '') + '</h3>'
+      +     '<div class="hv-ch"><h3>문항별 교정 노트' + (it ? ' (Q' + esc(it.no) + ' · ' + esc(topicLabel(it, TYPE_NAME[it.type] || '')) + ')' : '') + '</h3>'
       +       (it ? (it.type === 'intro' ? '<span class="hv-pill n">채점 제외</span>' : (itScore == null ? '<span class="hv-pill n">미응답</span>' : '<span class="hv-pill ' + (itScore >= 76 ? 'g' : (itScore < 64 ? 'r' : 'n')) + '">' + itScore + '점</span>')) : '')
       +     '</div>'
       +     qTabsHtml
@@ -22372,6 +22703,8 @@ window.koOf = function (en) {
     if (state.selectedId) renderDetail(allChron, host);
     else renderOverview(allChron, host);
     wire(host, allChron);
+    runHistMotion(host, !!state._qSwitch);
+    state._qSwitch = false;
     syncOn();
   }
 
@@ -22404,7 +22737,7 @@ window.koOf = function (en) {
       };
     });
     host.querySelectorAll('[data-qidx]').forEach(function (b) {
-      b.onclick = function () { state.qIdx = +b.dataset.qidx; render(); };
+      b.onclick = function () { state.qIdx = +b.dataset.qidx; state._qSwitch = true; render(); };
     });
     host.querySelectorAll('.hv-vbar').forEach(function (bar) {
       var btn = bar.querySelector('.hv-vbtn'), trk = bar.querySelector('.hv-vtrk');
