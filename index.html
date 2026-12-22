@@ -11,7 +11,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){(function(){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had||rl)return;if(document.querySelector("#sc-exam.on,#sc-quiz.on"))return;rl=true;location.reload();});addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}document.addEventListener("visibilitychange",function(){if(!document.hidden){try{r.update();}catch(e){}}});}).catch(function(){});});})();}</script>
 <title>오캔스픽</title>
 <style>
 /* 2026-12-11 공식 빈 배경 + 메인 4컬러 2D 평면 단색 벡터 도트 로딩 화면 (#bootCurtain · #ocanLoader · 79n_curtain.js) */
@@ -37195,21 +37195,275 @@ window.OCV_ART = {
   setTimeout(function () { var s = document.querySelector('.screen.on'); if (s) maybeDayFlow(s.id); }, 2500);
   document.addEventListener('app:ready', function () { setTimeout(function () { var s = document.querySelector('.screen.on'); if (s) maybeDayFlow(s.id); }, 300); });
 
-  /* ================= 내가 고른 배경 설문 보기 → 다시 선택하기 ================= */
+  /* ================= 내가 고른 배경 설문 보기 → 다시 선택하기 (2026-12-22 사진2 디자인 & 전 항목 커스텀 SVG) ================= */
+  (function () {
+    if ($('svp2Style')) return;
+    var st = document.createElement('style');
+    st.id = 'svp2Style';
+    st.textContent = ''
+      + '#upMask.on:has(.modal.svp2){background:rgba(18,17,30,0.44);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%)}'
+      + '#upMask .modal.svp2{padding:0!important;width:calc(100vw - 32px)!important;max-width:392px!important;max-height:calc(100dvh - 32px)!important;border-radius:26px!important;border:0!important;background:#FFFFFF!important;color:#171923!important;box-shadow:0 24px 64px rgba(18,16,42,0.28)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif}'
+      + '.svp2-hd{position:relative;padding:25px 24px 21px;background:linear-gradient(180deg,#F3F0FF 0%,#EEE9FF 100%);flex:none;overflow:hidden}'
+      + '.svp2-x{position:absolute;top:14px;right:14px;width:30px;height:30px;padding:0;margin:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#4F5364;display:grid;place-items:center;cursor:pointer;z-index:3}'
+      + '.svp2-x:hover{color:#171923}'
+      + '.svp2-x svg{width:17px;height:17px;display:block}'
+      + '.svp2-eye{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#6A52E5;letter-spacing:-0.2px;line-height:1.2}'
+      + '.svp2-eye svg{width:16px;height:16px;flex:none}'
+      + '.svp2-tt{margin:7px 0 0;font-size:22.5px;font-weight:800;color:#171923;letter-spacing:-0.65px;line-height:1.24;padding-right:84px}'
+      + '.svp2-od{position:absolute;right:26px;bottom:12px;width:78px;height:70px;pointer-events:none;z-index:2}'
+      + '.svp2-od svg{width:100%;height:100%;display:block;overflow:visible}'
+      + '.svp2-bd{padding:4px 24px 4px;overflow-y:auto;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch}'
+      + '.svp2-idlist{margin:0;padding:0;list-style:none}'
+      + '.svp2-idr{height:51px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #F0F1F6}'
+      + '.svp2-idr:last-child{border-bottom:0}'
+      + '.svp2-idk{display:inline-flex;align-items:center;gap:10px;font-size:14.8px;font-weight:600;color:#6E7383;letter-spacing:-0.25px}'
+      + '.svp2-idk svg{width:18px;height:18px;color:#8D92A2;flex:none}'
+      + '.svp2-idv{font-size:15px;font-weight:800;color:#171923;letter-spacing:-0.3px;text-align:right}'
+      + '.svp2-shd{display:flex;align-items:baseline;gap:6px;margin:16px 0 12px}'
+      + '.svp2-shd b{font-size:16.2px;font-weight:800;color:#171923;letter-spacing:-0.4px}'
+      + '.svp2-shd span{font-size:13.8px;font-weight:800;color:#171923;letter-spacing:-0.2px}'
+      + '.svp2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'
+      + '.svp2-tile{height:44px;padding:0 10px;border-radius:11px;border:0!important;background:#F6F5FC;display:flex;align-items:center;gap:7px;min-width:0;box-sizing:border-box}'
+      + '.svp2-tic{width:17px;height:17px;flex:none;color:#6E5AE8;display:grid;place-items:center}'
+      + '.svp2-tic svg{width:17px;height:17px;display:block}'
+      + '.svp2-tlb{font-size:12.8px;font-weight:700;color:#232634;letter-spacing:-0.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}'
+      + '.svp2-ft{padding:18px 24px max(22px,calc(max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)) + 14px));background:#FFFFFF;flex:none}'
+      + '.svp2-cta{width:100%;height:52px;margin:0;border:0!important;border-radius:14px!important;background:linear-gradient(180deg,#6C58F5 0%,#5E48E8 100%)!important;color:#FFFFFF!important;font-family:inherit;font-size:15.8px;font-weight:700;letter-spacing:-0.3px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(98,76,235,0.24)}'
+      + '.svp2-cta:active{transform:scale(0.99)}'
+      + '.svp2-cta svg{width:18px;height:18px;flex:none}'
+      + '@media(max-width:375px){.svp2-hd{padding:22px 18px 18px}.svp2-bd{padding:4px 18px}.svp2-ft{padding:16px 18px 20px}.svp2-tile{padding:0 8px;gap:5px}.svp2-tlb{font-size:12px}}';
+    document.head.appendChild(st);
+  })();
+
+  function svSvg(paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+
+  var SVP2_UI_IC = {
+    x: svSvg('<path d="M18 6 6 18M6 6l12 12"/>'),
+    clip: svSvg('<rect x="5.5" y="4.5" width="13" height="16.5" rx="2.2"/><path d="M9.2 3h5.6v2.6H9.2z"/><path d="m9.2 12.8 2 2 3.8-4"/>'),
+    job: svSvg('<rect x="3.5" y="7.5" width="17" height="12" rx="2.2"/><path d="M9 7.5V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v1.9M3.5 12.5h17M12 11.4v2.2"/>'),
+    stu: svSvg('<path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.2c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7v-4.2M20.5 10.2v5.3"/>'),
+    home: svSvg('<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V20M15 10h3.5A1.5 1.5 0 0 1 20 11.5V20M3 20h18M8.5 8h1.5M11.5 8H13M8.5 11.5h1.5M11.5 11.5H13M8.5 15h1.5M11.5 15H13"/>'),
+    edit: svSvg('<path d="M12 19.5h7.5M15.8 4.7a1.9 1.9 0 0 1 2.7 2.7L8 17.9l-3.8 1 1-3.8L15.8 4.7Z"/>'),
+    odari: '<svg viewBox="0 0 92 80" fill="none" aria-hidden="true">'
+      + '<defs><clipPath id="svp2OdClip"><circle cx="50" cy="43" r="30"/></clipPath></defs>'
+      + '<circle cx="50" cy="43" r="30" fill="#FFFFFF"/>'
+      + '<path fill="#A694F7" d="M10.5 21c3.8 0 5.6 1.8 5.6 5.6 0-3.8 1.8-5.6 5.6-5.6-3.8 0-5.6-1.8-5.6-5.6 0 3.8-1.8 5.6-5.6 5.6Z"/>'
+      + '<path fill="#A694F7" d="M77.5 49c2.8 0 4.2 1.4 4.2 4.2 0-2.8 1.4-4.2 4.2-4.2-2.8 0-4.2-1.4-4.2-4.2 0 2.8-1.4 4.2-4.2 4.2Z"/>'
+      + '<g clip-path="url(#svp2OdClip)"><g transform="translate(5.2, 11.5) scale(0.114)">'
+      +   '<path fill="#F8F9FE" d="M172 215 C 158 262, 157 305, 164 343 C 178 433, 276 482, 396 482 C 516 482, 614 433, 628 343 C 635 305, 634 262, 620 215 Q 396 110, 172 215 Z"/>'
+      +   '<path fill="#5E6172" d="M247.19 102.3C257 95 268 87.5 280.08 81.2C337.9 51 405.06 44.2 467.75 62.1C488.06 68.1 505.83 76 523.92 86.9C530.04 90.6 540.52 98.9 545.65 101.6C550.73 93 559.15 84.4 569.08 81.8C577.8 79.5 587.04 80.8 594.82 85.3C603.79 90.6 611.49 100.4 613.95 110.5C616.12 119.8 614.53 129.4 609.53 137.5C605.32 144.1 599.72 148.9 592.7 152.3C598 162 622.71 208.5 623.27 221.7C590 245 550.82 260.7 518.11 267C521.53 280.8 524.08 292.8 518.57 305.7C512 316 498 327 486.72 328.9C471.75 331.3 456.44 327.7 444.12 318.9C439.45 315.5 435.31 311.5 431.83 307L424.67 312.9C424.76 322.4 429.83 376.7 411.44 362.5C407.24 359.3 409.25 322.9 409.26 315C401.87 311.3 396.1 306 390.15 300.4C375.81 325.5 350.26 336.6 322.97 324.1C315 319 311 312 309.5 307.1C307.59 286 309.2 278.6 313.11 267.9C269.82 264.4 224.24 257.2 186.01 236.4C181.07 233.7 171.29 229.1 167.47 225.5C174 198 187.49 171 200.51 152.7L194.74 149.5C188 145.9 182.36 140.6 178.79 133.8C174.44 125.6 173.59 116 176.45 107.1C186.72 75.2 230.79 68.9 247.19 102.3Z"/>'
+      +   '<path fill="#454756" d="M194.72 149.6C187.98 146 182.34 140.7 178.77 133.9C174.42 125.7 173.57 116.1 176.43 107.2C186.7 75.3 230.77 69 247.17 102.4C235 112 215 134 200.49 152.8L194.72 149.6Z"/>'
+      +   '<path fill="#454756" d="M545.63 101.7C550.71 93.1 559.13 84.5 569.06 81.9C577.78 79.6 587.02 80.9 594.8 85.4C603.77 90.7 611.47 100.5 613.93 110.6C616.1 119.9 614.51 129.5 609.51 137.6C605.3 144.2 599.7 149 592.68 152.4C580 136 564 118 545.63 101.7Z"/>'
+      +   '<path fill="#2E303A" d="M390.13 300.5C385.19 295.7 379.66 291.6 387.17 285.3C390.32 282.7 394.91 283.4 397.94 285.8C404.08 290.7 409.43 296.9 415.01 302.4C421.11 295.1 431.57 277.5 442.34 285.4C445 288 443 297 431.81 307.1L424.65 313C424.74 322.5 429.81 376.8 411.42 362.6C407.22 359.4 409.23 323 409.24 315.1C401.85 311.4 396.08 306.1 390.13 300.5Z"/>'
+      +   '<path fill="#2E303A" d="M334.23 218.2C345.56 216.6 353.25 219.5 362.21 227.8C367.78 230.6 377.71 254.4 364.3 252.3C352.76 250.4 357.32 234.1 339.81 231.6C320.47 233.4 326.83 250.4 315.6 258.9C302.03 255.2 307.55 243 312.68 233.9C317.05 226.1 325.48 220.2 334.23 218.2Z"/>'
+      +   '<path fill="#2E303A" d="M488.83 217.2C525.74 216.7 532.77 270.1 509.36 253.3C508.2 244.3 505.75 238.4 498.58 232.8C475.89 224.8 475.5 254.9 463.48 252.3C459 248 461 239 464.62 233.1C470.87 223.2 478.07 219.8 488.83 217.2Z"/>'
+      +   '<path stroke="#2E303A" stroke-width="18" stroke-linecap="round" d="M312 284 Q 230 296 148 328 M315 307 Q 252 334 208 366 M512 285 Q 585 288 656 296 M506 308 Q 574 326 638 346"/>'
+      + '</g></g></svg>'
+  };
+
+  /* 전 설문 63종 + 레거시 축약 키 100% 매핑 (사진2 12종 완전 일치 + 나머지 51종 전용 라인 아이콘) */
+  var SVP2_TOPIC_META = {
+    /* Part 4: 여가 활동 (21종) */
+    leisure_movies:       { lb: '영화 감상',   ic: svSvg('<path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/><path d="m3.6 8.2 15.5-3.4.9 3.6-15.5 3.4-.9-3.6Z"/><path d="m8.2 7.2 1.8 3.2M13.5 6l1.8 3.2"/>') },
+    leisure_theater:      { lb: '공연 관람',   ic: svSvg('<path d="M4 5h16v14H4z"/><path d="M4 5c2.5 3.5 5 5 8 5s5.5-1.5 8-5M8 10v9M16 10v9"/>') },
+    leisure_concert:      { lb: '콘서트',     ic: svSvg('<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v1.6a2 2 0 0 0 0 3.8v1.6a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-1.6a2 2 0 0 0 0-3.8V8.5Z"/><path d="M10 7v2.2M10 14.8V17"/>') },
+    leisure_museum:       { lb: '박물관',     ic: svSvg('<path d="M3 9.5 12 4l9 5.5H3Z"/><path d="M6 9.5V18M10 9.5V18M14 9.5V18M18 9.5V18M3.5 20h17"/>') },
+    leisure_park:         { lb: '공원 가기',   ic: svSvg('<path d="M12 3.5 7 10.5h3L6 16.5h12l-4-6h3L12 3.5Z"/><path d="M12 16.5v4"/>') },
+    leisure_camping:      { lb: '캠핑',       ic: svSvg('<path d="M12 4 3.5 19.5h17L12 4Z"/><path d="M12 12.5 9 19.5h6l-3-7ZM10 4l2 3.2L14 4"/>') },
+    leisure_beach:        { lb: '해변 가기',   ic: svSvg('<path d="M4.5 12a7.5 7.5 0 0 1 15 0Z"/><path d="M12 12v6.5M3.5 20c2-1.2 4-1.2 6 0s4 1.2 6 0 3.5-1.2 5 0"/>') },
+    leisure_watch_sports: { lb: '스포츠 관람', ic: svSvg('<path d="M7 4h10v4.5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2 2 0 0 0 0 4H7M17 6h2.5a2 2 0 0 1 0 4H17M12 13.5V18M8.5 20h7"/>') },
+    leisure_home_improve: { lb: '집 꾸미기',   ic: svSvg('<path d="M4 11 12 4.5 20 11"/><path d="M6.5 9.5V19.5h11V9.5M10 19.5v-5h4v5"/>') },
+    leisure_bar:          { lb: '바 · 술집',   ic: svSvg('<path d="M5 5h14l-7 8-7-8Z"/><path d="M12 13v6.5M8.5 19.5h7M14.5 5l2-2"/>') },
+    leisure_cafe:         { lb: '카페 가기',   ic: svSvg('<path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5V10Z"/><path d="M16 11.2h1.8a2.2 2.2 0 0 1 0 4.4H16"/><path d="M8 5.2v1.8M10.5 4.5v2.5M13 5.2v1.8"/>') },
+    leisure_video_games:  { lb: '게임',       ic: svSvg('<rect x="3" y="7.5" width="18" height="10" rx="4.5"/><path d="M8 10.5v4M6 12.5h4M15.2 11.5h.01M17.5 13.5h.01"/>') },
+    leisure_billiards:    { lb: '당구',       ic: svSvg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10.2" r="1.6"/><circle cx="12" cy="13.6" r="1.9"/>') },
+    leisure_chess:        { lb: '체스',       ic: svSvg('<path d="M8 19.5h8M9 16.5h6l-1-5.5 2.5-2.5-2.5-1.5-2-3-2 3-2.5 1.5L10 11l-1 5.5Z"/>') },
+    leisure_news:         { lb: '뉴스 시청',   ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.6c2.4 2.3 3.7 5.2 3.7 8.4s-1.3 6.1-3.7 8.4c-2.4-2.3-3.7-5.2-3.7-8.4s1.3-6.1 3.7-8.4Z"/>') },
+    leisure_cooking_show: { lb: '요리 방송',   ic: svSvg('<rect x="3.5" y="6.5" width="17" height="12" rx="2.2"/><path d="m10.5 10 4.5 2.5-4.5 2.5v-5ZM8.5 4l3.5 2.5L15.5 4"/>') },
+    leisure_drive:        { lb: '드라이브',   ic: svSvg('<path d="M5 13.5 6.8 8.5A2 2 0 0 1 8.7 7.2h6.6a2 2 0 0 1 1.9 1.3l1.8 5"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.6"/><circle cx="7.2" cy="18.5" r="1.5"/><circle cx="16.8" cy="18.5" r="1.5"/>') },
+    leisure_spa:          { lb: '스파 · 마사지', ic: svSvg('<path d="M12 5.5c2.2 2.8 3.2 5.4 2.5 8.5-2 .6-3 .6-5 0-.7-3.1.3-5.7 2.5-8.5Z"/><path d="M9.5 14c-2.8-.6-5-2.5-5.8-5.5 2.8-.2 4.9 1 6.3 3.2M14.5 14c2.8-.6 5-2.5 5.8-5.5-2.8-.2-4.9 1-6.3 3.2M5 18.5h14"/>') },
+    leisure_volunteer:    { lb: '자원봉사',   ic: svSvg('<path d="M12 19.5s-6.8-4.3-6.8-9.3a3.9 3.9 0 0 1 6.8-2.6 3.9 3.9 0 0 1 6.8 2.6c0 5-6.8 9.3-6.8 9.3Z"/>') },
+    leisure_shopping:     { lb: '쇼핑',       ic: svSvg('<rect x="5" y="5" width="14" height="15" rx="2.5"/><path d="M9 9.5a3 3 0 0 0 6 0"/>') },
+    leisure_tv_show:      { lb: 'TV 시청',    ic: svSvg('<rect x="3.5" y="7" width="17" height="11.5" rx="2.2"/><path d="m8.5 3.8 3.5 3.2 3.5-3.2M8.5 21h7"/>') },
+
+    /* Part 5: 취미 · 관심사 (13종) */
+    hobby_music:          { lb: '음악 감상',   ic: svSvg('<circle cx="9" cy="17.5" r="3"/><path d="M12 17.5V5l6 2.2"/>') },
+    hobby_instrument:     { lb: '악기 연주',   ic: svSvg('<rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="M9 5.5v7.5M15 5.5v7.5M4 13h16"/>') },
+    hobby_sing:           { lb: '노래 부르기', ic: svSvg('<rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6"/>') },
+    hobby_dance:          { lb: '춤추기',     ic: svSvg('<circle cx="12.5" cy="5.2" r="2"/><path d="m7.5 10.5 5-1.5 4 2.5M12.5 9l-1 5.2-3.5 5.3M11.5 14.2l4.2 5.3"/>') },
+    hobby_writing:        { lb: '글쓰기',     ic: svSvg('<path d="M6 4h9.5L19 7.5V20H6V4Z"/><path d="M9.2 12h5.6M9.2 15.5h4"/>') },
+    hobby_drawing:        { lb: '그림 그리기', ic: svSvg('<path d="M12 3.8a8.2 8.2 0 1 0 0 16.4 1.8 1.8 0 0 0 1.3-3 1.7 1.7 0 0 1 1.3-2.8h1.8A3.8 3.8 0 0 0 20.2 10.6 7.8 7.8 0 0 0 12 3.8Z"/><circle cx="8.5" cy="10.5" r=".9"/><circle cx="11.5" cy="8" r=".9"/><circle cx="15" cy="9.5" r=".9"/>') },
+    hobby_cooking:        { lb: '요리',       ic: svSvg('<path d="M6 11h12v6.5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 17.5V11Z"/><path d="M4 11h16M7.5 8.5h9M10.5 6h3"/>') },
+    hobby_pets:           { lb: '반려동물',   ic: svSvg('<ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><circle cx="6.8" cy="10.8" r="1.6"/><circle cx="10.2" cy="8.2" r="1.6"/><circle cx="13.8" cy="8.2" r="1.6"/><circle cx="17.2" cy="10.8" r="1.6"/>') },
+    hobby_reading:        { lb: '독서',       ic: svSvg('<path d="M12 6.5c-2-1.4-4.8-1.8-8-1.5v13c3.2-.3 6 .1 8 1.5 2-1.4 4.8-1.8 8-1.5V5c-3.2-.3-6 .1-8 1.5Z"/><path d="M12 6.5v13"/>') },
+    hobby_stocks:         { lb: '주식 투자',   ic: svSvg('<path d="M4 17.5 9.5 12l3.5 3.2L20 7.5"/><path d="M15.5 7.5H20V12"/>') },
+    hobby_newspaper:      { lb: '신문 읽기',   ic: svSvg('<path d="M4 5.5h13v13a1.5 1.5 0 0 0 3 0V8.5h-3"/><path d="M4 5.5v12A2.5 2.5 0 0 0 6.5 20h12M7.5 9.5h6M7.5 13h6M7.5 16.5h4"/>') },
+    hobby_photography:    { lb: '사진 촬영',   ic: svSvg('<path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z"/><circle cx="12" cy="13" r="3.2"/>') },
+    hobby_travel_blog:    { lb: '여행 블로그', ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.1 5-5 2.1 2.1-5 5-2.1Z"/>') },
+
+    /* Part 6: 운동 (24종) */
+    sport_basketball:     { lb: '농구',       ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c2.5 2.5 2.5 9.5 0 12M18 6c-2.5 2.5-2.5 9.5 0 12"/>') },
+    sport_baseball:       { lb: '야구',       ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="M7.2 5.4c2.4 3.5 2.4 9.7 0 13.2M16.8 5.4c-2.4 3.5-2.4 9.7 0 13.2"/>') },
+    sport_soccer:         { lb: '축구',       ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="m12 8.2 3.4 2.5-1.3 4h-4.2l-1.3-4L12 8.2ZM12 3.5v4.7M19.8 9.5l-4.4 1.2M16.8 18.8l-2.7-4.1M7.2 18.8l2.7-4.1M4.2 9.5l4.4 1.2"/>') },
+    sport_football:       { lb: '미식축구',   ic: svSvg('<path d="M5.2 18.8c-1.5-5.6 2.4-12.1 13.6-13.6 1.5 5.6-2.4 12.1-13.6 13.6Z"/><path d="m9.5 14.5 5-5M10 11.5l2.5 2.5M11.5 10l2.5 2.5"/>') },
+    sport_hockey:         { lb: '하키',       ic: svSvg('<path d="M17.5 4.5 10 17.5a2.5 2.5 0 0 1-2.2 1.3H5.5a1.5 1.5 0 0 1 0-3h2.2"/><ellipse cx="16.5" cy="18.2" rx="3" ry="1.4"/>') },
+    sport_cricket:        { lb: '크리켓',     ic: svSvg('<path d="m6 18 3.5-3.5M8.5 13.5l7.5-7.5 2 2-7.5 7.5-2-2Z"/><circle cx="17.5" cy="16.5" r="1.8"/>') },
+    sport_golf:           { lb: '골프',       ic: svSvg('<path d="M10 19.5V4.5l7.5 3.2L10 11"/><ellipse cx="10.5" cy="19.5" rx="5.5" ry="1.5"/>') },
+    sport_volleyball:     { lb: '배구',       ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="M12 12c0-4.5 3-7.4 5.8-8M12 12c-3.9 2.2-7.5 1.2-8.4-1.2M12 12c3.9 2.2 5 6 3.5 8"/>') },
+    sport_tennis:         { lb: '테니스',     ic: svSvg('<ellipse cx="10.5" cy="9.5" rx="5.2" ry="6" transform="rotate(-35 10.5 9.5)"/><path d="m14.5 13.5 5 5"/><circle cx="18.2" cy="7.2" r="1.8"/>') },
+    sport_badminton:      { lb: '배드민턴',   ic: svSvg('<path d="M9.5 17a2.5 2.5 0 1 0 5 0H9.5Z"/><path d="M9.5 17 6 6.5l4 2 2-3 2 3 4-2L14.5 17"/>') },
+    sport_tabletennis:    { lb: '탁구',       ic: svSvg('<circle cx="10.5" cy="10.5" r="6"/><path d="m14.8 14.8 4.4 4.4"/><circle cx="18.5" cy="6.5" r="1.8"/>') },
+    sport_swimming:       { lb: '수영',       ic: svSvg('<path d="M3.5 15.5c2-1.4 4-1.4 6 0s4 1.4 6 0 3.5-1.4 5 0M3.5 19c2-1.4 4-1.4 6 0s4 1.4 6 0 3.5-1.4 5 0"/><circle cx="15.5" cy="7.5" r="1.8"/><path d="m7.5 12 4.5-2.8 3.2 2.3"/>') },
+    sport_cycling:        { lb: '자전거',     ic: svSvg('<circle cx="6.5" cy="16" r="3.2"/><circle cx="17.5" cy="16" r="3.2"/><path d="M6.5 16 10 9.5h4.5l3 6.5M10 9.5l2.5 6.5h5M8.5 7.5h2.5M14 7.5h2.5"/>') },
+    sport_ski:            { lb: '스키 · 보드', ic: svSvg('<path d="M3.5 16.5 17.5 20a2.5 2.5 0 0 0 3-1.5"/><circle cx="13.5" cy="5.5" r="1.8"/><path d="m8.5 11.5 4-2 2.5 3-3 4"/>') },
+    sport_skating:        { lb: '스케이트',   ic: svSvg('<path d="M7 5h5v5.5l4.5 2a2.5 2.5 0 0 1 1.5 2.3V16H7V5Z"/><path d="M5 19.5h13a2 2 0 0 0 2-1.6"/>') },
+    sport_jogging:        { lb: '조깅',       ic: svSvg('<path d="M3 12h4l2.4-6.5 4.2 13 2.4-6.5H21"/>') },
+    sport_walking:        { lb: '걷기',       ic: svSvg('<ellipse cx="9" cy="8.5" rx="2.1" ry="3.4"/><path d="M7.3 13.2a1.8 1.8 0 0 0 3.4 0Z"/><ellipse cx="15" cy="13" rx="2.1" ry="3.4"/><path d="M13.3 17.7a1.8 1.8 0 0 0 3.4 0Z"/>') },
+    sport_yoga:           { lb: '요가',       ic: svSvg('<circle cx="12" cy="5.5" r="1.9"/><path d="M12 9v4.5M7.5 12.5 12 10l4.5 2.5M7 18.5l5-2.8 5 2.8"/>') },
+    sport_hiking:         { lb: '등산 · 트레킹', ic: svSvg('<path d="m3.5 19 6.2-11.5 4.3 7.5 2.5-4.2L20.5 19h-17Z"/>') },
+    sport_fishing:        { lb: '낚시',       ic: svSvg('<path d="M15 4v10.5a3.5 3.5 0 0 1-7 0v-1.2"/><path d="m8 13.3 2.2 1.7M15 4c2.5 1.5 4 4 4.5 7"/>') },
+    sport_gym:            { lb: '헬스',       ic: svSvg('<path d="m8.5 15.5 7-7M5.5 13.5l5 5M3.5 15.5l3 3M13.5 5.5l5 5M15.5 3.5l3 3"/>') },
+    sport_taekwondo:      { lb: '태권도 · 무술', ic: svSvg('<path d="M4 9.5h16v3H4z"/><path d="M10.5 9.5h3v3h-3zM11 12.5 8 19.5M13 12.5l3 7"/>') },
+    sport_class:          { lb: '운동 수업',   ic: svSvg('<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.4 1.6M9.5 3.5h5"/>') },
+    sport_none:           { lb: '운동 안 함',   ic: svSvg('<circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/>') },
+
+    /* Part 7: 휴가 · 출장 (5종) */
+    trip_domestic_business: { lb: '국내 출장', ic: svSvg('<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9.2 8V6.2A1.6 1.6 0 0 1 10.8 4.6h2.4A1.6 1.6 0 0 1 14.8 6.2V8M9 13.5h6"/>') },
+    trip_overseas_business: { lb: '해외 출장', ic: svSvg('<circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M9 5.2l6 6.8-6 6.8"/>') },
+    trip_staycation:        { lb: '집콕 휴가', ic: svSvg('<path d="M4 11 12 4.5 20 11"/><path d="M6.5 9.5V19.5h11V9.5"/><path d="M12 16.5s-2.5-1.6-2.5-3.4a1.4 1.4 0 0 1 2.5-.9 1.4 1.4 0 0 1 2.5.9c0 1.8-2.5 3.4-2.5 3.4Z"/>') },
+    trip_domestic_travel:   { lb: '국내 여행', ic: svSvg('<path d="M12 16c3.5-3.6 5.5-6.2 5.5-8.8a5.5 5.5 0 1 0-11 0C6.5 9.8 8.5 12.4 12 16Z"/><circle cx="12" cy="7.2" r="1.9"/><path d="M6 19.2c1.5.8 3.6 1.3 6 1.3s4.5-.5 6-1.3"/>') },
+    trip_overseas_travel:   { lb: '해외 여행', ic: svSvg('<path d="M17.8 19.2 16 11l3.5-3.5c.8-.8 1-1.9.3-2.6-.7-.7-1.8-.5-2.6.3L13.7 8.7 5.5 6.9 4 8.4l6.2 3.3-3.2 3.2-2.6-.5-1.2 1.2 3.3 1.9 1.9 3.3 1.2-1.2-.5-2.6 3.2-3.2 3.3 6.2 1.5-1.5Z"/>') }
+  };
+
+  /* 레거시/축약 키 알리아스 (사진1 데이터 완벽 호환) */
+  var SVP2_ALIAS = {
+    movie: 'leisure_movies',
+    movies: 'leisure_movies',
+    cafe: 'leisure_cafe',
+    music: 'hobby_music',
+    park: 'leisure_park',
+    walk: 'sport_walking',
+    jog: 'sport_jogging',
+    dom_trip: 'trip_domestic_travel',
+    overseas: 'trip_overseas_travel',
+    cooking: 'hobby_cooking',
+    shopping: 'leisure_shopping',
+    health: 'sport_gym',
+    gym: 'sport_gym',
+    concert: 'leisure_concert'
+  };
+
+  function svp2WorkText(sv) {
+    var v = String((sv && sv.part1) || '');
+    if (!v || v === 'job_none' || v === 'none' || v === 'no') return '경험 없음';
+    if (v === 'work_exp' || v === 'yes' || v === 'experienced') return '경험 있음';
+    if (v === 'job_office') return '경험 있음';
+    if (v === 'job_business') return '사업 · 자영업';
+    if (v === 'job_remote') return '재택근무';
+    if (v === 'job_teacher') return '교사 · 교육자';
+    if (v === 'job_military') return '군 복무';
+    var q1 = (window.SURVEY || []).find(function (q) { return q.id === 'part1'; });
+    var o1 = q1 && (q1.options || []).find(function (o) { return o.v === v; });
+    return o1 ? o1.label : '경험 있음';
+  }
+
+  function svp2StudentText(sv) {
+    var v = String((sv && sv.part2) || '');
+    if (!v || v === 'student_none' || v === 'no' || v === 'none') return '학생 아님';
+    if (v === 'student_uni' || v === 'yes') {
+      var b = String((sv && sv.part2b) || '');
+      if (b === 'deg_ba') return '대학생 (학사)';
+      if (b === 'deg_ma') return '대학원생';
+      return '학생';
+    }
+    return '학생 아님';
+  }
+
+  function svp2HomeText(sv) {
+    var v = String((sv && sv.part3) || '');
+    if (v === 'home_apartment' || v === 'apartment') return '아파트';
+    if (v === 'home_house' || v === 'house') return '개인 주택';
+    if (v === 'home_dorm' || v === 'dorm') return '학교 기숙사';
+    if (v === 'home_barracks' || v === 'barracks') return '군대 막사';
+    var q3 = (window.SURVEY || []).find(function (q) { return q.id === 'part3'; });
+    var o3 = q3 && (q3.options || []).find(function (o) { return o.v === v; });
+    return o3 ? o3.label.replace(/에 살고 있습니다$/, '') : '아파트';
+  }
+
+  function svp2TopicItem(code) {
+    var key = SVP2_ALIAS[code] || code;
+    if (SVP2_TOPIC_META[key]) return SVP2_TOPIC_META[key];
+    var found = null;
+    (window.SURVEY || []).forEach(function (q) {
+      (q.options || []).forEach(function (o) {
+        if (o.v === code || o.v === key) found = o.label;
+      });
+    });
+    var lb = String(found || code || '').replace(/하기$/, '').replace(/보기$/, ' 관람');
+    return { lb: lb, ic: svSvg('<circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2"/>') };
+  }
+
   window.openSurveyPeek = function () {
-    var sv = window.store.get().survey; if (!sv) { window.startSurveyNow && window.startSurveyNow(); return; }
-    var rows = (window.SURVEY || []).map(function (q) {
-      var v = sv[q.id]; if (v == null || (Array.isArray(v) && !v.length)) return '';
-      var vals = (Array.isArray(v) ? v : [v]).map(function (x) { var o = (q.options || []).find(function (oo) { return oo.v === x; }); return o ? o.label : x; });
-      return '<div class="svrow"><span class="k">' + esc(q.title) + '</span><span class="v">' + vals.map(function (x) { return '<span class="chip pick on">' + esc(x) + '</span>'; }).join('') + '</span></div>';
+    var sv = window.store.get().survey;
+    if (!sv) { if (window.startSurveyNow) window.startSurveyNow(); return; }
+
+    var codes = [], seen = {};
+    ['part4', 'part5', 'part6', 'part7'].forEach(function (pid) {
+      var arr = sv[pid];
+      if (!arr) return;
+      (Array.isArray(arr) ? arr : [arr]).forEach(function (c) {
+        var norm = SVP2_ALIAS[c] || c;
+        if (!c || seen[norm]) return;
+        seen[norm] = 1;
+        codes.push(c);
+      });
+    });
+
+    var tilesHtml = codes.map(function (c) {
+      var it = svp2TopicItem(c);
+      return '<div class="svp2-tile" title="' + esc(it.lb) + '"><span class="svp2-tic">' + it.ic + '</span><span class="svp2-tlb">' + esc(it.lb) + '</span></div>';
     }).join('');
-    popup(mk('내 배경 설문') + '<h3 style="margin:0 0 12px;font-size:17px">시험에서 이렇게 골랐습니다</h3><div class="svlist">' + rows + '</div>'
-      + '<div class="dctl" style="margin-top:16px"><button class="btn" id="upRe">다시 선택하기</button><button class="btn ghost sm" id="upLater">닫기</button></div>', { width: 620 });
+
+    var html = ''
+      + '<div class="svp2-hd">'
+      +   '<button type="button" class="svp2-x" id="upLater" aria-label="닫기">' + SVP2_UI_IC.x + '</button>'
+      +   '<div class="svp2-eye">' + SVP2_UI_IC.clip + '<span>내 배경 설문</span></div>'
+      +   '<h3 class="svp2-tt">시험에서 고른 답변</h3>'
+      +   '<div class="svp2-od">' + SVP2_UI_IC.odari + '</div>'
+      + '</div>'
+      + '<div class="svp2-bd">'
+      +   '<ul class="svp2-idlist">'
+      +     '<li class="svp2-idr"><span class="svp2-idk">' + SVP2_UI_IC.job + '<span>직장 경험</span></span><b class="svp2-idv">' + esc(svp2WorkText(sv)) + '</b></li>'
+      +     '<li class="svp2-idr"><span class="svp2-idk">' + SVP2_UI_IC.stu + '<span>학생 여부</span></span><b class="svp2-idv">' + esc(svp2StudentText(sv)) + '</b></li>'
+      +     '<li class="svp2-idr"><span class="svp2-idk">' + SVP2_UI_IC.home + '<span>거주 형태</span></span><b class="svp2-idv">' + esc(svp2HomeText(sv)) + '</b></li>'
+      +   '</ul>'
+      +   '<div class="svp2-shd"><b>여가 활동과 취미</b><span>' + codes.length + '개</span></div>'
+      +   '<div class="svp2-grid">' + tilesHtml + '</div>'
+      + '</div>'
+      + '<div class="svp2-ft">'
+      +   '<button type="button" class="svp2-cta" id="upRe">' + SVP2_UI_IC.edit + '<span>다시 선택하기</span></button>'
+      + '</div>';
+
+    popup(html, { cls: 'svp2', width: 392 });
     $('upLater').onclick = popupClose;
     $('upRe').onclick = function () {
+      var curSc = document.querySelector('.screen.on');
+      var retId = curSc ? curSc.id : 'sc-learn';
       popupClose();
-      window.openSettings && window.openSettings('exam');
-      var b = $('setResurvey'); if (b) { b.classList.remove('pulse-cta'); void b.offsetWidth; b.classList.add('pulse-cta'); setTimeout(function () { b.classList.remove('pulse-cta'); }, 4000); }
+      if (window.openSurveyEditor) {
+        window.openSurveyEditor(retId);
+        return;
+      }
+      if (window.openSettings) window.openSettings('exam');
+      var b2 = $('setResurvey');
+      if (b2) {
+        b2.classList.remove('pulse-cta');
+        void b2.offsetWidth;
+        b2.classList.add('pulse-cta');
+        setTimeout(function () { b2.classList.remove('pulse-cta'); }, 4000);
+      }
     };
   };
 
