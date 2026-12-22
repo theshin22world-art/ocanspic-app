@@ -11314,6 +11314,12 @@ window.MWE=[{"p":"i'd like to","ko":"~하고 싶다 (정중)"},{"p":"would like 
 
   /* 2026-11-02: 토스 모드 필수표현 (13b_toss_exp.js). 토스 모드에선 window.EXP · EXP_CATS 가 토스 130문장으로 바뀐다.
      카테고리를 콕 집어 부르면(퀘스트 · 교재 등) 모드와 상관없이 오픽 + 토스 전체에서 찾는다. 토스 카테고리는 파트별 계획 Day 에 열림 (TOSS_PART_DAY). */
+  /* 2026-12-23 desc_place2 소단원(p_outdoor · p_surv) 실제 문장 cat 정규화: 장소 1(실내·집·카페 45문장)과 장소 2(야외·돌발 33문장) 완전 분리 */
+  (window.EXP || []).forEach(function (x) {
+    if (x && x.cat === 'desc_place' && (x.sub === 'p_outdoor' || x.sub === 'p_surv')) {
+      x.cat = 'desc_place2';
+    }
+  });
   window.EXP_OPIC = window.EXP; window.EXP_CATS_OPIC = window.EXP_CATS;
   var TE = window.TOSS_EXP || [], TC = window.TOSS_EXP_CATS || [];
   window.EXP_POOL = window.EXP_OPIC.concat(TE);
@@ -41946,10 +41952,10 @@ window.DEFAV = [
       bag: { mode: 'v2', key: 'space', swap: '다른 스타일 템플릿으로 바꾸기' },
       recAsk: '4단으로 이어지니까 엄청 든든하지?! 제일 핵심인 3단 치트키 문장만 나한테 먼저 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null,   /* 배정된 space 3단 코어에서 첫 문장을 뺀 핵심 문장 */
-      close: '좋았어 발음 완전 안정적이얌!! 이미 감 잡혔으면 바로 **Q2 실전 평가**로 가도 되구 입에 좀 더 붙이고 싶으면 아래 **자율 훈련 라운지**에서 문장 쪼개기나 **장소 · 공간 묘사 2**부터 편하게 연습하고 도전해도 돼! 다들 1번부터 먼저 열어 보니까 **장소 · 공간 묘사 1**은 필수표현 탭에서 자습으로 가볍게 돌리구 여기선 2번부터 같이 챙기쟈ㅎㅎ',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'desc_place2', label: '필수표현 · 장소 · 공간 묘사 2' }, guide: { tab: 'q2', label: '교재 다시읽기' } },
+      close: '좋았어 발음 완전 안정적이얌!! 이미 감 잡혔으면 바로 **Q2 실전 평가**로 가도 되구 입에 좀 더 붙이고 싶으면 아래 **자율 훈련 라운지**에서 내 대본 한 줄씩 연습이나 **장소 · 공간 묘사 1(내 집 · 방)** 필수표현부터 편하게 돌리고 도전해도 돼ㅎㅎ',
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'desc_place', subs: ['p_all', 'p_home'], label: '필수표현 · 장소 · 공간 묘사 1 (내 집 · 방)' }, guide: { tab: 'q2', label: '교재 다시읽기' } },
       mains: [{ label: 'Q2 집·방 묘사 실전 AI 평가 도전', go: 'exam', pri: true }],
-      exp15: 'desc_place2',
+      exp15: 'desc_place',
       sub: { label: '', go: '' }, main: { label: 'Q2 집·방 묘사 실전 AI 평가 도전', go: 'exam' } },
     { v2: true, q: 'Q3', title: '둘째 단추 (평소 주말 루틴)',
       open: '헐 {닉이가} 이틀 연속으로 나 보러 왔넹?! 작심삼일 고비 반은 넘겼따아아아 ㅎㅎㅎ|||오늘은 3번 **집에서의 평소 습관·루틴** 부수는 날이얌! 어제 묘사한 그 집에서 평일 저녁이나 주말에 주로 뭘 하며 보내는지 이어서 물어보거든|||핵심은 현재시제를 유지하면서 **평일엔 바빠서 그냥 자고 주말에 몰아서 쉰다**는 대조 흐름으로 1분을 채우는 거얌!',
@@ -41963,9 +41969,9 @@ window.DEFAV = [
       recAsk: '루틴의 생명인 연결어 박자만 입으로 먼저 맞춰볼까?! 아래 두 줄만 리듬 살려서 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Honestly, I\'m pretty swamped on weekdays, so on weekends I wake up naturally and make myself a big cup of iced coffee first.',
       close: '리듬감 완전 살아있엉ㅎㅎ 바로 **Q3 실전 평가**로 부수러 가도 좋구 아래 **자율 훈련 라운지**에서 입이랑 귀 더 달구고 도전해도 좋아 네 페이스대로 가쟈!',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'connect', label: '필수표현 › 문장 연결·전개 더 캐기' }, guide: { tab: 'q3', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'routine', subs: ['r_wknd', 'r_chill'], label: '필수표현 · 평일 대 주말 대조 루틴' }, guide: { tab: 'q3', label: '교재 다시읽기' } },
       mains: [{ label: 'Q3 집·주말 루틴 실전 AI 평가 도전', go: 'exam', pri: true }],
-      exp15: 'connect',
+      exp15: 'routine',
       sub: { label: '', go: '' }, main: { label: 'Q3 집·주말 루틴 실전 AI 평가 도전', go: 'exam' } },
     { v2: true, q: 'Q4', title: '마지막 단추 (과거 돌발 에피소드)',
       open: '{닉아} 솔직히 3일차라 살짝 귀찮았을 텐데 오늘도 누른 거 진짜 폭풍 칭찬행 쓰담쓰담ㅠㅠ★|||오늘 하는 **4번 과거 에피소드**가 IM2에서 IH로 점프하는 진짜 승부처얌! 채점관이 여기서 과거시제를 끝까지 흔들림 없이 쓰는지 눈을 부릅뜨고 보거든|||카페든 공원이든 영화관이든 여행이든 어디에나 다 꽂아 쓸 수 있는 **만능 돌발 해프닝 템플릿** 하나만 오늘 입에 완전히 박아두쟈!',
@@ -41979,7 +41985,7 @@ window.DEFAV = [
       recAsk: '과거 에피소드는 감정 연기가 반이얌!! 진짜 당황했다가 다행이었다는 느낌 살려서 아래 핵심 줄만 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null,   /* 배정된 trouble 의 핵심 돌발+감정 2문장 (ODAL_V2.troubleRec) */
       close: '헐 감정 연기 완전 찰떡인데?! 오늘은 3문제 연속 말고 **과거 에피소드 단문항** 하나만 집중해서 확실히 깨볼 거얌! 자율 훈련 라운지에서 과거 동사 입에 붙이고 가도 되구 바로 실전으로 직행해도 돼ㅎㅎ',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'past_tell', label: '필수표현 › 과거 사건 서술 더 캐기' }, guide: { tab: 'q4', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'past_tell', subs: ['pa_open', 'pa_trouble', 'pa_solve'], label: '필수표현 · 과거 돌발 사건 서술' }, guide: { tab: 'q4', label: '교재 다시읽기' } },
       mains: [{ label: 'Q4 과거 돌발 에피소드 실전 AI 평가 도전', go: 'exam', pri: true }],
       exp15: 'past_tell',
       sub: { label: '', go: '' }, main: { label: 'Q4 과거 돌발 에피소드 실전 AI 평가 도전', go: 'exam' } },
@@ -42016,9 +42022,9 @@ window.DEFAV = [
       recAsk: "실내 vs 야외 스위치 카드 눈에 확 들어오즤?! 이제 갑자기 **야외 공원 묘사**가 튀어나왔다고 상상해 봐!|||창문·조명 대신 넣는 **야외 전용 1줄 스위치**를 감정 실어서 시원하게 뱉어볼 거얌★ 이걸 똑같이 3번 말해보쟈ㅎㅎ",
       rec: 'There are lots of tall green trees and wide walking paths everywhere, and the fresh breeze makes the whole park feel super peaceful.',
       close: "완전 무적이얌 {닉아}!! 이제 카페가 나오든 공원이 나오든 **3단 콤보 스위치**로 싹 다 방어할 수 있엉 헤헿|||오늘은 모은 무기 3개를 처음으로 이어 쏘는 **2콤보(Q5~Q7) 연속 실전 스파링** 날이얌! 내가 응원할겡★",
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'filler', label: '필수표현 › 시간 벌기 추임새 더 캐기' }, guide: { tab: 'q5', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'desc_place2', subs: ['p_outdoor'], label: '필수표현 · 장소 · 공간 묘사 2 (공원 · 야외 풍경)' }, guide: { tab: 'q5', label: '교재 다시읽기' } },
       mains: [{ label: '2콤보(Q5~Q7) 카페·공원 3연속 실전 AI 평가', go: 'exam', pri: true }],
-      exp15: 'filler',
+      exp15: 'desc_place2',
       sub: { label: '', go: '' }, main: { label: '2콤보(Q5~Q7) 카페·공원 3연속 실전 AI 평가', go: 'exam' } },
     /* ===== Day 5 ~ 7: 2026-11-13 작업 지시 Part 1 (교재 표현 결합 · IH/AL 듀얼 레벨 · 5종 랜덤 스타일) ===== */
     { v2: true, q: 'Q6 · Q7', title: '입문 계기 & 취향 변화 마스터 + 2콤보 완파',
@@ -42036,9 +42042,9 @@ window.DEFAV = [
       recAsk: '과거 계기에서 현재 팬심으로 넘어가는 시제 브릿지가 제일 중요행!! 아래 핵심 두 문장만 리듬 살려서 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Back in the day, I wasn\'t particularly interested in it. Ever since then, I\'ve been a huge fan, and nowadays I make time for it almost every weekend!',   /* AL (IH 는 ODAL_V2_IH.recIH[5]) */
       close: '시제 전환 완전 매끄러웠엉!! 오늘은 음악·영화 여가 2콤보에서 계기 질문까지 한 방에 막아내는 실전 스파링 날이얌! 아래 라운지에서 **배운 문장 연습하기**로 입에 더 붙이고 가도 되구 바로 실전 평가로 직행해도 돼ㅎㅎ',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'past_tell', label: '필수표현 › 과거 사건 서술 더 캐기' }, guide: { tab: 'q6', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'feel', label: '필수표현 · 감정 · 취향 만족감 표현' }, guide: { tab: 'q6', label: '교재 06 · 07번 요약 보기' }, guides: [['q6', '06번 · 세부 대상 입문 계기 공식'], ['q7', '07번 · 최근 경험 · 취향 변화 공식']] },
       mains: [{ label: '2콤보(Q5~Q7) 취미·계기 통합 실전 AI 평가', go: 'exam', pri: true }],
-      exp15: 'past_tell',
+      exp15: 'feel',
       sub: { label: '', go: '' }, main: { label: '2콤보(Q5~Q7) 취미·계기 통합 실전 AI 평가', go: 'exam' } },
     { v2: true, q: 'Q8 · 9 · 10', title: '돌발 3콤보 30종 완전 납치 작전',
       openLead: '{닉아} 드디어 수험생들이 제일 공포스러워하는 **8·9·10번 돌발 3콤보** 날이 왔엉!!',
@@ -42068,7 +42074,7 @@ window.DEFAV = [
       rec2Ask: '또 다른 순발력 문제!! 이번엔 에바가 **재활용(`recycling`)**을 물어봤어!ㄷㄷ 당황하지말구 이 문장을 세번 말해봐',
       rec2: "Honestly, I don't think about recycling every single day, but since I'm swamped on weekdays, I usually take care of it all at once on weekends.",   /* AL (IH 는 ODAL_V2_IH.recIH[6]) */
       close: '반응 속도 완전 합격이얌!! 돌발은 낯선 주제가 연속으로 나와도 당황하지 않는 맷집이 생명이라 오늘은 **돌발 3콤보 실전 평가를 서로 다른 주제로 딱 2판** 뛰어볼 거얌! 라운지에서 충분히 몸 풀고 부수러 가쟈★',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'survive', label: '필수표현 › 돌발 대응 만능 더 캐기' }, guide: { tab: 'q8', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'survive', label: '필수표현 · 돌발 대응 만능 방패' }, guide: { tab: 'q8', label: '교재 08~10번 요약 보기' }, guides: [['q8', '08번 · 돌발 3콤보 첫 단추 묘사 공식'], ['q9', '09번 · 돌발 루틴 · 절차 방어 공식'], ['q10', '10번 · 돌발 과거 해프닝 연결 공식']] },
       mains: [{ label: '3콤보(Q8~Q10) 돌발 방어 실전 AI 평가 (2회 완주)', go: 'exam', pri: true }],
       exp15: 'survive',
       sub: { label: '', go: '' }, main: { label: '3콤보(Q8~Q10) 돌발 방어 실전 AI 평가 (2회 완주)', go: 'exam', runs: 2 } },
@@ -42126,9 +42132,9 @@ window.DEFAV = [
       recAsk: '12번 현재시제에 취해 있다가 13번에서 현재시제 쓰면 큰일 나!! 과거 스위치 딱 켜는 도입 두 문장만 힘차게 소리 내서 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, something remarkably similar actually happened to me last year! However, things didn\'t go as planned at the very last minute.',   /* AL (IH 는 ODAL_V2_IH.recIH[9]) */
       close: '시제 전환 완벽했엉!! 오늘은 11번 질문부터 12번 수습, 13번 실제 경험까지 한 호흡으로 이어 달리는 **4콤보(Q11~Q13) 롤플레이 통합 스파링** 날이얌! 라운지에서 입 풀고 가도 되구 바로 부수러 가도 돼 파이팅★',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'rp_call', label: '필수표현 › 전화·예약·문의 더 캐기' }, guide: { tab: 'q11', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'connect', subs: ['c_turn', 'c_cause', 'c_close'], label: '필수표현 · 사건 반전 · 결과 · 교훈 마무리 연결어' }, guide: { tab: 'q13', label: '교재 다시읽기' } },
       mains: [{ label: '4콤보(Q11~Q13) 롤플레이 3연속 통합 AI 평가', go: 'exam', pri: true }],
-      exp15: 'rp_call',
+      exp15: 'connect',
       sub: { label: '', go: '' }, main: { label: '4콤보(Q11~Q13) 롤플레이 3연속 통합 AI 평가', go: 'exam' } },
     { v2: true, q: 'Q14 · Q15', title: '어드밴스 비교·이슈 격파 & 15문항 전 범위 진도 완주',
       open: '대박 {닉아} 오늘이 드디어 **15문항 전 범위 진도 마지막 날(Day 10)** 이얌!! 작심삼일 안 하고 여기까지 완주한 거 진짜 안아주고 싶당ㅠㅠ★|||마지막 5콤보인 **14번(과거 vs 현재 비교)** 이랑 **15번(사회 이슈)** 은 문제만 거창해 보이지 공식 알면 종이호랑이얌!|||둘은 항상 **같은 주제 하나로 묶여서 2연타**로 나오거든! **14번**은 그 주제가 예전과 요즘 어떻게 달라졌는지 대조하면 되구, **15번**은 바로 그 주제로 요즘 사람들이 겪는 고민이랑 내 생각을 말하면 끝이얌!',
@@ -42165,7 +42171,7 @@ window.DEFAV = [
       rec2Ask: '15번 이슈 방패가 입에 착 붙었엉!! 이제 **14번 과거·현재 비교 유형**도 입으로 꼭 잡아두쟈!|||14번은 어려운 어휘보다 **예전엔(`Back in the day, people used to ~`)** 이랑 **반면에 요즘은(`On the other hand, these days ~`)** 이 시제 대조 다리만 또렷하게 들려주면 점수가 확 살아나거든!|||이번엔 14번 만능 비교 스위치 문장을 3번 소리 내서 말해봐ㅎㅎ',
       rec2: 'Back in the day, people used to do almost everything offline in person. On the other hand, these days we can handle everything on a smartphone in just a few minutes!',   /* AL (IH 는 ODAL_V2_IH.rec2IH[10]) */
       close: '두 가지 유형 다 리듬까지 완벽행!! 이제 **5콤보(Q14~Q15) 2연속 실전 평가**만 클리어하면 대망의 15문항 전 범위 진도 완주얌ㅎㅎ|||그리구 하나 따로 꼭 알려줄겡!! 실제 오픽에서도 14·15번 고난도 문제는 AL 판별용 구간이라 완벽하게 논증 못 하고 끊기지 않게 방어만 해내도 전체 IH 받는 데 아무 지장 없거든!|||그래서 오늘 Day 10 실전 평가는 특별히 통과 기준을 IH 말고 **IM3(68점) 이상**으로 낮춰뒀엉! **IM3만 찍어도 바로 골드 스탬프로 통과**되니까 부담 확 내려놓고 배운 방패 문장만 편하게 뱉고 와 내일 첫 실전 풀세트 들고 기다릴겡★',
-      lounge: { split: '배운 문장 연습하기', exp: { cat: 'compare', label: '필수표현 · 비교·의견·전망 더 캐기' }, guide: { tab: 'q14', label: '교재 다시읽기' } },
+      lounge: { split: '배운 문장 연습하기', exp: { cat: 'compare', mixCats: [['compare', 3], ['opinion', 2]], label: '필수표현 · 14번 비교 + 15번 이슈 의견 혼합 팩' }, guide: { tab: 'q14', label: '교재 14 · 15번 요약 보기' }, guides: [['q14', '14번 · 과거 대 현재 비교 · 변화 공식'], ['q15', '15번 · 사회 이슈 · 비전문가 방패 공식']] },
       mains: [{ label: '5콤보(Q14~Q15) 어드밴스 2연속 실전 AI 평가', go: 'exam', pri: true }],
       exp15: 'compare',
       sub: { label: '', go: '' }, main: { label: '5콤보(Q14~Q15) 어드밴스 2연속 실전 AI 평가', go: 'exam' } },
@@ -43318,15 +43324,41 @@ window.DEFAV = [
           items: w.items
         };
       }
-      if (n === 2 && D.lounge && D.lounge.exp) {
-        D.lounge.exp = { cat: 'routine', label: '일상 · 주말 루틴 필수표현' };
+      if (n === 1 && D.lounge) {
+        D.lounge.exp = { cat: 'desc_place', subs: ['p_all', 'p_home'], label: '필수표현 · 장소 · 공간 묘사 1 (내 집 · 방)' };
+        D.exp15 = 'desc_place';
       }
-      if (n === 4 && D.lounge && D.lounge.exp) {
-        D.lounge.exp = { cat: 'desc_place', label: '실내 · 야외 장소 묘사 필수표현' };
+      if (n === 2 && D.lounge) {
+        D.lounge.exp = { cat: 'routine', subs: ['r_wknd', 'r_chill'], label: '필수표현 · 평일 대 주말 대조 루틴' };
+        D.exp15 = 'routine';
+      }
+      if (n === 3 && D.lounge) {
+        D.lounge.exp = { cat: 'past_tell', subs: ['pa_open', 'pa_trouble', 'pa_solve'], label: '필수표현 · 과거 돌발 사건 서술' };
+        D.exp15 = 'past_tell';
+      }
+      if (n === 4 && D.lounge) {
+        D.lounge.exp = { cat: 'desc_place2', subs: ['p_outdoor'], label: '필수표현 · 장소 · 공간 묘사 2 (공원 · 야외 풍경)' };
+        D.exp15 = 'desc_place2';
+      }
+      if (n === 5 && D.lounge) {
+        D.lounge.exp = { cat: 'feel', label: '필수표현 · 감정 · 취향 만족감 표현' };
+        D.lounge.guides = [['q6', '06번 · 세부 대상 입문 계기 공식'], ['q7', '07번 · 최근 경험 · 취향 변화 공식']];
+        D.exp15 = 'feel';
+      }
+      if (n === 6 && D.lounge) {
+        D.lounge.exp = { cat: 'survive', label: '필수표현 · 돌발 대응 만능 방패' };
+        D.lounge.guides = [['q8', '08번 · 돌발 3콤보 첫 단추 묘사 공식'], ['q9', '09번 · 돌발 루틴 · 절차 방어 공식'], ['q10', '10번 · 돌발 과거 해프닝 연결 공식']];
+        D.exp15 = 'survive';
       }
       if (n === 9 && D.lounge) {
-        D.lounge.exp = { cat: 'past_tell', label: '과거 유사 경험 필수표현' };
+        D.lounge.exp = { cat: 'connect', subs: ['c_turn', 'c_cause', 'c_close'], label: '필수표현 · 사건 반전 · 결과 · 교훈 마무리 연결어' };
         if (D.lounge.guide) D.lounge.guide.tab = 'q13';
+        D.exp15 = 'connect';
+      }
+      if (n === 10 && D.lounge) {
+        D.lounge.exp = { cat: 'compare', mixCats: [['compare', 3], ['opinion', 2]], label: '필수표현 · 14번 비교 + 15번 이슈 의견 혼합 팩' };
+        D.lounge.guides = [['q14', '14번 · 과거 대 현재 비교 · 변화 공식'], ['q15', '15번 · 사회 이슈 · 비전문가 방패 공식']];
+        D.exp15 = 'compare';
       }
     }
   }
@@ -51463,12 +51495,85 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     return pr.slice(0, 5);
   }
 
+  var WEAK_METRIC_EXP = {
+    fluency: { cat: 'filler', label: '유창성 · 시간 벌기' },
+    grammar: { cat: 'past_tell', subs: ['pa_open', 'pa_trouble', 'pa_solve'], label: '구조 · 문법 (과거시제)' },
+    vocab: { cat: 'feel', label: '어휘 · 감정 표현' },
+    content: { cat: 'connect', subs: ['c_cause', 'c_turn', 'c_close'], label: '내용 전개 · 연결어' },
+    natural: { cat: 'filler', subs: ['f_marker'], label: '자연스러움 · 추임새' },
+    delivery: { cat: 'survive', label: '발음 명료도 · 돌발 방패' }
+  };
+
+  function pickExpPoolByCfg(expCfg) {
+    var all = window.EXP || [];
+    if (!expCfg) return all.slice(0, 20);
+    if (Array.isArray(expCfg.mixCats) && expCfg.mixCats.length) {
+      var mixed = [];
+      expCfg.mixCats.forEach(function (pair) {
+        var cId = pair[0], cnt = pair[1] || 2;
+        var subPool = all.filter(function (x) { return x && x.cat === cId; });
+        mixed = mixed.concat(shuffleArr(subPool).slice(0, cnt));
+      });
+      if (mixed.length) return mixed;
+    }
+    var cat = expCfg.cat || 'filler';
+    var pool = all.filter(function (x) {
+      if (!x || x.cat !== cat) return false;
+      if (Array.isArray(expCfg.subs) && expCfg.subs.length) return expCfg.subs.indexOf(x.sub) >= 0;
+      if (expCfg.sub) return x.sub === expCfg.sub;
+      return true;
+    });
+    if (!pool.length) pool = all.filter(function (x) { return x && x.cat === cat; });
+    if (!pool.length) pool = all.slice(0, 20);
+    return pool;
+  }
+
   function build5SentencesForExp(n, D) {
-    var cat = (D.lounge && D.lounge.exp && D.lounge.exp.cat) || D.exp15 || 'filler';
-    var pool = (window.EXP || []).filter(function (x) { return x.cat === cat; });
-    if (!pool.length) pool = (window.EXP || []).slice(0, 20);
-    var picked = shuffleArr(pool).slice(0, 5);
+    var expCfg = (D && D.lounge && D.lounge.exp) ? D.lounge.exp : { cat: (D && D.exp15) || 'filler' };
+    var pool = pickExpPoolByCfg(expCfg);
+    var picked = (expCfg && Array.isArray(expCfg.mixCats) && expCfg.mixCats.length) ? pool.slice(0, 5) : shuffleArr(pool).slice(0, 5);
     return picked.map(function (x) { return [x.en, x.ko]; });
+  }
+
+  function openWeakExpFallback(n, onTrackKey) {
+    var wi = weakInfo();
+    var wm = WEAK_METRIC_EXP[wi.metric] || WEAK_METRIC_EXP.fluency;
+    var pool = pickExpPoolByCfg(wm);
+    var pairs5 = shuffleArr(pool).slice(0, 5).map(function (x) { return [x.en, x.ko]; });
+    openRandom5Sheet(
+      '내 취약 지표 필수표현 5선 방어',
+      '오답노트가 비어 있어 내 취약 지표(' + wm.label + ') 보강 표현 5문장을 자동으로 엄선했어요.',
+      pairs5,
+      'Day ' + n + ' 취약 지표 필수표현 랜덤퀴즈',
+      onTrackKey || 'p3c2'
+    );
+  }
+
+  function openGuidePickerSheet(n, guidesList) {
+    close3pSheet();
+    var mask = document.createElement('div');
+    mask.className = 'oc3p-bmask';
+    mask.innerHTML = '<div class="oc3p-bsheet" role="dialog" aria-modal="true">'
+      + '<div class="oc3p-bgrab"></div>'
+      + '<div class="oc3p-btop"><h3 class="oc3p-btitle">공식 1분 요약 챕터 선택</h3><button type="button" class="oc3p-bx" data-bclose aria-label="닫기">' + IC.x + '</button></div>'
+      + '<p class="oc3p-bdesc">오늘 실전 시험과 직결되는 핵심 교재 파트를 골라 1분 만에 스캔하세요.</p>'
+      + '<div class="oc3p-blist">' + guidesList.map(function (g, idx) {
+          return '<button type="button" class="oc3p-gaterow" data-gtab="' + esc(g[0]) + '" style="margin-top:' + (idx ? '6px' : '0') + ';width:100%;text-align:left;font:inherit">'
+            + '<div class="oc3p-gatetxt"><b>' + esc(g[1]) + '</b><span>핵심 공식 · 금지 감점어 바로 열람</span></div>'
+            + '<span class="oc3p-ulbtn">열기</span></button>';
+        }).join('') + '</div>'
+      + '</div>';
+    sc.appendChild(mask);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (mask.isConnected) mask.classList.add('on'); }); });
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask || e.target.closest('[data-bclose]')) { close3pSheet(); return; }
+      var gb = e.target.closest('[data-gtab]');
+      if (gb) {
+        var tabId = gb.dataset.gtab;
+        close3pSheet();
+        openGate(n, 'free', tabId);
+      }
+    });
   }
 
   function close3pSheet() {
@@ -51646,16 +51751,27 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var c2Pct = c2Runs > 0 ? Math.min(100, c2Runs * 50) : 20;
       var c3Pct = readOk ? 100 : 0;
       var isFinalDays = n >= 11;
-      var card2Title = isFinalDays ? '3초 순발력 훈련' : '오늘 필수표현';
-      var card2Desc = isFinalDays ? '기습 돌발 질문에 3초 안에 입 떼기' : '오늘 주제 핵심 문장 5선 엄선';
-      var card3Title = (isFinalDays && window.ODAL_SECRET_GIFT_LIVE) ? '고사장 요약 팜플렛' : '공식 1분 요약';
-      var card3Desc = (isFinalDays && window.ODAL_SECRET_GIFT_LIVE) ? '10대 점화 카드와 연속 라디오' : '실전 직전 감점 금지어 빠른 스캔';
+      var wrongCnt = (window.wrongNote && window.wrongNote.count) ? window.wrongNote.count() : 0;
+      var multiGuides = (D.lounge && Array.isArray(D.lounge.guides) && D.lounge.guides.length > 1) ? D.lounge.guides : (
+        !window.ODAL_SECRET_GIFT_LIVE && n === 11 ? [['qmap', '서베이 지도 · 15문항 전체 출제 공식'], ['q0', 'IM3 탈출 · 4대 감점 방어 체크리스트']] :
+        (!window.ODAL_SECRET_GIFT_LIVE && n === 13 ? [['q15', '15번 · 사회 이슈 및 에바 역질문 공식'], ['qmap', '서베이 지도 · 40분 강약 배분 공식']] : null)
+      );
+      var card2Title = n === 12 ? (wrongCnt > 0 ? '오답노트 비우기' : '취약 지표 5선 방어') : (isFinalDays ? '3초 순발력 훈련' : '오늘 필수표현');
+      var card2Desc = n === 12
+        ? (wrongCnt > 0 ? ('누적 오답 ' + wrongCnt + '문장 깔끔하게 복습') : '오답 0개 · 내 취약 지표 표현 5문장 방어')
+        : (isFinalDays ? '기습 돌발 질문에 3초 안에 입 떼기' : ((D.lounge && D.lounge.exp && D.lounge.exp.label) ? D.lounge.exp.label.replace(/^필수표현\s*·\s*/, '') : '오늘 주제 핵심 문장 5선 엄선'));
+      var card3Title = (isFinalDays && window.ODAL_SECRET_GIFT_LIVE) ? '고사장 요약 팜플렛' : (multiGuides ? '연계 공식 요약 (' + multiGuides.length + '편)' : '공식 1분 요약');
+      var card3Desc = (isFinalDays && window.ODAL_SECRET_GIFT_LIVE) ? '10대 점화 카드와 연속 라디오' : (
+        n === 5 ? '06번 입문 계기 · 07번 취향 변화 챕터' :
+        (n === 6 ? '08 · 09 · 10번 돌발 3콤보 전체 요약' :
+        (n === 10 ? '14번 비교 · 15번 이슈 방패 두 챕터' : '실전 직전 감점 금지어 빠른 스캔'))
+      );
 
       var loungeEl = block('<div class="oc3p-lounge">'
         + '<div class="oc3p-lounge-hd"><b>자율 훈련 라운지 · 필요한 워밍업을 선택하세요</b><span>선택 훈련</span></div>'
         + '<div class="oc3p-rgrid">'
         +   '<button type="button" class="oc3p-rcard" data-rc="1"><div><b>내 대본 한 줄씩</b><small>방금 조립한 내 4단 대본 입에 붙이기</small></div>' + ringCardSVG(c1Pct, '#6353EE', RING_IC.key, c1Runs >= 2 ? '완료' : (c1Runs + ' / 5')) + '<span class="oc3p-rtag">마이크 · 2분</span></button>'
-        +   '<button type="button" class="oc3p-rcard is-feat" data-rc="2"><div><b>' + esc(card2Title) + '</b><small>' + esc(card2Desc) + '</small></div>' + ringCardSVG(c2Pct, '#F08C2E', RING_IC.target, c2Runs >= 2 ? '완료' : (isFinalDays ? '3초 방어' : ((c2Runs || 1) + ' / 5'))) + '<span class="oc3p-rtag">미리보기 · 2분</span></button>'
+        +   '<button type="button" class="oc3p-rcard is-feat" data-rc="2"><div><b>' + esc(card2Title) + '</b><small>' + esc(card2Desc) + '</small></div>' + ringCardSVG(c2Pct, '#F08C2E', RING_IC.target, c2Runs >= 2 ? '완료' : (isFinalDays && n !== 12 ? '3초 방어' : ((c2Runs || 1) + ' / 5'))) + '<span class="oc3p-rtag">미리보기 · 2분</span></button>'
         +   '<button type="button" class="oc3p-rcard" data-rc="3"><div><b>' + esc(card3Title) + '</b><small>' + esc(card3Desc) + '</small></div>' + ringCardSVG(c3Pct, '#1E9E6A', RING_IC.doc, readOk ? '완료' : '열람') + '<span class="oc3p-rtag">요약 카드</span></button>'
         + '</div>'
         + '</div>', true);
@@ -51668,16 +51784,26 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           var p5a = build5SentencesForTemplate(n, D);
           openRandom5Sheet('내 대본 핵심 5문장 미리보기', '어떤 문장을 말할지 눈으로 먼저 훑어보고 원어민 발음을 들어본 뒤 시작해요.', p5a, 'Day ' + n + ' 내 대본 랜덤퀴즈', 'p3c1');
         } else if (kind === '2') {
-          if (isFinalDays) {
+          if (n === 12) {
+            if (window.wrongNote && window.wrongNote.count && window.wrongNote.count() > 0) {
+              P.set(n, { p3c2: (P.st(n).p3c2 || 0) + 1 });
+              periodByDay[n] = 3; curPeriod = 3;
+              window.startQuiz('wrong', null, 'sc-coach');
+            } else {
+              openWeakExpFallback(n, 'p3c2');
+            }
+          } else if (isFinalDays) {
             P.set(n, { p3c2: (P.st(n).p3c2 || 0) + 1 });
             sim(n);
           } else {
             var p5b = build5SentencesForExp(n, D);
-            openRandom5Sheet('오늘 필수표현 5선 미리보기', '어떤 문장을 말할지 눈으로 먼저 훑어보고 원어민 발음을 들어본 뒤 시작해요.', p5b, 'Day ' + n + ' 필수표현 랜덤퀴즈', 'p3c2');
+            var expTitle = (D.lounge && D.lounge.exp && D.lounge.exp.label) ? D.lounge.exp.label : '오늘 필수표현 5선 미리보기';
+            openRandom5Sheet(expTitle, '어떤 문장을 말할지 눈으로 먼저 훑어보고 원어민 발음을 들어본 뒤 시작해요.', p5b, 'Day ' + n + ' 필수표현 랜덤퀴즈', 'p3c2');
           }
         } else if (kind === '3') {
           if (isFinalDays && window.ODAL_SECRET_GIFT_LIVE) openSecretPamphlet(n, 'c2');
-          else openGate(n, 'free', (D.guide && D.guide.tab === 'weak') ? weakInfo().tab : ((D.guide && D.guide.tab) || 'q0'));
+          else if (multiGuides) openGuidePickerSheet(n, multiGuides);
+          else openGate(n, 'free', (D.guide && D.guide.tab === 'weak') ? weakInfo().tab : ((D.lounge && D.lounge.guide && D.lounge.guide.tab) || (D.guide && D.guide.tab) || 'q0'));
         }
       });
 
@@ -52050,7 +52176,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       window.setExpFilter(cat); window.startQuiz('exp', null, 'sc-coach'); return;
     }
     if (g.indexOf('guide:') === 0) { P.set(n, { sub: Date.now() }); window.renderGuide(g.slice(6)); nav('sc-guide'); return; }
-    if (g === 'wrong') { P.set(n, { subGo: 1 }); if (!window.wrongNote.count()) { P.set(n, { sub: Date.now() }); toast('오답 노트가 이미 비어 있어요'); refreshEnd(); return; } window.startQuiz('wrong', null, 'sc-coach'); return; }
+    if (g === 'wrong') { P.set(n, { subGo: 1 }); if (!window.wrongNote || !window.wrongNote.count()) { P.set(n, { sub: Date.now() }); openWeakExpFallback(n, 'p3c2'); refreshEnd(); return; } window.startQuiz('wrong', null, 'sc-coach'); return; }
     if (g === 'radio') { sheet(n); return; }
     if (g === 'sim') { sim(n); return; }
   }
@@ -52101,7 +52227,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (g === 'scene:cheer' || g === 'scene:after') { viewN = null; sceneOverride = 'service:' + g.slice(6); resetCoachScroll(); render(); return; }
     if (g === 'l:sim') { sim(cur); return; }
     if (g === 'l:split') { splitQuiz(cur, Dc); return; }
-    if (g === 'l:wrong') { if (!window.wrongNote || !window.wrongNote.count()) { toast('오답 노트가 이미 비어 있어요'); return; } window.startQuiz('wrong', null, 'sc-coach'); return; }
+    if (g === 'l:wrong') { if (!window.wrongNote || !window.wrongNote.count()) { openWeakExpFallback(cur, 'p3c2'); return; } window.startQuiz('wrong', null, 'sc-coach'); return; }
     if (/^m\d$/.test(g)) { goMainV2(cur, +g.slice(1)); return; }
     if (g === 'sub') goSub(cur); else if (g === 'main') goMain(cur); else if (g === 'early') { if (openNextOK()) render(); }
     else if (g === 'tskip') { P.skip(cur); window.scrollTo(0, 0); render(); }
