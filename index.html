@@ -21321,7 +21321,7 @@ window.koOf = function (en) {
     + '.oc-vbar-fill{height:100%;width:0%;border-radius:999px;background:#6E62B4}'
     + '.oc-vbar-time{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#4B5563;flex:none;min-width:68px;text-align:right}'
     /* Unified #resPcB across PC, narrow PC, and mobile */
-    + 'html[data-theme="light"].res-pcb-on body{background-color:#F6F6FA !important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,0.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,0.24) 0%,transparent 72%) !important;background-attachment:fixed !important}'
+    + 'html[data-theme="light"].res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html[data-theme="light"].res-pcb-on body::before,html[data-theme="light"].res-pcb-on body::after,html[data-theme="light"].res-pcb-on .appbg{display:none !important}'
     + 'html.res-pcb-on .wrap{max-width:none !important;padding:0px 0px 48px !important;margin:0px !important}'
     + 'html.res-pcb-on #sc-result{max-width:none !important}'
@@ -22180,7 +22180,7 @@ window.koOf = function (en) {
   var ICON_PAUSE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
   var CSS = ''
-    + 'html[data-theme="light"].hist-v3-on body{background-color:#F6F6FA !important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,0.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,0.24) 0%,transparent 72%) !important;background-attachment:fixed !important}'
+    + 'html[data-theme="light"].hist-v3-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html[data-theme="light"].hist-v3-on body::before,html[data-theme="light"].hist-v3-on body::after,html[data-theme="light"].hist-v3-on .appbg{display:none !important}'
     + '@media (min-width: 900px){'
     + 'html.shell-consult.hist-v3-on #sc-history{max-width:1080px !important;width:100% !important;margin:0px auto !important;padding:26px 32px 56px !important}'
@@ -25540,9 +25540,9 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     P + ' .ts-head{width:min(100%,620px);margin:auto;isolation:isolate}',
     P + ' h1.ts-h1{font-weight:450;font-size:19px;letter-spacing:-.055em;line-height:1.45;text-align:center;word-break:keep-all;margin:0 0 30px;color:#191919}',
     P + ' form.ts-form{position:relative;border-radius:22px;background:#fff;box-shadow:0 3px 6px #28321b0d,0 10px 30px #28321b0a;display:flex;align-items:center;padding:8px 12px 8px 23px;height:65px;margin:0;border:0}',
-    P + ' form.ts-form:before{content:"";position:absolute;pointer-events:none;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);width:max(1320px,150vw);height:clamp(500px,78vh,820px);background:radial-gradient(ellipse closest-side at center,#e2f0c9 0%,#e8f3d5 26%,#f1f7e6 52%,#fafcf7 76%,rgba(255,255,255,0) 100%)}',
-    /* 2026-12-13 v179 2차: 라임 번짐 가상 요소가 화면 폭(100vw)을 넘어 가로 스크롤 폭을 키우던 문제 제거. 폭을 100vw 로 묶고 번짐 반지름은 px 로 그대로 유지(모양 동일). 상자 폭은 .wrap 14px 안쪽 여백 + 6px = 좌우 정확히 20px 대칭 */
-    '@media(max-width:899.98px){' + P + ' form.ts-form:before{width:100vw;max-width:100vw;background:radial-gradient(ellipse max(660px,75vw) 50% at center,#e2f0c9 0%,#e8f3d5 26%,#f1f7e6 52%,#fafcf7 76%,rgba(255,255,255,0) 100%)}' + P + ' .ts-main{padding-left:6px;padding-right:6px}' + P + ' .ts-main:not(:has(.ts-result:not([hidden]))){padding-bottom:156px}}',
+    P + ' form.ts-form:before{content:"";position:absolute;pointer-events:none;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);width:min(860px,92vw);height:400px;background:radial-gradient(ellipse closest-side at center,#e2f0c9 0%,#eaf4d8 28%,#f3f9ea 55%,#fbfdf9 78%,rgba(255,255,255,0) 100%)}',
+    /* 2026-12-13 v179 2차: 라임 번짐 가상 요소가 화면 폭(100vw)을 넘어 가로 스크롤 폭을 키우던 문제 제거. 사진2 비율에 맞춰 검색창 주변 컴팩트 타원 범위로 통일 */
+    '@media(max-width:899.98px){' + P + ' form.ts-form:before{width:min(460px,100vw);max-width:100vw;height:300px;background:radial-gradient(ellipse closest-side at center,#e2f0c9 0%,#eaf4d8 28%,#f3f9ea 55%,#fbfdf9 78%,rgba(255,255,255,0) 100%)}' + P + ' .ts-main{padding-left:6px;padding-right:6px}' + P + ' .ts-main:not(:has(.ts-result:not([hidden]))){padding-bottom:156px}}',
     P + ',' + P + ' .ts-main{width:100%;max-width:100%;min-width:0;box-sizing:border-box}' + P + ' .ts-layout,' + P + ' .ts-head{min-width:0;max-width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto}',
     P + ' :is(input,button,textarea){font:inherit;color:inherit}',
     P + ' input.ts-input{border:0;outline:none;flex:1;min-width:0;font-size:16px;line-height:1.4;background:transparent;box-shadow:none;padding:0;margin:0;height:auto;border-radius:0;color:#191919;-webkit-appearance:none;appearance:none}',
@@ -31887,8 +31887,8 @@ window.OCV_ART = {
   /* ---------- 모양 (PC 값 = 시안 실측 그대로 · 폰 값 = @media 아래) ---------- */
   var CSS = ''
     + 'html.rp2-on body{background:var(--r2bg)!important;background-image:none!important}html.rp2-on body::before,html.rp2-on body::after{display:none!important}'
-    + 'html[data-theme="light"].rp2-on body{background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.06) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.22) 0%,transparent 72%)!important;background-attachment:fixed!important}'
-    + 'html.rp2-on{--r2bg:#F6F6FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#5F569E;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#ECEEF3;--r2bar:#DCE0EA;--r2day:#20213B}'
+    + 'html[data-theme="light"].rp2-on body{background:#F7F8FA!important;background-image:none!important}'
+    + 'html.rp2-on{--r2bg:#F7F8FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#5F569E;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#ECEEF3;--r2bar:#DCE0EA;--r2day:#20213B}'
     + 'html.rp2-on:not([data-theme="light"]){--r2bg:var(--bg);--r2card:var(--panel);--r2tx:var(--tx);--r2mut:var(--mut);--r2pp:var(--ac);--r2ln:var(--line);--r2ln2:var(--line);--r2trk:var(--line);--r2bar:rgba(255,255,255,.22);--r2day:#ECEAF8;--r2al:var(--tx)}'
     + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:1px solid #ECEBF3!important;border-radius:16px!important;box-shadow:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)!important}'
     + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0 0 48px!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
