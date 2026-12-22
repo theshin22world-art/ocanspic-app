@@ -38398,6 +38398,24 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     });
     return window.ocanLoader ? window.ocanLoader.wrap('ai-special', req, { delayMs: 140, maxMs: 14000 }) : req;
   };
+  /* Day 3 감정 3단 공식 카드 내 1회 발화 인라인 AI 채점 (grade 함수 kind:'emo3') */
+  window.aiGradeEmo3 = function (p) {
+    if (!aiEnabled()) return Promise.reject(new Error('offline'));
+    if (!aiOK()) return Promise.reject(new Error('noconsent'));
+    return window.cloud.sb.functions.invoke('grade', {
+      body: {
+        kind: 'emo3',
+        transcript: String((p && p.transcript) || ''),
+        seconds: p && p.seconds ? Math.round(p.seconds) : null,
+        words: p && p.words ? Math.round(p.words) : null
+      }
+    }).then(function (r) {
+      if (r.error) throw new Error(r.error.message || String(r.error));
+      var d = r.data;
+      if (!d || d.error) throw new Error((d && d.error) || 'empty');
+      return d;
+    });
+  };
 
   /* ================= 확장 온보딩 상태 (Day 2 · Day 3 안내는 삭제됨) ================= */
   var ob = null;   // 진행 중인 확장 온보딩 상태
@@ -42859,7 +42877,7 @@ window.DEFAV = [
     en: "Sure thing, Eva! I've actually been wondering about this topic, so I'd love to ask you a few quick questions today. To begin with, what's the general trend like in your country these days, and how do people in the US usually approach it? Also, compared to what I just shared about Korea, what would you say are the biggest differences? On top of that, I'm really curious about your personal experience as well! How do you usually deal with this in your daily routine, and what's your honest opinion on it? Finally, how do you think this will change over the next few years? Hearing your perspective would be super interesting to me. That covers everything I wanted to ask today, so thanks in advance for sharing your thoughts!",
     ko: "물론이죠, 에바! 사실 저도 이 주제가 궁금하던 참이라 몇 가지 질문을 드리고 싶어요. 우선 요즘 미국에서는 전반적인 흐름이 어떻고 사람들은 보통 어떤 식으로 접근하나요? 또한 방금 제가 말씀드린 한국의 사례와 비교했을 때 가장 큰 차이점은 무엇이라고 보시나요? 게다가 에바의 개인적인 경험도 정말 궁금한데요! 평소 일상에선 이를 어떻게 다루고 솔직한 생각은 어떠신가요? 마지막으로 향후 몇 년 동안 이 모습이 어떻게 바뀔 거라 예상하시나요? 에바의 시각을 들어보면 무척 흥미로울 것 같아요. 오늘 여쭤보고 싶었던 건 여기까지입니다, 생각을 나눠주셔서 미리 감사드려요!" };
   window.ODAL_PACE_SHEET = [
-    ['난이도 선택 국룰', '시작 자가평가는 **5단계** 선택 · 5번 직후 재조정 팝업이 뜨면 무조건 **`비슷한 질문 유지`** 선택!'],
+    ['난이도 선택 국룰', '시작 자가평가는 **5단계** 선택 · 7번 직후 재조정 팝업이 뜨면 무조건 **`비슷한 질문 유지`** 선택!'],
     ['Q1 ~ Q3 (워밍업 · 힘 70%)', '외운 티 빼고 50초 내외로 가볍게 입 풀기 (3번 재료를 2번에서 미리 쓰지 않기!)'],
     ['Q4 · Q7 · Q10 (과거 경험 · 승부처 100%)', '과거시제 유지 + 당황했다 안도한 감정 연기로 60~75초 꽉 채우기!'],
     ['Q11 ~ Q13 (롤플레이 · 보너스 100%)', '11번 직접 의문문 4개 + 12번 대안 2개 + 13번 과거 스위치 즉시 전환!'],
@@ -53278,24 +53296,38 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .oc-emo3-cta svg.ic-mic{color:#D6EFA3;flex:none}'
     + '#sc-coach .oc-emo3-cta svg.ic-arr{margin-left:4px;flex:none}'
     + '@media (max-width:600px){#sc-coach .oc-emo3{padding:20px 14px 20px;border-radius:20px}#sc-coach .oc-emo3-title{font-size:21.5px;letter-spacing:-0.9px}#sc-coach .oc-emo3-lead{font-size:13px}#sc-coach .oc-emo3-frames{gap:6px;margin-top:18px}#sc-coach .oc-emo3-art{border-radius:12px}#sc-coach .oc-emo3-frame b{font-size:13px;margin:10px 0 3px}#sc-coach .oc-emo3-frame span{font-size:11px;letter-spacing:-0.25px}#sc-coach .oc-emo3-sec{padding-top:18px}#sc-coach .oc-emo3-h2{font-size:18px}#sc-coach .oc-emo3-box{padding:12px 13px;margin-top:11px}#sc-coach .oc-emo3-bhead{font-size:12.5px;gap:6px}#sc-coach .oc-emo3-en{font-size:15px;line-height:1.58}#sc-coach .oc-emo3-tip{padding:18px 2px;gap:10px}#sc-coach .oc-emo3-tip p{font-size:13px}#sc-coach .oc-emo3-cta{height:51px;font-size:15px}}'
-    /* 감정 3단 공식 내 경험으로 바꿔 말해 보기 실전 발화 모달 */
-    + '#sc-coach .oc-emo3-mask{position:fixed;inset:0;z-index:135;background:rgba(23,27,52,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .18s ease}'
-    + '@media (min-width:900px){html.shell.shell-coach #sc-coach .oc-emo3-mask{padding-left:268px}}'
-    + '#sc-coach .oc-emo3-dlg{width:min(450px,100%);max-height:90dvh;overflow-y:auto;background:#FFFFFF;border-radius:22px;padding:24px 22px 22px;box-shadow:0 22px 54px rgba(20,23,46,.22);color:#191E34;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.035em}'
-    + '#sc-coach .oc-emo3-dtop{display:flex;align-items:center;justify-content:space-between;gap:10px}'
-    + '#sc-coach .oc-emo3-dtop h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.7px;color:#191E34}'
-    + '#sc-coach .oc-emo3-dx{width:32px;height:32px;border:0;border-radius:50%;background:#F3F4F8;color:#515D73;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}'
-    + '#sc-coach .oc-emo3-dsub{margin:8px 0 14px;font-size:13.2px;line-height:1.52;color:#657084;word-break:keep-all}'
-    + '#sc-coach .oc-emo3-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}'
-    + '#sc-coach .oc-emo3-srow{background:#F7F8FB;border-radius:12px;padding:11px 13px}'
-    + '#sc-coach .oc-emo3-srow small{display:block;font-size:11.5px;font-weight:800;color:#6656B2;margin-bottom:3px}'
-    + '#sc-coach .oc-emo3-srow p{margin:0;font:500 14.5px/1.5 "Noto Sans",Arial,sans-serif;color:#262C42;letter-spacing:-0.2px}'
-    + '#sc-coach .oc-emo3-srow p b{color:#0F111A;font-weight:800}'
-    + '#sc-coach .oc-emo3-microw{position:relative;height:52px;margin-bottom:10px}'
-    + '#sc-coach .oc-emo3-mbtn{width:100%;height:52px;border-radius:13px;border:1.5px solid #DFE2EE;background:#F8F9FD;color:#191E34;font:700 14.5px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}'
-    + '#sc-coach .oc-emo3-mbtn:hover{border-color:#6656B2;background:#F4F2FD}'
-    + '#sc-coach .oc-emo3-mbtn.is-hidden{display:none!important}'
-    + '#sc-coach .oc-emo3-fb{min-height:22px;margin:0 0 12px;font-size:12.8px;line-height:1.45;color:#16765D;font-weight:700;text-align:center;word-break:keep-all}';
+    /* 감정 3단 공식 카드 인라인 실시간 파형 및 1회 발화 AI 채점 결과 */
+    + '#sc-coach .oc-emo3-act{position:relative;width:100%}'
+    + '#sc-coach .oc-emo3-act.is-hidden,#sc-coach .oc-emo3-cta.is-hidden,#sc-coach .oc-emo3-res.is-hidden{display:none!important}'
+    + '#sc-coach .oc-emo3-live{display:none;flex-direction:column;gap:8px;padding-top:2px}'
+    + '#sc-coach .oc-emo3-live.on{display:flex;animation:ocVswWaveOpen .2s cubic-bezier(.22,1,.36,1)}'
+    + '#sc-coach .oc-emo3-lhint{margin:0;font-size:13.2px;font-weight:600;color:#5444A8;text-align:center;line-height:1.45;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-lhint.is-nudge{color:#C85A32}'
+    + '#sc-coach .oc-emo3-wbox{position:relative;height:56px;width:100%}'
+    + '#sc-coach .oc-emo3-res{margin-top:4px;display:flex;flex-direction:column;gap:12px;animation:ocVswWaveOpen .24s cubic-bezier(.22,1,.36,1)}'
+    + '#sc-coach .oc-emo3-my{border-radius:14px;background:#F6F7FA;border:1px solid #E6E9F1;padding:14px 17px}'
+    + '#sc-coach .oc-emo3-mylab{display:block;font-size:11.5px;font-weight:800;color:#687286;letter-spacing:-0.1px;margin-bottom:5px}'
+    + '#sc-coach .oc-emo3-mytxt{margin:0;font:500 15.5px/1.58 "Noto Sans",Arial,sans-serif;color:#191E34;letter-spacing:-0.2px;word-break:break-word}'
+    + '#sc-coach .oc-emo3-ai{border-radius:15px;background:#F8F7FD;border:1px solid #E5E1F8;padding:16px 17px}'
+    + '#sc-coach .oc-emo3-ai.is-pass{background:#F3FBF8;border-color:#CBECE0}'
+    + '#sc-coach .oc-emo3-ai.is-loading{display:flex;align-items:center;gap:10px;color:#5444A8;font-size:13.5px;font-weight:700}'
+    + '#sc-coach .oc-emo3-spin{width:16px;height:16px;border-radius:50%;border:2.2px solid rgba(102,86,178,.22);border-top-color:#6656B2;flex:none;animation:ocEmo3Spin .75s linear infinite}'
+    + '@keyframes ocEmo3Spin{to{transform:rotate(360deg)}}'
+    + '#sc-coach .oc-emo3-aihd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}'
+    + '#sc-coach .oc-emo3-vd{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#5444A8;letter-spacing:-0.35px}'
+    + '#sc-coach .oc-emo3-ai.is-pass .oc-emo3-vd{color:#16765D}'
+    + '#sc-coach .oc-emo3-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}'
+    + '#sc-coach .oc-emo3-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:11.8px;font-weight:700;letter-spacing:-0.25px;background:#ECEEF5;color:#667085}'
+    + '#sc-coach .oc-emo3-chip.ok{background:#DCF4EA;color:#146C54}'
+    + '#sc-coach .oc-emo3-chip.miss{background:#FBEAE5;color:#B5472A}'
+    + '#sc-coach .oc-emo3-fbk{margin:0;font-size:13.8px;line-height:1.58;color:#252B41;font-weight:500;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-bet{margin-top:12px;padding-top:11px;border-top:1px solid rgba(102,86,178,.14)}'
+    + '#sc-coach .oc-emo3-ai.is-pass .oc-emo3-bet{border-top-color:rgba(22,118,93,.15)}'
+    + '#sc-coach .oc-emo3-betrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}'
+    + '#sc-coach .oc-emo3-betrow span{font-size:11.8px;font-weight:800;color:#6656B2}'
+    + '#sc-coach .oc-emo3-ai.is-pass .oc-emo3-betrow span{color:#16765D}'
+    + '#sc-coach .oc-emo3-bet p{margin:0;font:500 14.5px/1.56 "Noto Sans",Arial,sans-serif;color:#191E34;letter-spacing:-0.2px}'
+    + '@media (max-width:600px){#sc-coach .oc-emo3-my,#sc-coach .oc-emo3-ai{padding:13px 14px}#sc-coach .oc-emo3-mytxt{font-size:14.5px}#sc-coach .oc-emo3-fbk{font-size:13.2px}#sc-coach .oc-emo3-wbox{height:52px}}';
   document.head.appendChild(cssDay3Mini);
 
   var D3_VSW_CARDS = [
@@ -53702,124 +53734,75 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (inst && onStepDone) onStepDone();
   }
 
-  function openEmo3PracticeModal(onFinish) {
-    if (!sc) { if (onFinish) onFinish(); return; }
-    var oldM = sc.querySelector('.oc-emo3-mask');
-    if (oldM) oldM.remove();
-    var myCoachTok = tok;
-    var sampleEn = 'Everything was going great until I realized I left my bag at a cafe. At first, I panicked because my wallet was inside. But thankfully, a staff member kept it safe for me. I felt so relieved!';
-    var mask = document.createElement('div');
-    mask.className = 'oc-emo3-mask';
-    mask.innerHTML = '<div class="oc-emo3-dlg" role="dialog" aria-modal="true">'
-      + '<div class="oc-emo3-dtop"><h3>내 경험으로 바꿔 말해 보세요</h3><button type="button" class="oc-emo3-dx" data-emox aria-label="닫기">' + IC.x + '</button></div>'
-      + '<p class="oc-emo3-dsub">카페에 가방을 두고 왔을 때나 지갑을 깜빡했을 때를 떠올리며 아래 3단계 흐름으로 소리 내어 말해 보세요.</p>'
-      + '<div class="oc-emo3-steps">'
-      +   '<div class="oc-emo3-srow"><small>1단계 · 순조로운 시작</small><p><b>Everything was going great</b> until I left my bag at a café.</p></div>'
-      +   '<div class="oc-emo3-srow"><small>2단계 · 돌발 상황과 당황</small><p><b>At first, I panicked</b> because my wallet was inside.</p></div>'
-      +   '<div class="oc-emo3-srow"><small>3단계 · 해결과 안도</small><p>But <b>thankfully,</b> the staff kept it safe. <b>I felt so relieved!</b></p></div>'
-      + '</div>'
-      + '<div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button type="button" class="oc-emo3-say" style="background:#F3F4F8" data-emosample>' + D3_SVG.vol + '<span>가방 예시 발음 듣기</span></button></div>'
-      + '<div class="oc-emo3-microw">'
-      +   '<button type="button" class="oc-emo3-mbtn" data-emomic>' + D3_SVG.mic + '<span>마이크 켜고 내 경험 말해 보기</span></button>'
-      +   '<div class="vsw-wave-btn" data-emowave><div class="vsw-wave-cv-wrap"><canvas id="emoWvc"></canvas></div><button type="button" class="vsw-stop-btn" data-emostop aria-label="말하기 완료"><span class="vsw-stop-sq"></span></button></div>'
-      + '</div>'
-      + '<p class="oc-emo3-fb" data-emofb></p>'
-      + '<button type="button" class="oc-emo3-cta" data-emodone><span>연습 완료 · 내 만능 대본 열기</span>' + D3_SVG.arrCta + '</button>'
-      + '</div>';
-    sc.appendChild(mask);
+  /* Day 3 감정 3단 공식 4대 기준 로컬 정밀 분석기 (클라우드 AI 채점 폴백 및 오프라인/비로그인 지원) */
+  function gradeEmo3Local(rawSaid) {
+    var tx = String(rawSaid || '').trim();
+    var low = ' ' + tx.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    /* 1. STT 연음 동화 복원: 'panic because' / 'felt so believe' 등 */
+    var normLow = low
+      .replace(/\b(at first i|i really|i totally|so i)\s+panic\s+(because|when|and|so)\b/g, '$1 panicked $2')
+      .replace(/\bfelt\s+(so\s+|super\s+|really\s+)?(believe|relieve|really lived)\b/g, 'felt $1relieved');
 
-    var mBtn = mask.querySelector('[data-emomic]');
-    var wBtn = mask.querySelector('[data-emowave]');
-    var sBtn = mask.querySelector('[data-emostop]');
-    var fbEl = mask.querySelector('[data-emofb]');
-    var recOn = false;
+    /* 2. 감정 3단 슬롯별 적용 판정 */
+    var s1 = /\b(everything was going|was going great|was going well|was going smoothly|was going fine|having a great time|having a good time|started off|was super nice|was fine at first|enjoying my|enjoying our)\b/.test(normLow);
+    var s2 = /\b(panicked|freaked out|flustered|shocked|embarrassed|scared|worried|nervous|mind went blank|heart sank|heart dropped|didn't know what to do|terrible)\b/.test(normLow)
+      || (/\bat first\b/.test(normLow) && /\bpanic\b/.test(normLow));
+    var s3 = /\b(relieved|sighed with|grateful|thankful|worked out|turned out fine)\b/.test(normLow)
+      && /\b(thankfully|luckily|fortunately|in the end|finally|helped|kept|lent|found|gave)\b/.test(normLow);
+    if (!s3 && /\b(felt so relieved|was so relieved|super relieved)\b/.test(normLow)) s3 = true;
 
-    function stopEmoMic() {
-      recOn = false;
-      stopDay3MiniRec();
-      try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
-      wBtn.classList.remove('on');
-      mBtn.classList.remove('is-hidden');
-    }
-    function closeEmoModal(doneNow) {
-      stopEmoMic();
-      if (mask.parentNode) mask.remove();
-      if (doneNow && onFinish) onFinish();
-    }
+    /* 3. 과거시제 잠금 유지 판정 */
+    var pastHits = (normLow.match(/\b(was|were|went|left|lost|forgot|died|panicked|needed|lent|kept|found|helped|gave|called|ran|realized|checked|dropped|spilled|felt|worked|turned)\b/g) || []).length;
+    var presSlips = (normLow.match(/\b(everything is going|i leave my|i lose my|i forget my|my phone dies|i panic\b|i feel so relieved|staff keep|staff lend)\b/g) || []).length;
+    var pastOk = pastHits >= 2 && presSlips === 0;
+    if (pastHits >= 1 && presSlips === 0 && tx.split(/\s+/).length <= 12) pastOk = true;
 
-    function startEmoMic() {
-      if (recOn) { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} return; }
-      if (!sttOK()) {
-        playDay3Chime('pass');
-        fbEl.textContent = '3단계 감정 공식 연습 완료! 아래 버튼으로 내 만능 대본을 열어보세요.';
-        return;
+    /* 4. 소재 응용 판정 (AFTER 휴대폰 방전+충전기 예문 그대로 읽음 vs 가방·지갑·내 경험 응용) */
+    var isPhoneCopy = /\bphone\b/.test(normLow) && /\bdied\b/.test(normLow) && /\bcharger\b/.test(normLow) && !/\b(bag|wallet|backpack|umbrella|earphones|airpods|key|passport|bus|train)\b/.test(normLow);
+    var swapped = !isPhoneCopy;
+
+    var hitN = (s1 ? 1 : 0) + (s2 ? 1 : 0) + (s3 ? 1 : 0);
+    var pass = hitN === 3 && pastOk;
+    var verdict = pass
+      ? (swapped ? '감정 3단 완벽 적용' : '3단 표현 적용 완료')
+      : (hitN >= 2 ? '감정 3단 부분 적용' : '감정 표현 보완 필요');
+
+    var topicBetter = /\bwallet\b/.test(normLow) && !/\bbag\b/.test(normLow)
+      ? 'Everything was going great until I realized I left my wallet at a cafe. At first, I panicked because all my cards were inside. But thankfully, a staff member kept it safe for me, so I felt so relieved!'
+      : /\bumbrella\b|\brain|pouring\b/.test(normLow)
+      ? 'Everything was going great until it suddenly started pouring outside. At first, I panicked because I didn\'t have an umbrella with me. But thankfully, a kind staff member lent me a spare one, so I felt so relieved!'
+      : 'Everything was going great until I realized I left my bag at a cafe. At first, I panicked because my wallet was inside. But thankfully, a staff member kept it safe for me. I felt so relieved!';
+
+    var fb = '';
+    if (pass && swapped) {
+      fb = '순조로운 출발부터 당황한 이유, 다행히 해결된 안도감까지 감정 3단 공식과 과거시제를 내 에피소드에 빈틈없이 적용했어요. 이 흐름 그대로 이어지는 만능 템플릿에 얹으면 바로 IH급 답변이 됩니다.';
+    } else if (pass && !swapped) {
+      fb = '방금 배운 감정 3단 핵심 표현과 과거시제를 막힘없이 정확하게 발화했어요. 바로 아래 만능 대본에서는 휴대폰 방전 자리에 가방을 두고 온 일처럼 내 사건 단어만 가볍게 갈아 끼워 보세요.';
+    } else {
+      var missArr = [];
+      if (!s1) missArr.push('1단 순조로운 시작(Everything was going great)');
+      if (!s2) missArr.push('2단 당황한 감정(At first, I panicked)');
+      if (!s3) missArr.push('3단 해결과 안도(thankfully, I felt so relieved)');
+      if (missArr.length && !pastOk) {
+        fb = missArr.join(' · ') + ' 표현이 빠졌고 일부 동사가 현재형으로 흔들렸어요. 사건만 나열하기보다 아래 완성 문장처럼 과거형 감정 변화 3단계를 꼭 함께 넣어 보세요.';
+      } else if (missArr.length) {
+        fb = '내 사건 소재는 잘 잡았지만 ' + missArr.join(' · ') + ' 단계가 빠져 아쉬워요. 사건 사이에 그때 느낀 감정 낙차를 아래 문장처럼 한 줄씩 끼워 넣으면 전달력이 확 살아납니다.';
+      } else {
+        fb = '감정 3단 흐름은 잘 챙겼지만 사건 동사가 현재형으로 섞여 나왔어요. 이미 겪은 일화이므로 left · panicked · felt 처럼 과거형을 끝까지 유지해 보세요.';
       }
-      stopTakePlay();
-      try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
-      recOn = true;
-      var myTok = ++d3MiniTok;
-      mBtn.classList.add('is-hidden');
-      wBtn.classList.add('on');
-      fbEl.style.color = '#6656B2';
-      fbEl.textContent = '듣고 있어요 · 3단계 감정 표현을 넣어 자유롭게 말해 보세요.';
-
-      var recStartAt = Date.now(), lastT = recStartAt, lvNow = 0, meter = false, spoke = false, loudMs = 0, lastLoud = 0, finishedNow = false;
-      sBtn.__tap = function () { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} };
-      var pStart = window.voice.start(16, { hint: [sampleEn, 'Everything was going great', 'At first I panicked', 'thankfully', 'I felt so relieved'] });
-      setTimeout(function () {
-        if (myTok !== d3MiniTok || !mask.isConnected) return;
-        try {
-          if (window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) {
-            window.micMeter.start(function (lv) {
-              if (myTok !== d3MiniTok) return;
-              if (lv > 0.002) meter = true;
-              lvNow = Math.min(1, lv * 5.2);
-              window.__qzLvl = lvNow;
-            });
-          }
-        } catch (e) {}
-      }, 200);
-      (function frame() {
-        if (myTok !== d3MiniTok || !mask.isConnected) return;
-        var now = Date.now(), dt = now - lastT; lastT = now;
-        if (!meter) {
-          var st = (now - recStartAt) / 1000;
-          window.__qzLvl = Math.max(0.14, 0.36 + 0.24 * Math.sin(st * 8.2) * Math.cos(st * 3.4));
-        }
-        if (lvNow > 0.22) { loudMs += dt; lastLoud = now; if (loudMs >= 220) spoke = true; }
-        if (spoke && !finishedNow && now - lastLoud > 1300) { finishedNow = true; try { window.voice.finishNow(); } catch (e) {} }
-        d3MiniRaf = requestAnimationFrame(frame);
-      })();
-
-      pStart.then(function (r) {
-        if (myTok !== d3MiniTok || myCoachTok !== tok) return;
-        var said = String((r && r.transcript) || '').trim();
-        try { window.voice.stop(false); } catch (e) {}
-        stopEmoMic();
-        playDay3Chime('pass');
-        fbEl.style.color = '#16765D';
-        fbEl.textContent = said
-          ? ('좋아요! 감정 3단 공식이 생생하게 살아났어요 (' + said.slice(0, 56) + (said.length > 56 ? '...' : '') + ')')
-          : '감정 3단 흐름 발화 연습 완료! 이제 아래 내 만능 대본을 열어보세요.';
-      }).catch(function () {
-        if (myTok !== d3MiniTok) return;
-        stopEmoMic();
-      });
     }
-
-    mask.addEventListener('click', function (e) {
-      if (e.target === mask || e.target.closest('[data-emox]')) { closeEmoModal(false); return; }
-      if (e.target.closest('[data-emosample]')) { if (!recOn) speakTarget(sampleEn); return; }
-      if (e.target.closest('[data-emomic]')) { startEmoMic(); return; }
-      if (e.target.closest('[data-emostop]')) { if (sBtn.__tap) sBtn.__tap(); else stopEmoMic(); return; }
-      if (e.target.closest('[data-emodone]')) { closeEmoModal(true); }
-    });
+    return { kind: 'emo3', pass: pass, s1: s1, s2: s2, s3: s3, past_ok: pastOk, swapped_story: swapped, verdict: verdict, feedback: fb, better: topicBetter };
   }
 
   function day3EmotionFormulaCard(n, D, onStepDone, inst) {
-    var stepDone = !!inst;
+    var myCoachTok = tok;
+    var savedTake = (P.st(n) && P.st(n).emo3Take) || null;
+    var stepDone = !!inst || !!savedTake;
+    var recOn = false;
+    var lockedOnce = !!savedTake;
     var beforeSpeak = 'My phone died at a cafe. I asked a staff member for a charger. They lent me one, and I charged my phone.';
     var afterSpeak = 'Everything was going great until my phone suddenly died at a cafe. At first, I panicked because I needed my phone to pay. But thankfully, a staff member lent me a charger. I felt so relieved!';
+    var sampleHint = 'Everything was going great until I left my bag at a cafe. At first, I panicked because my wallet was inside. But thankfully, a staff member kept it safe. I felt so relieved!';
     var gradId = 'ocEmo3Grad_' + Math.floor(Math.random() * 1e6);
 
     var el = block('<article class="oc-emo3">'
@@ -53851,26 +53834,221 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       +   '</div>'
       + '</section>'
       + '<div class="oc-emo3-tip"><img src="media/day3-emo-avatar.webp?v=122" alt="오달이"><div><b>오달이의 한마디</b><p>카페에 가방을 두고 왔을 때도 이 세 단계로 말해 보세요.</p></div></div>'
-      + '<button type="button" class="oc-emo3-cta" data-emocta>' + D3_SVG.micCta + '<span>내 경험으로 바꿔 말해 보기</span>' + D3_SVG.arrCta + '</button>'
+      + '<div class="oc-emo3-act' + (savedTake ? ' is-hidden' : '') + '" data-emoact>'
+      +   '<button type="button" class="oc-emo3-cta" data-emocta>' + D3_SVG.micCta + '<span>내 경험으로 바꿔 말해 보기</span>' + D3_SVG.arrCta + '</button>'
+      +   '<div class="oc-emo3-live" data-emolive>'
+      +     '<p class="oc-emo3-lhint" data-emohint>듣고 있어요 · 가방을 두고 왔을 때나 내 경험을 감정 3단계로 말해 보세요.</p>'
+      +     '<div class="oc-emo3-wbox"><div class="vsw-wave-btn" data-emowave><div class="vsw-wave-cv-wrap"><canvas id="emoWvc"></canvas></div><button type="button" class="vsw-stop-btn" data-emostop aria-label="말하기 완료"><span class="vsw-stop-sq"></span></button></div></div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="oc-emo3-res' + (savedTake ? '' : ' is-hidden') + '" data-emores></div>'
       + '</article>', inst);
+
+    var elAct = el.querySelector('[data-emoact]');
+    var elCta = el.querySelector('[data-emocta]');
+    var elLive = el.querySelector('[data-emolive]');
+    var elHint = el.querySelector('[data-emohint]');
+    var elWave = el.querySelector('[data-emowave]');
+    var elStop = el.querySelector('[data-emostop]');
+    var elRes = el.querySelector('[data-emores]');
+    var curBetterSpeak = '';
+
+    function chipHtml(ok, label) {
+      return '<span class="oc-emo3-chip ' + (ok ? 'ok' : 'miss') + '">' + (ok ? '적용 · ' : '보완 · ') + esc(label) + '</span>';
+    }
+
+    function paintEmo3Result(said, res, loading) {
+      elAct.classList.add('is-hidden');
+      elRes.classList.remove('is-hidden');
+      var myBox = '<div class="oc-emo3-my"><span class="oc-emo3-mylab">내 음성 텍스트</span><p class="oc-emo3-mytxt">' + esc(said) + '</p></div>';
+      if (loading || !res) {
+        elRes.innerHTML = myBox
+          + '<div class="oc-emo3-ai is-loading"><span class="oc-emo3-spin" aria-hidden="true"></span><span>AI가 방금 배운 감정 3단 표현 적용 여부를 채점하고 있어요...</span></div>';
+        return;
+      }
+      curBetterSpeak = String(res.better || '');
+      var isPass = !!res.pass;
+      elRes.innerHTML = myBox
+        + '<div class="oc-emo3-ai' + (isPass ? ' is-pass' : '') + '">'
+        +   '<div class="oc-emo3-aihd"><span class="oc-emo3-vd">' + (isPass ? D3_SVG.cchk : '') + '<span>' + esc(res.verdict || (isPass ? '감정 3단 완벽 적용' : '감정 3단 부분 적용')) + '</span></span></div>'
+        +   '<div class="oc-emo3-chips">'
+        +     chipHtml(!!res.s1, '1단 순조로운 시작')
+        +     chipHtml(!!res.s2, '2단 돌발과 당황')
+        +     chipHtml(!!res.s3, '3단 해결과 안도')
+        +     chipHtml(res.past_ok !== false, '과거시제')
+        +   '</div>'
+        +   '<p class="oc-emo3-fbk">' + esc(res.feedback || '') + '</p>'
+        +   (curBetterSpeak
+              ? '<div class="oc-emo3-bet"><div class="oc-emo3-betrow"><span>내 소재 맞춤 3단 완성 예문</span><button type="button" class="oc-emo3-say" data-emosay="better">' + D3_SVG.vol + '<span>듣기</span></button></div><p>' + esc(curBetterSpeak) + '</p></div>'
+              : '')
+        + '</div>'
+        + (!stepDone ? '<button type="button" class="oc-emo3-cta" data-emonext><span>내 만능 대본 이어서 보기</span>' + D3_SVG.arrCta + '</button>' : '');
+    }
+
+    if (savedTake && savedTake.said) {
+      paintEmo3Result(savedTake.said, savedTake.res || gradeEmo3Local(savedTake.said), false);
+    }
+
+    function resetInlineToReady(nudgeText) {
+      recOn = false;
+      stopDay3MiniRec();
+      try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
+      elWave.classList.remove('on');
+      elLive.classList.remove('on');
+      elCta.classList.remove('is-hidden');
+      if (nudgeText) toast(nudgeText);
+    }
+
+    function finalizeOneShot(said, durSec) {
+      if (lockedOnce) return;
+      lockedOnce = true;
+      recOn = false;
+      stopDay3MiniRec();
+      elWave.classList.remove('on');
+      elLive.classList.remove('on');
+      paintEmo3Result(said, null, true);
+
+      var wc = said.trim().split(/\s+/).filter(Boolean).length;
+      var finishWith = function (resObj) {
+        if (!el.isConnected) return;
+        playDay3Chime(resObj && resObj.pass ? 'pass' : 'nudge');
+        P.set(n, { emo3Take: { said: said, res: resObj, at: Date.now() } });
+        paintEmo3Result(said, resObj, false);
+      };
+
+      if (typeof window.aiGradeEmo3 === 'function') {
+        window.aiGradeEmo3({ transcript: said, seconds: durSec, words: wc }).then(function (aiRes) {
+          finishWith(aiRes);
+        }).catch(function () {
+          finishWith(gradeEmo3Local(said));
+        });
+      } else {
+        setTimeout(function () { finishWith(gradeEmo3Local(said)); }, 320);
+      }
+    }
+
+    function startInlineEmoMic() {
+      if (lockedOnce) return;
+      if (recOn) { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} return; }
+      if (!sttOK()) {
+        toast('이 브라우저에서는 실시간 음성 인식을 사용할 수 없어요');
+        if (!stepDone) { stepDone = true; if (onStepDone) onStepDone(); }
+        return;
+      }
+      stopTakePlay();
+      try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
+      recOn = true;
+      var myTok = ++d3MiniTok;
+      elCta.classList.add('is-hidden');
+      elHint.className = 'oc-emo3-lhint';
+      elHint.textContent = '듣고 있어요 · 가방을 두고 왔을 때나 내 경험을 감정 3단계로 말해 보세요.';
+      elLive.classList.add('on');
+      elWave.classList.add('on');
+
+      var recStartAt = Date.now(), lastT = recStartAt, lvNow = 0, meter = false, spoke = false, voiceMs = 0, loudMs = 0, lastLoud = 0, finishedNow = false;
+      elStop.__tap = function () { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} };
+      var pStart = window.voice.start(28, { hint: [sampleHint, afterSpeak, 'Everything was going great', 'At first I panicked', 'thankfully', 'I felt so relieved', 'left my bag at a cafe'] });
+      setTimeout(function () {
+        if (myTok !== d3MiniTok || !el.isConnected) return;
+        try {
+          if (window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) {
+            window.micMeter.start(function (lv) {
+              if (myTok !== d3MiniTok) return;
+              if (lv > 0.002) meter = true;
+              lvNow = Math.min(1, lv * 5.2);
+              window.__qzLvl = lvNow;
+            });
+          }
+        } catch (e) {}
+      }, 200);
+      (function frame() {
+        if (myTok !== d3MiniTok || !el.isConnected) return;
+        var now = Date.now(), dt = now - lastT; lastT = now;
+        if (!meter) {
+          var st = (now - recStartAt) / 1000;
+          window.__qzLvl = Math.max(0.14, 0.36 + 0.24 * Math.sin(st * 8.2) * Math.cos(st * 3.4));
+        }
+        if (lvNow > 0.04) voiceMs += dt;
+        if (lvNow > 0.22) { loudMs += dt; lastLoud = now; if (loudMs >= 220) spoke = true; }
+        if (spoke && !finishedNow && voiceMs >= 2600 && (now - lastLoud > 2400)) {
+          finishedNow = true;
+          try { window.voice.finishNow(); } catch (e) {}
+        }
+        d3MiniRaf = requestAnimationFrame(frame);
+      })();
+
+      pStart.then(function (r) {
+        if (myTok !== d3MiniTok || myCoachTok !== tok) return;
+        var said = String((r && r.transcript) || '').trim();
+        var durSec = Math.max(1, (Date.now() - recStartAt) / 1000);
+        var wc = said ? said.split(/\s+/).filter(Boolean).length : 0;
+        var needRescue = wc < 3 && !(r && r.whisper) && window.whisperReady && window.whisperReady();
+        var stopP;
+        try { stopP = window.voice.stop(!!needRescue); } catch (e) { stopP = Promise.resolve(); }
+
+        var afterStop = function (finalSaid) {
+          if (myTok !== d3MiniTok || myCoachTok !== tok) return;
+          finalSaid = String(finalSaid || '').trim();
+          if (!/[a-zA-Z]{2,}/.test(finalSaid)) {
+            if (r && r.sttError === 'denied') {
+              resetInlineToReady();
+              if (window.askMicPermission) window.askMicPermission(function () { if (myCoachTok === tok && el.isConnected && !lockedOnce) startInlineEmoMic(); });
+              else toast('마이크 권한을 허용한 뒤 다시 눌러 주세요');
+              return;
+            }
+            if (r && r.sttError === 'consent') {
+              resetInlineToReady();
+              if (window.aiConsentPopup) window.aiConsentPopup(function () { if (myCoachTok === tok && el.isConnected && !lockedOnce) startInlineEmoMic(); }, function () {});
+              else toast('고정밀 AI 음성인식 동의를 켠 뒤 다시 눌러 주세요');
+              return;
+            }
+            resetInlineToReady('목소리가 인식되지 않았어요. 마이크 가까이에서 말해 보세요.');
+            return;
+          }
+          finalizeOneShot(finalSaid, durSec);
+        };
+
+        if (needRescue) {
+          elHint.textContent = '음성을 텍스트로 정밀 변환하고 있어요...';
+          Promise.resolve(stopP).then(function () { return window.whisperRescue(); }, function () { return null; }).then(function (w) {
+            afterStop((w && w.text) ? w.text : said);
+          });
+        } else {
+          afterStop(said);
+        }
+      }).catch(function () {
+        if (myTok !== d3MiniTok) return;
+        resetInlineToReady('마이크 연결이 잠시 흔들렸어요. 다시 눌러 말해 보세요.');
+      });
+    }
 
     el.addEventListener('click', function (e) {
       var sb = e.target.closest('[data-emosay]');
       if (sb) {
-        speakTarget(sb.dataset.emosay === 'after' ? afterSpeak : beforeSpeak);
+        if (recOn) return;
+        var mode = sb.dataset.emosay;
+        speakTarget(mode === 'after' ? afterSpeak : (mode === 'better' ? curBetterSpeak : beforeSpeak));
+        return;
+      }
+      if (e.target.closest('[data-emostop]')) {
+        if (elStop.__tap) elStop.__tap();
+        return;
+      }
+      if (e.target.closest('[data-emonext]')) {
+        var nb = e.target.closest('[data-emonext]');
+        if (nb && nb.parentNode) nb.remove();
+        if (!stepDone) {
+          stepDone = true;
+          if (onStepDone) onStepDone();
+        }
         return;
       }
       if (e.target.closest('[data-emocta]')) {
-        openEmo3PracticeModal(function () {
-          if (!stepDone) {
-            stepDone = true;
-            if (onStepDone) onStepDone();
-          }
-        });
+        startInlineEmoMic();
       }
     });
 
-    if (inst && onStepDone) onStepDone();
+    if (stepDone && onStepDone) onStepDone();
   }
 
   window.odalCoachState = function () {
