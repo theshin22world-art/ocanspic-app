@@ -42686,7 +42686,7 @@ window.DEFAV = [
       lesson: [
         { t: 'say', text: '어제 한 **2번(집 묘사)** 이랑 오늘 할 **3번(집에서의 루틴)** 둘 다 질문에 **home · house**가 들리잖아? 그래서 본인은 루틴을 말한다고 생각하면서 자꾸 **방이 넓다, 창문이 크다**고 어제 한 집 묘사를 또 말하다가 20초 만에 멈춰버려ㅠ|||딱 이렇게 구분해! **2번은 멈춰 있는 방 사진**이고, **3번은 내가 움직이는 브이로그 영상**이야!' },
         { t: 'q2q3' },
-        { t: 'say', text: '근데 막상 집에서 평소 뭐 하냐고 물으면 **늦잠 자고 유튜브 본다** 한 줄 말하고 20초 만에 할 말이 바닥나지?ㅋㅋ|||그럴 땐 처음부터 주말 얘기를 꺼내지 마! 앞 15초에 **평일엔 왜 바빠서 쉴 틈이 없는지** 먼저 말해주면, 이어서 주말에 쉬는 이야기가 60초까지 자연스럽게 이어져!' },
+        { t: 'say', text: '주말에 집에서 뭐 하냐고 물었을 때 곧바로 **늦잠자고 유튜브 본다** 한 줄 말하면 20초 안에 할 말이 바닥 날 수 있어ㅠㅠ|||그럴 땐 처음부터 주말 얘기를 꺼내지 마! 앞 15초에 **평일엔 왜 바빠서 쉴 틈이 없는지** 먼저 말해주면, 이어서 주말에 쉬는 이야기가 60초까지 자연스럽게 이어져!' },
         { t: 'seesaw2' },
         { t: 'say', text: '방금 교재에서 본 순서 연결어 공식에 맞춰서 입에 착 붙는 주말 루틴 완전체 템플릿을 대령했습니당ㅎㅎ' }
       ],
@@ -42922,7 +42922,7 @@ window.DEFAV = [
         '한 문제당 1분에서 1분 30초만 말해도 25분 안팎이면 충분하니까 40분 제한 시간은 절대 모자라지 않아 여유 있게 호흡행ㅎㅎ'],
       recAsk: '첫 풀세트 들어가기 전에 시험장 정적 막아주는 **3초 응급 스위치 문장**부터 입으로 크게 외치고 출발할 거얌! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: 'Well, that\'s quite a tough question, let me see how to put it. Speaking of that topic, the very first thing that comes to mind is...',   /* AL (IH 는 ODAL_V2_IH.recIH[11]) */
-      close: '목소리 힘찬 거 보니까 오늘 첫 풀세트 완전 기대된당ㅎㅎ 라운지에서 **오답노트** 먼저 점검해 봐도 좋구 바로 **15문항 풀세트 1회차**로 출격해도 돼 내가 끝까지 옆에서 응원할겡★',
+      close: '목소리 힘찬 거 보니까 오늘 첫 풀세트 완전 기대된당ㅎㅎ 첫 15문항 풀세트 도전인 만큼 오늘 통과 목표는 부담 확 덜어주려고 **IM3(68점) 이상**으로 맞춰뒀엉! 끝까지 호흡 안 끊기고 완주만 해도 충분히 통과할 수 있으니까 라운지에서 **오답노트** 먼저 점검해 봐도 좋구 바로 **15문항 풀세트 1회차**로 출격해도 돼 내가 끝까지 옆에서 응원할겡★',
       lounge: { items: [['시크릿 고사장 팜플렛', 'radio'], ['3초 뇌정지 시뮬레이터', 'sim'], ['오답노트 점검하기', 'wrong']] },
       mains: [{ label: '15문항 풀세트 실전 모의고사 1회차 도전', go: 'mock:full', pri: true }],
       sub: { label: '', go: '' }, main: { label: '15문항 풀세트 실전 모의고사 1회차 도전', go: 'mock:full' } },
@@ -44218,12 +44218,134 @@ window.DEFAV = [
     });
   }
 
+  function localBuild4StepFallback(bagKey, korStory, curBag) {
+    var kw = String(korStory || '').trim();
+    if (bagKey === 'space' && /복층|오피스텔|빈백|노을/.test(kw)) {
+      return [
+        ['I live in a <strong>loft apartment</strong>. It has two levels, so the space feels nice and open.', '복층 오피스텔에 살아요. 층이 두 개라 공간이 시원하게 느껴져요.'],
+        ['My favorite spot is <strong>the beanbag by the window</strong>. It is the perfect place to watch the sunset.', '제가 좋아하는 자리는 창가의 빈백이에요. 노을을 감상하기 딱 좋은 곳이죠.'],
+        ['In the evening, I sink into the beanbag and <strong>listen to music as the sun goes down.</strong>', '저녁이면 빈백에 푹 기대어 해가 지는 걸 보며 음악을 들어요.'],
+        ['I love how peaceful it feels. It is <strong>my favorite way to unwind.</strong>', '그 평온한 느낌이 참 좋아요. 제가 가장 좋아하는 휴식 방법이에요.']
+      ];
+    }
+    var fb = localSmartSlotFallback(bagKey, kw, curBag);
+    var s1En = (curBag && curBag.step1En) ? curBag.step1En.replace(/^(Well,\s*[^,.]+,?|Honestly,|Hi,[^.!?]+[.!?]|Back in the day,)/i, '<strong>$1</strong>') : '<strong>Well, let me tell you about</strong> my personal story on this topic.';
+    var s1Ko = (curBag && curBag.step1Ko) || '이 주제에 대한 제 실제 이야기를 들려드릴게요.';
+    var s2En = (curBag && curBag.step2En) ? curBag.step2En.replace(/^(Still,\s*[^,]+,|First,|To begin with,|On the other hand,)/i, '<strong>$1</strong>') : '<strong>To give you some background,</strong> this fits my everyday lifestyle really well.';
+    var s2Ko = (curBag && curBag.step2Ko) || '배경을 조금 말씀드리면 이건 제 평소 생활 방식과 정말 잘 맞아요.';
+    var s3En = '<strong>What stands out most is that</strong> ' + fb.en.charAt(0).toLowerCase() + fb.en.slice(1);
+    var s3Ko = fb.ko;
+    var s4En = (curBag && curBag.closeEn) ? curBag.closeEn.replace(/(all my stress[^.,!]+|recharges my battery|felt so relieved|totally up to you|make small changes[^.,!]*)/i, '<strong>$1</strong>') : '<strong>Honestly,</strong> that is why this means so much to me in my daily life!';
+    var s4Ko = (curBag && curBag.closeKo) || '솔직히 그래서 이게 제 일상에서 정말 큰 의미가 있어요!';
+    return [[s1En, s1Ko], [s2En, s2Ko], [s3En, s3Ko], [s4En, s4Ko]];
+  }
+
+  function stripStrong(s) {
+    return String(s || '').replace(/<\/?(?:strong|b|mark)[^>]*>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\s+/g, ' ').trim();
+  }
+  function mdBoldToStrong(s) {
+    var clean = String(s || '').replace(/<\/?(?:script|style|iframe)[^>]*>/gi, '').trim();
+    if (clean.indexOf('<strong>') >= 0) return clean;
+    if (/\*\*[^*]+\*\*/.test(clean)) {
+      return clean.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+    return clean.replace(/^([A-Z][^,.!?]{3,32}[,.])/, '<strong>$1</strong>');
+  }
+
+  function aiBuildMyAnswer(dayN, bagKey, korStory, curBag, meta) {
+    var story = String(korStory || '').trim().slice(0, 240);
+    if (!story) return Promise.reject(new Error('내 이야기를 한글로 간단히 적어 주세요.'));
+    if (!canTuneToday(dayN)) return Promise.reject(new Error('오늘은 이미 내 답변 만들기 1회를 사용했어요.'));
+
+    var finalize4 = function (steps4) {
+      var base = JSON.parse(JSON.stringify(curBag || {}));
+      var norm = steps4.slice(0, 4).map(function (pair) {
+        var htmlEn = mdBoldToStrong(pair[0]);
+        var plainEn = stripStrong(htmlEn);
+        var plainKo = stripStrong(pair[1]);
+        return { htmlEn: htmlEn, en: plainEn, ko: plainKo };
+      });
+      base.mySteps = norm;
+      base.myStory = story;
+      base.activeView = 'mine';
+      base.customTuned = true;
+      base.customKw = story.slice(0, 36);
+      base.style = '내 이야기 맞춤';
+      base.step1En = norm[0] ? norm[0].en : base.step1En;
+      base.step1Ko = norm[0] ? norm[0].ko : base.step1Ko;
+      base.step2En = norm[1] ? norm[1].en : base.step2En;
+      base.step2Ko = norm[1] ? norm[1].ko : base.step2Ko;
+      base.coreRawEn = norm[2] ? norm[2].en : base.coreRawEn;
+      base.coreRawKo = norm[2] ? norm[2].ko : base.coreRawKo;
+      base.coreEn = norm[2] ? norm[2].en : base.coreEn;
+      base.coreKo = norm[2] ? norm[2].ko : base.coreKo;
+      base.closeEn = norm[3] ? norm[3].en : base.closeEn;
+      base.closeKo = norm[3] ? norm[3].ko : base.closeKo;
+      base.en = norm.map(function (x) { return x.en; }).join(' ');
+      base.ko = norm.map(function (x) { return x.ko; }).join(' ');
+      base.fullEn = base.en;
+      base.fullKo = base.ko;
+      markTunedToday(dayN);
+      return base;
+    };
+
+    var sb = window.cloud && window.cloud.sb ? window.cloud.sb : null;
+    if (!sb || !sb.functions || !sb.functions.invoke) {
+      return Promise.resolve(finalize4(localBuild4StepFallback(bagKey, story, curBag)));
+    }
+
+    var qEn = (meta && meta.q) || 'Tell me about this topic in detail.';
+    var labs = (meta && meta.myLabs) || ['1단계 도입', '2단계 전개', '3단계 핵심', '4단계 마무리'];
+    var prompt = [
+      '너는 오픽 IH·AL 전문 코치 오달이야.',
+      '아래 영어 오픽 질문에 대해, 학습자가 한글로 적은 실제 이야기를 바탕으로 자연스러운 구어체 4단계 영어 답변(총 7~10문장, IH~AL 수준)과 한국어 해석을 작성해줘.',
+      '오픽 질문: ' + qEn,
+      '4단계 구성: 1) ' + labs[0] + ' / 2) ' + labs[1] + ' / 3) ' + labs[2] + ' / 4) ' + labs[3],
+      '학습자 한글 이야기: ' + story,
+      '규칙: 각 단계 영어 문장에서 핵심 연결어나 핵심 표현 1곳을 **굵게** 감싸줘. 이모지나 화살표, 줄표는 절대 쓰지 마.',
+      '반드시 아래 8줄 형식으로만 정확히 출력해:',
+      'S1_EN: 1단계 영어',
+      'S1_KO: 1단계 한국어 해석',
+      'S2_EN: 2단계 영어',
+      'S2_KO: 2단계 한국어 해석',
+      'S3_EN: 3단계 영어',
+      'S3_KO: 3단계 한국어 해석',
+      'S4_EN: 4단계 영어',
+      'S4_KO: 4단계 한국어 해석'
+    ].join('\n');
+
+    return sb.functions.invoke('odal-chat', {
+      body: {
+        kind: 'chat',
+        count: false,
+        messages: [{ role: 'user', content: prompt }],
+        state: { nick: '학습자', mode: 'opic' }
+      }
+    }).then(function (res) {
+      var txt = res && res.data && res.data.text ? String(res.data.text).trim() : '';
+      var out = [];
+      for (var s = 1; s <= 4; s++) {
+        var reE = new RegExp('S' + s + '_EN\\s*:\\s*(.+)', 'i');
+        var reK = new RegExp('S' + s + '_KO\\s*:\\s*(.+)', 'i');
+        var mE = txt.match(reE), mK = txt.match(reK);
+        if (mE && mE[1] && /[a-zA-Z]{8,}/.test(mE[1])) {
+          out.push([mE[1].trim(), (mK && mK[1] ? mK[1].trim() : '')]);
+        }
+      }
+      if (out.length === 4) return finalize4(out);
+      return finalize4(localBuild4StepFallback(bagKey, story, curBag));
+    }).catch(function () {
+      return finalize4(localBuild4StepFallback(bagKey, story, curBag));
+    });
+  }
+
   window.ODAL_3P = {
     warmups: WARMUPS,
     buildup: BUILDUP,
     recall: RECALL,
     canTuneToday: canTuneToday,
     aiTuneSlot: aiTuneSlot,
+    aiBuildMyAnswer: aiBuildMyAnswer,
     patchDays: patchDays
   };
 })();
@@ -49538,7 +49660,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   function shouldTriggerToday() {
     var st = loadCeleb();
     if (st.lastDate === todayKey()) return false;
-    return getStreak() >= 1;
+    return getStreak() >= 2;
   }
 
   function ensureTodayAttendance() {
@@ -49580,7 +49702,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   setInterval(function () {
     if (window.__acctSwitch) return;
     var curSec = daySec(todayKey());
-    if (prevTodaySec < 300 && curSec >= 300 && loadCeleb().lastDate !== todayKey()) {
+    if (prevTodaySec < 300 && curSec >= 300 && loadCeleb().lastDate !== todayKey() && getStreak() >= 2) {
       if (busySpeakingOrExam()) pendingAutoConfetti = true;
       else showStreakConfetti(getStreak());
     } else if (pendingAutoConfetti) {
@@ -50361,8 +50483,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   function openNextOK() { var d = P.load(); if (!payGate(Math.max(d.cur, d.max))) return false; P.openNext(); return true; }
   function lvRank(l) { var B = window.LEVEL_BANDS || []; for (var i = 0; i < B.length; i++) if (B[i].l === l) return i; return 99; }
-  function passMinLv(n) { return (n >= 5 && n <= 13 && n !== 10) ? 'IH' : 'IM3'; }
-  function passMinScore(n) { return (n >= 5 && n <= 13 && n !== 10) ? 76 : 68; }
+  function passMinLv(n) { return (n >= 5 && n <= 13 && n !== 10 && n !== 11) ? 'IH' : 'IM3'; }
+  function passMinScore(n) { return (n >= 5 && n <= 13 && n !== 10 && n !== 11) ? 76 : 68; }
   function goodLv(l, n) { return lvRank(l) <= lvRank(passMinLv(n == null ? cur : n)); }
   window.odalPassRule = { minLv: passMinLv, minScore: passMinScore, goodLv: goodLv };
 
@@ -51056,55 +51178,383 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     adv_cmp: '과거 대비 요즘 변화 고르기 (즉시 고급 음성 적용)',
     adv_issue: '핵심 이슈 시각 고르기 (즉시 고급 음성 적용)'
   };
-  function formatCoreSlotHTML(coreEn, coreRawEn) {
-    var full = String(coreEn || '');
-    var raw = String(coreRawEn || '');
-    if (raw && full.indexOf(raw) >= 0) {
-      var idx = full.indexOf(raw);
-      var pre = full.slice(0, idx);
-      var post = full.slice(idx + raw.length);
-      return (pre ? hk(pre) : '') + '<span class="oc3p-slotspan" data-slotcycle="1" title="클릭해 다른 블록으로 변경">' + esc(raw) + '</span>' + (post ? hk(post) : '');
+  /* ---------- 2026-12-23 사진3(OCTC-original-blue.html) 100% 일치 블루 대본 카드 & 내 대본 말하기 자동 저장 ---------- */
+  var cssBlue = document.createElement('style');
+  cssBlue.textContent = ''
+    + '#sc-coach .occard.oc-blue-host{padding:21px 20px 18px!important;border-radius:22px!important;border:.75px solid #ECEEF3!important;background:#FFFFFF!important;box-shadow:0 2px 8px rgba(17,19,28,.028)!important}'
+    + '#sc-coach .oc-blue{color:#19283C;font-family:"Noto Sans KR","Pretendard",sans-serif;letter-spacing:-.035em}'
+    + '#sc-coach .ocb-hd,#sc-coach .ocb-row{display:flex;align-items:center;justify-content:space-between;gap:10px}'
+    + '#sc-coach .ocb-hd{padding-bottom:18px;border-bottom:1px solid #E9EAEB}'
+    + '#sc-coach .ocb-hd>svg{width:27%;max-width:118px;height:auto;flex:none;border-radius:11px;display:block}'
+    + '#sc-coach .ocb-hd small{display:block;font-weight:700;font-size:12px;color:#2266A6;letter-spacing:0}'
+    + '#sc-coach .oc-blue h3.ocb-q{margin:6px 0 0!important;font:700 18.5px/1.32 Arial,sans-serif!important;color:#19283C!important;letter-spacing:-.025em!important;text-wrap:balance}'
+    + '#sc-coach .ocb-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 16px}'
+    + '#sc-coach .oc-blue h4.ocb-sec{font-size:18px!important;font-weight:700!important;letter-spacing:-.055em!important;margin:0!important;color:#19283C!important}'
+    + '#sc-coach .ocb-tabs{display:flex;gap:12px;align-items:center;margin:0}'
+    + '#sc-coach .ocb-tabs button{border:0;background:none;padding:5px 0;font:700 14px "Noto Sans KR",sans-serif;color:#63686D;border-bottom:2px solid transparent;cursor:pointer}'
+    + '#sc-coach .ocb-tabs button.active{color:#195D9F;border-color:#286DB0}'
+    + '#sc-coach .ocb-line{display:flex;align-items:center;gap:14px}'
+    + '#sc-coach .ocb-line button{position:relative;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font:600 12px "Noto Sans KR",sans-serif;color:#63686D}'
+    + '#sc-coach .ocb-line button[data-ocbplay]{color:#2266A6}'
+    + '#sc-coach .ocb-line button svg{width:16px;height:16px}'
+    + '#sc-coach .ocb-line button+button::before{content:"";height:11px;background:#E3E5E6;width:1px;position:absolute;left:-7px}'
+    + '#sc-coach .ocb-steps article{position:relative;padding-left:31px;padding-bottom:15px}'
+    + '#sc-coach .ocb-steps article:last-child{padding-bottom:0}'
+    + '#sc-coach .ocb-steps article:not(:last-child)::before{content:"";position:absolute;top:23px;bottom:-1px;left:10px;width:1px;background:#DBE8F4}'
+    + '#sc-coach .ocb-steps article i{font:700 11px Arial,sans-serif;display:grid;place-items:center;position:absolute;left:0;top:0;background:#E6F2FF;color:#2267A6;width:21px;height:21px;border-radius:50%;font-style:normal}'
+    + '#sc-coach .ocb-steps article b{display:block;font-size:12px;font-weight:700;color:#396589;line-height:21px}'
+    + '#sc-coach .ocb-steps article p{margin:4px 0 0!important;font:400 16px/1.54 Arial,sans-serif!important;color:#303D4D!important;letter-spacing:-.01em!important}'
+    + '#sc-coach .ocb-steps article p strong{font-weight:700;color:#182B40}'
+    + '#sc-coach .ocb-steps:not(.mine) article:nth-child(3) p strong{background:linear-gradient(transparent 73%,#FFE1BD 0)}'
+    + '#sc-coach .ocb-steps.mine article p strong{color:#175990;background:linear-gradient(transparent 73%,#DCEEFF 0)}'
+    + '#sc-coach .ocb-steps article aside{display:block;font-size:13px;color:#63686D;line-height:1.6;margin-top:5px}'
+    + '#sc-coach .ocb-ft{background:#EFF7FF;box-shadow:inset 0 0 0 .7px #D8E9FA;margin:19px -6px -3px;padding:17px;border-radius:16px}'
+    + '#sc-coach .oc-blue h4.ocb-ft-h{display:flex;align-items:center;gap:6px;font-size:16px!important;font-weight:700!important;color:#19283C!important;margin:0!important}'
+    + '#sc-coach .ocb-ft-h svg{width:19px;height:19px;color:#2877C2;flex:none}'
+    + '#sc-coach .ocb-ft small{font-size:11px;font-weight:600;color:#2266A6}'
+    + '#sc-coach .oc-blue p.ocb-ft-p{font:500 13px/1.6 "Noto Sans KR",sans-serif!important;letter-spacing:-.04em!important;color:#50647A!important;word-break:keep-all;margin:7px 0 12px!important}'
+    + '#sc-coach .ocb-ta{width:100%;background:#FFFFFF;border:1px solid #D7E4F0;resize:none;border-radius:12px;display:block;padding:12px 13px;height:86px;font:500 13.5px/1.55 "Noto Sans KR",sans-serif;color:#19283C;outline-color:#3682C6;word-break:keep-all;box-sizing:border-box}'
+    + '#sc-coach .ocb-ta::placeholder{color:#738195}'
+    + '#sc-coach .ocb-cta{width:100%;margin-top:11px;background:#185997;border:0;border-radius:12px;height:46px;color:#FFFFFF;font:700 15px "Noto Sans KR",sans-serif;box-shadow:0 3px 7px rgba(22,78,134,.08);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}'
+    + '#sc-coach .ocb-cta:active{background:#124574}'
+    + '#sc-coach .ocb-cta:disabled{opacity:.6;cursor:default}'
+    + '#sc-coach .ocb-out{display:block;font-size:12px;line-height:1.6;color:#285C8A;margin-top:8px}'
+    + '#sc-coach .ocb-out:empty,#sc-coach .oc-blue [hidden]{display:none!important}'
+    + '@media(max-width:370px){#sc-coach .occard.oc-blue-host{padding:16px 13px!important}#sc-coach .ocb-steps article p{font-size:15px!important}#sc-coach .ocb-ft{padding:12px}#sc-coach .oc-blue h4.ocb-sec{font-size:16px!important}#sc-coach .ocb-tabs button{font-size:12px}#sc-coach .ocb-line button{font-size:11px}}';
+  document.head.appendChild(cssBlue);
+
+  var BLUE_SVG_ROOM = '<svg viewBox="0 0 180 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<rect width="180" height="119" fill="#f5ecdf"/><path fill="#eac39d" d="M0 91h180v28H0z"/><ellipse cx="90" cy="100" rx="71" ry="9" fill="#f9e7ca"/>'
+    + '<rect x="24" y="10" width="66" height="53" rx="3" fill="#fffcf4"/><path fill="#b7def1" d="M28 14h58v45H28z"/><circle cx="70" cy="25" r="7" fill="#fff4ac"/>'
+    + '<path fill="#9fcab6" d="M28 48q7-20 20-7 10-17 23 0 9-8 15-2v20H28z"/><path stroke="white" stroke-width="3" d="M57 13v46M28 35h58"/>'
+    + '<path d="M148 41v51m-9 0h18" stroke="#8b624c" stroke-width="3" stroke-linecap="round"/><path d="M137 26h22l7 20h-36z" fill="#efa44f"/><path d="M130 44h36v3h-36z" fill="#fff1ac"/>'
+    + '<path stroke="#795041" stroke-width="5" d="M44 90v10m80-10v10"/>'
+    + '<rect x="35" y="52" width="99" height="38" rx="10" fill="#c57550"/><rect x="38" y="51" width="45" height="29" rx="8" fill="#e29164"/><rect x="85" y="51" width="46" height="29" rx="8" fill="#e29164"/>'
+    + '<rect x="45" y="59" width="19" height="20" rx="4" transform="rotate(-14 55 69)" fill="#ffe7b8"/><rect x="29" y="77" width="111" height="18" rx="6" fill="#c16b4a"/><rect x="38" y="76" width="94" height="10" rx="5" fill="#f2a879"/><g fill="#da8259"><rect x="27" y="68" width="15" height="26" rx="6"/><rect x="126" y="68" width="15" height="26" rx="6"/></g></svg>';
+
+  var BLUE_SVG_CAFE = '<svg viewBox="0 0 180 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<rect width="180" height="119" fill="#ffe7cb"/><rect x="106" y="8" width="65" height="64" rx="4" fill="#fffaf3"/><path fill="#a7ddf3" d="M110 12h57v56h-57z"/><circle cx="149" cy="25" r="9" fill="#ffda67"/>'
+    + '<path fill="#9fc487" d="M110 47q9-18 17-3 12-19 20 0 11-11 20-5v29h-57z"/><path stroke="#fffaf3" stroke-width="3" d="M138 12v55m-28-31h57"/><path fill="#edb47a" d="M0 81h180v38H0z"/>'
+    + '<ellipse cx="72" cy="96" rx="52" ry="13" fill="#bc7548"/><ellipse cx="72" cy="92" rx="52" ry="13" fill="#ffdaa1"/>'
+    + '<path d="M56 53h32l-5 36H61z" fill="#fff9ee"/><path d="M59 60h26l-4 26H63z" fill="#99532f"/><path d="M74 63l6-24 10-4" fill="none" stroke="#398e87" stroke-width="3"/></svg>';
+
+  var BLUE_SVG_PHONE = '<svg viewBox="0 0 180 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<rect width="180" height="119" fill="#e8f1fb"/><path fill="#d3e3f6" d="M0 88h180v31H0z"/>'
+    + '<rect x="62" y="14" width="56" height="86" rx="11" fill="#2b4c73"/><rect x="67" y="22" width="46" height="67" rx="6" fill="#ffffff"/>'
+    + '<rect x="75" y="32" width="30" height="8" rx="4" fill="#d8e9fa"/><rect x="75" y="46" width="24" height="8" rx="4" fill="#ffe1bd"/>'
+    + '<circle cx="90" cy="94" r="3" fill="#9bb8d8"/><circle cx="132" cy="30" r="14" fill="#2877c2"/><path d="M127 30h10M132 25v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+  var BLUE_SPK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16"/></svg>';
+  var BLUE_STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3Q10 12 18 13Q10 14 9 23Q8 14 0 13Q8 12 9 3M18 0Q19 5 24 6Q19 7 18 12Q17 7 12 6Q17 5 18 0"/></svg>';
+
+  var BLUE_META = {
+    space: {
+      tag: 'Q2　집 · 방 묘사',
+      q: 'Can you describe your home and your favorite room in it?',
+      labs: ['도입', '구조', '환경', '엔딩'],
+      myLabs: ['집의 첫인상', '좋아하는 공간', '그곳에서 하는 일', '좋아하는 이유'],
+      prompt: '집의 특징과 좋아하는 공간을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 복층 오피스텔에 살아요. 창가 빈백에 앉아 노을을 보며 음악 듣는 걸 좋아해요.',
+      catName: 'Q2 집 · 방 묘사 (내 답변)',
+      art: BLUE_SVG_ROOM,
+      modelSteps: [
+        ["<strong>Well, let me tell you about</strong> my place. I live alone in an apartment near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", '제가 사는 집을 소개할게요. 저는 지하철역 근처 아파트에서 혼자 살아요. 역까지 걸어서 5분밖에 안 걸려서 정말 편리해요.'],
+        ["My apartment isn't that big. It just has one bedroom, a living room, and a small kitchen. <strong>Still, when you first walk in,</strong> the whole place looks super clean and bright.", '제 아파트는 그리 크지 않아요. 침실 하나에 거실과 작은 주방이 있어요. 그래도 처음 들어서면 집 전체가 무척 깨끗하고 환해 보여요.'],
+        ['My favorite room is definitely my bedroom because my desk and bed are right there. <strong>The best thing is that</strong> the warm colors inside make me feel calm right away. Plus, a nice scent always fills the air, so my mood gets much better there.', '가장 좋아하는 방은 단연 침실이에요. 제 책상과 침대가 거기 있거든요. 무엇보다 방 안의 따뜻한 색감 덕분에 금세 마음이 편안해져요. 게다가 늘 좋은 향기가 가득해서 그곳에 있으면 기분이 한결 나아져요.'],
+        ["<strong>I mean,</strong> when I rest there after a long day, <strong>all my stress just goes away.</strong> To be honest, that's why I love spending my free time in my room!", '그러니까 긴 하루를 보내고 거기서 쉬면 스트레스가 싹 사라져요. 솔직히 말해서, 그래서 여가 시간을 제 방에서 보내는 걸 정말 좋아해요!']
+      ]
+    },
+    routine: {
+      tag: 'Q3　평소 주말 루틴',
+      q: 'What do you usually do at home on weekends?',
+      labs: ['대조', '시작', '루틴', '엔딩'],
+      myLabs: ['바쁜 평일 배경', '주말 아침 시작', '나만의 메인 루틴', '재충전 마무리'],
+      prompt: '평일과 다른 나만의 주말 집콕 루틴을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 평일엔 야근하느라 바빠요. 주말엔 늦잠 자고 아이스커피 내려서 넷플릭스를 봐요.',
+      catName: 'Q3 평소 주말 루틴 (내 답변)',
+      art: BLUE_SVG_CAFE
+    },
+    trouble: {
+      tag: 'Q4　과거 돌발 에피소드',
+      q: 'Tell me about something unexpected that happened to you recently.',
+      labs: ['배경', '돌발', '해결', '엔딩'],
+      myLabs: ['순조로운 시작', '갑작스러운 돌발', '다행스러운 해결', '느낀 감정과 안도'],
+      prompt: '최근 겪었던 당황스러운 해프닝과 해결 과정을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 카페에 가방을 두고 나왔는데 지갑이 들어 있었어요. 다행히 직원이 보관해 줬어요.',
+      catName: 'Q4 과거 돌발 에피소드 (내 답변)',
+      art: BLUE_SVG_CAFE
+    },
+    origin: {
+      tag: 'Q6 · 7　입문 계기 · 변화',
+      q: 'How did you first get interested in this activity, and how has it changed?',
+      labs: ['예전', '전환', '계기', '엔딩'],
+      myLabs: ['시작 전 모습', '우연한 계기', '처음 해본 인상', '지금 달라진 일상'],
+      prompt: '처음 이 취미나 활동을 시작하게 된 계기와 요즘 변화를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 친구 추천으로 동네 러닝을 시작했어요. 처음엔 숨이 찼지만 지금은 체력이 좋아졌어요.',
+      catName: 'Q6 입문 계기와 변화 (내 답변)',
+      art: BLUE_SVG_CAFE
+    },
+    person: {
+      tag: 'Q8　주변 인물 · 단짝 묘사',
+      q: 'Tell me about a close friend or family member you spend time with.',
+      labs: ['소개', '관계', '특징', '엔딩'],
+      myLabs: ['인물 소개', '가까워진 계기', '함께 하는 활동', '소중한 이유'],
+      prompt: '자주 만나는 친구나 가족의 성격과 함께 하는 일을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 대학 동기 민지는 엄청 밝고 유머러스해요. 주말마다 맛집 투어를 같이 다녀요.',
+      catName: 'Q8 주변 인물 묘사 (내 답변)',
+      art: BLUE_SVG_CAFE
+    },
+    rp_ask: {
+      tag: 'Q11　롤플레이 질문하기',
+      q: 'I would like to get some information. Please ask me three or four questions.',
+      labs: ['인사', '기본', '세부', '확인'],
+      myLabs: ['전화 목적 인사', '일정 · 시간 문의', '비용 · 할인 문의', '예약 방법 확인'],
+      prompt: '전화해서 물어보고 싶은 상황과 궁금한 조건을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 주말 원데이 클래스 영업시간이랑 수강료, 학생 할인이 되는지 물어보고 싶어요.',
+      catName: 'Q11 롤플레이 질문하기 (내 답변)',
+      art: BLUE_SVG_PHONE
+    },
+    rp_alt: {
+      tag: 'Q12　롤플레이 문제 해결',
+      q: 'There is a problem with your plan. Explain the situation and offer alternatives.',
+      labs: ['상황', '사정', '대안', '엔딩'],
+      myLabs: ['문제 상황 알림', '부득이한 사정 사과', '해결 대안 두 가지', '선택권 넘기기'],
+      prompt: '갑자기 생긴 사정과 제안하고 싶은 해결 대안 2가지를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 갑자기 회사 야근이 잡혀서 못 가요. 다음 주말로 미루거나 환불받고 싶어요.',
+      catName: 'Q12 롤플레이 대안 제시 (내 답변)',
+      art: BLUE_SVG_PHONE
+    },
+    adv_cmp: {
+      tag: 'Q14　과거 · 현재 비교',
+      q: 'How have things changed compared to the past? Tell me about the differences.',
+      labs: ['결론', '과거', '현재', '의견'],
+      myLabs: ['한 줄 변화 요약', '예전 오프라인 방식', '요즘 디지털 변화', '내가 느끼는 장점'],
+      prompt: '예전과 비교해 요즘 일상에서 가장 크게 달라진 점을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 예전엔 은행 업무 보러 번호표 뽑고 기다렸는데 요즘은 스마트폰 앱으로 1분이면 끝나요.',
+      catName: 'Q14 과거 · 현재 비교 (내 답변)',
+      art: BLUE_SVG_PHONE
+    },
+    adv_issue: {
+      tag: 'Q15　사회 이슈 · 내 의견',
+      q: 'What issues do people face regarding this topic today, and what do you think?',
+      labs: ['방패', '원인', '사례', '실천'],
+      myLabs: ['비전문가 쿠션 도입', '요즘 생기는 문제', '내 주변 체감 사례', '일상 속 작은 해결책'],
+      prompt: '요즘 자주 느끼는 사회 현상이나 주변 고민과 내 생각을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      ph: '예) 배달 음식이 편해진 만큼 일회용 쓰레기가 너무 많이 나와요. 다회용기 사용을 늘리면 좋겠어요.',
+      catName: 'Q15 사회 이슈 의견 (내 답변)',
+      art: BLUE_SVG_ROOM
     }
-    return '<span class="oc3p-slotspan" data-slotcycle="1" title="클릭해 다른 블록으로 변경">' + esc(full) + '</span>';
+  };
+
+  function autoStrongStep(rawEn) {
+    var s = esc(String(rawEn || '').trim());
+    if (!s) return '';
+    var done = false;
+    s = s.replace(/^(Well,\s*[^,.!?]+,?|Honestly,|To tell you the truth,|Actually,|First(?: of all)?,|After that,|The best thing is that|What I love most is(?: that)?|What stands out most is(?: that)?|At first,\s*I panicked|Thankfully,|Back in the day,[^,]+,|On the other hand,\s*these days|I&#39;m no(?:t an)? expert[^,]*,|Hi,[^.!?]+[.!?]|One option would be|I mean,)/i, function (m) {
+      done = true;
+      return '<strong>' + m + '</strong>';
+    });
+    if (!done) {
+      s = s.replace(/^([A-Z][^,.!?]{3,34}[,.])/, '<strong>$1</strong>');
+    }
+    return s;
   }
-  function personaChipsHTML(k, o) {
-    var V = window.odalV2(P.lv())[k];
-    if (!V || !V.core || !V.core.length) return '';
-    var chips = V.core.map(function (c, idx) {
-      var on = !o.customTuned && o.idx === idx;
-      return '<button type="button" class="oc3p-pchip' + (on ? ' on' : '') + '" data-pidx="' + idx + '" data-pkey="' + esc(k) + '">' + esc(c[0]) + '</button>';
-    }).join('');
-    if (o.customTuned) {
-      chips += '<button type="button" class="oc3p-pchip on" data-pcustom="1">' + esc(o.style || '내 이야기 맞춤') + '</button>';
+
+  function buildBlueModelSteps(k, o) {
+    var M = BLUE_META[k] || BLUE_META.space;
+    if (M.modelSteps) return M.modelSteps;
+    var baseBag = P.v2Bag(k, (o && o.idx != null) ? o.idx : 0);
+    if (k === 'trouble') {
+      var cSents = sents(baseBag.coreEn || '');
+      var mid = Math.max(1, Math.ceil(cSents.length / 2));
+      var p2En = cSents.slice(0, mid).join(' ') || baseBag.coreEn || '';
+      var p3En = cSents.slice(mid).join(' ') || 'Thankfully, someone nearby helped me out right away, so I felt so relieved.';
+      var kSents = String(baseBag.coreKo || '').split(/(?<=[.!?요다죠])\s+/);
+      var kMid = Math.max(1, Math.ceil(kSents.length / 2));
+      return [
+        [autoStrongStep(baseBag.step1En), esc(baseBag.step1Ko || '')],
+        [autoStrongStep(p2En), esc(kSents.slice(0, kMid).join(' '))],
+        [autoStrongStep(p3En), esc(kSents.slice(kMid).join(' ') || baseBag.coreKo || '')],
+        [autoStrongStep(baseBag.closeEn), esc(baseBag.closeKo || '')]
+      ];
     }
+    var has3 = !!baseBag.step3En;
+    var rawList = has3
+      ? [[baseBag.step1En, baseBag.step1Ko], [baseBag.coreEn, baseBag.coreKo], [baseBag.step3En, baseBag.step3Ko], [baseBag.closeEn, baseBag.closeKo]]
+      : [[baseBag.step1En, baseBag.step1Ko], [baseBag.step2En, baseBag.step2Ko], [baseBag.coreEn, baseBag.coreKo], [baseBag.closeEn, baseBag.closeKo]];
+    return rawList.filter(function (p) { return !!p[0]; }).map(function (p) {
+      return [autoStrongStep(p[0]), esc(p[1] || '')];
+    });
+  }
+
+  function saveMyAnswerToCustomPage(k, tuned, meta) {
+    try {
+      var cs = window.customStore;
+      if (!cs || !tuned || !Array.isArray(tuned.mySteps)) return;
+      var catTitle = (meta && meta.catName) || ('내 이야기 대본 · ' + k);
+      var rows = [];
+      var pairs = [];
+      tuned.mySteps.forEach(function (st) {
+        var sp = sentPairs(st.en, st.ko);
+        if (sp.length) {
+          sp.forEach(function (p) {
+            rows.push({ en: p[0], ko: p[1] });
+            pairs.push([p[0], p[1]]);
+          });
+        } else if (st.en) {
+          rows.push({ en: st.en, ko: st.ko || '' });
+          pairs.push([st.en, st.ko || '']);
+        }
+      });
+      var cid = cs.addCat(catTitle);
+      if (cs.replaceCatItems) cs.replaceCatItems(cid, catTitle, rows);
+      else cs.addItems(cid, rows);
+      plantKey(k, pairs, true);
+      try { if (window.renderCustom && document.querySelector('#sc-custom.on')) window.renderCustom(); } catch (e2) {}
+      try { if (window.cloud && window.cloud.push) window.cloud.push(); } catch (e3) {}
+    } catch (e) {}
+  }
+
+  function v2Card(k, o) {
+    var M = BLUE_META[k] || BLUE_META.space;
+    var hasMine = !!(o && Array.isArray(o.mySteps) && o.mySteps.length);
+    var viewMine = hasMine && o.activeView !== 'model';
+    var showKo = !!(o && o.__showKo);
+    var isEditing = !(hasMine && !o.__editingStory);
     var canTune = window.ODAL_3P && window.ODAL_3P.canTuneToday ? window.ODAL_3P.canTuneToday(cur) : true;
-    var tuneBox = '<div class="oc3p-tune" data-tunebox="' + esc(k) + '">'
-      + '<div class="oc3p-tune-hd"><b>보기에 내 상황이 없다면? 한글 키워드 1줄 튜닝</b><span class="oc3p-tbadge' + (canTune ? '' : ' used') + '">' + (canTune ? '오늘 1회 가능' : '오늘 변환 완료') + '</span></div>'
-      + '<div class="oc3p-tune-row">'
-      + '<input type="text" class="oc3p-tune-inp" maxlength="30" placeholder="예: 복층 오피스텔이고 창가에 빈백 소파가 있음" value="' + esc(o.customKw || '') + '"' + (canTune ? '' : ' disabled') + '>'
-      + '<button type="button" class="oc3p-tune-btn" data-aitune="' + esc(k) + '"' + (canTune ? '' : ' disabled') + '>AI 변환</button>'
-      + '</div></div>';
-    return '<div class="oc3p-phead"><span>' + esc(GROUP_LAB[k] || '내 상황 블록 고르기 (즉시 고급 음성 적용)') + '</span><span class="oc3p-unlim">무제한 변경</span></div><div class="oc3p-pwrap">' + chips + '</div>' + tuneBox;
-  }
-  function v2Card(k, o, saved, swapLabel) {
-    var L2 = STEPLAB[k] || SHORT_BADGE[k] || ['1단 도입', '2단 전개', '3단 핵심', '4단 마무리'];
-    var isTr = k === 'trouble', has3 = !!o.step3En;
-    var parts = isTr ? [[o.step1En, o.step1Ko, false], [o.coreEn, o.coreKo, true], [o.closeEn, o.closeKo, false]]
-      : has3 ? [[o.step1En, o.step1Ko, false], [o.coreEn, o.coreKo, true], [o.step3En, o.step3Ko, false], [o.closeEn, o.closeKo, false]]
-      : [[o.step1En, o.step1Ko, false], [o.step2En, o.step2Ko, false], [o.coreEn, o.coreKo, true], [o.closeEn, o.closeKo, false]];
-    return '<div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(o.title) + '</h3>' + lvSeg() + '</div>'
-      + '<div class="oc3p-hd2"><p class="oc3p-sub" style="margin:0">' + esc(BUILDER_H3[k] || '보라색 블록을 눌러 내 실제 상황으로 바꿔보세요') + '</p><button type="button" class="oc3p-ulbtn" data-listenall="' + esc(k) + '">모범답안 전체듣기</button></div>'
-      + '<div class="oc3p-script">' + parts.map(function (p, i) {
-        if (!p[0]) return '';
-        var lineBody = p[2] ? formatCoreSlotHTML(p[0], o.coreRawEn) : hk(p[0]);
-        return '<div class="oc3p-sline' + (p[2] ? ' is-slot' : ' is-lock') + '"><span class="oc3p-lbadge">' + esc(L2[i] || ('단계 ' + (i + 1))) + '</span>' + lineBody + (p[1] ? '<p class="oc3p-sko">' + esc(p[1]) + '</p>' : '') + '</div>';
-      }).join('')
-      + '</div>'
-      + personaChipsHTML(k, o)
-      + (k === 'routine' ? tipsHTML(window.odalV2().routine.tips) : '')
+    var stepsToDraw = viewMine
+      ? o.mySteps.map(function (st) { return [st.htmlEn || autoStrongStep(st.en), esc(st.ko || '')]; })
+      : buildBlueModelSteps(k, o);
+    var stepLabs = viewMine ? M.myLabs : M.labs;
+
+    var navLeft = hasMine
+      ? '<div class="ocb-tabs" role="tablist"><button type="button" data-ocbtab="model"' + (!viewMine ? ' class="active"' : '') + '>모범답안</button><button type="button" data-ocbtab="mine"' + (viewMine ? ' class="active"' : '') + '>내 답변</button></div>'
+      : '<h4 class="ocb-sec">모범답안</h4>';
+
+    var articles = stepsToDraw.map(function (pair, idx) {
+      return '<article><i>' + (idx + 1) + '</i><b>' + esc(stepLabs[idx] || ('단계 ' + (idx + 1))) + '</b><p>' + pair[0] + '</p><aside' + (showKo ? '' : ' hidden') + '>' + pair[1] + '</aside></article>';
+    }).join('');
+
+    var footBadge = hasMine ? '내 대본 자동 저장됨' : (canTune ? '오늘 1회 가능' : '오늘 변환 완료');
+    var footTitle = (hasMine && !isEditing) ? '내가 적은 이야기' : '내 이야기로 바꾸기';
+    var footPrompt = (hasMine && !isEditing) ? esc(o.myStory || '') : M.prompt;
+    var ctaText = (hasMine && !isEditing) ? '입력 내용 확인하기' : 'AI로 내 답변 만들기';
+    var ctaDisabled = (!hasMine && !canTune) ? ' disabled' : '';
+
+    return '<div class="oc-blue" data-bkey="' + esc(k) + '">'
+      + '<header class="ocb-hd"><div><small>' + esc(M.tag) + '</small><h3 class="ocb-q">' + esc(M.q) + '</h3></div>' + M.art + '</header>'
+      + '<nav class="ocb-nav">' + navLeft + '<div class="ocb-line"><button type="button" data-ocbplay="' + esc(k) + '">' + BLUE_SPK_SVG + '<span>전체 듣기</span></button><button type="button" data-ocbko="' + esc(k) + '">' + (showKo ? '해석 닫기' : '한글 해석') + '</button></div></nav>'
+      + '<section class="ocb-steps' + (viewMine ? ' mine' : '') + '">' + articles + '</section>'
+      + '<footer class="ocb-ft"><div class="ocb-row"><h4 class="ocb-ft-h">' + BLUE_STAR_SVG + '<span>' + footTitle + '</span></h4><small>' + footBadge + '</small></div>'
+      + '<p class="ocb-ft-p">' + footPrompt + '</p>'
+      + '<textarea class="ocb-ta" aria-label="내 이야기 입력" maxlength="240" placeholder="' + esc(M.ph) + '"' + ((hasMine && !isEditing) ? ' hidden' : '') + (!hasMine && !canTune ? ' disabled' : '') + '>' + esc((o && o.myStory) || '') + '</textarea>'
+      + '<button type="button" class="ocb-cta" data-ocbbuild="' + esc(k) + '"' + ctaDisabled + '>' + ctaText + '</button>'
+      + '<output class="ocb-out" aria-live="polite"></output>'
+      + '</footer>'
+      + (k === 'routine' && window.odalV2().routine.tips ? '<div style="margin-top:14px">' + tipsHTML(window.odalV2().routine.tips) + '</div>' : '')
       + (k === 'origin' && window.odalV2().origin.tips ? '<span class="lab" style="margin-top:14px">' + esc(window.odalV2().origin.tipsLab) + '</span>' + tipsHTML(window.odalV2().origin.tips) : '')
-      + '<div class="row" style="align-items:center;justify-content:space-between;margin-top:12px"><span class="oc3p-stat' + (saved ? ' is-green' : '') + '">' + (saved ? '내 대본 말하기에 저장됨' : '내 상황에 맞는 블록을 고른 뒤 저장해 주세요') + '</span>' + (saved ? '' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
+      + '</div>';
   }
+
+  var blueSpeakingBtn = null;
+  function stopBlueSpeak() {
+    stopRadio();
+    try { if (window.ttsCancel) window.ttsCancel(); } catch (e) {}
+    if (blueSpeakingBtn && blueSpeakingBtn.isConnected) {
+      var sp = blueSpeakingBtn.querySelector('span');
+      if (sp) sp.textContent = '전체 듣기';
+    }
+    blueSpeakingBtn = null;
+  }
+
+  function handleBlueCardClick(e, n, k, getObj, setObj, repaintFn) {
+    var o = getObj();
+    if (!o) return false;
+    var tb = e.target.closest('[data-ocbtab]');
+    if (tb) {
+      stopBlueSpeak();
+      o.activeView = tb.dataset.ocbtab === 'mine' ? 'mine' : 'model';
+      P.saveBag(k, o);
+      repaintFn();
+      return true;
+    }
+    var kb = e.target.closest('[data-ocbko]');
+    if (kb) {
+      o.__showKo = !o.__showKo;
+      repaintFn();
+      return true;
+    }
+    var pb = e.target.closest('[data-ocbplay]');
+    if (pb) {
+      if (blueSpeakingBtn === pb) {
+        stopBlueSpeak();
+        return true;
+      }
+      stopBlueSpeak();
+      var box = pb.closest('.oc-blue');
+      var lines = box ? Array.prototype.map.call(box.querySelectorAll('.ocb-steps article p'), function (p) { return p.textContent.trim(); }).filter(Boolean) : sents(o.en);
+      if (!lines.length) return true;
+      blueSpeakingBtn = pb;
+      var sp = pb.querySelector('span');
+      if (sp) sp.textContent = '듣기 중지';
+      var seq = [];
+      lines.forEach(function (l) { seq = seq.concat(sents(l)); });
+      window.ttsSpeakSeq(seq, function () {
+        if (blueSpeakingBtn === pb) {
+          if (sp) sp.textContent = '전체 듣기';
+          blueSpeakingBtn = null;
+        }
+      });
+      return true;
+    }
+    var bb = e.target.closest('[data-ocbbuild]');
+    if (bb && window.ODAL_3P && window.ODAL_3P.aiBuildMyAnswer) {
+      stopBlueSpeak();
+      var box2 = bb.closest('.oc-blue');
+      var ta = box2 ? box2.querySelector('.ocb-ta') : null;
+      var out = box2 ? box2.querySelector('.ocb-out') : null;
+      var hasMine = !!(o && Array.isArray(o.mySteps) && o.mySteps.length);
+      if (hasMine && ta && ta.hidden) {
+        o.__editingStory = true;
+        repaintFn();
+        return true;
+      }
+      var story = ta ? ta.value.trim() : '';
+      if (!story) {
+        if (out) out.textContent = '내 이야기를 한글로 한두 줄 적어 주세요.';
+        if (ta) ta.focus();
+        return true;
+      }
+      var canTune = window.ODAL_3P.canTuneToday ? window.ODAL_3P.canTuneToday(n) : true;
+      if (!canTune) {
+        o.__editingStory = false;
+        repaintFn();
+        toast('오늘은 이미 내 답변 만들기 1회를 완료했어요.');
+        return true;
+      }
+      bb.disabled = true;
+      bb.textContent = 'AI가 내 답변을 만드는 중...';
+      if (out) out.textContent = '';
+      var meta = BLUE_META[k] || BLUE_META.space;
+      window.ODAL_3P.aiBuildMyAnswer(n, k, story, o, meta).then(function (tuned) {
+        tuned.__showKo = !!o.__showKo;
+        tuned.__editingStory = false;
+        setObj(tuned);
+        P.saveBag(k, tuned);
+        P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+        saveMyAnswerToCustomPage(k, tuned, meta);
+        repaintFn();
+        toast('내 답변이 완성되어 내 대본 말하기에 자동 저장됐어요!');
+      }).catch(function (err) {
+        bb.disabled = false;
+        bb.textContent = 'AI로 내 답변 만들기';
+        if (out) out.textContent = (err && err.message) || '지금은 답변을 만들 수 없어요.';
+      });
+      return true;
+    }
+    return false;
+  }
+
   function switchParts() {
     var lv = P.lv(), S = window.odalV2(lv).sw, sp = P.v2Cur('space'), fx = S.cafeFix && S.cafeFix[sp.idx];
     var ce = sp.coreRawEn, ck = sp.coreRawKo;
@@ -51127,7 +51577,6 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (instant && cb) cb();
   }
   function surveyCard(n, instant) {
-    /* 2026-12-03 첫날 퀘스트에서 이미 설문을 골랐으면 새로 고르게 하지 않고 «저장됨»으로 보여 준다 (국룰이면 적용됨, 직접 고른 설문이면 국룰로 바꾸기 · 보기/고치기) */
     var sv = window.store.get().survey, has = !!sv;
     var easy = false; try { easy = has && !!window.EASY_SURVEY && Object.keys(window.EASY_SURVEY).every(function (k) { return JSON.stringify(sv[k]) === JSON.stringify(window.EASY_SURVEY[k]); }); } catch (e) {}
     var LIST = '<p class="ko" style="margin:0">일 경험 없음 · 학생 아님 · 아파트 혼자 거주 · 카페 · 영화 · 공원 · 쇼핑 · 음악 · 걷기 · 조깅 · 국내 여행 · 집에서 휴가</p>';
@@ -51142,8 +51591,6 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       else if (e.target.closest('[data-pick]')) { window.startSurveyThen(function () { P.set(n, { survey: Date.now() }); open(); }); }
     });
   }
-  /* 2026-11-26 지령서 TASK #011 과제 2: Day 0 자기소개 = 기능 온보드(73_quest 30초 자기소개)에서 저장한 것.
-     찾는 순서: 퀘스트 기록(opic_quest_v1.intro) → 오달이 가방(intro) → 내 대본 「1번 자기소개」. 아무것도 없을 때만 온보딩 기본 조합으로 만들어 가방에 맞춰 둔다 */
   function introData() {
     var T = 'Q1 나만의 자기소개';
     try { var q = window.quest && window.quest.data ? window.quest.data() : null; if (q && q.intro && q.intro.en) return { title: T, en: q.intro.en, ko: q.intro.ko || '' }; } catch (e) {}
@@ -51154,7 +51601,6 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     P.saveBag('intro', v); return v;
   }
   function introCardHTML() { var v = introData(); return '<div class="occard"><h4>내 만능 템플릿</h4><h3>' + esc(v.title) + '</h3><p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '') + '</div>'; }
-  /* 오달이 «…» 만 ms 동안 */
   function typing(ms, cb) {
     var t = tok, el = add('<div class="obask">' + avatar(false) + '<div class="obbub octyping"><i></i><i></i><i></i></div></div>');
     setTimeout(function () { try { el.remove(); } catch (e) {} if (t === tok) { lastWho = null; cb(); } }, ms);
@@ -51167,7 +51613,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
       cb();
     };
-    if (st.bagOk) {   /* 다시 열기: 고른 말풍선 · 답장 · 상자 두 개를 바로 */
+    if (st.bagOk) {
       if (pk != null) { mine(C.chips[pk], true); if (pk === 1) say(C.reply, null, true); }
       boxes(true); return;
     }
@@ -51190,62 +51636,18 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (k === 'eve') return eveCard(n, cb, instant);
     if (k === 'q13') return q13Card(n, cb, instant);
     var o = (P.bag(k) && P.bag(k).coreEn) ? P.bag(k) : P.v2Bag(k, P.assigned()[k]);
-    if (P.st(n).bagOk && (!P.bag(k) || !P.bag(k).coreEn)) P.saveBag(k, o);
-    var saved = (P.st(n).bagOk && P.bag(k) && P.bag(k).coreEn) ? P.bag(k) : null;
+    if (!P.bag(k) || !P.bag(k).coreEn) P.saveBag(k, o);
+    var saved = P.bag(k);
     if (D.bag.tabs) return personTabs(n, D, cb, instant, saved, o);
-    var card = block('<div class="occard">' + v2Card(k, o, !!saved, D.bag.swap) + '</div>', instant);
+    var card = block('<div class="occard oc-blue-host">' + v2Card(k, o) + '</div>', instant);
+    var repaint = function () { card.innerHTML = v2Card(k, o); };
     card.addEventListener('click', function (e) {
-      if (e.target.closest('[data-slotcycle]')) {
-        var ni = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni); o = P.v2Bag(k, ni);
-        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
-        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
-        if (o.coreRawEn) speakTarget(o.coreRawEn);
-        return;
-      }
-      var la = e.target.closest('[data-listenall]');
-      if (la) { stopRadio(); window.ttsSpeakSeq(sents(o.en)); return; }
-      var pc = e.target.closest('[data-pidx]');
-      if (pc) {
-        var pi = +pc.dataset.pidx; P.setAssigned(k, pi); o = P.v2Bag(k, pi);
-        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
-        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
-        return;
-      }
-      var ab = e.target.closest('[data-aitune]');
-      if (ab && window.ODAL_3P && window.ODAL_3P.aiTuneSlot) {
-        var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
-        if (!kw) { toast('내 상황을 한글 키워드로 짧게 적어주세요'); if (inp) inp.focus(); return; }
-        var wasSaved = !!saved;
-        ab.disabled = true; ab.textContent = '변환 중';
-        window.ODAL_3P.aiTuneSlot(n, k, kw, o).then(function (tuned) {
-          o = tuned; P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true);
-          card.innerHTML = v2Card(k, o, true, D.bag.swap);
-          toast('내 이야기로 맞춤 변환되어 대본에 저장됐어요!');
-          if (o.coreEn) speakTarget(o.coreEn);
-          if (!wasSaved) { lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
-        }).catch(function (err) {
-          ab.disabled = false; ab.textContent = 'AI 변환';
-          toast((err && err.message) || '지금은 변환할 수 없어요');
-        });
-        return;
-      }
-      if (e.target.closest('[data-swap]')) {
-        var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i);
-        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
-        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
-        return;
-      }
-      if (e.target.closest('[data-save]')) {
-        P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap);
-        P.set(n, { bagOk: Date.now() }); plant(n, D);
-        lastLive = { kind: 'save', at: nowMs() };
-        if (cb) cb();
-      }
+      handleBlueCardClick(e, n, k, function () { return o; }, function (nx) { o = nx; }, repaint);
     });
-    if (instant) { if (cb) cb(); }
-    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); if (cb) cb(); }
+    P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+    plant(n, D, true);
+    if (cb) cb();
   }
-  /* 2026-11-13 Day 6: 탭 1 만능 인물 템플릿(저장) · 탭 2 장소형 · 탭 3 생활·절차형 돌발 납치 미리보기 + 돌발 30종 5분류 매칭표 */
   function hijackParts() {
     var H = window.ODAL_HIJACK, lv = P.lv(), S = window.odalV2(lv).sw, sp = P.v2Cur('space'), rt = P.v2Cur('routine'), tr = P.v2Cur('trouble'), fx = S.cafeFix && S.cafeFix[sp.idx];
     var ce = sp.coreRawEn, ck = sp.coreRawKo;
@@ -51259,77 +51661,50 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   function personTabs(n, D, cb, instant, saved, o) {
     var k = 'person', H = window.ODAL_HIJACK, tab = 'person', hp = hijackParts();
     var map = '<span class="lab" style="margin-top:16px">돌발 30종 5분류 매칭표</span><table class="ocmap">' + window.ODAL_SURVIVE_MAP.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(P.bagOr(r[2]).title) + '</td></tr>'; }).join('') + '</table>';
-    var card = block('<div class="occard"><div class="octabs"><button type="button" class="on" data-tab="person" data-short="만능 인물 템플릿">만능 인물 템플릿(저장용)</button><button type="button" data-tab="place" data-short="장소형 돌발">' + esc(H.place.tab) + '</button><button type="button" data-tab="life" data-short="생활·절차형 돌발">' + esc(H.life.tab) + '</button></div><div data-body></div>' + map + '</div>', instant);
+    var card = block('<div class="occard oc-blue-host"><div class="octabs"><button type="button" class="on" data-tab="person" data-short="만능 인물 템플릿">만능 인물 템플릿</button><button type="button" data-tab="place" data-short="장소형 돌발">' + esc(H.place.tab) + '</button><button type="button" data-tab="life" data-short="생활·절차형 돌발">' + esc(H.life.tab) + '</button></div><div data-body></div>' + map + '</div>', instant);
     var paint = function () {
       var b = card.querySelector('[data-body]');
-      if (tab === 'person') b.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
+      if (tab === 'person') b.innerHTML = v2Card(k, o);
       else { var T = H[tab]; b.innerHTML = cardHead('기존 템플릿으로 돌발 납치') + '<h3>' + esc(T.topics) + '</h3>' + hp[tab].map(function (p) { return stepHTML(p[0], p[1], p[2]); }).join(''); }
       card.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === tab); });
     };
     paint();
     card.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
-      var kt2 = e.target.closest('[data-kotog]');
-      if (kt2) { var kb2 = card.querySelector('[data-kobox]'); if (kb2) { kb2.hidden = !kb2.hidden; kt2.textContent = kb2.hidden ? '한글 해석 보기' : '한글 해석 접기'; } return; }
-      if (e.target.closest('[data-slotcycle]')) { var ni2 = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni2); o = P.v2Bag(k, ni2); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); if (o.coreRawEn) speakTarget(o.coreRawEn); return; }
-      if (e.target.closest('[data-listenall]')) { stopRadio(); window.ttsSpeakSeq(sents(o.en)); return; }
-      var pc = e.target.closest('[data-pidx]');
-      if (pc) { var pi = +pc.dataset.pidx; P.setAssigned(k, pi); o = P.v2Bag(k, pi); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); return; }
-      var ab = e.target.closest('[data-aitune]');
-      if (ab && window.ODAL_3P) {
-        var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
-        if (!kw) { toast('키워드를 적어주세요'); return; }
-        ab.disabled = true; ab.textContent = '변환 중';
-        window.ODAL_3P.aiTuneSlot(n, k, kw, o).then(function (tuned) { o = tuned; P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); paint(); toast('맞춤 대본이 저장됐어요!'); }).catch(function (err) { ab.disabled = false; ab.textContent = 'AI 변환'; toast((err && err.message) || '변환 실패'); });
-        return;
+      var t = e.target.closest('[data-tab]'); if (t) { stopBlueSpeak(); tab = t.dataset.tab; paint(); return; }
+      if (tab === 'person') {
+        handleBlueCardClick(e, n, k, function () { return o; }, function (nx) { o = nx; }, paint);
       }
-      if (e.target.closest('[data-swap]')) { var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i); P.saveBag(k, o); saved = o; plant(n, D, true); paint(); return; }
-      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; paint(); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
     });
-    if (instant) { if (cb) cb(); }
-    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D); if (cb) cb(); }
+    P.saveBag(k, o);
+    P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+    plant(n, D, true);
+    if (cb) cb();
   }
-  /* 2026-11-13 Day 8 (rp_alt 탭 1 저장 · 탭 2 매장·상품 과실 스위치) · Day 10 (adv_cmp · adv_issue 2탭, 저장 한 번에 둘 다) */
   function tabs2Card(n, D, cb, instant) {
     var adv = D.bag.tabs2 === 'adv', tabs = adv ? [['adv_cmp', 'Q14 비교·변화 템플릿'], ['adv_issue', 'Q15 사회 이슈 방패 템플릿']] : [['rp_alt', '내 사정 변경·취소'], ['claim', '매장·상품 문제 해결']];
-    var keys = adv ? ['adv_cmp', 'adv_issue'] : ['rp_alt'], cur = {}, tab = tabs[0][0];
-    keys.forEach(function (k) { var sv = P.bag(k) && P.bag(k).coreEn ? P.bag(k) : null; cur[k] = { saved: !!sv, o: sv || P.v2Bag(k, P.assigned()[k]) }; });
-    var card = block('<div class="occard"><div class="octabs">' + tabs.map(function (t, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div data-body></div></div>', instant);
+    var keys = adv ? ['adv_cmp', 'adv_issue'] : ['rp_alt'], curMap = {}, tab = tabs[0][0];
+    keys.forEach(function (k) {
+      var sv = P.bag(k) && P.bag(k).coreEn ? P.bag(k) : P.v2Bag(k, P.assigned()[k]);
+      P.saveBag(k, sv);
+      curMap[k] = { o: sv };
+    });
+    var card = block('<div class="occard oc-blue-host"><div class="octabs">' + tabs.map(function (t, i) { return '<button type="button"' + (i ? '' : ' class="on"') + ' data-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div data-body></div></div>', instant);
     var paint = function () {
       var b = card.querySelector('[data-body]');
       if (tab === 'claim') { var V = window.odalV2().rp_alt.claim; b.innerHTML = cardHead('내 만능 템플릿') + '<h3>' + esc(V.title) + '</h3>' + stepHTML('도착했는데 예약 누락 · 상품 하자 · 오배송일 때 전문', V.en, V.ko); }
-      else b.innerHTML = v2Card(tab, cur[tab].o, cur[tab].saved, D.bag.swap);
+      else b.innerHTML = v2Card(tab, curMap[tab].o);
       card.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === tab); });
     };
     paint();
     card.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
-      var kt3 = e.target.closest('[data-kotog]');
-      if (kt3) { var kb3 = card.querySelector('[data-kobox]'); if (kb3) { kb3.hidden = !kb3.hidden; kt3.textContent = kb3.hidden ? '한글 해석 보기' : '한글 해석 접기'; } return; }
-      if (e.target.closest('[data-slotcycle]') && cur[tab]) { var cS = cur[tab], ni3 = ((cS.o.idx || 0) + 1) % 5; P.setAssigned(tab, ni3); cS.o = P.v2Bag(tab, ni3); if (cS.saved) { P.saveBag(tab, cS.o); plantKey(tab, v2Pairs(tab), true); } paint(); if (cS.o.coreRawEn) speakTarget(cS.o.coreRawEn); return; }
-      if (e.target.closest('[data-listenall]') && cur[tab]) { stopRadio(); window.ttsSpeakSeq(sents(cur[tab].o.en)); return; }
-      var pc = e.target.closest('[data-pidx]');
-      if (pc && cur[tab]) { var c0 = cur[tab], pi = +pc.dataset.pidx; P.setAssigned(tab, pi); c0.o = P.v2Bag(tab, pi); if (c0.saved) { P.saveBag(tab, c0.o); plantKey(tab, v2Pairs(tab), true); } paint(); return; }
-      var ab = e.target.closest('[data-aitune]');
-      if (ab && cur[tab] && window.ODAL_3P) {
-        var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
-        if (!kw) { toast('키워드를 적어주세요'); return; }
-        ab.disabled = true; ab.textContent = '변환 중';
-        window.ODAL_3P.aiTuneSlot(n, tab, kw, cur[tab].o).then(function (tuned) { cur[tab].o = tuned; P.saveBag(tab, tuned); cur[tab].saved = true; plantKey(tab, v2Pairs(tab), true); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); paint(); toast('맞춤 대본이 저장됐어요!'); }).catch(function (err) { ab.disabled = false; ab.textContent = 'AI 변환'; toast((err && err.message) || '변환 실패'); });
-        return;
-      }
-      if (e.target.closest('[data-swap]') && cur[tab]) { var c = cur[tab], i = (c.o.idx + 1) % 5; P.setAssigned(tab, i); c.o = P.v2Bag(tab, i); P.saveBag(tab, c.o); c.saved = true; plantKey(tab, v2Pairs(tab), true); paint(); return; }
-      if (e.target.closest('[data-save]')) {
-        keys.forEach(function (k) { P.saveBag(k, cur[k].o); cur[k].saved = true; plantKey(k, v2Pairs(k), true); });
-        toast('내 대본 말하기 · 오달이 만능 템플릿에 담아뒀어요!'); paint(); P.set(n, { bagOk: Date.now() }); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb();
+      var t = e.target.closest('[data-tab]'); if (t) { stopBlueSpeak(); tab = t.dataset.tab; paint(); return; }
+      if (tab !== 'claim' && curMap[tab]) {
+        handleBlueCardClick(e, n, tab, function () { return curMap[tab].o; }, function (nx) { curMap[tab].o = nx; }, paint);
       }
     });
-    if (instant) { if (cb) cb(); }
-    else if (keys.every(function (k) { return cur[k].saved; })) {
-      P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
-      keys.forEach(function (k) { plantKey(k, v2Pairs(k), true); });
-      if (cb) cb();
-    }
+    P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
+    keys.forEach(function (k) { plantKey(k, v2Pairs(k), true); });
+    if (cb) cb();
   }
   /* 2026-11-13 Day 9: Day 3 에 저장한 trouble 스타일 그대로 (없을 때만 배정 번호) · 레벨만 바꿔도 같은 스타일 */
   function q13Parts() { var lv = P.lv(), V = window.odalV2(lv).q13, tr = P.v2Cur('trouble'); return { idx: tr.idx, title: V.title, parts: [[V.step1[0], V.step1[1]], [tr.coreEn, tr.coreKo], [V.close[0], V.close[1]]] }; }
@@ -51559,7 +51934,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (n === 0) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>첫날은 방금 마친 3회 즉석 녹음만으로 이미 통과 스탬프가 찍혀 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else if (n === 14) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else if (n === 6) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
-    else if (n === 10) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 10 || n === 11) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else if (n >= 5 && n <= 13) p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     else p1 = '교재 뼈대와 템플릿이 준비됐어요!<br>하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
     var p2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
@@ -52552,7 +52927,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         }
       });
 
-      var needGrade = (n >= 5 && n <= 13 && n !== 10) ? 'IH (76점) 이상' : 'IM3 (68점) 이상';
+      var needGrade = passMinLv(n) === 'IH' ? 'IH (76점) 이상' : 'IM3 (68점) 이상';
       var rawMainLabel = (D.mains && D.mains[0] && D.mains[0].label) ? D.mains[0].label : ('Day ' + n + ' 데일리 실전 AI 시험');
       var examTitle = rawMainLabel.replace(/실전 AI 평가 도전$/, '데일리 실전 AI 시험');
       var leftTries = Math.max(0, 3 - (st.fails || 0));
