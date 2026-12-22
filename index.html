@@ -31935,53 +31935,90 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-lgd{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 28px;font-size:17.3px;color:var(--r2mut)}'
     + '.rp2 .r2-lgd span{display:inline-flex;align-items:center;gap:8px}'
     + '.rp2 .r2-lgd i{width:14px;height:14px;border-radius:2px;display:inline-block;flex:none}.rp2 .r2-lgd i.r2-alsw{background:linear-gradient(90deg,#2E2F45,#4D4E66)}html.rp2-on:not([data-theme="light"]) .rp2 .r2-lgd i.r2-alsw{background:var(--tx)}'
-    /* 진단 리포트 머리: 제목 · 설명 · 알약 버튼 + 테두리 박스 4개 */
-    + '.rp2 .r2-rh{position:relative;height:137px}'
-    + '.rp2 .r2-rh .r2-tw{position:absolute;left:0;top:0;white-space:nowrap}'   /* 49차 4: 주제별 모범답안 제목과 같은 두 줄 (rp-t1 · rp-t2 값) */
-    + '.rp2 .r2-rh .r2-t1{font-size:22px;font-weight:400;letter-spacing:-.5px;line-height:29.7px}'
-    + '.rp2 .r2-rh .r2-t{font-size:26px;font-weight:700;letter-spacing:-.9px;line-height:33.8px;margin-top:4px}'
-    + 'html .rp2 .r2-rh .r2-b{position:absolute;left:0;top:91px;height:41px;width:191px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:18.6px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center}'
-    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-rh .r2-b{background:#ECEAF8;color:#171822}'
-    + '.rp2 .r2-sd4{position:absolute;left:348px;right:0;top:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}'
-    + '.rp2 .r2-sd{position:relative;height:116px;background:var(--r2card);border:1.5px solid var(--r2ln2);border-radius:8px}'
-    + '.rp2 .r2-sd small{position:absolute;left:24px;top:21px;font-size:17.5px;line-height:1;color:var(--r2mut);white-space:nowrap}'
-    + '.rp2 .r2-sd .r2-v{position:absolute;left:23px;top:56px;font-size:33px;font-weight:700;letter-spacing:-.6px;line-height:1;white-space:nowrap}'
-    + '.rp2 .r2-sd .r2-v i{font-style:normal;font-size:23px;font-weight:600;margin-left:1px}'
-    + '.rp2 .r2-g2{display:grid;grid-template-columns:577fr 553fr;gap:26px;margin-top:40px}.rp2 .r2-g2+.r2-g2{margin-top:24px}'
-    + '.rp2 .r2-rc{padding:30px 28px 30px}'
-    + '.rp2 .r2-rc.r2-rad{display:flex;flex-direction:column}'
-    + '.rp2 .r2-rc.r2-rad .r2-rbx{margin:auto 0}'   /* 49차: 육각형 · 범례를 남는 공간 가운데로 (아래 공백 줄임) */
-    + '.rp2 .r2-radar{display:block;margin:4px auto 0;width:360px;max-width:100%;overflow:visible;font-size:14.7px}'
-    + '.rp2 .r2-rc .r2-lgd{margin-top:10px}'
-    + '.rp2 .r2-rc .r2-empty{height:322px;margin-top:34px}'
-    + '.rp2 .r2-trc .r2-empty{height:124px;margin-top:24px}'
-    + '.rp2 .r2-stc{padding:32px 22px 30px}'
-    + '.rp2 .r2-stc h3{padding:0 0 22px;border-bottom:1px solid #E6E6EA;margin:0 2px}'
-    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-stc h3{border-bottom-color:var(--line)}'
-    + '.rp2 .r2-stc .r2-kv{margin-top:20px}.rp2 .r2-stc .r2-kv small{margin-bottom:16px}.rp2 .r2-stc .r2-kv .r2-num{font-size:36.8px}'
-    + '.rp2 .r2-fchd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}'
-    + '.rp2 .r2-fchd span{font-size:14.2px;font-weight:600;color:var(--r2mut);white-space:nowrap}'
-    + '.rp2 .r2-famw{display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:26px;flex:1}'
-    + '.rp2 .r2-fam{display:grid;grid-template-columns:108px 1fr 122px;align-items:center;gap:16px}'
-    + '.rp2 .r2-fam-n b{display:block;font-size:16.8px;font-weight:750;color:var(--r2tx);line-height:1.25}'
-    + '.rp2 .r2-fam-n small{display:block;font-size:13px;font-weight:500;color:#8D94A2;margin-top:3px;line-height:1.2}'
-    + '.rp2 .r2-fam-bar{position:relative;height:11px;background:var(--r2trk);border-radius:999px;overflow:visible}'
-    + '.rp2 .r2-fam-bar i{display:block;height:100%;border-radius:999px;background:#635AA6}'
-    + '.rp2 .r2-fam-tick{position:absolute;left:76%;top:-5px;height:21px;border-left:1.8px dashed #0F8A5F;pointer-events:none}'
-    + '.rp2 .r2-fam-s{text-align:right;font-size:14px;font-weight:700;color:var(--r2mut);white-space:nowrap;line-height:1.2}'
-    + '.rp2 .r2-fam-s b{font-size:19.5px;font-weight:800;color:var(--r2tx);margin-right:6px;font-variant-numeric:tabular-nums}'
-    + '.rp2 .r2-fam-s .st-hi{color:#0F8A5F}'
-    + '.rp2 .r2-fam-s .st-lo{color:#6B7280}'
-    + '.rp2 .r2-rc.r2-famc{display:flex;flex-direction:column}'
-    + '.rp2 .r2-trend{display:flex;align-items:flex-end;justify-content:center;gap:28px;height:124px;margin-top:24px}'
-    + '.rp2 .r2-trend div{width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:15px;color:var(--r2mut)}'
-    + '.rp2 .r2-trend i{display:block;width:100%;background:linear-gradient(0deg,#2C2F4C,#474C72);border-radius:6px 6px 0px 0px}'
-    + '.rp2 .r2-trend b{font-size:15px;color:var(--r2tx)}'
-    + '.rp2 .r2-rings{display:flex;justify-content:space-around;margin-top:20px}'
-    + '.rp2 .r2-rg{text-align:center;font-size:16.1px;color:var(--r2mut)}'
-    + '.rp2 .r2-rg svg{width:108px;height:108px;display:block;margin:0 auto 10px;overflow:visible}'
-    + '.rp2 .r2-rg b{display:block;font-size:17.3px;color:var(--r2tx);margin-bottom:3px}'
-    + '.rp2 .r2-cta{display:flex;justify-content:center;margin-top:28px}'
+    /* 진단 리포트 (사진2 레이아웃 + 사진1 컬러 통일 + 사진3 오픽 실력 균형도) */
+    + '.rp2.rp2d{padding-top:68px;padding-bottom:40px}'
+    + '.rp2 .r2-dg-hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}'
+    + 'html .rp2 .r2-dg-btn{height:40px;padding:0 17px;border-radius:10px;background:#171923;color:#FFFFFF;font-size:13.5px;font-weight:750;letter-spacing:-.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}'
+    + 'html .rp2 .r2-dg-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-btn{background:#ECEAF8;color:#171822}'
+    + '.rp2 .r2-dg-g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}'
+    + '.rp2 .r2-dg-g2+.r2-dg-g2{margin-top:20px}'
+    + '.rp2 .r2-dg-pad{padding:24px 26px 22px;display:flex;flex-direction:column}'
+    + '.rp2 .r2-dg-chd{display:flex;align-items:center;justify-content:space-between;gap:12px}'
+    + '.rp2 .r2-dg-chd h3{font-size:18.5px;font-weight:800;letter-spacing:-.45px;color:#171923}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-chd h3{color:var(--tx)}'
+    + '.rp2 .r2-dg-chd span{font-size:13px;font-weight:600;color:#8C93A0;white-space:nowrap}'
+    + '.rp2 .r2-dg-chd span b{color:#2563EB;font-weight:800}'
+    /* 1행 좌: 현재 실력 (말발굽 그래프 + 정중앙 텍스트) */
+    + '.rp2 .r2-dg-curb{display:flex;align-items:center;gap:24px;margin-top:10px;flex:1}'
+    + '.rp2 .r2-dg-hs{display:block;width:206px;flex:none;height:auto;overflow:visible}'
+    + '.rp2 .r2-dg-curi{flex:1;min-width:0}'
+    + '.rp2 .r2-dg-rem{font-size:21.5px;font-weight:800;letter-spacing:-.6px;color:#171923;line-height:1.28}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rem{color:var(--tx)}'
+    + '.rp2 .r2-dg-rem em{font-style:normal;color:#2563EB}'
+    + '.rp2 .r2-dg-sub{font-size:13.5px;font-weight:500;color:#6B7280;margin-top:6px;line-height:1.42}'
+    + '.rp2 .r2-dg-meta{margin-top:18px;padding-top:14px;border-top:1px solid #ECEEF3;display:flex;flex-direction:column;gap:10px}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-meta{border-top-color:var(--line)}'
+    + '.rp2 .r2-dg-mrow{display:flex;align-items:center;justify-content:space-between;font-size:13.5px}'
+    + '.rp2 .r2-dg-mrow span{color:#6B7280;font-weight:600}'
+    + '.rp2 .r2-dg-mrow b{color:#171923;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-mrow b{color:var(--tx)}'
+    /* 1행 우: 오달이의 학습 제안 (무배경 프레임을 사진1 스탬프 영역과 통일) */
+    + '.rp2 .r2-dg-rx{padding:6px 4px 2px 10px;display:flex;flex-direction:column;justify-content:space-between}'
+    + '.rp2 .r2-dg-rxhd{display:flex;align-items:center;justify-content:space-between;gap:12px}'
+    + '.rp2 .r2-dg-rxhd span{font-size:15.5px;font-weight:800;color:#171923;letter-spacing:-.35px}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxhd span{color:var(--tx)}'
+    + '.rp2 .r2-dg-rxod{width:54px;height:auto;display:block;flex:none;filter:drop-shadow(0 5px 10px rgba(32,33,59,.08))}'
+    + '.rp2 .r2-dg-rxt{font-size:21px;font-weight:800;letter-spacing:-.6px;color:#171923;line-height:1.3;margin-top:4px}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxt{color:var(--tx)}'
+    + '.rp2 .r2-dg-rxd{font-size:13.5px;font-weight:500;color:#6B7280;line-height:1.54;margin-top:7px}'
+    + '.rp2 .r2-dg-rxl{margin-top:14px;display:flex;flex-direction:column;border-top:1px solid #E6E8EF}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxl{border-top-color:var(--line)}'
+    + 'html .rp2 .r2-dg-rxi{width:100%;padding:11.5px 2px;border-bottom:1px solid #E6E8EF;display:flex;align-items:center;gap:12px;text-align:left;transition:opacity .15s ease}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxi{border-bottom-color:var(--line)}'
+    + 'html .rp2 .r2-dg-rxi:hover{opacity:.75}'
+    + '.rp2 .r2-dg-rxn{font-size:13px;font-weight:800;color:#2563EB;font-variant-numeric:tabular-nums;width:20px;flex:none}'
+    + '.rp2 .r2-dg-rxb{flex:1;min-width:0;font-size:14px;font-weight:750;color:#171923;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxb{color:var(--tx)}'
+    + '.rp2 .r2-dg-rxm{font-size:12.5px;font-weight:600;color:#8C93A0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}'
+    + '.rp2 .r2-dg-rxm svg{width:13px;height:13px;stroke:#9CA3AF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+    /* 2행 좌: 영역별 점수 비교 */
+    + '.rp2 .r2-dg-blgd{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:12.2px;font-weight:600;color:#6B7280}'
+    + '.rp2 .r2-dg-blgd span{display:inline-flex;align-items:center;gap:6px}'
+    + '.rp2 .r2-dg-blgd i.l-my{width:12px;height:3px;border-radius:2px;background:#2563EB;display:inline-block}'
+    + '.rp2 .r2-dg-blgd i.l-ih{width:12px;height:0;border-top:1.8px dashed #475569;display:inline-block}'
+    + '.rp2 .r2-dg-blgd i.l-al{width:12px;height:0;border-top:1.6px solid #CBD5E1;display:inline-block}'
+    + '.rp2 .r2-dg-bars{display:flex;flex-direction:column;justify-content:space-between;gap:17px;margin-top:22px;flex:1}'
+    + '.rp2 .r2-dg-brow{display:grid;grid-template-columns:82px 1fr 94px;align-items:center;gap:14px}'
+    + '.rp2 .r2-dg-bnm{font-size:14px;font-weight:750;color:#171923}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-bnm{color:var(--tx)}'
+    + '.rp2 .r2-dg-btrk{position:relative;height:8px;background:#ECEEF3;border-radius:999px;overflow:visible}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-btrk{background:var(--r2trk)}'
+    + '.rp2 .r2-dg-btrk i{display:block;height:100%;border-radius:999px;background:#2563EB}'
+    + '.rp2 .r2-dg-tih{position:absolute;left:76%;top:-5px;height:18px;border-left:1.5px dashed #475569;pointer-events:none}'
+    + '.rp2 .r2-dg-tal{position:absolute;left:88%;top:-5px;height:18px;border-left:1.5px solid #CBD5E1;pointer-events:none}'
+    + '.rp2 .r2-dg-bsc{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;white-space:nowrap}'
+    + '.rp2 .r2-dg-bsc b{font-size:15px;font-weight:800;color:#171923;font-variant-numeric:tabular-nums}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-bsc b{color:var(--tx)}'
+    + '.rp2 .r2-dg-bsc span{font-size:12px;font-weight:600;color:#8C93A0;min-width:52px;text-align:right}'
+    + '.rp2 .r2-dg-bsc span.ok{color:#4B5563;font-weight:700}'
+    /* 2행 우: 오픽 실력 균형도 (사진3 100% 일치) */
+    + '.rp2 .r2-p3rad-wrap{flex:1;display:flex;align-items:center;justify-content:center;margin-top:8px}'
+    + '.rp2 .r2-p3rad{display:block;width:100%;max-width:348px;height:auto;overflow:visible}'
+    /* 3행 좌: 모의고사 점수 추이 (꺾은선) */
+    + '.rp2 .r2-dg-lsvg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}'
+    /* 3행 우: 말하기 습관 */
+    + '.rp2 .r2-dg-hlist{display:flex;flex-direction:column;justify-content:space-between;margin-top:14px;flex:1}'
+    + '.rp2 .r2-dg-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #F1F2F6}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-hrow{border-bottom-color:var(--line)}'
+    + '.rp2 .r2-dg-hrow:last-child{border-bottom:0;padding-bottom:4px}'
+    + '.rp2 .r2-dg-hl{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#4B5563}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-hl{color:var(--r2mut)}'
+    + '.rp2 .r2-dg-hl svg{width:17px;height:17px;stroke:#8C93A0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}'
+    + '.rp2 .r2-dg-hv{font-size:19.5px;font-weight:800;color:#171923;letter-spacing:-.4px;font-variant-numeric:tabular-nums}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-hv{color:var(--tx)}'
+    + '.rp2 .r2-dg-empty{flex:1;min-height:176px;margin-top:14px;border:1px dashed #DFE2EA;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#8C93A0;text-align:center;padding:16px}'
+    + '.rp2 .r2-dg-foot{margin-top:16px;font-size:12px;font-weight:500;color:#8C93A0}'
     /* 학습 추적 */
     + '.rp2.rp2t{padding-top:68px;padding-bottom:34px}'
     + '.rp2 .r2-tk-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}'
@@ -32108,32 +32145,39 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-num{font-size:17px;letter-spacing:-.4px}.rp2 .r2-num i{font-size:12px;letter-spacing:-.1px}'
     + '.rp2 .r2-kv small{font-size:12px;margin-bottom:8px}.rp2 .r2-kv .r2-num{font-size:17px}'
     + '.rp2 .r2-lgd{font-size:12px;gap:4px 16px}.rp2 .r2-lgd span{gap:6px}.rp2 .r2-lgd i{width:10px;height:10px}'
-    + '.rp2 .r2-rh{height:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}'
-    + '.rp2 .r2-rh .r2-tw{position:static;white-space:normal;min-width:0}'
-    + '.rp2 .r2-rh .r2-t1{font-size:18px;line-height:24.3px}.rp2 .r2-rh .r2-t{margin-top:-1px}'
-    + 'html .rp2 .r2-rh .r2-b{position:static;flex:none;margin:0;height:36px;width:auto;padding:0 20px;display:inline-flex;font-size:13.5px}'
-    + '.rp2 .r2-rh .r2-sd4{flex:0 0 100%}'
-    + '.rp2 .r2-sd4{position:static;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}'
-    + '.rp2 .r2-sd{height:74px;border-width:1px}'
-    + '.rp2 .r2-sd small{left:14px;top:14px;font-size:12px}'
-    + '.rp2 .r2-sd .r2-v{left:14px;top:38px;font-size:17px;letter-spacing:-.4px}.rp2 .r2-sd .r2-v i{font-size:13px}'
-    + '.rp2 .r2-g2,.rp2 .r2-g2t{grid-template-columns:1fr;gap:12px;margin-top:12px}.rp2 .r2-g2+.r2-g2{margin-top:12px}'
-    + '.rp2 .r2-rc,.rp2 .r2-stc,.rp2 .r2-calc,.rp2 .r2-wk{padding:20px 16px}'
-    + '.rp2 .r2-rc .r2-empty{height:200px;margin-top:16px}.rp2 .r2-trc .r2-empty{height:100px;margin-top:14px}'
-    + '.rp2 .r2-radar{width:320px;margin-top:6px;font-size:14.65px}'   /* 육각형 6개 키워드 -1.5pt(-2px) 축소: 14.65 × 320/360 = 13.02px */
-    + '.rp2 .r2-stc h3{padding-bottom:14px}.rp2 .r2-stc .r2-kv{margin-top:14px}.rp2 .r2-stc .r2-kv small{margin-bottom:8px}.rp2 .r2-stc .r2-kv .r2-num{font-size:17px}'
-    + '.rp2 .r2-fchd span{font-size:11.5px}'
-    + '.rp2 .r2-famw{gap:13px;margin-top:16px}'
-    + '.rp2 .r2-fam{grid-template-columns:84px 1fr 94px;gap:10px}'
-    + '.rp2 .r2-fam-n b{font-size:13px}'
-    + '.rp2 .r2-fam-n small{font-size:11px;margin-top:2px}'
-    + '.rp2 .r2-fam-bar{height:9px}'
-    + '.rp2 .r2-fam-tick{top:-4px;height:17px;border-left-width:1.5px}'
-    + '.rp2 .r2-fam-s{font-size:11.5px}'
-    + '.rp2 .r2-fam-s b{font-size:14.5px;margin-right:4px}'
-    + '.rp2 .r2-trend{gap:18px;height:110px;margin-top:16px}.rp2 .r2-trend div{width:34px;font-size:11.5px}.rp2 .r2-trend b{font-size:11.5px}'
-    + '.rp2 .r2-rings{margin-top:14px}.rp2 .r2-rg{font-size:11.5px}.rp2 .r2-rg svg{width:78px;height:78px;margin-bottom:8px}.rp2 .r2-rg b{font-size:13px}'
-    + '.rp2 .r2-cta{margin-top:18px}'
+    + '.rp2.rp2d{padding-top:22px;padding-bottom:32px}'
+    + '.rp2 .r2-dg-hdr{width:100%;justify-content:space-between;margin-top:6px}'
+    + 'html .rp2 .r2-dg-btn{height:36px;padding:0 14px;font-size:12.5px;border-radius:9px}'
+    + '.rp2 .r2-dg-g2{grid-template-columns:1fr;gap:14px}'
+    + '.rp2 .r2-dg-g2+.r2-dg-g2{margin-top:14px}'
+    + '.rp2 .r2-dg-pad{padding:18px 16px}'
+    + '.rp2 .r2-dg-chd h3{font-size:16px}'
+    + '.rp2 .r2-dg-chd span{font-size:11.8px}'
+    + '.rp2 .r2-dg-curb{gap:16px;margin-top:10px}'
+    + '.rp2 .r2-dg-hs{width:152px}'
+    + '.rp2 .r2-dg-rem{font-size:17.5px}'
+    + '.rp2 .r2-dg-sub{font-size:12px;margin-top:4px}'
+    + '.rp2 .r2-dg-meta{margin-top:12px;padding-top:10px;gap:7px}'
+    + '.rp2 .r2-dg-mrow{font-size:12px}'
+    + '.rp2 .r2-dg-mrow b{font-size:14px}'
+    + '.rp2 .r2-dg-rx{padding:4px 2px 2px}'
+    + '.rp2 .r2-dg-rxhd span{font-size:14px}'
+    + '.rp2 .r2-dg-rxod{width:46px}'
+    + '.rp2 .r2-dg-rxt{font-size:17.5px}'
+    + '.rp2 .r2-dg-rxd{font-size:12.5px;margin-top:5px}'
+    + '.rp2 .r2-dg-rxl{margin-top:10px}'
+    + 'html .rp2 .r2-dg-rxi{padding:10px 2px;gap:9px}'
+    + '.rp2 .r2-dg-rxb{font-size:13px}'
+    + '.rp2 .r2-dg-rxm{font-size:11.5px}'
+    + '.rp2 .r2-dg-bars{gap:14px;margin-top:16px}'
+    + '.rp2 .r2-dg-brow{grid-template-columns:72px 1fr 84px;gap:10px}'
+    + '.rp2 .r2-dg-bnm{font-size:12.8px}'
+    + '.rp2 .r2-dg-bsc b{font-size:13.8px}'
+    + '.rp2 .r2-dg-bsc span{font-size:11.2px;min-width:46px}'
+    + '.rp2 .r2-p3rad{max-width:300px}'
+    + '.rp2 .r2-dg-hrow{padding:14px 0}'
+    + '.rp2 .r2-dg-hl{font-size:13px}'
+    + '.rp2 .r2-dg-hv{font-size:16.5px}'
     + '.rp2.rp2t{padding-top:22px;padding-bottom:32px}'
     + '.rp2 .r2-tk-hd{flex-direction:column;gap:4px;margin-bottom:16px}'
     + '.rp2 .r2-tk-h1{font-size:21px;gap:6px;position:relative}'
@@ -32209,76 +32253,324 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function longest() { var t = day0(new Date()), best = 0, run = 0; for (var i = 399; i >= 0; i--) { if (sec(addD(t, -i)) >= DONE) { run++; best = Math.max(best, run); } else run = 0; } return best; }
   function uname() { return (window.auth && window.auth.name && window.auth.name()) || ''; }
 
-  /* ---------- 진단 리포트 ---------- */
-  function radar(agg) {
-    var cx = 180, cy = 166, R = 115, n = 6, LB = window.CONSULT_LABELS;
-    var pt = function (i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * v / 100 * Math.cos(a), cy + R * v / 100 * Math.sin(a)]; };
-    var rg = function (v) { return AX.map(function (_, i) { return pt(i, v).map(function (q) { return q.toFixed(1); }).join(','); }).join(' '); };
-    var vb = agg ? '0 8 360 318' : '0 18 360 296';
-    var h = '<svg class="r2-radar" viewBox="' + vb + '" role="img" aria-label="6가지 지표 실력 그래프">';
-    /* 49차 4: 선 두께 절반 · 화면에 보이면 선이 그려지며 차오른다 (92_motion g.r2-rgrid → grow-in) */
-    var dl = function (ms) { return ' style="--r2d:' + ms + 'ms"'; };
-    h += '<g class="r2-rgrid">';
-    [25, 50, 75, 100].forEach(function (v, i) { h += '<polygon class="r2-dr" pathLength="1"' + dl(i * 70) + ' points="' + rg(v) + '" fill="none" stroke="var(--r2ln2)" stroke-width="0.5"/>'; });
-    AX.forEach(function (_, i) { var p = pt(i, 100); h += '<line class="r2-dr" pathLength="1"' + dl(80) + ' x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="var(--r2ln2)" stroke-width="0.5"/>'; });
-    h += '<mask id="r2mIH" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="336"><polygon class="r2-dr" pathLength="1"' + dl(300) + ' points="' + rg(IH) + '" fill="none" stroke="#fff" stroke-width="6"/></mask>';
-    h += '<polygon mask="url(#r2mIH)" points="' + rg(IH) + '" fill="none" stroke="#2F7E4F" stroke-width="0.75" stroke-dasharray="4 3"/>';
-    h += '<polygon class="r2-dr" pathLength="1"' + dl(420) + ' points="' + rg(AL) + '" fill="none" stroke="var(--r2al,#44455C)" stroke-width="1"/></g>';
-    if (agg) h += '<polygon class="rp-poly" style="transform-origin:' + cx + 'px ' + cy + 'px" points="' + AX.map(function (k, i) { return pt(i, agg[k] || 0).map(function (q) { return q.toFixed(1); }).join(','); }).join(' ') + '" fill="url(#r2gRad)" stroke="url(#r2gB)" stroke-width="1.1"/>';
-    AX.forEach(function (k, i) {
-      var p = pt(i, 124), dx = i === 1 || i === 2 ? 14 : i === 4 || i === 5 ? -14 : 0;
-      var y = i === 0 ? (agg ? p[1] + 2 : p[1] + 11) : i === 3 ? p[1] - 11 : p[1];
-      h += '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="1em" font-weight="600" fill="currentColor">' + esc(LB[k]) + '</text>';
-      if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2tx)">' + (agg[k] || 0) + '</text>';
-    });
-    return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:rgba(99,90,166,.22);box-shadow:inset 0 0 0 1.5px #635AA6"></i>내 실력</span>' : '')
-      + '<span><i style="box-shadow:inset 0 0 0 1.5px #2F7E4F;border-radius:3px;background:repeating-linear-gradient(90deg,var(--r2card) 0 2px,transparent 2px 4px)"></i>IH 기준 76</span><span><i class="r2-alsw"></i>AL 기준 88</span></div>';
+  /* ---------- 진단 리포트 (사진2 레이아웃 + 사진1 컬러 통일 + 사진3 오픽 실력 균형도) ---------- */
+  var RX_PRESETS = {
+    grammar: {
+      t: '과거 경험을 말할 땐 시제부터 맞춰 보세요.',
+      d: '가장 낮은 영역은 구조 · 문법이에요. 지난 주말에 한 일을 과거형으로 말하고, because로 이유를 덧붙여 보세요.',
+      items: [
+        { no: '01', b: '과거 경험을 네 단계로 말하기', m: 'Day 6 코칭 · 10분', act: 'coach:6' },
+        { no: '02', b: '과거 시제와 복문 예문 읽기', m: '오캔오픽 교재 Ch.04 · 3분', act: 'guide:q4' },
+        { no: '03', b: '이유를 연결하는 표현 15개 말하기', m: 'OCTC 필수표현 · 5분', act: 'exp' }
+      ]
+    },
+    vocab: {
+      t: '자주 쓰는 쉬운 단어 대신 상황별 묘사 표현을 써 보세요.',
+      d: '가장 낮은 영역은 어휘예요. good이나 nice만 반복하지 말고 장소와 감정을 살리는 형용사를 입에 붙여 보세요.',
+      items: [
+        { no: '01', b: '장소와 취미 생생하게 묘사하기', m: 'Day 2 코칭 · 10분', act: 'coach:2' },
+        { no: '02', b: '고득점 필수 묘사 · 감정 어휘 읽기', m: '오캔오픽 교재 Ch.02 · 3분', act: 'guide:q2' },
+        { no: '03', b: '감정 · 리액션 필수표현 15개 말하기', m: 'OCTC 필수표현 · 5분', act: 'exp' }
+      ]
+    },
+    content: {
+      t: '결론 뒤에 구체적인 이유와 에피소드를 한 줄 더 붙여 보세요.',
+      d: '가장 낮은 영역은 내용 전개예요. 단답으로 끝내지 말고 언제 · 누구와 · 어땠는지를 세트로 묶어 말해 보세요.',
+      items: [
+        { no: '01', b: '4단 만능 뼈대로 답변 분량 채우기', m: 'Day 3 코칭 · 10분', act: 'coach:3' },
+        { no: '02', b: 'IH 답변 확장 공식과 구성 읽기', m: '오캔오픽 교재 Ch.03 · 3분', act: 'guide:q3' },
+        { no: '03', b: '말문 트이는 도입 · 마무리 표현 연습', m: 'OCTC 필수표현 · 5분', act: 'exp' }
+      ]
+    },
+    fluency: {
+      t: '막힐 때 침묵하지 말고 자연스러운 추임새로 호흡을 이어 보세요.',
+      d: '가장 낮은 영역은 유창성이에요. 다음 문장이 안 떠오를 때 원어민 필러로 시간을 벌면 끊김 없이 말할 수 있어요.',
+      items: [
+        { no: '01', b: '3초 순발력과 필러 연결 수업 듣기', m: 'Day 5 코칭 · 10분', act: 'coach:5' },
+        { no: '02', b: '침묵 방어와 시간 벌기 전략 읽기', m: '오캔오픽 교재 Ch.01 · 3분', act: 'guide:q1' },
+        { no: '03', b: '시간 벌기 · 추임새 15개 입 풀기', m: 'OCTC 필수표현 · 5분', act: 'exp' }
+      ]
+    },
+    delivery: {
+      t: '문장 끝을 흐리지 말고 핵심 단어에 강세를 실어 말해 보세요.',
+      d: '가장 낮은 영역은 발음 명료도예요. 원어민 음성을 먼저 듣고 억양의 높낮이와 끊어 읽기를 그대로 따라 해 보세요.',
+      items: [
+        { no: '01', b: '원어민 호흡으로 첫 문장 입 풀기', m: 'Day 1 코칭 · 10분', act: 'coach:1' },
+        { no: '02', b: '채점관이 잘 들리는 발성 · 강세 읽기', m: '오캔오픽 교재 Ch.01 · 3분', act: 'guide:q0' },
+        { no: '03', b: '듣기 트레이닝으로 귀와 입 동시에 열기', m: 'OCTC 듣기 훈련 · 5분', act: 'listen' }
+      ]
+    },
+    natural: {
+      t: '외운 대본처럼 읽지 말고 대화하듯 억양과 추임새를 섞어 보세요.',
+      d: '가장 낮은 영역은 자연스러움이에요. 문장 사이에 You know, Actually 같은 구어체 연결어를 가볍게 얹어 보세요.',
+      items: [
+        { no: '01', b: '에바에게 말 걸듯 롤플레이 연습하기', m: 'Day 8 코칭 · 10분', act: 'coach:8' },
+        { no: '02', b: '암기 티 없애는 구어체 비법 읽기', m: '오캔오픽 교재 Ch.05 · 3분', act: 'guide:q5' },
+        { no: '03', b: '실전 구어체 추임새 15개 입 풀기', m: 'OCTC 필수표현 · 5분', act: 'exp' }
+      ]
+    }
+  };
+
+  function diagRankPct(ov) {
+    if (!ov || ov <= 0) return null;
+    if (ov >= 90) return 3;
+    if (ov >= 88) return 5;
+    if (ov >= 84) return 9;
+    if (ov >= 80) return 15;
+    if (ov >= 76) return 22;
+    if (ov >= 72) return 32;
+    if (ov >= 68) return 42;
+    if (ov >= 62) return 54;
+    if (ov >= 56) return 66;
+    return 78;
   }
-  function tri(agg) {
-    var LB = window.CONSULT_LABELS;
-    return '<div class="r2-famw">' + AX.map(function (k) {
+
+  /* 말발굽 그래프: 사진2의 세련된 무숫자 눈금 아크 + 사진1 그라데이션 컬러(#C026A6->#7C3AED->#435CE8) + 발굽 정중앙(cx,cy) 텍스트 */
+  function diagHorseshoeSVG(curScore, curLevel, goalMin, has) {
+    var cx = 112, cy = 102, r = 82, a0 = 150, sweep = 240;
+    var rad = function (deg) { return deg * Math.PI / 180; };
+    var pt = function (deg, rr) { return [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))]; };
+    var arcD = function (d1, d2) {
+      var p1 = pt(d1, r), p2 = pt(d2, r), la = (d2 - d1) > 180 ? 1 : 0;
+      return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + la + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+    };
+    var mapRatio = function (sc) { return Math.max(0, Math.min(1, ((sc || 0) - 32) / (96 - 32))); };
+    var curRatio = has ? mapRatio(curScore) : 0;
+    var goalRatio = mapRatio(goalMin || IH);
+    var curDeg = a0 + sweep * curRatio;
+    var goalDeg = a0 + sweep * goalRatio;
+    var ticks = '';
+    for (var ti = 0; ti <= 24; ti++) {
+      var td = a0 + sweep * (ti / 24);
+      var pIn = pt(td, r - 14), pOut = pt(td, r - 10);
+      ticks += '<line x1="' + pIn[0].toFixed(1) + '" y1="' + pIn[1].toFixed(1) + '" x2="' + pOut[0].toFixed(1) + '" y2="' + pOut[1].toFixed(1) + '" stroke="#E2E5EE" stroke-width="1.3" stroke-linecap="round"/>';
+    }
+    var gIn = pt(goalDeg, r - 10), gOut = pt(goalDeg, r + 9);
+    return '<svg class="r2-dg-hs" viewBox="0 0 224 182" role="img" aria-label="현재 추정 등급 ' + (has ? curLevel + ' ' + curScore + '점' : '기록 없음') + '">'
+      + '<defs><linearGradient id="r2DgHsGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
+      + '<path d="' + arcD(a0, a0 + sweep) + '" fill="none" stroke="#E8EAF0" stroke-width="11.5" stroke-linecap="round"/>'
+      + ticks
+      + (curRatio > 0.01 ? '<path d="' + arcD(a0, curDeg) + '" fill="none" stroke="url(#r2DgHsGrad)" stroke-width="11.5" stroke-linecap="round"/>' : '')
+      + '<line x1="' + gIn[0].toFixed(1) + '" y1="' + gIn[1].toFixed(1) + '" x2="' + gOut[0].toFixed(1) + '" y2="' + gOut[1].toFixed(1) + '" stroke="#1F2430" stroke-width="2.3" stroke-linecap="round"/>'
+      + '<text x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="600" fill="#8C93A0">추정 등급</text>'
+      + '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" dominant-baseline="central" font-size="35" font-weight="800" fill="#171923" letter-spacing="-1.1">' + esc(has ? curLevel : '-') + '</text>'
+      + '<text class="r2-cnt" x="' + cx + '" y="' + (cy + 27) + '" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="750" fill="' + (has ? '#2563EB' : '#9CA3AF') + '">' + (has ? curScore + '점' : '미응시') + '</text>'
+      + '</svg>';
+  }
+
+  /* 사진3 100% 동일 디자인 · 컬러 오픽 실력 균형도 레이더 (90b_result_pc.js pcb-radar 완전 일치) */
+  function diagRadarPhoto3(agg, weakK) {
+    var LB = window.CONSULT_LABELS || { fluency: '유창성', delivery: '발음 명료도', vocab: '어휘', grammar: '구조 · 문법', content: '내용 전개', natural: '자연스러움' };
+    var cx = 145, cy = 112, R = 68, n = 6;
+    var pt = function (i, v, rr) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, radR = (rr || R) * v / 100;
+      return [cx + radR * Math.cos(a), cy + radR * Math.sin(a)];
+    };
+    var poly = function (f) { return AX.map(function (k, i) { var p = pt(i, f(k)); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
+    var h = '<svg class="r2-p3rad" viewBox="0 0 290 226" role="img" aria-label="오픽 실력 균형도">';
+    [33, 66, 100].forEach(function (v) { h += '<polygon points="' + poly(function () { return v; }) + '" fill="none" stroke="#ECEBF3" stroke-width="1"/>'; });
+    AX.forEach(function (_, i) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#ECEBF3" stroke-width="1"/>'; });
+    h += '<polygon points="' + poly(function () { return IH; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    if (agg) {
+      h += '<g class="r2-p3rad-user"><polygon points="' + poly(function (k) { return Math.max(0, Math.min(100, agg[k] || 0)); }) + '" fill="rgba(110, 98, 180, 0.16)" stroke="#6E62B4" stroke-width="2.2" stroke-linejoin="round"/>';
+      AX.forEach(function (k, i) {
+        var p = pt(i, Math.max(0, Math.min(100, agg[k] || 0)));
+        h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + (k === weakK ? '#E25548' : '#6E62B4') + '"/>';
+      });
+      h += '</g>';
+    }
+    AX.forEach(function (k, i) {
+      var v = agg ? Math.round(agg[k] || 0) : 0;
+      var lp = pt(i, 100, R + 17);
+      var anchor = Math.abs(lp[0] - cx) < 6 ? 'middle' : (lp[0] > cx ? 'start' : 'end');
+      var ty = lp[1] + (i === 0 ? -9 : (i === 3 ? 6 : -3));
+      h += '<text x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#20213B">' + esc(LB[k]) + '</text>';
+      if (agg) {
+        h += '<text class="r2-cnt" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.2" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#6E62B4') + '">' + v + '</text>';
+      }
+    });
+    return h + '</svg>';
+  }
+
+  function diagBarsHTML(agg) {
+    var LB = window.CONSULT_LABELS || { fluency: '유창성', delivery: '발음 명료도', vocab: '어휘', grammar: '구조 · 문법', content: '내용 전개', natural: '자연스러움' };
+    var sorted = AX.slice().sort(function (a, b) { return (agg[a] || 0) - (agg[b] || 0); });
+    return '<div class="r2-dg-bars">' + sorted.map(function (k) {
       var v = Math.max(0, Math.min(100, Math.round(agg[k] || 0)));
-      var sub = v >= AL ? 'AL 기준 달성' : v >= IH ? 'AL까지 -' + (AL - v) + '점' : 'IH까지 -' + (IH - v) + '점';
-      var st = v >= AL ? '<b class="r2-cnt">' + v + '</b><span class="st-hi">우수 · AL권</span>'
-        : v >= IH ? '<b class="r2-cnt">' + v + '</b><span class="st-hi">안정 · IH권</span>'
-          : v >= 68 ? '<b class="r2-cnt">' + v + '</b><span>보통 · 유지</span>'
-            : '<b class="r2-cnt">' + v + '</b><span class="st-lo">집중 보완</span>';
-      return '<div class="r2-fam"><div class="r2-fam-n"><b>' + esc(LB[k]) + '</b><small>' + sub + '</small></div>'
-        + '<div class="r2-fam-bar"><i style="width:' + v + '%"></i><u class="r2-fam-tick" aria-hidden="true"></u></div>'
-        + '<div class="r2-fam-s">' + st + '</div></div>';
+      var gapTxt = v >= AL ? 'AL 도달' : (v >= IH ? 'IH 도달' : ((IH - v) + '점 부족'));
+      var okCls = v >= IH ? ' class="ok"' : '';
+      return '<div class="r2-dg-brow">'
+        + '<div class="r2-dg-bnm">' + esc(LB[k]) + '</div>'
+        + '<div class="r2-dg-btrk"><i style="width:' + v + '%"></i><u class="r2-dg-tih" aria-hidden="true"></u><u class="r2-dg-tal" aria-hidden="true"></u></div>'
+        + '<div class="r2-dg-bsc"><b class="r2-cnt">' + v + '</b><span' + okCls + '>' + gapTxt + '</span></div>'
+        + '</div>';
     }).join('') + '</div>';
   }
-  function rg(v, max, label, sub) {
-    var r = 46, p = Math.max(0, Math.min(1, v / max));
-    return '<div class="r2-rg"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="' + r + '" fill="none" stroke="var(--r2trk)" stroke-width="7"/>' + arc(54, 54, r, 7, p)
-      + '<text' + (/\d/.test(label) ? ' class="r2-cnt"' : '') + ' x="54" y="60" text-anchor="middle" font-size="20.7" font-weight="800" fill="currentColor">' + esc(label) + '</text></svg><b>' + esc(sub[0]) + '</b>' + esc(sub[1]) + '</div>';
+
+  function diagTrendLineSVG(pts) {
+    var W = 520, H = 204, L = 34, R = 18, T = 20, B = 30;
+    var vals = pts.map(function (x) { return x.ov; });
+    var minV = Math.min.apply(null, vals.concat([55]));
+    var maxV = Math.max.apply(null, vals.concat([80]));
+    minV = Math.floor((minV - 2) / 5) * 5;
+    maxV = Math.ceil((maxV + 2) / 5) * 5;
+    if (maxV - minV < 25) maxV = minV + 25;
+    var yOf = function (v) { return (H - B) - ((v - minV) / (maxV - minV)) * (H - T - B); };
+    var xOf = function (i) {
+      if (pts.length === 1) return (L + W - R) / 2;
+      return L + (i / (pts.length - 1)) * (W - L - R);
+    };
+    var grid = '';
+    for (var gv = minV; gv <= maxV; gv += 5) {
+      var gy = yOf(gv);
+      grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#F1F2F6" stroke-width="1"/>'
+        + '<text x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="600" fill="#9CA3AF">' + gv + '</text>';
+    }
+    var ihY = yOf(IH);
+    var coords = pts.map(function (p, i) { return [xOf(i), yOf(p.ov)]; });
+    var lineD = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join(' ');
+    var areaD = pts.length >= 2
+      ? (lineD + ' L' + coords[coords.length - 1][0].toFixed(1) + ' ' + (H - B).toFixed(1) + ' L' + coords[0][0].toFixed(1) + ' ' + (H - B).toFixed(1) + ' Z')
+      : '';
+    var nodes = pts.map(function (p, i) {
+      var px = coords[i][0], py = coords[i][1], isLast = i === pts.length - 1;
+      return (isLast ? '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.5" fill="#2563EB" fill-opacity="0.14"/>' : '')
+        + '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isLast ? '5' : '3.8') + '" fill="' + (isLast ? '#2563EB' : '#FFFFFF') + '" stroke="#2563EB" stroke-width="2.2"/>'
+        + '<text x="' + px.toFixed(1) + '" y="' + (py - (isLast ? 11 : 9)).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isLast ? '#2563EB' : '#171923') + '">' + p.ov + '</text>'
+        + '<text x="' + px.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="11.2" font-weight="' + (isLast ? '750' : '600') + '" fill="' + (isLast ? '#4B5563' : '#8C93A0') + '">' + p.no + '회 · ' + esc(p.lv) + '</text>';
+    }).join('');
+    return '<svg class="r2-dg-lsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="모의고사 점수 추이">'
+      + '<defs><linearGradient id="r2DgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.13"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>'
+      + grid
+      + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ihY.toFixed(1) + '" y2="' + ihY.toFixed(1) + '" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>'
+      + '<text x="' + (L + 8) + '" y="' + (ihY - 5).toFixed(1) + '" font-size="11" font-weight="800" fill="#64748B">IH</text>'
+      + (areaD ? '<path d="' + areaD + '" fill="url(#r2DgArea)"/>' : '')
+      + (pts.length >= 2 ? '<path d="' + lineD + '" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' : '')
+      + nodes
+      + '</svg>';
   }
+
   function diag(C) {
-    try { var g = window.goalNeed && window.goalNeed(); } catch (e) { g = null; }
+    var g = null;
+    try { g = window.goalNeed && window.goalNeed(); } catch (e) { g = null; }
     var GL = (g && g.l) || 'IH';
-    var nm = uname(), has = !!(C.hasExam && C.now), n = C.now, stT = window.studyTime, tr = C.train || {};
-    var ss = (window.store.get().sessions || []).filter(function (x) { return x.mode !== 'focus'; });
-    var h = '<div class="rp2 rp2d">' + DEFS + '<div class="r2-rh"><div class="r2-tw"><p class="r2-t1">' + (nm ? esc(nm) + '님의' : '나의') + '</p><h2 class="r2-t">오픽 진단 리포트</h2></div><button type="button" class="r2-b" id="r2Exam">모의고사 보러 가기</button>'
-      + '<div class="r2-sd4"><div class="r2-sd"><small>추정 등급</small><div class="r2-v">' + (has ? esc(n.level.l) + '<i class="r2-cnt"> ' + n.overall + '점</i>' : '기록 없음') + '</div></div>'
-      + '<div class="r2-sd"><small>목표 등급</small><div class="r2-v">' + esc(GL) + '</div></div>'
-      + '<div class="r2-sd"><small>모의고사</small><div class="r2-v r2-cnt">' + (C.sessions || 0) + '<i>회</i></div></div>'
-      + '<div class="r2-sd"><small>최근 7일</small><div class="r2-v r2-cnt">' + hm(stT.week(), true) + '</div></div></div></div>';
-    h += '<div class="r2-g2"><div class="r2-cd r2-rc r2-rad"><h3>오픽 실력</h3><p class="r2-dsc">6가지 지표로 잰 실력이에요. 점선이 IH 기준(76점), 바깥 실선이 AL 기준 (88점)이에요.</p><div class="r2-rbx">' + radar(has ? n.agg : null) + '</div></div>'
-      + '<div class="r2-cd r2-rc r2-famc"><div class="r2-fchd"><h3>평가 영역별 IH · AL 기준 비교</h3><span>세로 점선 : IH 기준선 (76점)</span></div>' + (has ? tri(n.agg) : '<div class="r2-empty">첫 모의고사 뒤에 채워져요</div>') + '</div></div>';
-    var last = ss.slice(-8);
-    h += '<div class="r2-g2"><div class="r2-cd r2-rc r2-trc"><h3>등급 추이</h3><p class="r2-dsc">최근 모의고사 ' + last.length + '회의 종합 점수예요.</p>'
-      + (last.length ? '<div class="r2-trend">' + last.map(function (s) { var sc = s.summary ? window.sessScore(s) : null, o = sc ? sc.overall : 0; return '<div><b>' + esc(sc ? sc.level : '') + '</b><i style="height:' + Math.max(4, o) + '%"></i><span class="r2-cnt">' + o + '</span></div>'; }).join('') + '</div>' : '<div class="r2-empty">첫 모의고사 뒤에 채워져요</div>') + '</div>'
-      + '<div class="r2-cd r2-stc"><h3>공부 시간</h3><div class="r2-kv"><div><small>오늘</small><div class="r2-num r2-cnt">' + hm(stT.today(), true) + '</div></div><div><small>최근 7일</small><div class="r2-num r2-cnt">' + hm(stT.week(), true) + '</div></div><div><small>연속</small><div class="r2-num r2-cnt">' + (tr.streak || 0) + '<i>일</i></div></div></div></div></div>';
+    var goalMin = (g && g.min) || (GL === 'AL' ? 88 : (GL === 'IM3' ? 68 : (GL === 'IM2' ? 60 : IH)));
+    var nm = uname(), has = !!(C.hasExam && C.now), n = C.now, now = day0(new Date());
+    var fullDate = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WD[now.getDay()] + '요일';
+    var ss = (window.store.get().sessions || []).filter(function (x) { return x && x.mode !== 'focus' && x.summary; });
+    var scored = [];
+    ss.forEach(function (s, idx) {
+      var sc = null;
+      try { sc = window.sessScore ? window.sessScore(s) : null; } catch (e) {}
+      if (sc && sc.overall != null) {
+        scored.push({ no: idx + 1, ov: Math.round(sc.overall), lv: (sc.level && (sc.level.l || sc.level)) || 'IM2' });
+      }
+    });
+    var recentPts = scored.slice(-6);
+    var latestPt = scored.length ? scored[scored.length - 1] : null;
+    var curScore = latestPt ? latestPt.ov : (has ? Math.round(n.overall || 0) : 0);
+    var curLevel = latestPt ? latestPt.lv : (has && n.level ? (n.level.l || String(n.level)) : '-');
+    var sessCnt = C.sessions || scored.length || 0;
+    var remGap = Math.max(0, goalMin - curScore);
+    var prevDiff = scored.length >= 2 ? (scored[scored.length - 1].ov - scored[scored.length - 2].ov) : null;
+    var firstDiff = scored.length >= 2 ? (scored[scored.length - 1].ov - scored[0].ov) : null;
+    var rankPct = has ? diagRankPct(curScore) : null;
+
+    var weakK = 'grammar';
+    if (has && n.agg) {
+      var minVal = Infinity;
+      AX.forEach(function (k) {
+        var v = n.agg[k] != null ? n.agg[k] : 100;
+        if (v < minVal) { minVal = v; weakK = k; }
+      });
+    }
+    var rx = RX_PRESETS[weakK] || RX_PRESETS.grammar;
+    var smileSrc = window.OC_SMILE_ODARI_URI || '';
+
+    var CAL_SM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+    var NE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    var CHV_SM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    var IC_TIME = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg>';
+    var IC_WAV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>';
+    var IC_SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="9.5" r="4"/><path d="M3.5 19.5a6 6 0 0 1 12 0"/><path d="M17.5 8.5c1.5 1.3 1.5 4.7 0 6M20 6.5c2.5 2.4 2.5 7.6 0 10"/></svg>';
+
     var L = has && n.last;
-    h += '<div class="r2-cd r2-rc" style="margin-top:' + (mob() ? 12 : 24) + 'px"><h3>답변 길이와 속도</h3><p class="r2-dsc">마지막 모의고사 기준이에요. 한 문항 60~90초, 분당 100~130단어가 IH 범위예요.</p><div class="r2-rings">';
-    if (L) {
-      var sc2 = L.graded ? Math.round(L.totalSec / L.graded) : 0, wpm = L.avgWpm || 0, mm = L.memorizedCount || 0;
-      h += rg(sc2, 90, sc2 + '초', ['답변 길이', sc2 < 45 ? '짧아요' : sc2 > 110 ? '길어요' : '적정']) + rg(wpm, 130, String(wpm), ['분당 단어', wpm < 90 ? '느려요' : wpm > 150 ? '빨라요' : '적정']) + rg(mm, Math.max(1, L.graded || 1), String(mm), ['외운 티', mm ? '문항 ' + mm + '개' : '없음']);
-    } else h += rg(0, 1, '-', ['답변 길이', '첫 모의고사 뒤에']) + rg(0, 1, '-', ['분당 단어', '첫 모의고사 뒤에']) + rg(0, 1, '-', ['외운 티', '첫 모의고사 뒤에']);
-    h += '</div></div>';
-    if (has) h += '<div class="r2-cta"><button type="button" class="r2-btng" data-go="rx">원인 · 처방 보기</button></div>';
-    if (window.blogDiagReward) h += window.blogDiagReward.html({ diagLevel: has && n.level ? n.level.l : '' });
-    return h + '</div>';
+    var sc2 = L && L.graded ? Math.round(L.totalSec / L.graded) : 0;
+    var wpm = L ? (L.avgWpm || 0) : 0;
+    var mm = L ? (L.memorizedCount || 0) : 0;
+
+    var h = '<div class="rp2 rp2d">'
+      + '<div class="r2-tk-hd"><div><h2 class="r2-tk-h1">오픽 진단 리포트</h2>'
+      + '<p class="r2-tk-sub">' + (nm ? esc(nm) + '님, ' : '') + (has ? '최근 모의고사 결과를 바탕으로 다음 연습을 정리했어요.' : '첫 모의고사를 응시하면 약점과 다음 연습을 정리해 드려요.') + '</p></div>'
+      + '<div class="r2-dg-hdr"><div class="r2-tk-date">' + CAL_SM + '<span>' + fullDate + '</span></div>'
+      + '<button type="button" class="r2-dg-btn" id="r2Exam"><span>모의고사 보러 가기</span>' + NE_IC + '</button></div></div>'
+
+      /* 1행: 현재 실력(말발굽 그래프) + 오달이의 학습 제안(무배경) */
+      + '<div class="r2-dg-g2">'
+      +   '<div class="r2-cd r2-dg-pad">'
+      +     '<div class="r2-dg-chd"><h3>현재 실력</h3><span>' + (has ? sessCnt + '회차 기준' : '첫 응시 전') + '</span></div>'
+      +     '<div class="r2-dg-curb">' + diagHorseshoeSVG(curScore, curLevel, goalMin, has)
+      +       '<div class="r2-dg-curi">'
+      +         '<div class="r2-dg-rem">' + (!has ? '첫 모의고사로 <em>내 등급</em>을 확인해요' : (remGap > 0 ? '목표 ' + esc(GL) + '까지 <em>' + remGap + '점</em> 남았어요' : '목표 ' + esc(GL) + ' 기준을 <em>달성했어요</em>')) + '</div>'
+      +         '<p class="r2-dg-sub">오캔스픽 목표 점수는 ' + goalMin + '점이에요.</p>'
+      +         '<div class="r2-dg-meta">'
+      +           '<div class="r2-dg-mrow"><span>직전 대비</span><b>' + (!has ? '-' : (prevDiff == null ? '기준 회차' : ((prevDiff >= 0 ? '+' : '') + prevDiff + '점'))) + '</b></div>'
+      +           '<div class="r2-dg-mrow"><span>내 위치</span><b>' + (rankPct != null ? '상위 ' + rankPct + '%' : '-') + '</b></div>'
+      +         '</div>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+
+      +   '<div class="r2-dg-rx">'
+      +     '<div>'
+      +       '<div class="r2-dg-rxhd"><span>오달이의 학습 제안</span>' + (smileSrc ? '<img class="r2-dg-rxod" src="' + smileSrc + '" alt="오달이" draggable="false">' : '') + '</div>'
+      +       '<div class="r2-dg-rxt">' + esc(has ? rx.t : '첫 모의고사를 보고 나만의 맞춤 처방을 받아보세요.') + '</div>'
+      +       '<p class="r2-dg-rxd">' + esc(has ? rx.d : '모의고사 1회만 완료해도 6대 채점 지표 중 가장 약한 영역을 찾아 오달이 코칭 · 교재 · 필수표현 훈련을 연결해 드려요.') + '</p>'
+      +     '</div>'
+      +     '<div class="r2-dg-rxl">'
+      +       rx.items.map(function (it) {
+                return '<button type="button" class="r2-dg-rxi" data-rx-act="' + esc(it.act) + '">'
+                  + '<span class="r2-dg-rxn">' + it.no + '</span>'
+                  + '<span class="r2-dg-rxb">' + esc(it.b) + '</span>'
+                  + '<span class="r2-dg-rxm">' + esc(it.m) + CHV_SM + '</span>'
+                  + '</button>';
+              }).join('')
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+
+      /* 2행: 영역별 점수 비교 + 오픽 실력 균형도(사진3 일치) */
+      + '<div class="r2-dg-g2">'
+      +   '<div class="r2-cd r2-dg-pad">'
+      +     '<div class="r2-dg-chd"><h3>영역별 점수 비교</h3></div>'
+      +     '<div class="r2-dg-blgd"><span><i class="l-my"></i>내 점수</span><span><i class="l-ih"></i>IH 76점</span><span><i class="l-al"></i>AL 88점</span></div>'
+      +     (has && n.agg ? diagBarsHTML(n.agg) : '<div class="r2-dg-empty">첫 모의고사 뒤에 영역별 점수가 채워져요</div>')
+      +   '</div>'
+      +   '<div class="r2-cd r2-dg-pad">'
+      +     '<div class="r2-dg-chd"><h3>오픽 실력 균형도</h3><span>내 점수 vs 목표 IH</span></div>'
+      +     '<div class="r2-p3rad-wrap">' + diagRadarPhoto3(has ? n.agg : null, weakK) + '</div>'
+      +   '</div>'
+      + '</div>'
+
+      /* 3행: 모의고사 점수 추이(꺾은선) + 말하기 습관 */
+      + '<div class="r2-dg-g2">'
+      +   '<div class="r2-cd r2-dg-pad">'
+      +     '<div class="r2-dg-chd"><h3>모의고사 점수 추이</h3><span>' + (firstDiff != null ? '첫 응시 대비 <b>' + (firstDiff >= 0 ? '+' : '') + firstDiff + '점</b>' : (recentPts.length ? '최근 ' + recentPts.length + '회 기록' : '응시 기록 대기')) + '</span></div>'
+      +     (recentPts.length ? diagTrendLineSVG(recentPts) : '<div class="r2-dg-empty">첫 모의고사 뒤에 점수 추이 그래프가 채워져요</div>')
+      +   '</div>'
+      +   '<div class="r2-cd r2-dg-pad">'
+      +     '<div class="r2-dg-chd"><h3>말하기 습관</h3><span>최근 모의고사 기준</span></div>'
+      +     '<div class="r2-dg-hlist">'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_TIME + '<span>문항당 평균 답변 시간</span></span><b class="r2-dg-hv">' + (L ? sc2 + '초' : '-') + '</b></div>'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_WAV + '<span>분당 발화 단어 수</span></span><b class="r2-dg-hv">' + (L ? wpm + '단어' : '-') + '</b></div>'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_SPK + '<span>암기한 듯한 답변</span></span><b class="r2-dg-hv">' + (L ? mm + '개' : '-') + '</b></div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+
+      + '<p class="r2-dg-foot">점수와 등급 기준은 오캔스픽 내부 추정치이며 실제 오픽 성적과 다를 수 있어요.</p>'
+      + '</div>';
+    return h;
   }
 
   /* ---------- 학습 추적 ---------- */
@@ -32554,6 +32846,25 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       ui.mon = Math.min(0, ui.mon + (+b.dataset.mon)); cal.innerHTML = calendar(); if (window.motionScan) window.motionScan();
       var nb = cal.querySelector('[data-mon="' + b.dataset.mon + '"]'); if (nb && !nb.disabled) nb.focus();
     };
+    box.querySelectorAll('[data-rx-act]').forEach(function (btn) {
+      btn.onclick = function () {
+        var act = btn.getAttribute('data-rx-act') || '';
+        if (act.indexOf('coach:') === 0) {
+          var dNo = +act.split(':')[1] || 1;
+          try { if (window.odalPlan && window.odalPlan.jump) window.odalPlan.jump(dNo); } catch (e) {}
+          if (window.odalCoach && window.odalCoach.open) window.odalCoach.open();
+          else if (window.navScreen) window.navScreen('sc-coach');
+        } else if (act.indexOf('guide:') === 0) {
+          var gTab = act.split(':')[1] || 'q0';
+          if (window.renderGuide) window.renderGuide(gTab);
+          if (window.navScreen) window.navScreen('sc-guide');
+        } else if (act === 'listen') {
+          if (window.navScreen) window.navScreen('sc-listen');
+        } else {
+          if (window.navScreen) window.navScreen('sc-exp');
+        }
+      };
+    });
     var tcp = $('r2TrackCoupon');
     if (tcp && window.ocanRenderCoupon) window.ocanRenderCoupon(tcp, getPassedStampDays(), { showNumbers: true });
     if (window.blogDiagReward) window.blogDiagReward.wire(box);
