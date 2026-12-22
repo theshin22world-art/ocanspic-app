@@ -18475,6 +18475,8 @@ window.koOf = function (en) {
     if (!c || c.offsetParent === null) c = document.getElementById('bkWvc');   /* 교재 인라인 드릴 */
     if (!c || c.offsetParent === null) c = document.getElementById('exWvc');   /* 실전 인터뷰 */
     if (!c || c.offsetParent === null) c = document.getElementById('ocWvc');   /* 오달이 코칭 즉석 녹음 */
+    if (!c || c.offsetParent === null) c = document.getElementById('vswWvc');  /* 오달이 Day 3 3초 과거동사 스위치 */
+    if (!c || c.offsetParent === null) c = document.getElementById('emoWvc');  /* 오달이 Day 3 감정 3단 공식 내 경험 말하기 */
     if (!c || c.offsetParent === null) c = document.getElementById('cgWvc');   /* 첫 로그인 동의 관문: 마이크 켜기 */
     if (!c || c.offsetParent === null) c = document.getElementById('ckWvc');   /* 시험 시작 전 마이크 점검: 실크 파형 */
     if (!c || c.offsetParent === null) c = document.getElementById('wlWvc');   /* 2026-11-26 틀린 문제 카드 */
@@ -42184,7 +42186,14 @@ window.DEFAV = [
         '다들 거기서 점수 깎여ㅠ 그래서 **평화로운 배경(`was ~ing`) → 기습 사건(`suddenly`) → 당황했다가 안도(`panicked` → `relieved`)** 이 감정 뼈대만 입에 익히면 시제가 절대 안 흔들령!'],
       guide: { tab: 'q4', label: '필수 1단계: 학습교재 › 04번 과거 에피소드 공식 정독하기' },
       guideAsk: '4번은 IH 당락이 걸린 제일 중요한 자리니까 **교재 04번** 안 읽고 가면 절대 안 돼!! 과거 진행형 배경 깔고 감정 변화 터뜨리는 정석 구조부터 끝까지 읽고 완료 눌러줘!',
-      guideDone: '역쉬 성실함 일등이얌!! 교재에서 본 **배경 → 돌발 사건 → 해결 → 감정 변화** 공식 그대로 어떤 주제에나 돌려쓸 수 있는 만능 해프닝 템플릿을 열었엉★',
+      guideDone: '역쉬 성실함 일등이얌!! 대본 열기 전에 내가 **IH 당락 가르는 1위 감점 함정**부터 입으로 딱 잡아줄게★',
+      lesson: [
+        { t: 'say', text: '한국 수험생 90%가 과거 이야기하면서 눈으로는 **went · died · left** 다 아는데, 긴장해서 입을 여는 순간 무의식중에 **현재동사**를 섞어 뱉다가 IM2로 미끄러지거든ㅠ 3초 안에 과거형 스위치부터 입으로 잠그자!' },
+        { t: 'vsw3' },
+        { t: 'say', text: '반응 속도 완전 합격이얌!! 이제 실전에서 긴장해도 입에서 현재동사 튀어나올 일은 없겠어ㅎㅎ|||두 번째 비법! 무슨 일이 있었는지 **사건만 일기처럼 나열하면 IM2**고, **순조로웠다가 당황하고 안도하는 감정 3단 공식**을 넣으면 똑같은 사건도 바로 **IH**로 점프해! 한눈에 비교해 봐!' },
+        { t: 'emo3' },
+        { t: 'say', text: '교재에서 본 **배경 · 돌발 사건 · 해결 · 감정 변화** 공식 그대로 어떤 주제에나 돌려쓸 수 있는 만능 해프닝 템플릿을 열었엉★' }
+      ],
       bag: { mode: 'v2', key: 'trouble', swap: '다른 에피소드 치트키로 바꾸기' },
       recAsk: '과거 에피소드는 감정 연기가 반이얌!! 진짜 당황했다가 다행이었다는 느낌 살려서 아래 핵심 줄만 나한테 들려줘바! 이걸 똑같이 3번 말해보쟈ㅎㅎ',
       rec: null,   /* 배정된 trouble 의 핵심 돌발+감정 2문장 (ODAL_V2.troubleRec) */
@@ -50109,6 +50118,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         }, inst);
         return;
       }
+      if (s.t === 'vsw3') { day3VerbSwitchCard(n, D, next, inst); return; }
+      if (s.t === 'emo3') { day3EmotionFormulaCard(n, D, next, inst); return; }
       next();
     };
     go(0);
@@ -50177,6 +50188,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       dropRecBridge();
     }
     stopLd();
+    stopDay3MiniRec();
     recTok++; window.__qzLvl = 0; eye(false);
     try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
   }
@@ -51469,7 +51481,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '@media (min-width:769px) and (max-width:899px){#sc-coach .oc3p-tabs{margin:0 -24px;padding:10px 22px 12px;top:54px}}'
     + '@media (min-width:900px){#sc-coach .oc3p-tabs{margin:-6px -32px 0;padding:10px 32px 12px;top:54px}}'
     + '#sc-coach .oc3p-tabs[hidden]{display:none!important}'
-    + '#sc-coach .oc3p-tabs button{height:36px;border:0;border-radius:11px;background:#F3F4F7;color:#7A7E8C;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-0.25px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .16s ease,color .16s ease}'
+    + '#sc-coach .oc3p-tabs button{height:36px;border:0!important;box-shadow:none!important;border-radius:11px;background:#F3F4F7;color:#7A7E8C;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-0.25px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .16s ease,color .16s ease}'
     + '#sc-coach .oc3p-tabs button .num{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:#E1E3EA;color:#676B78;flex:none}'
     + '#sc-coach .oc3p-tabs button .num svg{width:11px;height:11px}'
     + '#sc-coach .oc3p-tabs button.done{background:#EEF0F5;color:#2C2E38}'
@@ -52895,6 +52907,744 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     pending: function () { var n = P.day(); return !P.st(n).main; },
     collectedCount: collectedGoldCount
   };
+  /* =========================================================================
+     2026-12-23 (ocan-v122) Day 3 · 2교시 미니 레슨 2종 실앱 통합
+     1) 3-A: 3초 과거동사 스위치 (화이트 직각 외곽 박스 · 1페이지 1카드 · 단어 비행 빈칸 삽입 · 무테두리 공식 4겹 실크 파형 · Y주둥이 반달눈웃음 전환 · 3D 실제 카드덱 뒤로 섞기 모션)
+     2) 3-B: 과거 경험을 살리는 감정 3단 공식 (대표님 확정 사진1 디자인 100% · Odali-cafe 3컷 에셋 · AFTER 보라색 문구 검정 볼드 변경 · BEFORE/AFTER 듣기 · 내 경험으로 바꿔 말해 보기 실전 발화 모달)
+     ========================================================================= */
+  var d3MiniTok = 0, d3MiniRaf = 0, d3SfxCtx = null;
+  function stopDay3MiniRec() {
+    d3MiniTok++;
+    if (d3MiniRaf) { cancelAnimationFrame(d3MiniRaf); d3MiniRaf = 0; }
+    window.__qzLvl = 0;
+  }
+  function playDay3Chime(kind) {
+    try {
+      if (kind === 'pass' && window.sfx && window.sfx.pass) { window.sfx.pass(); return; }
+      if (kind === 'err' && window.sfx && window.sfx.fail) { window.sfx.fail(); return; }
+      if (!d3SfxCtx) d3SfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (d3SfxCtx.state === 'suspended') d3SfxCtx.resume();
+      var now = d3SfxCtx.currentTime;
+      var notes = kind === 'pass' ? [523.25, 659.25, 783.99] : kind === 'nudge' ? [440, 523.25] : [280, 220];
+      notes.forEach(function (freq, idx) {
+        var osc = d3SfxCtx.createOscillator(), gain = d3SfxCtx.createGain();
+        osc.type = kind === 'err' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.07, now + idx * 0.07 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.20);
+        osc.connect(gain); gain.connect(d3SfxCtx.destination);
+        osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.22);
+      });
+    } catch (e) {}
+  }
+
+  var cssDay3Mini = document.createElement('style');
+  cssDay3Mini.textContent = ''
+    /* 3-A: 3초 과거동사 스위치 */
+    + '#sc-coach .occard.vsw-box{background:#FFFFFF!important;border:1px solid #E6E8F0!important;border-radius:0!important;box-shadow:0 4px 18px rgba(17,19,28,.05)!important;padding:18px 16px 26px!important;overflow:visible!important}'
+    + '#sc-coach .vsw-hd{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px}'
+    + '#sc-coach .occard.vsw-box .vsw-hd h3{margin:0!important;font-size:19px!important;font-weight:800!important;letter-spacing:-0.75px!important;color:#191D34!important}'
+    + '#sc-coach .vsw-cnt{font-size:13.5px;font-weight:700;color:#22263C;letter-spacing:-0.2px;font-variant-numeric:tabular-nums}'
+    + '#sc-coach .vsw-cnt b{font-weight:800;color:#191D34}'
+    + '#sc-coach .vsw-sub{margin:0 2px 14px;font-size:13px;line-height:1.52;color:#687087;word-break:keep-all}'
+    + '#sc-coach .vsw-progress{display:flex;align-items:center;gap:5px;margin:0 2px 14px}'
+    + '#sc-coach .vsw-progress i{height:5px;border-radius:8px;flex:1;background:#E1E3ED;transition:background-color .28s ease}'
+    + '#sc-coach .vsw-progress i.is-done{background:#6656B2}'
+    + '#sc-coach .vsw-progress i.is-cur{background:#C1B7F4}'
+    + '#sc-coach .vsw-stage{position:relative;perspective:1200px;padding-bottom:16px;overflow:visible}'
+    + '#sc-coach .vsw-deck-ghost{position:absolute;inset:0 0 16px 0;background:#FFFFFF;border:1px solid #E3E5F0;border-radius:24px;pointer-events:none;transform-origin:center bottom}'
+    + '#sc-coach .vsw-deck-back2{z-index:1;transform:translate3d(0,15px,0) scale(.922);background:#F9FAFD;box-shadow:0 4px 12px rgba(36,36,81,.03)}'
+    + '#sc-coach .vsw-deck-next{z-index:2;transform:translate3d(0,8px,0) scale(.962);background:#FCFCFE;box-shadow:0 6px 18px rgba(36,36,81,.04);overflow:hidden}'
+    + '#sc-coach .vsw-card{position:relative;z-index:4;background:#FFFFFF;border:1px solid #E5E6F0;border-radius:24px!important;overflow:hidden;box-shadow:0 10px 26px rgba(36,36,81,.06),0 2px 5px rgba(36,36,81,.03);transform-origin:center 65%;will-change:transform}'
+    + '#sc-coach .vsw-shuffle-clone{position:absolute;left:0;right:0;top:0;margin:0;pointer-events:none;transform-origin:center 65%;will-change:transform,opacity}'
+    + '#sc-coach .vsw-card figure{margin:0;position:relative;aspect-ratio:1.7;overflow:hidden;background:#F4F5F8}'
+    + '#sc-coach .vsw-card figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;transition:opacity .34s cubic-bezier(.22,1,.36,1)}'
+    + '#sc-coach .vsw-card figure img.art-smile{opacity:0}'
+    + '#sc-coach .vsw-card.done figure img.art-smile{opacity:1}'
+    + '#sc-coach .vsw-tag{position:absolute;top:15px;left:16px;z-index:3;background:rgba(28,34,59,.87);color:#FFFFFF;font:700 12.5px "Noto Sans",Arial,sans-serif;letter-spacing:0;padding:6.5px 12px;border-radius:10px;display:inline-flex;align-items:center;gap:5.5px;transition:background-color .28s ease,transform .32s cubic-bezier(.2,.9,.3,1.3)}'
+    + '#sc-coach .vsw-card.done .vsw-tag{background:#126A54;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;font-size:12px;font-weight:700;animation:ocVswTagPop .38s cubic-bezier(.2,.9,.3,1.32)}'
+    + '@keyframes ocVswTagPop{0%{transform:scale(.86)}55%{transform:scale(1.08)}100%{transform:scale(1)}}'
+    + '#sc-coach .vsw-content{padding:21px 22px 22px;background:#FFFFFF}'
+    + '#sc-coach .vsw-label{display:flex;align-items:center;justify-content:space-between;gap:8px}'
+    + '#sc-coach .vsw-ko{font-size:20px;font-weight:800;letter-spacing:-0.85px;margin:0;line-height:1.45;color:#191D34;word-break:keep-all}'
+    + '#sc-coach .vsw-replay{width:32px;height:32px;border-radius:50%;border:0;background:#F2F3F7;color:#2B3048;display:none;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background-color .15s,transform .14s;padding:0}'
+    + '#sc-coach .vsw-replay:hover{background:#E6E8F0}'
+    + '#sc-coach .vsw-replay:active{transform:scale(.94)}'
+    + '#sc-coach .vsw-card.done .vsw-replay{display:inline-flex}'
+    + '#sc-coach .vsw-sentence{font:600 20px "Noto Sans",Arial,sans-serif;letter-spacing:-0.6px;display:flex;align-items:center;flex-wrap:wrap;margin:12px 0 21px;min-height:40px;color:#191D34}'
+    + '#sc-coach .vsw-word{display:inline-flex;align-items:center;justify-content:center;margin:0 3px 0 7px;padding:0 13px;min-width:72px;height:38px;border:1.6px dashed #A699DD;background:#FFFFFF;color:#6656B2;border-radius:10px;font-weight:700;transition:border-color .2s,background-color .25s,color .2s,transform .24s cubic-bezier(.2,.9,.3,1.3)}'
+    + '#sc-coach .vsw-word.filled{border-style:solid;border-color:#6656B2;background:#FFFFFF;color:#5444A8}'
+    + '#sc-coach .vsw-word.land-pop{animation:ocVswWordLand .3s cubic-bezier(.2,.9,.3,1.35)}'
+    + '@keyframes ocVswWordLand{0%{transform:scale(.88)}55%{transform:scale(1.09)}100%{transform:scale(1)}}'
+    + '#sc-coach .vsw-word.wrong-shake{border-style:solid;border-color:#D9383E;background:#FFFFFF;color:#D9383E;animation:ocVswWordShake .38s ease}'
+    + '@keyframes ocVswWordShake{0%,100%{transform:translateX(0)}22%{transform:translateX(-6px)}48%{transform:translateX(6px)}74%{transform:translateX(-4px)}}'
+    + '#sc-coach .vsw-card.done .vsw-word{background:#E6F7F0;color:#16765D;border:1.6px solid transparent}'
+    + '#sc-coach .vsw-controls{display:flex;align-items:center;gap:11px}'
+    + '#sc-coach .vsw-opt{flex:1;position:relative;height:55px;border:1.5px solid #DFE2EB;background:#FFFFFF;border-radius:14px;font:600 19.5px "Noto Sans",Arial,sans-serif;color:#191D34;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 34px;transition:border-color .16s,color .16s,background-color .16s,transform .12s}'
+    + '#sc-coach .vsw-opt:active:not(:disabled){transform:scale(.98)}'
+    + '#sc-coach .vsw-opt .badge{position:absolute;left:13px;background:#F1F3F7;color:#72798C;font:700 11.5px "Noto Sans",Arial,sans-serif;border-radius:7px;padding:4.5px 7px;line-height:1;transition:background-color .16s,color .16s}'
+    + '#sc-coach .vsw-opt.selected{border-color:#6656B2;border-width:1.8px;background:#FFFFFF;color:#5444A8}'
+    + '#sc-coach .vsw-opt.selected .badge{background:#6656B2;color:#FFFFFF}'
+    + '#sc-coach .vsw-opt .chk{position:absolute;right:14px;display:none;color:#16765D}'
+    + '#sc-coach .vsw-card.done .vsw-opt{cursor:default}'
+    + '#sc-coach .vsw-card.done .vsw-opt.is-wrong{opacity:.48;text-decoration:line-through;background:#F7F8FB;border-color:#DFE2EB;color:#5C6275}'
+    + '#sc-coach .vsw-card.done .vsw-opt.is-wrong .badge{background:#ECEEF4;color:#7E8598}'
+    + '#sc-coach .vsw-card.done .vsw-opt.is-ans{color:#16765D;border-color:#87CDB3;border-width:1.6px;background:#F3FBF8}'
+    + '#sc-coach .vsw-card.done .vsw-opt.is-ans .badge{background:#DBF4E9;color:#16765D}'
+    + '#sc-coach .vsw-card.done .vsw-opt.is-ans .chk{display:inline-flex}'
+    + '#sc-coach .vsw-foot{font-size:13.2px;color:#696F84;display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:8px 4px;text-align:center;line-height:1.45;word-break:keep-all;transition:color .2s}'
+    + '#sc-coach .vsw-foot b{color:#2D344E;font-weight:700}'
+    + '#sc-coach .vsw-foot.nudge{color:#5444A8;font-weight:700}'
+    + '#sc-coach .vsw-foot.err{color:#D9383E;font-weight:700}'
+    + '#sc-coach .vsw-card.done .vsw-foot{color:#16765D;font-weight:700}'
+    + '#sc-coach .vsw-action-wrap{position:relative;height:56px;width:100%}'
+    + '#sc-coach .vsw-action{width:100%;height:56px;border-radius:15px;border:0;background:#20233D;color:#FFFFFF;font:700 15.8px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.3px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:background-color .18s,transform .12s}'
+    + '#sc-coach .vsw-action:hover{background:#2D3152}'
+    + '#sc-coach .vsw-action:active{transform:scale(.988)}'
+    + '#sc-coach .vsw-action .mic-ic{color:#D8F2AE;display:inline-flex}'
+    + '#sc-coach .vsw-action.is-hidden{display:none!important}'
+    + '#sc-coach .vsw-wave-btn{position:absolute;inset:0;height:56px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0;display:none;align-items:center;justify-content:space-between;padding:0 4px 0 0;gap:8px;overflow:visible}'
+    + '#sc-coach .vsw-wave-btn.on{display:flex;animation:ocVswWaveOpen .2s cubic-bezier(.22,1,.36,1)}'
+    + '@keyframes ocVswWaveOpen{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}'
+    + '#sc-coach .vsw-wave-cv-wrap{flex:1;height:56px;position:relative;min-width:0}'
+    + '#sc-coach .vsw-wave-cv-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}'
+    + '#sc-coach .vsw-stop-btn{width:40px;height:40px;border-radius:50%;border:0;background:#20233D;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;position:relative;padding:0}'
+    + '#sc-coach .vsw-stop-btn::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.8px solid rgba(102,86,178,.34);animation:ocVswRecRing 1.3s ease-out infinite}'
+    + '@keyframes ocVswRecRing{from{transform:scale(.84);opacity:1}to{transform:scale(1.25);opacity:0}}'
+    + '#sc-coach .vsw-stop-sq{width:12px;height:12px;border-radius:2.5px;background:#FFFFFF;display:block}'
+    + '.oc-vsw-flying-word{position:fixed;z-index:9999;pointer-events:none;font:700 19.5px "Noto Sans",Arial,sans-serif;color:#5444A8;background:#FFFFFF;border:1.8px solid #6656B2;border-radius:10px;padding:4px 13px;box-shadow:0 8px 22px rgba(102,86,178,.22);display:inline-flex;align-items:center;justify-content:center;transform-origin:center center;transition:left .32s cubic-bezier(.2,.9,.25,1),top .32s cubic-bezier(.2,.9,.25,1),transform .32s cubic-bezier(.2,.9,.25,1),opacity .32s ease}'
+    + '@media (max-width:520px){#sc-coach .vsw-content{padding:18px 16px 20px}#sc-coach .vsw-sentence{font-size:17.5px}#sc-coach .vsw-ko{font-size:18px}#sc-coach .vsw-opt{height:50px;font-size:17.5px;padding:0 28px}#sc-coach .vsw-action,#sc-coach .vsw-wave-btn,#sc-coach .vsw-action-wrap{height:52px}}'
+    /* 3-B: 과거 경험을 살리는 감정 3단 공식 (대표님 확정 사진1 시안 100% + AFTER 보라 문구 검정 볼드) */
+    + '#sc-coach .oc-emo3{margin-top:14px;background:#FFFFFF;border:1px solid #E6E7EE;border-radius:24px;padding:30px 30px 28px;box-shadow:0 8px 32px rgba(32,40,68,.03);font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.04em;color:#191E34}'
+    + '#sc-coach .oc-emo3-eyebrow{display:flex;align-items:center;gap:7px;color:#6656B2;font-weight:750;font-size:14px;line-height:1.3}'
+    + '#sc-coach .oc-emo3-title{margin:7px 0;font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-1.3px;color:#191E34;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-lead{margin:0;color:#657084;font-size:15px;line-height:1.6;font-weight:500;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:23px;text-align:center}'
+    + '#sc-coach .oc-emo3-art{position:relative;width:100%;aspect-ratio:.80;border-radius:15px;overflow:hidden;background:#F3ECE3}'
+    + '#sc-coach .oc-emo3-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 77%;transform:scale(1.015)}'
+    + '#sc-coach .oc-emo3-frame b{display:block;margin:12px 0 5px;font-size:16px;font-weight:800;color:#191E34;letter-spacing:-0.45px}'
+    + '#sc-coach .oc-emo3-frame span{display:block;font:500 13.8px "Noto Sans",Arial,sans-serif;letter-spacing:-0.2px;color:#646E83;line-height:1.35}'
+    + '#sc-coach .oc-emo3-graph{width:100%;height:auto;display:block;margin:4px 0 20px}'
+    + '#sc-coach .oc-emo3-sec{border-top:1px solid #E6E9F0;padding-top:23px}'
+    + '#sc-coach .oc-emo3-h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-0.9px;color:#191E34}'
+    + '#sc-coach .oc-emo3-box{border-radius:14px;background:#F6F7FA;padding:15px 19px;margin-top:14px}'
+    + '#sc-coach .oc-emo3-box.is-after{background:#F5F3FE}'
+    + '#sc-coach .oc-emo3-row{display:flex;align-items:center;justify-content:space-between;gap:8px}'
+    + '#sc-coach .oc-emo3-bhead{font-size:14px;font-weight:800;color:#191E34;display:flex;align-items:center;gap:10px}'
+    + '#sc-coach .oc-emo3-bhead span{font:700 11px "Noto Sans",Arial,sans-serif;letter-spacing:.6px;color:#687286}'
+    + '#sc-coach .oc-emo3-box.is-after .oc-emo3-bhead span{color:#6656B2}'
+    + '#sc-coach .oc-emo3-say{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#515D73;background:#FFFFFF;padding:7px 12px;font:600 12px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.4px;border-radius:20px;flex:none;transition:background-color .15s,color .15s}'
+    + '#sc-coach .oc-emo3-say:hover{background:#EEF0F6;color:#191E34}'
+    + '#sc-coach .oc-emo3-en{font:400 16.5px/1.63 "Noto Sans",Arial,sans-serif;letter-spacing:-0.2px;margin-top:6px;color:#566076}'
+    + '#sc-coach .oc-emo3-box.is-after .oc-emo3-en{color:#262C42}'
+    /* 대표님 지정 수정: AFTER 내 보라색 문구는 검정색(#0F111A)으로 변경 + 볼드 유지 */
+    + '#sc-coach .oc-emo3-box.is-after .oc-emo3-en mark{color:#0F111A!important;background:transparent!important;font-weight:800!important}'
+    + '#sc-coach .oc-emo3-tip{display:flex;align-items:center;gap:12px;padding:22px 3px}'
+    + '#sc-coach .oc-emo3-tip img{width:46px;height:auto;display:block;flex:none}'
+    + '#sc-coach .oc-emo3-tip b{display:block;font-size:14px;font-weight:800;color:#191E34}'
+    + '#sc-coach .oc-emo3-tip p{margin:3px 0 0;font-size:14px;color:#657084;line-height:1.5;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-cta{border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:#20233C;color:#FFFFFF;border-radius:13px;font:700 16px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.4px;width:100%;height:55px;transition:background-color .16s,transform .12s}'
+    + '#sc-coach .oc-emo3-cta:hover{background:#2B2F4F}'
+    + '#sc-coach .oc-emo3-cta:active{transform:scale(.99)}'
+    + '#sc-coach .oc-emo3-cta svg.ic-mic{color:#D6EFA3;flex:none}'
+    + '#sc-coach .oc-emo3-cta svg.ic-arr{margin-left:4px;flex:none}'
+    + '@media (max-width:600px){#sc-coach .oc-emo3{padding:20px 14px 20px;border-radius:20px}#sc-coach .oc-emo3-title{font-size:21.5px;letter-spacing:-0.9px}#sc-coach .oc-emo3-lead{font-size:13px}#sc-coach .oc-emo3-frames{gap:6px;margin-top:18px}#sc-coach .oc-emo3-art{border-radius:12px}#sc-coach .oc-emo3-frame b{font-size:13px;margin:10px 0 3px}#sc-coach .oc-emo3-frame span{font-size:11px;letter-spacing:-0.25px}#sc-coach .oc-emo3-sec{padding-top:18px}#sc-coach .oc-emo3-h2{font-size:18px}#sc-coach .oc-emo3-box{padding:12px 13px;margin-top:11px}#sc-coach .oc-emo3-bhead{font-size:12.5px;gap:6px}#sc-coach .oc-emo3-en{font-size:15px;line-height:1.58}#sc-coach .oc-emo3-tip{padding:18px 2px;gap:10px}#sc-coach .oc-emo3-tip p{font-size:13px}#sc-coach .oc-emo3-cta{height:51px;font-size:15px}}'
+    /* 감정 3단 공식 내 경험으로 바꿔 말해 보기 실전 발화 모달 */
+    + '#sc-coach .oc-emo3-mask{position:fixed;inset:0;z-index:135;background:rgba(23,27,52,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .18s ease}'
+    + '@media (min-width:900px){html.shell.shell-coach #sc-coach .oc-emo3-mask{padding-left:268px}}'
+    + '#sc-coach .oc-emo3-dlg{width:min(450px,100%);max-height:90dvh;overflow-y:auto;background:#FFFFFF;border-radius:22px;padding:24px 22px 22px;box-shadow:0 22px 54px rgba(20,23,46,.22);color:#191E34;font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.035em}'
+    + '#sc-coach .oc-emo3-dtop{display:flex;align-items:center;justify-content:space-between;gap:10px}'
+    + '#sc-coach .oc-emo3-dtop h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.7px;color:#191E34}'
+    + '#sc-coach .oc-emo3-dx{width:32px;height:32px;border:0;border-radius:50%;background:#F3F4F8;color:#515D73;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}'
+    + '#sc-coach .oc-emo3-dsub{margin:8px 0 14px;font-size:13.2px;line-height:1.52;color:#657084;word-break:keep-all}'
+    + '#sc-coach .oc-emo3-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}'
+    + '#sc-coach .oc-emo3-srow{background:#F7F8FB;border-radius:12px;padding:11px 13px}'
+    + '#sc-coach .oc-emo3-srow small{display:block;font-size:11.5px;font-weight:800;color:#6656B2;margin-bottom:3px}'
+    + '#sc-coach .oc-emo3-srow p{margin:0;font:500 14.5px/1.5 "Noto Sans",Arial,sans-serif;color:#262C42;letter-spacing:-0.2px}'
+    + '#sc-coach .oc-emo3-srow p b{color:#0F111A;font-weight:800}'
+    + '#sc-coach .oc-emo3-microw{position:relative;height:52px;margin-bottom:10px}'
+    + '#sc-coach .oc-emo3-mbtn{width:100%;height:52px;border-radius:13px;border:1.5px solid #DFE2EE;background:#F8F9FD;color:#191E34;font:700 14.5px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}'
+    + '#sc-coach .oc-emo3-mbtn:hover{border-color:#6656B2;background:#F4F2FD}'
+    + '#sc-coach .oc-emo3-mbtn.is-hidden{display:none!important}'
+    + '#sc-coach .oc-emo3-fb{min-height:22px;margin:0 0 12px;font-size:12.8px;line-height:1.45;color:#16765D;font-weight:700;text-align:center;word-break:keep-all}';
+  document.head.appendChild(cssDay3Mini);
+
+  var D3_VSW_CARDS = [
+    { no: 'Q 01', ko: '가방을 카페에 두고 나왔어.', before: 'I accidentally ', after: ' my bag there.', opts: ['leave', 'left'], ansIdx: 1, wrongVerb: 'leave', pastVerb: 'left', fullEn: 'I accidentally left my bag there.', doneNote: '이미 두고 나온 일이니까 left를 써요.', worryImg: 'media/day3-vsw-q1-worry.webp?v=122', smileImg: 'media/day3-vsw-q1-smile.webp?v=122' },
+    { no: 'Q 02', ko: '처음엔 너무 당황했어.', before: 'At first, I totally ', after: '.', opts: ['panicked', 'panic'], ansIdx: 0, wrongVerb: 'panic', pastVerb: 'panicked', fullEn: 'At first, I totally panicked.', doneNote: '이미 일어난 일이니까 panicked를 써요.', worryImg: 'media/day3-vsw-q2-worry.webp?v=122', smileImg: 'media/day3-vsw-q2-smile.webp?v=122' },
+    { no: 'Q 03', ko: '갑자기 휴대폰 배터리가 꺼졌어.', before: 'My phone battery suddenly ', after: '.', opts: ['die', 'died'], ansIdx: 1, wrongVerb: 'die', pastVerb: 'died', fullEn: 'My phone battery suddenly died.', doneNote: '이미 일어난 일이니까 died를 써요.', worryImg: 'media/day3-vsw-q3-worry.webp?v=122', smileImg: 'media/day3-vsw-q3-smile.webp?v=122' },
+    { no: 'Q 04', ko: '결제 앱을 쓸 수가 없었어.', before: 'I ', after: ' my payment app.', opts: ["can't use", "couldn't use"], ansIdx: 1, wrongVerb: "can't use", pastVerb: "couldn't use", fullEn: "I couldn't use my payment app.", doneNote: "과거에 쓸 수 없었으니까 couldn't use를 써요.", worryImg: 'media/day3-vsw-q4-worry.webp?v=122', smileImg: 'media/day3-vsw-q4-smile.webp?v=122' }
+  ];
+
+  var D3_SVG = {
+    lock: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>',
+    chk: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    cchk: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    mic: '<span class="mic-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>',
+    next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    vol: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>',
+    bulb: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+    micCta: '<svg class="ic-mic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>',
+    arrCta: '<svg class="ic-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+  };
+
+  function preloadDay3VswImages() {
+    D3_VSW_CARDS.forEach(function (c) {
+      var a = new Image(); a.src = c.worryImg;
+      var b = new Image(); b.src = c.smileImg;
+    });
+  }
+
+  function day3VerbSwitchCard(n, D, onStepDone, inst) {
+    preloadDay3VswImages();
+    var myCoachTok = tok;
+    var stepCompleted = !!inst;
+    var curIdx = inst ? (D3_VSW_CARDS.length - 1) : 0;
+    var pickedIdx = inst ? D3_VSW_CARDS[curIdx].ansIdx : null;
+    var cardLocked = !!inst;
+    var isRecording = false;
+    var isShuffling = false;
+    var techErrs = 0;
+
+    var box = block('<div class="occard vsw-box">'
+      + '<div class="vsw-hd"><h3>3초 과거동사 스위치</h3><span class="vsw-cnt" data-vcnt><b>0</b> / 4 완료</span></div>'
+      + '<p class="vsw-sub">실전에서 입이 현재형으로 배신하기 쉬운 동사 4쌍이에요. 과거형을 고르고 핵심 문장을 1번 소리 내어 잠가보세요.</p>'
+      + '<div class="vsw-progress" data-vprog><i></i><i></i><i></i><i></i></div>'
+      + '<div class="vsw-stage" data-vstage>'
+      +   '<div class="vsw-deck-ghost vsw-deck-back2" aria-hidden="true"></div>'
+      +   '<div class="vsw-deck-ghost vsw-deck-next" data-vnext aria-hidden="true"></div>'
+      +   '<div class="vsw-card" data-vcard>'
+      +     '<figure><img class="art-worry" data-vworry src="" alt="당황한 오달이"><img class="art-smile" data-vsmile src="" alt="반달눈 웃음 오달이"><div class="vsw-tag" data-vtag>Q 01</div></figure>'
+      +     '<div class="vsw-content">'
+      +       '<div class="vsw-label"><div class="vsw-ko" data-vko></div><button type="button" class="vsw-replay" data-vreplay aria-label="예문 듣기" title="예문 듣기">' + D3_SVG.vol + '</button></div>'
+      +       '<div class="vsw-sentence"><span data-vbefore></span><span class="vsw-word" data-vword>?</span><span data-vafter></span></div>'
+      +       '<div class="vsw-controls" data-vopts></div>'
+      +       '<div class="vsw-foot" data-vfoot><span>알맞은 동사를 골라 <b>영어 문장 전체</b>를 말해 보세요.</span></div>'
+      +       '<div class="vsw-action-wrap">'
+      +         '<button type="button" class="vsw-action" data-vact>' + D3_SVG.mic + '<span>문장 말하기</span></button>'
+      +         '<div class="vsw-wave-btn" data-vwave><div class="vsw-wave-cv-wrap"><canvas id="vswWvc"></canvas></div><button type="button" class="vsw-stop-btn" data-vstop aria-label="말하기 완료"><span class="vsw-stop-sq"></span></button></div>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '</div>', inst);
+
+    var elStage = box.querySelector('[data-vstage]');
+    var elDeckNext = box.querySelector('[data-vnext]');
+    var elCard = box.querySelector('[data-vcard]');
+    var elCnt = box.querySelector('[data-vcnt]');
+    var elProg = box.querySelector('[data-vprog]');
+    var elWorry = box.querySelector('[data-vworry]');
+    var elSmile = box.querySelector('[data-vsmile]');
+    var elTag = box.querySelector('[data-vtag]');
+    var elKo = box.querySelector('[data-vko]');
+    var elReplay = box.querySelector('[data-vreplay]');
+    var elBefore = box.querySelector('[data-vbefore]');
+    var elWord = box.querySelector('[data-vword]');
+    var elAfter = box.querySelector('[data-vafter]');
+    var elOpts = box.querySelector('[data-vopts]');
+    var elFoot = box.querySelector('[data-vfoot]');
+    var elAction = box.querySelector('[data-vact]');
+    var elWave = box.querySelector('[data-vwave]');
+    var elStop = box.querySelector('[data-vstop]');
+
+    function updateProgUI() {
+      var doneCount = stepCompleted && cardLocked && curIdx === D3_VSW_CARDS.length - 1 ? D3_VSW_CARDS.length : (curIdx + (cardLocked ? 1 : 0));
+      elCnt.innerHTML = '<b>' + doneCount + '</b> / ' + D3_VSW_CARDS.length + ' 완료';
+      var segs = elProg.querySelectorAll('i');
+      Array.prototype.forEach.call(segs, function (seg, i) {
+        seg.className = '';
+        if (i < curIdx || (i === curIdx && cardLocked)) seg.classList.add('is-done');
+        else if (i === curIdx) seg.classList.add('is-cur');
+      });
+    }
+
+    function paintNextPreview(idx) {
+      var nextC = D3_VSW_CARDS[(idx + 1) % D3_VSW_CARDS.length];
+      elDeckNext.innerHTML = '<figure style="margin:0;position:relative;aspect-ratio:1.7;overflow:hidden;background:#F4F5F8">'
+        + '<img src="' + nextC.worryImg + '" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;opacity:.75">'
+        + '</figure>';
+    }
+
+    function endVswRec() {
+      isRecording = false;
+      stopDay3MiniRec();
+      try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
+      elWave.classList.remove('on');
+      elAction.classList.remove('is-hidden');
+    }
+
+    function renderVswCard(idx, startLocked) {
+      endVswRec();
+      curIdx = idx;
+      var C = D3_VSW_CARDS[idx];
+      pickedIdx = startLocked ? C.ansIdx : null;
+      cardLocked = !!startLocked;
+      techErrs = 0;
+      elWorry.src = C.worryImg;
+      elSmile.src = C.smileImg;
+      elKo.textContent = C.ko;
+      elBefore.textContent = C.before;
+      elAfter.textContent = C.after;
+
+      elOpts.innerHTML = C.opts.map(function (v, i) {
+        var cls = i === C.ansIdx ? 'is-ans' : 'is-wrong';
+        return '<button type="button" class="vsw-opt ' + cls + '" data-vopt="' + i + '"' + (startLocked ? ' disabled' : '') + '>'
+          + '<span class="badge">' + (i === 0 ? 'A' : 'B') + '</span>'
+          + '<span class="opt-tx">' + esc(v) + '</span>'
+          + '<span class="chk">' + D3_SVG.chk + '</span>'
+          + '</button>';
+      }).join('');
+
+      if (startLocked) {
+        elCard.classList.add('done');
+        elTag.innerHTML = D3_SVG.lock + '<span>잠금 완료</span>';
+        elWord.textContent = C.pastVerb;
+        elWord.className = 'vsw-word';
+        elFoot.className = 'vsw-foot';
+        elFoot.innerHTML = D3_SVG.cchk + '<span>발화 완료 · ' + esc(C.doneNote) + '</span>';
+        elAction.innerHTML = '<span>처음부터 다시 연습하기</span>';
+      } else {
+        elCard.classList.remove('done');
+        elTag.innerHTML = C.no;
+        elWord.textContent = '?';
+        elWord.className = 'vsw-word';
+        elFoot.className = 'vsw-foot';
+        elFoot.innerHTML = '<span>알맞은 동사를 골라 <b>영어 문장 전체</b>를 말해 보세요.</span>';
+        elAction.innerHTML = D3_SVG.mic + '<span>문장 말하기</span>';
+      }
+      elAction.classList.remove('is-hidden');
+      paintNextPreview(idx);
+      updateProgUI();
+    }
+
+    function pickOption(optIdx, btnEl) {
+      if (cardLocked || isRecording || isShuffling) return;
+      pickedIdx = optIdx;
+      var C = D3_VSW_CARDS[curIdx];
+      var wordText = C.opts[optIdx];
+      Array.prototype.forEach.call(elOpts.querySelectorAll('.vsw-opt'), function (b, i) {
+        b.classList.toggle('selected', i === optIdx);
+      });
+      var srcEl = btnEl.querySelector('.opt-tx') || btnEl;
+      var sRect = srcEl.getBoundingClientRect();
+      var tRect = elWord.getBoundingClientRect();
+      var flyer = document.createElement('div');
+      flyer.className = 'oc-vsw-flying-word';
+      flyer.textContent = wordText;
+      document.body.appendChild(flyer);
+      var fRect = flyer.getBoundingClientRect();
+      flyer.style.transition = 'none';
+      flyer.style.left = (sRect.left + sRect.width / 2 - fRect.width / 2) + 'px';
+      flyer.style.top = (sRect.top + sRect.height / 2 - fRect.height / 2) + 'px';
+      flyer.style.transform = 'scale(1.04)';
+      void flyer.offsetWidth;
+      flyer.style.transition = '';
+      flyer.style.left = (tRect.left + tRect.width / 2 - fRect.width / 2) + 'px';
+      flyer.style.top = (tRect.top + tRect.height / 2 - fRect.height / 2) + 'px';
+      flyer.style.transform = 'scale(.96)';
+      elFoot.className = 'vsw-foot';
+      elFoot.innerHTML = '<span>이제 아래 버튼을 눌러 <b>영어 문장 전체</b>를 말해 보세요.</span>';
+      setTimeout(function () {
+        if (flyer.parentNode) flyer.remove();
+        if (cardLocked) return;
+        elWord.textContent = wordText;
+        elWord.className = 'vsw-word filled land-pop';
+      }, 310);
+    }
+
+    function lockCurrentCard() {
+      var C = D3_VSW_CARDS[curIdx];
+      cardLocked = true;
+      pickedIdx = C.ansIdx;
+      playDay3Chime('pass');
+      elCard.classList.add('done');
+      elTag.innerHTML = D3_SVG.lock + '<span>잠금 완료</span>';
+      elWord.textContent = C.pastVerb;
+      elWord.className = 'vsw-word';
+      Array.prototype.forEach.call(elOpts.querySelectorAll('.vsw-opt'), function (b) {
+        b.disabled = true;
+        b.classList.remove('selected');
+      });
+      elFoot.className = 'vsw-foot';
+      elFoot.innerHTML = D3_SVG.cchk + '<span>발화 완료 · ' + esc(C.doneNote) + '</span>';
+      var isLast = curIdx >= D3_VSW_CARDS.length - 1;
+      elAction.classList.remove('is-hidden');
+      elAction.innerHTML = isLast
+        ? (stepCompleted ? '<span>처음부터 다시 연습하기</span>' : ('<span>4문항 잠금 완료 · 다음 단계로</span>' + D3_SVG.next))
+        : ('<span>다음 문제</span>' + D3_SVG.next);
+      updateProgUI();
+    }
+
+    function evaluateVswUtterance(rawSaid) {
+      endVswRec();
+      if (cardLocked) return;
+      var C = D3_VSW_CARDS[curIdx];
+      var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z']/g, ' ').replace(/\s+/g, ' ').trim(); };
+      var said = norm(rawSaid);
+      var words = said ? said.split(' ') : [];
+      var pastNorm = norm(C.pastVerb);
+      var wrongNorm = norm(C.wrongVerb);
+      var fullWords = norm(C.fullEn).split(' ');
+      var hasPast = said.indexOf(pastNorm) >= 0;
+      var hasWrong = !hasPast && (said.indexOf(wrongNorm) >= 0 || (pickedIdx !== null && pickedIdx !== C.ansIdx && !said));
+
+      if (hasWrong) {
+        playDay3Chime('err');
+        elWord.textContent = C.wrongVerb;
+        elWord.className = 'vsw-word wrong-shake';
+        elFoot.className = 'vsw-foot err';
+        elFoot.textContent = '이미 일어난 일이에요. 과거형으로 다시 도전!';
+        return;
+      }
+      if (hasPast && words.length <= Math.max(2, pastNorm.split(' ').length)) {
+        playDay3Chime('nudge');
+        if (pickedIdx !== C.ansIdx) {
+          pickedIdx = C.ansIdx;
+          Array.prototype.forEach.call(elOpts.querySelectorAll('.vsw-opt'), function (b, i) { b.classList.toggle('selected', i === C.ansIdx); });
+        }
+        elWord.textContent = C.pastVerb;
+        elWord.className = 'vsw-word filled land-pop';
+        elFoot.className = 'vsw-foot nudge';
+        elFoot.textContent = '좋아요! 이번엔 문장 전체를 말해 보세요.';
+        return;
+      }
+      var hit = 0;
+      fullWords.forEach(function (fw) { if (words.indexOf(fw) >= 0) hit++; });
+      if ((hasPast && hit / fullWords.length >= 0.52) || (window.matchTarget && window.matchTarget(C.fullEn, rawSaid).acc >= 0.62 && !hasWrong)) {
+        lockCurrentCard();
+        return;
+      }
+      playDay3Chime('nudge');
+      elFoot.className = 'vsw-foot nudge';
+      elFoot.textContent = '과거형 동사를 넣어 문장 처음부터 끝까지 다시 말해 보세요.';
+    }
+
+    function shuffleCardToBack(nextIdx) {
+      if (isShuffling) return;
+      if (!elCard.animate) { renderVswCard(nextIdx, false); return; }
+      isShuffling = true;
+      var clone = elCard.cloneNode(true);
+      clone.removeAttribute('data-vcard');
+      Array.prototype.forEach.call(clone.querySelectorAll('[id]'), function (nd) { nd.removeAttribute('id'); });
+      clone.classList.add('vsw-shuffle-clone');
+      clone.style.zIndex = '6';
+      elStage.appendChild(clone);
+
+      renderVswCard(nextIdx, false);
+      elCard.style.zIndex = '4';
+
+      var riseAnim = elCard.animate([
+        { transform: 'translate3d(0, 9px, 0) scale(0.962)', filter: 'brightness(0.97)' },
+        { transform: 'translate3d(0, 4px, 0) scale(0.985)', filter: 'brightness(0.99)', offset: 0.44 },
+        { transform: 'translate3d(0, 0, 0) scale(1)', filter: 'brightness(1)' }
+      ], { duration: 680, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+      var phase1 = clone.animate([
+        { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', boxShadow: '0 14px 30px rgba(25,28,55,0.10)' },
+        { transform: 'translate3d(38%, -26px, 0) rotate(8.5deg) scale(0.945)', boxShadow: '0 22px 42px rgba(25,28,55,0.16)' }
+      ], { duration: 300, easing: 'cubic-bezier(0.24, 0.82, 0.32, 1)', fill: 'forwards' });
+
+      phase1.onfinish = function () {
+        clone.style.zIndex = '1';
+        var phase2 = clone.animate([
+          { transform: 'translate3d(38%, -26px, 0) rotate(8.5deg) scale(0.945)', opacity: 1 },
+          { transform: 'translate3d(0, 15px, 0) rotate(0deg) scale(0.922)', opacity: 0.85 }
+        ], { duration: 370, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        phase2.onfinish = function () {
+          if (clone.parentNode) clone.remove();
+          riseAnim.cancel();
+          elCard.style.transform = '';
+          elCard.style.filter = '';
+          isShuffling = false;
+        };
+      };
+    }
+
+    function goNextVswCard() {
+      if (!cardLocked || isShuffling) return;
+      if (curIdx >= D3_VSW_CARDS.length - 1) {
+        if (!stepCompleted) {
+          stepCompleted = true;
+          elAction.innerHTML = '<span>처음부터 다시 연습하기</span>';
+          if (onStepDone) onStepDone();
+        } else {
+          shuffleCardToBack(0);
+        }
+        return;
+      }
+      shuffleCardToBack(curIdx + 1);
+    }
+
+    function startVswMic() {
+      if (cardLocked) { goNextVswCard(); return; }
+      if (isRecording) { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} return; }
+      var C = D3_VSW_CARDS[curIdx];
+      if (!sttOK()) {
+        if (pickedIdx !== null && pickedIdx !== C.ansIdx) {
+          evaluateVswUtterance(C.wrongVerb);
+        } else {
+          lockCurrentCard();
+        }
+        return;
+      }
+      stopTakePlay();
+      try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
+      isRecording = true;
+      var myTok = ++d3MiniTok;
+      elAction.classList.add('is-hidden');
+      elWave.classList.add('on');
+      elFoot.className = 'vsw-foot';
+      elFoot.innerHTML = '<span>듣고 있어요 · <b>영어 문장 전체</b>를 또렷하게 말해 보세요.</span>';
+
+      var spoke = false, loudMs = 0, voiceMs = 0, lastLoud = 0, recStartAt = Date.now(), lastT = recStartAt, lvNow = 0, meter = false, tapped = false, finishedNow = false;
+      elStop.__tap = function () { tapped = true; try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} };
+      var pStart = window.voice.start(7.2, { short: true, hint: [C.fullEn, C.before + C.wrongVerb + C.after, C.pastVerb, C.wrongVerb] });
+      setTimeout(function () {
+        if (myTok !== d3MiniTok || !box.isConnected) return;
+        try {
+          if (window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) {
+            window.micMeter.start(function (lv) {
+              if (myTok !== d3MiniTok) return;
+              if (lv > 0.002) meter = true;
+              lvNow = Math.min(1, lv * 5.2);
+              window.__qzLvl = lvNow;
+            });
+          }
+        } catch (e) {}
+      }, 200);
+      (function frame() {
+        if (myTok !== d3MiniTok || !box.isConnected) return;
+        var now = Date.now(), dt = now - lastT; lastT = now;
+        if (!meter) {
+          var st = (now - recStartAt) / 1000;
+          window.__qzLvl = Math.max(0.14, 0.36 + 0.24 * Math.sin(st * 8.4) * Math.cos(st * 3.5));
+        }
+        if (lvNow > 0.04) voiceMs += dt;
+        if (lvNow > 0.22) { loudMs += dt; lastLoud = now; if (loudMs >= 180) spoke = true; }
+        if (spoke && !finishedNow && now - lastLoud > 720) { finishedNow = true; try { window.voice.finishNow(); } catch (e) {} }
+        d3MiniRaf = requestAnimationFrame(frame);
+      })();
+
+      pStart.then(function (r) {
+        if (myTok !== d3MiniTok || myCoachTok !== tok) return;
+        var said = (r && r.transcript) || '';
+        var durMs = Date.now() - recStartAt;
+        try { window.voice.stop(false); } catch (e) {}
+        if (r && r.sttError && !/[a-zA-Z]{2,}/.test(said)) {
+          endVswRec();
+          if (r.sttError === 'denied') {
+            if (window.askMicPermission) window.askMicPermission(function () { if (myCoachTok === tok && box.isConnected && !cardLocked) startVswMic(); });
+            else toast('마이크 권한을 허용한 뒤 다시 눌러 주세요');
+            return;
+          }
+          if (r.sttError === 'consent') {
+            if (window.aiConsentPopup) window.aiConsentPopup(function () { if (myCoachTok === tok && box.isConnected && !cardLocked) startVswMic(); }, function () {});
+            else toast('고정밀 AI 음성인식 동의를 켠 뒤 다시 눌러 주세요');
+            return;
+          }
+          techErrs++;
+          if (spoke || (meter && voiceMs >= 900) || (tapped && durMs >= 1200) || techErrs >= 2) {
+            techErrs = 0;
+            if (pickedIdx !== null && pickedIdx !== C.ansIdx) evaluateVswUtterance(C.wrongVerb);
+            else lockCurrentCard();
+            return;
+          }
+          toast(r.sttError === 'offline' ? '오프라인 상태예요: 인터넷 연결을 확인하거나 다시 눌러 말해 주세요' : '음성 인식이 잠시 흔들렸어요: 한 번 더 눌러 소리 내어 말해 주세요');
+          return;
+        }
+        techErrs = 0;
+        evaluateVswUtterance(said);
+      }).catch(function () {
+        if (myTok !== d3MiniTok) return;
+        endVswRec();
+      });
+    }
+
+    box.addEventListener('click', function (e) {
+      var optBtn = e.target.closest('[data-vopt]');
+      if (optBtn) { pickOption(+optBtn.dataset.vopt, optBtn); return; }
+      if (e.target.closest('[data-vreplay]')) { if (!isRecording) speakTarget(D3_VSW_CARDS[curIdx].fullEn); return; }
+      if (e.target.closest('[data-vstop]')) { if (elStop.__tap) elStop.__tap(); else endVswRec(); return; }
+      if (e.target.closest('[data-vact]')) { if (cardLocked) goNextVswCard(); else startVswMic(); }
+    });
+
+    renderVswCard(curIdx, !!inst);
+    if (inst && onStepDone) onStepDone();
+  }
+
+  function openEmo3PracticeModal(onFinish) {
+    if (!sc) { if (onFinish) onFinish(); return; }
+    var oldM = sc.querySelector('.oc-emo3-mask');
+    if (oldM) oldM.remove();
+    var myCoachTok = tok;
+    var sampleEn = 'Everything was going great until I realized I left my bag at a cafe. At first, I panicked because my wallet was inside. But thankfully, a staff member kept it safe for me. I felt so relieved!';
+    var mask = document.createElement('div');
+    mask.className = 'oc-emo3-mask';
+    mask.innerHTML = '<div class="oc-emo3-dlg" role="dialog" aria-modal="true">'
+      + '<div class="oc-emo3-dtop"><h3>내 경험으로 바꿔 말해 보세요</h3><button type="button" class="oc-emo3-dx" data-emox aria-label="닫기">' + IC.x + '</button></div>'
+      + '<p class="oc-emo3-dsub">카페에 가방을 두고 왔을 때나 지갑을 깜빡했을 때를 떠올리며 아래 3단계 흐름으로 소리 내어 말해 보세요.</p>'
+      + '<div class="oc-emo3-steps">'
+      +   '<div class="oc-emo3-srow"><small>1단계 · 순조로운 시작</small><p><b>Everything was going great</b> until I left my bag at a café.</p></div>'
+      +   '<div class="oc-emo3-srow"><small>2단계 · 돌발 상황과 당황</small><p><b>At first, I panicked</b> because my wallet was inside.</p></div>'
+      +   '<div class="oc-emo3-srow"><small>3단계 · 해결과 안도</small><p>But <b>thankfully,</b> the staff kept it safe. <b>I felt so relieved!</b></p></div>'
+      + '</div>'
+      + '<div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button type="button" class="oc-emo3-say" style="background:#F3F4F8" data-emosample>' + D3_SVG.vol + '<span>가방 예시 발음 듣기</span></button></div>'
+      + '<div class="oc-emo3-microw">'
+      +   '<button type="button" class="oc-emo3-mbtn" data-emomic>' + D3_SVG.mic + '<span>마이크 켜고 내 경험 말해 보기</span></button>'
+      +   '<div class="vsw-wave-btn" data-emowave><div class="vsw-wave-cv-wrap"><canvas id="emoWvc"></canvas></div><button type="button" class="vsw-stop-btn" data-emostop aria-label="말하기 완료"><span class="vsw-stop-sq"></span></button></div>'
+      + '</div>'
+      + '<p class="oc-emo3-fb" data-emofb></p>'
+      + '<button type="button" class="oc-emo3-cta" data-emodone><span>연습 완료 · 내 만능 대본 열기</span>' + D3_SVG.arrCta + '</button>'
+      + '</div>';
+    sc.appendChild(mask);
+
+    var mBtn = mask.querySelector('[data-emomic]');
+    var wBtn = mask.querySelector('[data-emowave]');
+    var sBtn = mask.querySelector('[data-emostop]');
+    var fbEl = mask.querySelector('[data-emofb]');
+    var recOn = false;
+
+    function stopEmoMic() {
+      recOn = false;
+      stopDay3MiniRec();
+      try { if (window.voice && window.voice.on) window.voice.stop(false); else if (window.micMeter) window.micMeter.release(); } catch (e) {}
+      wBtn.classList.remove('on');
+      mBtn.classList.remove('is-hidden');
+    }
+    function closeEmoModal(doneNow) {
+      stopEmoMic();
+      if (mask.parentNode) mask.remove();
+      if (doneNow && onFinish) onFinish();
+    }
+
+    function startEmoMic() {
+      if (recOn) { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} return; }
+      if (!sttOK()) {
+        playDay3Chime('pass');
+        fbEl.textContent = '3단계 감정 공식 연습 완료! 아래 버튼으로 내 만능 대본을 열어보세요.';
+        return;
+      }
+      stopTakePlay();
+      try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
+      recOn = true;
+      var myTok = ++d3MiniTok;
+      mBtn.classList.add('is-hidden');
+      wBtn.classList.add('on');
+      fbEl.style.color = '#6656B2';
+      fbEl.textContent = '듣고 있어요 · 3단계 감정 표현을 넣어 자유롭게 말해 보세요.';
+
+      var recStartAt = Date.now(), lastT = recStartAt, lvNow = 0, meter = false, spoke = false, loudMs = 0, lastLoud = 0, finishedNow = false;
+      sBtn.__tap = function () { try { window.voice && window.voice.finishNow && window.voice.finishNow(); } catch (e) {} };
+      var pStart = window.voice.start(16, { hint: [sampleEn, 'Everything was going great', 'At first I panicked', 'thankfully', 'I felt so relieved'] });
+      setTimeout(function () {
+        if (myTok !== d3MiniTok || !mask.isConnected) return;
+        try {
+          if (window.micMeter && ((window.micMeter.usable && window.micMeter.usable()) || window.__andSrOnly)) {
+            window.micMeter.start(function (lv) {
+              if (myTok !== d3MiniTok) return;
+              if (lv > 0.002) meter = true;
+              lvNow = Math.min(1, lv * 5.2);
+              window.__qzLvl = lvNow;
+            });
+          }
+        } catch (e) {}
+      }, 200);
+      (function frame() {
+        if (myTok !== d3MiniTok || !mask.isConnected) return;
+        var now = Date.now(), dt = now - lastT; lastT = now;
+        if (!meter) {
+          var st = (now - recStartAt) / 1000;
+          window.__qzLvl = Math.max(0.14, 0.36 + 0.24 * Math.sin(st * 8.2) * Math.cos(st * 3.4));
+        }
+        if (lvNow > 0.22) { loudMs += dt; lastLoud = now; if (loudMs >= 220) spoke = true; }
+        if (spoke && !finishedNow && now - lastLoud > 1300) { finishedNow = true; try { window.voice.finishNow(); } catch (e) {} }
+        d3MiniRaf = requestAnimationFrame(frame);
+      })();
+
+      pStart.then(function (r) {
+        if (myTok !== d3MiniTok || myCoachTok !== tok) return;
+        var said = String((r && r.transcript) || '').trim();
+        try { window.voice.stop(false); } catch (e) {}
+        stopEmoMic();
+        playDay3Chime('pass');
+        fbEl.style.color = '#16765D';
+        fbEl.textContent = said
+          ? ('좋아요! 감정 3단 공식이 생생하게 살아났어요 (' + said.slice(0, 56) + (said.length > 56 ? '...' : '') + ')')
+          : '감정 3단 흐름 발화 연습 완료! 이제 아래 내 만능 대본을 열어보세요.';
+      }).catch(function () {
+        if (myTok !== d3MiniTok) return;
+        stopEmoMic();
+      });
+    }
+
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask || e.target.closest('[data-emox]')) { closeEmoModal(false); return; }
+      if (e.target.closest('[data-emosample]')) { if (!recOn) speakTarget(sampleEn); return; }
+      if (e.target.closest('[data-emomic]')) { startEmoMic(); return; }
+      if (e.target.closest('[data-emostop]')) { if (sBtn.__tap) sBtn.__tap(); else stopEmoMic(); return; }
+      if (e.target.closest('[data-emodone]')) { closeEmoModal(true); }
+    });
+  }
+
+  function day3EmotionFormulaCard(n, D, onStepDone, inst) {
+    var stepDone = !!inst;
+    var beforeSpeak = 'My phone died at a cafe. I asked a staff member for a charger. They lent me one, and I charged my phone.';
+    var afterSpeak = 'Everything was going great until my phone suddenly died at a cafe. At first, I panicked because I needed my phone to pay. But thankfully, a staff member lent me a charger. I felt so relieved!';
+    var gradId = 'ocEmo3Grad_' + Math.floor(Math.random() * 1e6);
+
+    var el = block('<article class="oc-emo3">'
+      + '<div class="oc-emo3-eyebrow">' + D3_SVG.bulb + '<span>핵심 원리</span></div>'
+      + '<h3 class="oc-emo3-title">과거 경험을 살리는 감정 3단 공식</h3>'
+      + '<p class="oc-emo3-lead">같은 사건도 그때의 기분이 어떻게 달라졌는지 말하면 더 생생해져요.</p>'
+      + '<div class="oc-emo3-frames">'
+      +   '<div class="oc-emo3-frame"><div class="oc-emo3-art"><img src="media/day3-emo-01-coffee.webp?v=122" alt="순조로운 시작"></div><b>순조로운 시작</b><span>Everything was going great.</span></div>'
+      +   '<div class="oc-emo3-frame"><div class="oc-emo3-art"><img src="media/day3-emo-02-battery.webp?v=122" alt="돌발 상황과 당황"></div><b>돌발 상황과 당황</b><span>At first, I panicked.</span></div>'
+      +   '<div class="oc-emo3-frame"><div class="oc-emo3-art"><img src="media/day3-emo-03-charging.webp?v=122" alt="해결과 안도"></div><b>해결과 안도</b><span>I felt so relieved.</span></div>'
+      + '</div>'
+      + '<svg class="oc-emo3-graph" viewBox="0 0 644 84" aria-hidden="true">'
+      +   '<defs><linearGradient id="' + gradId + '"><stop stop-color="#6656b2"/><stop offset=".5" stop-color="#de7951"/><stop offset="1" stop-color="#23826e"/></linearGradient></defs>'
+      +   '<path d="M20 40H624" stroke="#e1e4ed" stroke-dasharray="4 5"/>'
+      +   '<path d="M103 20C191 20 232 68 322 68S465 16 541 16" fill="none" stroke="url(#' + gradId + ')" stroke-width="3.5"/>'
+      +   '<circle cx="103" cy="20" r="10" fill="#6656b2" opacity=".13"/><circle cx="103" cy="20" r="5.5" fill="#6656b2"/>'
+      +   '<circle cx="322" cy="68" r="10" fill="#de7951" opacity=".13"/><circle cx="322" cy="68" r="5.5" fill="#de7951"/>'
+      +   '<circle cx="541" cy="16" r="10" fill="#23826e" opacity=".13"/><circle cx="541" cy="16" r="5.5" fill="#23826e"/>'
+      + '</svg>'
+      + '<section class="oc-emo3-sec">'
+      +   '<h4 class="oc-emo3-h2">같은 경험, 어떻게 다르게 들릴까요?</h4>'
+      +   '<div class="oc-emo3-box">'
+      +     '<div class="oc-emo3-row"><b class="oc-emo3-bhead"><span>BEFORE</span>사건만 나열한 답변</b><button type="button" class="oc-emo3-say" data-emosay="before">' + D3_SVG.vol + '<span>듣기</span></button></div>'
+      +     '<div class="oc-emo3-en">My phone died at a café. I asked a staff member for a charger. They lent me one, and I charged my phone.</div>'
+      +   '</div>'
+      +   '<div class="oc-emo3-box is-after">'
+      +     '<div class="oc-emo3-row"><b class="oc-emo3-bhead"><span>AFTER</span>감정과 이유를 담은 답변</b><button type="button" class="oc-emo3-say" data-emosay="after">' + D3_SVG.vol + '<span>듣기</span></button></div>'
+      +     '<div class="oc-emo3-en"><mark>Everything was going great</mark> until my phone suddenly died at a café.<br><mark>At first, I panicked</mark> because I needed my phone to pay.<br>But <mark>thankfully,</mark> a staff member lent me a charger. <mark>I felt so relieved!</mark></div>'
+      +   '</div>'
+      + '</section>'
+      + '<div class="oc-emo3-tip"><img src="media/day3-emo-avatar.webp?v=122" alt="오달이"><div><b>오달이의 한마디</b><p>카페에 가방을 두고 왔을 때도 이 세 단계로 말해 보세요.</p></div></div>'
+      + '<button type="button" class="oc-emo3-cta" data-emocta>' + D3_SVG.micCta + '<span>내 경험으로 바꿔 말해 보기</span>' + D3_SVG.arrCta + '</button>'
+      + '</article>', inst);
+
+    el.addEventListener('click', function (e) {
+      var sb = e.target.closest('[data-emosay]');
+      if (sb) {
+        speakTarget(sb.dataset.emosay === 'after' ? afterSpeak : beforeSpeak);
+        return;
+      }
+      if (e.target.closest('[data-emocta]')) {
+        openEmo3PracticeModal(function () {
+          if (!stepDone) {
+            stepDone = true;
+            if (onStepDone) onStepDone();
+          }
+        });
+      }
+    });
+
+    if (inst && onStepDone) onStepDone();
+  }
+
   window.odalCoachState = function () {
     var d = P.load(), td = P.day(), mx = Math.max(d.max || 0, td);
     return { cur: cur != null ? cur : td, today: td, max: Math.min(14, mx), days: DAYS, st: function (i) { return P.st(i); } };
