@@ -41961,15 +41961,63 @@ window.DEFAV = [
     }
   ];
 
-  /* ---------- 4. 일차별 라운지 매핑 교정 및 15일 Warm-up 자동 주입 ---------- */
+  /* ---------- 4. 일차별 라운지 매핑 교정 및 15일 Warm-up 주입 (원본 Day 4 데이터를 Day 1로 이동 · 원본 Day 6 100% 보존) ---------- */
+  var ASK_LINES = [
+    "수업 시작 전에 입부터 가볍게 풀어보쟈! 시험장에서 갑자기 머리가 하얘질 때 조용히 멈춰 있으면 바로 감점이거든ㅠ 원어민들이 숨 고를 때 쓰는 **3초 시간 벌기 표현 3가지**를 입에 먼저 붙여보자규!",
+    "",
+    "루틴 들어가기 전에 입풀기 타임!! 한 답변 안에서 `'because'` 만 네 번씩 반복하면 문장 구조 점수가 IM2에 묶여버령ㅠ 이유를 세련되게 이어 주는 **원어민 원인 표현 3가지**로 먼저 입을 풀어보쟈!",
+    "과거 에피소드 들어가기 전에 필수 워밍업!! 사건만 건조하게 나열하면 IH가 절대 안 나오거든ㅠ 채점관이 제일 좋아하는 **생생한 과거 감정 리액션 3가지**를 먼저 입에 장착해보쟈!",
+    "스위치 배우기 전에 입부터 달궈볼까?! 단문만 툭툭 끊어 말하면 아무리 길게 말해도 IM3 벽을 못 넘어ㅠ 입만 열면 자동으로 복문 가산점이 켜지는 **만능 복문 뼈대 3가지**를 먼저 말해봐!",
+    "오늘 수업 전에 꿀팁 워밍업 하나!! 답변 끝날 때마다 어색하게 `'Thank you'` 나 `'That's all'` 로 끊으면 시험 티가 확 나거든ㅠ 여운 있게 착지하는 **원어민 감성 마무리 3가지**를 입에 붙여보쟈!",
+    "",
+    "11번 질문 폭격 들어가기 전에 입풀기!! 똑같은 `'Can you tell me'` 만 반복하면 점수가 아깝거든ㅠ 상대방에게 예의 바르고 자연스럽게 물어보는 **원어민 쿠션 의문문 3가지**부터 입에 붙이쟈!",
+    "12번 수습 들어가기 전에 워밍업!! 다짜고짜 `'I'm sorry'` 만 연발하면 대안 점수가 비어버령ㅠ 아쉬운 감정을 담아 사정을 설명하고 대안을 꺼내는 **핵심 표현 3가지**를 먼저 연습해보쟈!",
+    "13번 합체 들어가기 전에 입풀기!! 12번 상황극이 끝나자마자 당황하지 않고 내 실제 과거 경험으로 자연스럽게 기어를 꺾어주는 **경험 소환 브릿지 3가지**를 먼저 입에 붙여보쟈!",
+    "14·15번 어드밴스 들어가기 전에 워밍업!! 어려운 시사 단어 없어도 과거와 현재 시제 대비만 선명하면 점수가 확 뛰거든★ 채점관이 귀를 쫑긋 세우는 **시제 대조·방패 표현 3가지**를 말해봐!",
+    "첫 15문항 풀세트 출정 전에 입 근육 예열!! 40분 동안 말하다가 문장이 살짝 꼬여도 멈추지 않고 매끄럽게 다시 이어 가는 **응급 복구 표현 3가지**를 입에 붙이고 출발하쟈!",
+    "약점 타격 들어가기 전에 가산점 워밍업!! 실전에서 실수로 시제가 흔들려도 당황하지 마! 스스로 자연스럽게 고쳐 말하는 **자가 교정 표현 3가지**가 오히려 IH 가산점 포인트거든ㅎㅎ",
+    "최종 리허설 전에 히든 워밍업!! 15번 마지막에 에바한테 질문하라고 할 때 짧게 `'How about you?'` 한 마디만 던지면 아깝잖아ㅠ 채점관 귀를 사로잡는 **완결형 역질문 3가지**를 입에 붙이쟈!",
+    "마지막 수업 시작 전에 기분 좋게 텐션 업!! 고사장에서 헤드셋 쓰고 첫 문장 뗄 때 목소리가 떨리지 않도록 자신감 올려주는 **첫 5초 오프닝 3가지**를 밝게 말해보쟈!"
+];
+  var origDay4Like = null;
+  var origDay6Like = null;
   function patchDays() {
     var DAYS = window.ODAL_DAYS;
     if (!DAYS || !DAYS.length) return;
+    if (!origDay4Like && DAYS[4] && DAYS[4].likeDrill) {
+      origDay4Like = JSON.parse(JSON.stringify(DAYS[4].likeDrill));
+    }
+    if (!origDay6Like && DAYS[6] && DAYS[6].likeDrill) {
+      origDay6Like = JSON.parse(JSON.stringify(DAYS[6].likeDrill));
+    }
     for (var n = 0; n < DAYS.length; n++) {
       var D = DAYS[n];
       if (!D) continue;
-      if (WARMUPS[n]) {
-        D.likeDrill = WARMUPS[n];
+      if (n === 1 && origDay4Like) {
+        D.likeDrill = {
+          title: origDay4Like.title || "'I like ~' 대신 쓰는 고득점 표현 3선",
+          ask: origDay4Like.ask,
+          praise: origDay4Like.praise,
+          guideSub: WARMUPS[1].guideSub,
+          items: origDay4Like.items
+        };
+      } else if (n === 6 && origDay6Like) {
+        D.likeDrill = {
+          title: origDay6Like.title || "'I think ~' 대신 쓰는 고득점 표현 3선",
+          ask: origDay6Like.ask,
+          praise: origDay6Like.praise,
+          guideSub: WARMUPS[6].guideSub,
+          items: origDay6Like.items
+        };
+      } else if (WARMUPS[n]) {
+        var w = WARMUPS[n];
+        D.likeDrill = {
+          title: w.title,
+          ask: ASK_LINES[n] || w.intro,
+          praise: w.praise,
+          guideSub: w.guideSub,
+          items: w.items
+        };
       }
       if (n === 2 && D.lounge && D.lounge.exp) {
         D.lounge.exp = { cat: 'routine', label: '일상 · 주말 루틴 필수표현' };
@@ -48308,7 +48356,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (!st.main) { if (cb) cb(); return; }
     log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });   /* 패자부활 등으로 미완료 미션이 떠 있었으면 마무리 멘트 전에 뺀다 */
     var next = n >= 14 ? L.finish : (n <= 1 && d.max > d.cur ? L.early : L.doneToday);
-    say((st.main === 'gold' ? L.gold : L.pass) + '|||' + next, function () { missionBarV2(n, instant); if (cb) cb(); }, instant);
+    say((st.main === 'gold' ? L.gold : L.pass) + '|||' + next, function () { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, instant); if (cb) cb(); }, instant);
   }
 
   /* ================= 2026-11-13 리빌딩: Day 0 ~ 4 (교재 필수 정독 잠금 · 4단 완전체 템플릿 · 자율 훈련 라운지) ================= */
@@ -48513,25 +48561,23 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     return '<div class="oc3p-phead"><span>' + esc(GROUP_LAB[k] || '내 상황 블록 고르기 (즉시 고급 음성 적용)') + '</span><span class="oc3p-unlim">무제한 변경</span></div><div class="oc3p-pwrap">' + chips + '</div>' + tuneBox;
   }
   function v2Card(k, o, saved, swapLabel) {
-    var B2 = SHORT_BADGE[k] || ['1단 도입', '2단 전개', '3단 핵심', '4단 엔딩'];
+    var L2 = STEPLAB[k] || SHORT_BADGE[k] || ['1단 도입', '2단 전개', '3단 핵심', '4단 마무리'];
     var isTr = k === 'trouble', has3 = !!o.step3En;
     var parts = isTr ? [[o.step1En, o.step1Ko, false], [o.coreEn, o.coreKo, true], [o.closeEn, o.closeKo, false]]
       : has3 ? [[o.step1En, o.step1Ko, false], [o.coreEn, o.coreKo, true], [o.step3En, o.step3Ko, false], [o.closeEn, o.closeKo, false]]
       : [[o.step1En, o.step1Ko, false], [o.step2En, o.step2Ko, false], [o.coreEn, o.coreKo, true], [o.closeEn, o.closeKo, false]];
-    var headTitle = BUILDER_H3[k] || o.title;
-    return '<div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(headTitle) + '</h3><button type="button" class="oc3p-ulbtn" data-listenall="' + esc(k) + '">모범답안 전체듣기</button></div>'
+    return '<div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(o.title) + '</h3>' + lvSeg() + '</div>'
+      + '<div class="oc3p-hd2"><p class="oc3p-sub" style="margin:0">' + esc(BUILDER_H3[k] || '보라색 블록을 눌러 내 실제 상황으로 바꿔보세요') + '</p><button type="button" class="oc3p-ulbtn" data-listenall="' + esc(k) + '">모범답안 전체듣기</button></div>'
       + '<div class="oc3p-script">' + parts.map(function (p, i) {
         if (!p[0]) return '';
         var lineBody = p[2] ? formatCoreSlotHTML(p[0], o.coreRawEn) : hk(p[0]);
-        return '<div class="oc3p-sline' + (p[2] ? ' is-slot' : ' is-lock') + '"><span class="oc3p-lbadge">' + esc(B2[i] || ('단계 ' + (i + 1))) + '</span>' + lineBody + '</div>';
+        return '<div class="oc3p-sline' + (p[2] ? ' is-slot' : ' is-lock') + '"><span class="oc3p-lbadge">' + esc(L2[i] || ('단계 ' + (i + 1))) + '</span>' + lineBody + (p[1] ? '<p class="oc3p-sko">' + esc(p[1]) + '</p>' : '') + '</div>';
       }).join('')
-      + '<div class="oc3p-kotog-row"><button type="button" class="oc3p-kotog" data-kotog="1">한글 해석 보기</button></div>'
-      + '<div class="oc3p-kobox" data-kobox hidden>' + parts.map(function (p, i) {
-        if (!p[1]) return '';
-        return '<p><b>' + esc(B2[i] || '') + '</b> ' + esc(p[1]) + '</p>';
-      }).join('') + '</div>'
       + '</div>'
-      + personaChipsHTML(k, o);
+      + personaChipsHTML(k, o)
+      + (k === 'routine' ? tipsHTML(window.odalV2().routine.tips) : '')
+      + (k === 'origin' && window.odalV2().origin.tips ? '<span class="lab" style="margin-top:14px">' + esc(window.odalV2().origin.tipsLab) + '</span>' + tipsHTML(window.odalV2().origin.tips) : '')
+      + '<div class="row" style="align-items:center;justify-content:space-between;margin-top:12px"><span class="oc3p-stat' + (saved ? ' is-green' : '') + '">' + (saved ? '내 대본 말하기에 저장됨' : '내 상황에 맞는 블록을 고른 뒤 저장해 주세요') + '</span>' + (saved ? '' : '<button type="button" class="ocp pri" data-save>템플릿에 저장하기</button>') + '</div>';
   }
   function switchParts() {
     var lv = P.lv(), S = window.odalV2(lv).sw, sp = P.v2Cur('space'), fx = S.cafeFix && S.cafeFix[sp.idx];
@@ -48612,38 +48658,45 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (k === 'switch') return switchCard(n, cb, instant);
     if (k === 'intro') { surveyCard(n, instant); return bagBuild(n, { bag: { key: 'intro' } }, function () { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); }, instant); }
     if (D.bag.tabs2) return tabs2Card(n, D, cb, instant);
-    if (k === 'gift') { if (window.ODAL_SECRET_GIFT_LIVE) { P.giftOpen(); giftCard(); paintGift(); } else if (P.markGiftWait) P.markGiftWait(); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); return; }   /* Day 11 */
+    if (k === 'gift') { if (window.ODAL_SECRET_GIFT_LIVE) { P.giftOpen(); giftCard(); paintGift(); } else if (P.markGiftWait) P.markGiftWait(); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); return; }
     if (k === 'weak') return weakCard(n, cb, D, instant);
     if (k === 'eva') return evaCard(n, cb, instant);
     if (k === 'eve') return eveCard(n, cb, instant);
     if (k === 'q13') return q13Card(n, cb, instant);
-    var saved = P.bag(k) && P.bag(k).coreEn ? P.bag(k) : null, o = saved || P.v2Bag(k, P.assigned()[k]);
+    var o = (P.bag(k) && P.bag(k).coreEn) ? P.bag(k) : P.v2Bag(k, P.assigned()[k]);
+    if (P.st(n).bagOk && (!P.bag(k) || !P.bag(k).coreEn)) P.saveBag(k, o);
+    var saved = (P.st(n).bagOk && P.bag(k) && P.bag(k).coreEn) ? P.bag(k) : null;
     if (D.bag.tabs) return personTabs(n, D, cb, instant, saved, o);
     var card = block('<div class="occard">' + v2Card(k, o, !!saved, D.bag.swap) + '</div>', instant);
     card.addEventListener('click', function (e) {
-      var kt = e.target.closest('[data-kotog]');
-      if (kt) { var kb = card.querySelector('[data-kobox]'); if (kb) { kb.hidden = !kb.hidden; kt.textContent = kb.hidden ? '한글 해석 보기' : '한글 해석 접기'; } return; }
-      if (e.target.closest('[data-slotcycle]')) { var ni = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni); o = P.v2Bag(k, ni); P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); card.innerHTML = v2Card(k, o, true, D.bag.swap); if (o.coreRawEn) speakTarget(o.coreRawEn); return; }
+      if (e.target.closest('[data-slotcycle]')) {
+        var ni = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni); o = P.v2Bag(k, ni);
+        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
+        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
+        if (o.coreRawEn) speakTarget(o.coreRawEn);
+        return;
+      }
       var la = e.target.closest('[data-listenall]');
       if (la) { stopRadio(); window.ttsSpeakSeq(sents(o.en)); return; }
       var pc = e.target.closest('[data-pidx]');
       if (pc) {
         var pi = +pc.dataset.pidx; P.setAssigned(k, pi); o = P.v2Bag(k, pi);
-        P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true);
-        card.innerHTML = v2Card(k, o, true, D.bag.swap);
+        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
+        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
         return;
       }
       var ab = e.target.closest('[data-aitune]');
       if (ab && window.ODAL_3P && window.ODAL_3P.aiTuneSlot) {
         var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
         if (!kw) { toast('내 상황을 한글 키워드로 짧게 적어주세요'); if (inp) inp.focus(); return; }
+        var wasSaved = !!saved;
         ab.disabled = true; ab.textContent = '변환 중';
         window.ODAL_3P.aiTuneSlot(n, k, kw, o).then(function (tuned) {
           o = tuned; P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true);
           card.innerHTML = v2Card(k, o, true, D.bag.swap);
           toast('내 이야기로 맞춤 변환되어 대본에 저장됐어요!');
           if (o.coreEn) speakTarget(o.coreEn);
-          if (cb) cb();
+          if (!wasSaved) { lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
         }).catch(function (err) {
           ab.disabled = false; ab.textContent = 'AI 변환';
           toast((err && err.message) || '지금은 변환할 수 없어요');
@@ -48652,15 +48705,19 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       }
       if (e.target.closest('[data-swap]')) {
         var i = (o.idx + 1) % 5; P.setAssigned(k, i); o = P.v2Bag(k, i);
-        P.saveBag(k, o); saved = o; plant(n, D, true);
-        card.innerHTML = v2Card(k, o, true, D.bag.swap);
+        if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); }
+        card.innerHTML = v2Card(k, o, !!saved, D.bag.swap);
         return;
       }
-      if (e.target.closest('[data-save]')) { P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap); P.set(n, { bagOk: Date.now() }); plant(n, D); lastLive = { kind: 'save', at: nowMs() }; if (cb) cb(); }
+      if (e.target.closest('[data-save]')) {
+        P.saveBag(k, o); saved = o; card.innerHTML = v2Card(k, o, true, D.bag.swap);
+        P.set(n, { bagOk: Date.now() }); plant(n, D);
+        lastLive = { kind: 'save', at: nowMs() };
+        if (cb) cb();
+      }
     });
-    if (!saved) { P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); }
-    else { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); }
-    if (cb) cb();
+    if (instant) { if (cb) cb(); }
+    else if (saved) { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); if (cb) cb(); }
   }
   /* 2026-11-13 Day 6: 탭 1 만능 인물 템플릿(저장) · 탭 2 장소형 · 탭 3 생활·절차형 돌발 납치 미리보기 + 돌발 30종 5분류 매칭표 */
   function hijackParts() {
@@ -48688,10 +48745,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
       var kt2 = e.target.closest('[data-kotog]');
       if (kt2) { var kb2 = card.querySelector('[data-kobox]'); if (kb2) { kb2.hidden = !kb2.hidden; kt2.textContent = kb2.hidden ? '한글 해석 보기' : '한글 해석 접기'; } return; }
-      if (e.target.closest('[data-slotcycle]')) { var ni2 = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni2); o = P.v2Bag(k, ni2); P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); paint(); if (o.coreRawEn) speakTarget(o.coreRawEn); return; }
+      if (e.target.closest('[data-slotcycle]')) { var ni2 = ((o.idx || 0) + 1) % 5; P.setAssigned(k, ni2); o = P.v2Bag(k, ni2); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); if (o.coreRawEn) speakTarget(o.coreRawEn); return; }
       if (e.target.closest('[data-listenall]')) { stopRadio(); window.ttsSpeakSeq(sents(o.en)); return; }
       var pc = e.target.closest('[data-pidx]');
-      if (pc) { var pi = +pc.dataset.pidx; P.setAssigned(k, pi); o = P.v2Bag(k, pi); P.saveBag(k, o); saved = o; P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); plant(n, D, true); paint(); return; }
+      if (pc) { var pi = +pc.dataset.pidx; P.setAssigned(k, pi); o = P.v2Bag(k, pi); if (saved) { P.saveBag(k, o); saved = o; plant(n, D, true); } paint(); return; }
       var ab = e.target.closest('[data-aitune]');
       if (ab && window.ODAL_3P) {
         var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
@@ -48723,10 +48780,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; paint(); return; }
       var kt3 = e.target.closest('[data-kotog]');
       if (kt3) { var kb3 = card.querySelector('[data-kobox]'); if (kb3) { kb3.hidden = !kb3.hidden; kt3.textContent = kb3.hidden ? '한글 해석 보기' : '한글 해석 접기'; } return; }
-      if (e.target.closest('[data-slotcycle]') && cur[tab]) { var cS = cur[tab], ni3 = ((cS.o.idx || 0) + 1) % 5; P.setAssigned(tab, ni3); cS.o = P.v2Bag(tab, ni3); P.saveBag(tab, cS.o); cS.saved = true; plantKey(tab, v2Pairs(tab), true); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); paint(); if (cS.o.coreRawEn) speakTarget(cS.o.coreRawEn); return; }
+      if (e.target.closest('[data-slotcycle]') && cur[tab]) { var cS = cur[tab], ni3 = ((cS.o.idx || 0) + 1) % 5; P.setAssigned(tab, ni3); cS.o = P.v2Bag(tab, ni3); if (cS.saved) { P.saveBag(tab, cS.o); plantKey(tab, v2Pairs(tab), true); } paint(); if (cS.o.coreRawEn) speakTarget(cS.o.coreRawEn); return; }
       if (e.target.closest('[data-listenall]') && cur[tab]) { stopRadio(); window.ttsSpeakSeq(sents(cur[tab].o.en)); return; }
       var pc = e.target.closest('[data-pidx]');
-      if (pc && cur[tab]) { var c0 = cur[tab], pi = +pc.dataset.pidx; P.setAssigned(tab, pi); c0.o = P.v2Bag(tab, pi); P.saveBag(tab, c0.o); c0.saved = true; plantKey(tab, v2Pairs(tab), true); P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); paint(); return; }
+      if (pc && cur[tab]) { var c0 = cur[tab], pi = +pc.dataset.pidx; P.setAssigned(tab, pi); c0.o = P.v2Bag(tab, pi); if (c0.saved) { P.saveBag(tab, c0.o); plantKey(tab, v2Pairs(tab), true); } paint(); return; }
       var ab = e.target.closest('[data-aitune]');
       if (ab && cur[tab] && window.ODAL_3P) {
         var inp = card.querySelector('.oc3p-tune-inp'), kw = inp ? inp.value.trim() : '';
@@ -48887,7 +48944,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   gbar.addEventListener('click', function (e) {
     var b = e.target.closest('[data-gb]'); if (!b || b.disabled || !gate) return;
     var g = gate; gate = null; clearInterval(gateIv); gbar.hidden = true;
-    if (b.dataset.gb === 'done' || b.dataset.gb === 'test') P.set(g.n, { guideRead: Date.now() });
+    if (b.dataset.gb === 'done' || b.dataset.gb === 'test') { P.set(g.n, { guideRead: Date.now() }); if (isP1Done(P.st(g.n))) periodByDay[g.n] = 2; }
     open();
   });
   var onGuideScroll = function () { if (gate && !gate.scrolled && scrolledOK()) gate.scrolled = true; };
@@ -49271,7 +49328,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         + items.map(function (it, i) {
           return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '"><div class="ocld-top"><span class="ocld-pat">' + esc(it.pat) + '</span><span class="ocld-mean">' + esc(it.mean) + '</span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
             + '<button type="button" class="' + pillCls(i, false) + '" data-ldp="' + i + '"' + (counts[i] <= 0 ? ' disabled' : '') + '>' + pillInner(i, false) + '</button></div>';
-        }).join('') + '</div>', true);
+        }).join('') + '</div>', inst);
       var pills = card.querySelectorAll('.ocld-pill'), cur0 = -1, techErrs = items.map(function () { return 0; });
       function paintAllPills() {
         for (var j = 0; j < pills.length; j++) {
@@ -49292,8 +49349,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         if (allDone()) {
           P.set(n, { likeCounts: counts.slice(), likeDrillDone: Date.now() });
           paintPeriodTabs(n);
-          toast('입풀기 3선 완료! 아래 교재를 정독해 주세요.');
-          if (cb) cb();
+          lastLive = { kind: 'pass', at: nowMs() };
+          say(T.praise, cb);
         } else {
           P.set(n, { likeCounts: counts.slice() });
         }
@@ -49379,7 +49436,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         var tx = e.target.closest('[data-ldsay]');
         if (tx && cur0 < 0) speakTarget(items[+tx.dataset.ldsay].en);
       });
-      if (inst || allDone()) { if (cb) cb(); }
+      if (inst || allDone()) { if (finished && !inst) { say(T.praise, cb); } else if (finished) { say(T.praise, cb, true); } else if (cb) { cb(); } }
     };
 
     if (skipAskBubble) {
@@ -49420,15 +49477,18 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .oc3p-tabs button.on{background:#17181E;color:#FFFFFF}'
     + '#sc-coach .oc3p-tabs button.on .num{background:#6D5EF5;color:#FFFFFF}'
     /* 오달이 말풍선 흰색 유지 & 시안 동일 타이포그래피 */
-    + '#sc-coach .obask.oc3p-intro{margin-top:16px;max-width:94%}'
+    + '#sc-coach #ocLog > .obask:first-child,#sc-coach .obask.oc3p-intro{margin-top:16px}'
     + '#sc-coach .obbub{background:#FFFFFF!important;border:1px solid #E6E8EE!important;border-radius:18px!important;border-top-left-radius:7px!important;padding:12px 15px!important;font-size:14px!important;line-height:1.56!important;color:#1B1C22!important;box-shadow:0 2px 8px rgba(17,19,28,.04)!important}'
     + '#sc-coach .obbub b{font-weight:800;color:#111217}'
     /* 시스템 박스 · 대본 박스 · 설명 박스 직각사각형(border-radius: 0) + 알약 서브타이틀 제거 + 18px 메인 타이틀 + 검정 진행도 */
     + '#sc-coach .occard,#sc-coach .oc3p-script,#sc-coach .oc3p-gaterow,#sc-coach .oc3p-tune,#sc-coach .oc3p-recall-dark,#sc-coach .oc3p-boss{border-radius:0!important}'
     + '#sc-coach .occard{margin-top:14px;background:#FFFFFF!important;border:1px solid #E7E9EF!important;box-shadow:0 3px 14px rgba(17,19,28,.045)!important;padding:17px 16px 16px!important}'
     + '#sc-coach .occard h4{display:none!important}'
+    + '#sc-coach .ocrec-hd h4,#sc-coach .ocgrad h4{display:block!important;margin:0!important;font-size:16px!important;font-weight:800!important;color:#15161C!important}'
     + '#sc-coach .occard h3,#sc-coach .oc3p-h3{margin:0!important;font-size:18px!important;font-weight:800!important;line-height:1.35!important;letter-spacing:-0.42px!important;color:#15161C!important;word-break:keep-all}'
-    + '#sc-coach .oc3p-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}'
+    + '#sc-coach .oc3p-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}'
+    + '#sc-coach .oc3p-hd2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}'
+    + '#sc-coach .oc3p-sko{margin:3px 0 6px;font-size:12px;line-height:1.52;color:#7A7E8C;font-weight:500}'
     + '#sc-coach .oc3p-stat{font-size:12px!important;font-weight:800!important;color:#17181E!important;white-space:nowrap;line-height:1.45;padding-top:2px}'
     + '#sc-coach .oc3p-stat.is-green{color:#267339!important}'
     + '#sc-coach .oc3p-sub{margin:0 0 10px;font-size:12.8px;line-height:1.5;color:#666A78;word-break:keep-all}'
@@ -49587,7 +49647,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
 
   function isP1Done(st) { return !!(st && st.likeDrillDone && st.guideRead); }
-  function isP2Done(st) { return !!(st && st.bagOk && (st.recallDone || st.brief)); }
+  function isP2Done(st) { return !!(st && st.bagOk && st.brief); }
   function isP3Done(st) { return !!(st && st.main); }
 
   function pickDefaultPeriod(n, st) {
@@ -49664,10 +49724,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       +   '<p class="oc3p-ren">' + (R.maskPre ? esc(R.maskPre) + ' ' : '') + '<span class="oc3p-blank' + (spkDone ? ' done' : '') + '" data-rcblank>' + esc(spkDone ? R.maskAns : blankPromptTxt) + '</span> ' + esc(R.maskPost) + '</p>'
       +   '<div class="oc3p-rmicbar">'
       +     '<button type="button" class="oc3p-rmicbtn' + (spkDone ? ' done' : '') + '" data-rcmic><span class="oc3p-miccirc">' + (spkDone ? IC.chk : IC.mic) + '</span><span data-rcmictxt>' + (spkDone ? '핵심 뼈대 인출을 완료했어요' : '기억나는 영어 뼈대를 소리 내어 말해보세요') + '</span></button>'
-      +     '<button type="button" class="oc3p-rhint" data-rchint>1초 힌트</button>'
+      +     '<div style="display:flex;align-items:center;gap:10px"><button type="button" class="oc3p-rhint" data-rchint>1초 힌트</button>' + (spkDone ? '' : '<button type="button" class="oc3p-rhint" style="color:#9CA0B0" data-rcskip>눈으로 확인</button>') + '</div>'
       +   '</div>'
       + '</div>'
-      + '</div>', true);
+      + '</div>', instant);
 
     var grid = card.querySelector('[data-rcgrid]'), statEl = card.querySelector('[data-rcstat]'), blankEl = card.querySelector('[data-rcblank]'), micBtn = card.querySelector('[data-rcmic]'), micTxt = card.querySelector('[data-rcmictxt]'), micCirc = card.querySelector('.oc3p-miccirc');
     function paintOrder() {
@@ -49693,11 +49753,12 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (micCirc) micCirc.innerHTML = IC.chk;
       if (micTxt) micTxt.textContent = '핵심 뼈대 인출을 완료했어요';
       if (statEl) statEl.textContent = statTxt();
-      var wasDone = !!P.st(n).recallDone;
-      P.set(n, { recallOrderDone: 1, recallDone: Date.now(), rec: 'stt', brief: Date.now(), bagOk: P.st(n).bagOk || Date.now() });
-      if (n === 0 && !P.st(0).main) P.clear(0, 'gold');
+      var wasDone = !!(P.st(n).recallDone || P.st(n).brief);
+      P.set(n, { recallOrderDone: 1, recallDone: Date.now(), bagOk: P.st(n).bagOk || Date.now() });
       paintPeriodTabs(n);
       try { window.sfx && window.sfx.pass && window.sfx.pass(); } catch (e) {}
+      lastLive = { kind: 'pass', at: nowMs() };
+      var skipBtn = card.querySelector('[data-rcskip]'); if (skipBtn) skipBtn.remove();
       if (!wasDone && cb) cb();
     }
 
@@ -49718,6 +49779,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         }
         return;
       }
+      if (e.target.closest('[data-rcskip]')) { finishRecall(); return; }
       if (e.target.closest('[data-rchint]')) {
         if (spkDone) { speakTarget((R.maskPre ? R.maskPre + ' ' : '') + R.maskAns + ' ' + R.maskPost); return; }
         blankEl.textContent = R.hint;
@@ -49870,34 +49932,108 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="#1E9E6A" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>'
   };
 
-  /* 1교시: 시안 100% 동일 단일 흰색 오달이 인사 말풍선 + 새 표현 Warm-up 3선 박스 + 교재 정독 박스 + [2교시 · 내 이야기 대본 만들러 가기] */
+  /* 1교시: 원본 오달이 인사(openLead · open) + 학생 선택지(choices) + 원본 리액션(react) + 새 표현 입풀기(ask · 드릴 카드 · praise) + 원본 교재 정독 안내(guideAsk) + 교재 정독 게이트 */
   function renderPeriod1(n, D, st0, steps) {
+    var picked = st0.pick != null;
+    var ldDone = !!st0.likeDrillDone;
+    var read = !!st0.guideRead;
+    if (D.openLead) {
+      steps.push(function (nx) { say(D.openLead, nx, picked || ldDone || read); });
+    }
+    steps.push(function (nx) { say(D.open, nx, picked || ldDone || read); });
     steps.push(function (nx) {
-      var introHtml = (D.likeDrill && D.likeDrill.intro) || ('안녕! 오늘 진도는 <b>' + esc(D.q + ' · ' + D.title) + '</b>야. 핵심 원어민 표현 3가지부터 입에 붙이고 시작하자!');
-      add('<div class="obask oc3p-intro">' + avatar(false) + '<div class="obbub">' + introHtml + '</div></div>', true);
-      if (D.likeDrill) {
-        likeDrill(n, D, function () { paintPeriodTabs(n); }, !!st0.likeDrillDone, true);
+      if (picked) {
+        mine(D.choices[st0.pick], true);
+        say(D.react[st0.pick], nx, true);
+      } else {
+        choice(n, D, nx);
       }
-      var read = !!P.st(n).guideRead;
-      gateCard(n, D, read, true);
-      var nextBtn = block('<button type="button" class="oc3p-next" data-gop="2"><span>2교시 · 내 이야기 대본 만들러 가기</span></button>', true);
-      nextBtn.onclick = function () { switchPeriod(2); };
-      nx();
+    });
+    if (D.likeDrill) {
+      steps.push(function (nx) {
+        var didAdvance = false;
+        var onceNx = function () { if (didAdvance) return; didAdvance = true; paintPeriodTabs(n); nx(); };
+        likeDrill(n, D, onceNx, ldDone || read, false);
+      });
+    }
+    steps.push(function (nx) {
+      var isRead = !!P.st(n).guideRead;
+      var pastGate = ldDone || isRead;
+      say(D.guideAsk, function () {
+        gateCard(n, D, isRead, pastGate);
+        if (isRead) {
+          var nextBtn = block('<button type="button" class="oc3p-next" data-gop="2"><span>2교시 · 내 이야기 대본 만들러 가기</span></button>', true);
+          nextBtn.onclick = function () { switchPeriod(2); };
+        }
+        nx();
+      }, pastGate);
     });
   }
 
-  /* 2교시: 시안 100% 동일 핵심 함정 빌드업 박스 + 4단 대본 조립기 박스 + 능동 인출 브릿지 퀴즈 박스 + [3교시 · 실전 훈련 라운지 입장하기] */
+  /* 2교시: 원본 오달이 정독 칭찬(guideDone) + 원본 대화형 심화 레슨(D.lesson) + 원본 템플릿 직전 멘트(preBag) + 4단 대본 조립(introConfirm/bagV2) + 원본 중간 선택지(choices2/react2) + 능동 인출 퀴즈 + 원본 즉석 녹음(recAsk/rec/rec2Ask/rec2) + 원본 마무리 멘트(D.close) */
   function renderPeriod2(n, D, st0, steps) {
+    var bagDone = !!st0.bagOk;
+    var briefDone = !!st0.brief;
+    var recallOk = !!(st0.recallDone || st0.brief);
+
+    if (D.guideDone) {
+      steps.push(function (nx) { say(D.guideDone, nx, bagDone || briefDone); });
+    }
+    if (D.lesson) {
+      steps.push(function (nx) { lessonRun(n, D, nx, bagDone || briefDone); });
+    }
+    if (D.preBag) {
+      steps.push(function (nx) { say(D.preBag, nx, bagDone || briefDone); });
+    }
     steps.push(function (nx) {
-      var B = window.ODAL_3P && window.ODAL_3P.buildup && window.ODAL_3P.buildup[n];
-      if (B) {
-        block('<div class="occard"><div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(B.title) + '</h3></div><p class="oc3p-sub" style="margin-bottom:0">' + B.body + '</p></div>', true);
+      var afterBag = function () { paintPeriodTabs(n); nx(); };
+      if (D.introConfirm) introConfirm(n, D, afterBag);
+      else bagV2(n, D, afterBag, bagDone || briefDone);
+    });
+    if (D.choices2 && D.react2) {
+      steps.push(function (nx) {
+        var pk2 = P.st(n).pick2 != null ? P.st(n).pick2 : st0.pick2;
+        if (pk2 != null && D.choices2[pk2] != null) {
+          mine(D.choices2[pk2], true);
+          say(D.react2[pk2], nx, true);
+        } else if (briefDone) {
+          nx();
+        } else {
+          choice2(n, D, nx);
+        }
+      });
+    }
+    steps.push(function (nx) {
+      recallBridgeCard(n, D, function () { paintPeriodTabs(n); nx(); }, recallOk);
+    });
+    steps.push(function (nx) { say(D.recAsk, nx, briefDone); });
+    steps.push(function (nx) {
+      var tg = recTarget(n, D), tg2 = recTarget2(n, D);
+      var appendGo3 = function () {
+        paintPeriodTabs(n);
+        var nextBtn = block('<button type="button" class="oc3p-next" data-gop="3"><span>3교시 · 실전 훈련 라운지 입장하기</span></button>', true);
+        nextBtn.onclick = function () { switchPeriod(3); };
+        nx();
+      };
+      if (tg2) {
+        var onPass2 = function (w2, how2) {
+          P.set(n, { rec: how2, brief: Date.now() });
+          say(praise(w2) + '|||' + D.close, appendGo3);
+        };
+        if (briefDone) { recCard(tg, null, true); say(D.rec2Ask, null, true); recCard(tg2, null, true); say(D.close, appendGo3, true); return; }
+        if (st0.rec1) { recCard(tg, null, true); say(D.rec2Ask, function () { recCard(tg2, onPass2); }, true); return; }
+        recCard(tg, function (w1, how1) {
+          P.set(n, { rec1: how1 });
+          say(praise(w1) + '|||' + D.rec2Ask, function () { recCard(tg2, onPass2); });
+        });
+        return;
       }
-      bagV2(n, D, function () { if (!P.st(n).bagOk) P.set(n, { bagOk: Date.now() }); paintPeriodTabs(n); }, true); if (!P.st(n).bagOk) P.set(n, { bagOk: Date.now() });
-      recallBridgeCard(n, D, function () { paintPeriodTabs(n); }, true);
-      var nextBtn = block('<button type="button" class="oc3p-next" data-gop="3"><span>3교시 · 실전 훈련 라운지 입장하기</span></button>', true);
-      nextBtn.onclick = function () { switchPeriod(3); };
-      nx();
+      if (briefDone) { recCard(tg, null, true); say(D.close, appendGo3, true); return; }
+      recCard(tg, function (w, how) {
+        P.set(n, { rec: how, brief: Date.now() });
+        if (n === 0 && !P.st(0).main) P.clear(0, how === 'stt' ? 'gold' : 'pass');
+        say(praise(w) + '|||' + D.close, appendGo3);
+      });
     });
   }
 
@@ -50281,7 +50417,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });
         toast('재도전 기회가 열렸어요!');
         say('입 풀기 완료! 방금 연습한 문장 그대로 넣어서 오늘 실전 평가 진짜 통과하고 도장 찍으러 가쟈!', function () {
-          if (DAYS[n].v2) missionBarV2(n, false);
+          if (DAYS[n].v2) { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, false); }
           else { log.querySelectorAll('.ocend').forEach(function (e) { e.remove(); }); anyEnd(n); }
           if (cb) cb();
         });
