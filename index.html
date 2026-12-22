@@ -7902,6 +7902,9 @@ html:not([data-theme="light"]) #sc-quiz:not(:has(.qzdone)) #qzCard,html:not([dat
 
 /* ===== 2026-12-10 데스크톱 V3 확정 디자인 (900px 이상 전용 · 899px 이하 모바일 하단 탭 및 화면 100% 불변) ===== */
 .tabbar .tb-brand,.tabbar .tb-exam,.tabbar .tb-set-rail,.tabbar .tb-coach,#ocv .ocv-dk,#ocv .ocv-fl-ic,#xmvW .wnav{display:none}
+@media (max-width:899.98px){#ocv :is(.ocv-pc-sub,.ocv-pc-sv,.ocv-st-pc,.ocv-wk-hd,.ocv-pc-sm,.ocv-pc-cbtn,.ocv-cnt-pc,.ocv-qbadge,.ocv-qchk){display:none!important}}
+#ocv .ocv-hd-r,#ocv .ocv-wk-box,#ocv .octt-main,#ocv .ocv-qt,#ocv .ocv-qbody,#ocv .ocv-qtx{display:contents}
+#ocv .ocv-cnt-n{font:inherit}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{margin-left:auto;display:inline-grid;place-items:center;position:relative;width:22px;height:23px;color:#61519d}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-play{margin-left:0}
 :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap .xv-ic-alt{display:none}
@@ -7934,7 +7937,8 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html .tabbar .tb-dd .ddtx.center{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0}
   html .tabbar .tb-dd .ddtx.center .ddt-date{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:9.5px;font-weight:700;letter-spacing:0.6px;color:#6F7285;text-align:left}
   html .tabbar .tb-dd .ddtx.center .ddt-date b{font-size:11.5px;font-weight:500;letter-spacing:-0.2px;color:#8B8FA3}
-  html .tabbar .tb-dd .ddtx.center .ddtext{padding-left:0;font-size:22px;font-weight:800;letter-spacing:-0.9px;color:#6E62B4;line-height:1}
+  html .tabbar .tb-dd .ddtx.center .ddtext{padding-left:0;font-size:22px;font-weight:800;letter-spacing:-0.9px;color:#20213B;line-height:1}
+  html:not([data-theme="light"]) .tabbar .tb-dd .ddtx.center .ddtext{color:var(--tx)}
 
   /* 기본 4탭 (타이틀로 · OCTC · 맞춤 컨설팅 · 실전 모의고사) + 앱 통일 아이콘(.tbn) + 하단 설정 */
   html:not(.shell-guide):not(.shell-consult):not(.shell-coach) .tabbar .tb-nav{display:flex;flex-direction:column;gap:4px;width:100%}
@@ -7997,108 +8001,160 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html.shell-guide .tabbar .tb-nav .tb.on{background:#ECE9F8;color:#6E62B4}
   html.shell-guide .tabbar .tb-set-rail{margin-top:0;height:38px}
 
-  /* 2. OCTC 데스크톱 V3 (공식 홈페이지 DNA 통합 #F6F6FA + 4% 코너 오라 · 좌우 2단 와이드 그리드 · 주간 날짜 링 보존 · 5열 1줄 원형 링 카드 · 하단 높은 교재 카드 · 컴팩트 퀘스트) */
-  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.24) 0%,transparent 72%)!important;background-attachment:fixed!important}
+  /* 2. OCTC 데스크톱 벤토 통합 디자인 (사진1 시안 100% 반영 + 사용자 4대 수정사항 + 보라색 절제) */
+  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.06) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.22) 0%,transparent 72%)!important;background-attachment:fixed!important}
   html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:none!important}
   body:has(#sc-learn.on.ocv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
-  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(310px,0.92fr);grid-template-rows:auto auto auto auto auto auto auto;column-gap:24px;row-gap:12px;align-items:start;max-width:1240px;width:100%;margin:0 auto;padding:26px 36px 18px;container-type:normal;--ocv-sh:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)}
-  html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-sh:0 0 0 1px var(--line)}
-  #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 4px;padding:0}
-  #ocv h1.octt{font-size:30px;font-weight:800;letter-spacing:-0.9px}
-  #ocv .streak{height:36px;padding:0 16px;border-radius:9999px;border:1px solid #ECEBF3;font-size:13px;font-weight:700;gap:6px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:var(--ocv-sh)}
-  html:not([data-theme="light"]) #ocv .streak{border-color:var(--line)}
-  #ocv .streak .ocv-fl-em{display:none}
-  #ocv .streak .ocv-fl-ic{display:block;width:15px;height:15px;flex:none}
+  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(320px,1fr);grid-template-rows:auto auto auto auto auto auto;column-gap:18px;row-gap:14px;align-items:start;max-width:1240px;width:100%;margin:0 auto;padding:28px 34px 20px;container-type:normal;--ocv-dial:#20213B;--ocv-track:#EAEBF0;--ocv-sh:0 10px 28px -20px rgba(32,33,59,.15),0 1px 3px rgba(32,33,59,.04)}
+  html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-dial:var(--tx);--ocv-track:var(--line);--ocv-sh:0 0 0 1px var(--line)}
 
-  /* 좌측 열 1: 박스 없는 주간 캘린더 링 (하이라이트 링 포함 기존 날짜 링 100% 보존) */
-  #ocv .week{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:auto;margin:0;padding:4px 2px;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
-  #ocv .week button{width:100%;height:auto;padding:8px 0;gap:7px;font-size:12.5px;font-weight:500;border-radius:22px;background:transparent;box-shadow:none}
-  #ocv .week span{width:42px;height:42px;aspect-ratio:auto;border-radius:50%;border:1.5px dashed #CFD0D8;font-size:13px;font-weight:600;letter-spacing:-0.2px;box-shadow:none}
-  #ocv .week .future span{border:1.5px solid #EDEEF1;color:#94939C}
-  #ocv .week .today{background:var(--ocv-card);border:0!important;border-radius:22px;box-shadow:var(--ocv-sh);font-weight:800}
-  #ocv .week .today span{border:1.5px solid #EDEEF1;font-weight:800}
-  #ocv .week .done span{border:1.5px solid #44454F}
-  #ocv .week .dday span{border:1.5px solid #000000;background:#000000;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:-0.3px}
-  #ocv .week .live span{position:relative;border:1.5px solid transparent}
-  #ocv .week .live span::before{inset:-1.5px;padding:2px;border-radius:50%}
-  html:not([data-theme="light"]) #ocv .week span{border-color:var(--line)}
-  html:not([data-theme="light"]) #ocv .week .future span,html:not([data-theme="light"]) #ocv .week .today span{border-color:var(--line)}
-  html:not([data-theme="light"]) #ocv .week .done span{border-color:var(--mut)}
-  html:not([data-theme="light"]) #ocv .week .dday span{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+  /* 상단 헤더 바: 좌측 타이틀 + 서브타이틀 / 우측 배경 서베이 알약 + 딥네이비 연속 학습 배지 */
+  #ocv .ocv-hd{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:16px;height:42px;margin:0 0 6px;padding:0}
+  #ocv h1.octt{font-size:25px;font-weight:800;letter-spacing:-0.6px;color:#20213B;display:flex;align-items:baseline;gap:10px}
+  #ocv .octt-main{display:inline}
+  #ocv h1.octt b{color:inherit}
+  html:not([data-theme="light"]) #ocv h1.octt{color:var(--tx)}
+  #ocv .ocv-pc-sub{display:inline;font-size:13px;font-weight:600;color:#5B6775;letter-spacing:-0.2px}
+  html:not([data-theme="light"]) #ocv .ocv-pc-sub{color:var(--mut)}
+  #ocv .ocv-hd-r{display:flex;align-items:center;gap:10px;flex:none}
+  #ocv .surface.survey{display:none!important}
+  #ocv .ocv-pc-sv{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--ocv-card);border:1px solid #ECEBF3;box-shadow:var(--ocv-sh);color:#20213B;font-size:12.5px;font-weight:700;letter-spacing:-0.2px;white-space:nowrap;transition:border-color .15s,transform .14s}
+  #ocv .ocv-pc-sv:hover{border-color:#D8D9E4;transform:translateY(-1px)}
+  #ocv .ocv-pc-sv em,#ocv .ocv-pc-sv em.set{display:inline-flex;align-items:center;justify-content:center;margin:0;height:22px;font-style:normal;font-size:11px;font-weight:800;padding:0 9px;border-radius:999px;background:#F1F2F6;color:#20213B;line-height:1}
+  #ocv .ocv-pc-sv svg{color:#6B7280;flex:none}
+  html:not([data-theme="light"]) #ocv .ocv-pc-sv{border-color:var(--line);color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .ocv-pc-sv em{background:var(--line);color:var(--tx)}
+  #ocv .streak{height:36px;padding:0 15px;border-radius:999px;background:#20213B;border:1px solid #20213B;color:#FFFFFF;font-size:12.5px;font-weight:700;gap:7px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(32,33,59,.4)}
+  html:not([data-theme="light"]) #ocv .streak{background:var(--panel);border-color:var(--line);color:var(--tx);box-shadow:none}
+  #ocv .streak .ocv-fl-em,#ocv .streak .ocv-st-mb{display:none}
+  #ocv .streak .ocv-st-pc{display:inline}
+  #ocv .streak .ocv-fl-ic{display:block;width:14px;height:14px;color:#D9EDB6;flex:none}
 
-  /* 좌측 열 2: 오달이 14일 일일 코칭 다이얼 카드 (검정알약·라임원 배지 없음, 하이라이트 링 유지) */
-  #ocv .coaching{grid-column:1;grid-row:3;width:100%;height:auto;min-height:138px;margin:0;padding:18px 24px;border:1px solid #ECEBF3;border-radius:18px;box-shadow:var(--ocv-sh);transition:transform .15s ease}
+  /* 좌측 열 상단: 오달이 14일 일일 코칭 히어로 카드 (검정알약·라임원 배지 제거 · 딥네이비 CTA 버튼) */
+  #ocv .coaching{grid-column:1;grid-row:2;align-self:stretch;width:100%;height:auto;min-height:148px;margin:0;padding:22px 24px;border:1px solid #ECEBF3;border-radius:16px;background:var(--ocv-card);box-shadow:var(--ocv-sh);display:flex;align-items:center;justify-content:space-between;gap:18px;transition:transform .15s ease}
   html:not([data-theme="light"]) #ocv .coaching{border-color:var(--line)}
   #ocv .coaching:hover{transform:translateY(-1px)}
-  #ocv .coaching strong{font-size:22px;font-weight:800;letter-spacing:-0.9px;color:#20213B}
+  #ocv .coaching .ocv-ch-l{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  #ocv .coaching strong{font-size:21px;font-weight:800;letter-spacing:-0.6px;color:#20213B;line-height:1.25}
   html:not([data-theme="light"]) #ocv .coaching strong{color:var(--tx)}
-  #ocv .coaching small{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-top:8px}
-  #ocv .coaching small i{margin-left:2px;font-size:10px}
-  #ocv .dial{width:112px;height:112px;margin-left:auto;margin-right:16px}
-  #ocv .dial::before{inset:8px}
-  #ocv .portrait{width:84px;height:84px}
-  #ocv .count{font-size:15px;font-weight:750;min-width:48px}
-  #ocv .count small{display:block;font-size:13px;margin-top:4px}
+  #ocv .coaching .ocv-mb-sm{display:none!important}
+  #ocv .coaching .ocv-pc-sm{display:block;font-size:13px;font-weight:500;color:#5B6775;margin:6px 0 14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  html:not([data-theme="light"]) #ocv .coaching .ocv-pc-sm{color:var(--mut)}
+  #ocv .ocv-pc-cbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:12.5px;font-weight:700;letter-spacing:-0.2px}
+  html:not([data-theme="light"]) #ocv .ocv-pc-cbtn{background:#ECEAF8;color:#171822}
+  #ocv .dial{width:96px;height:96px;margin-left:auto;margin-right:16px}
+  #ocv .dial::before{inset:6px}
+  #ocv .portrait{width:76px;height:76px}
+  #ocv .count{text-align:left;min-width:66px}
+  #ocv .count .ocv-cnt-n{display:block;font-size:22px;font-weight:800;color:#20213B;letter-spacing:-0.5px;font-variant-numeric:tabular-nums;line-height:1.15}
+  html:not([data-theme="light"]) #ocv .count .ocv-cnt-n{color:var(--tx)}
+  #ocv .count .ocv-cnt-mb{display:none}
+  #ocv .count .ocv-cnt-pc{display:block;font-size:12px;font-weight:500;color:#7B8190;margin-top:3px}
+  html:not([data-theme="light"]) #ocv .count .ocv-cnt-pc{color:var(--mut)}
 
-  /* 좌측 열 3·4: 필요한 훈련을 해보세요 + 원형 그래프 5열 1줄 카드 (아래 불필요한 빈 여백 0px) */
-  #ocv .training{grid-column:1;grid-row:4;font-size:18px;font-weight:800;letter-spacing:-0.6px;color:#20213B;margin:4px 0 -2px 2px}
+  /* 좌측 열 중단: 필요한 훈련을 해보세요 + 5열 1줄 원형 링 카드 (아래 빈 여백 제거) */
+  #ocv .training{grid-column:1;grid-row:3;font-size:15.5px;font-weight:800;letter-spacing:-0.4px;color:#20213B;margin:2px 0 -4px 2px}
   html:not([data-theme="light"]) #ocv .training{color:var(--tx)}
-  #ocv .cards{grid-column:1;grid-row:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;overflow:visible}
+  #ocv .cards{grid-column:1;grid-row:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;overflow:visible}
   @media (min-width:900px) and (max-width:1159.98px){#ocv .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  #ocv .card{flex:none;width:100%;height:auto;min-height:172px;padding:15px 12px 14px;border:1px solid #ECEBF3;border-radius:16px;box-shadow:var(--ocv-sh);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
+  #ocv .card{flex:none;width:100%;height:auto;min-height:178px;padding:15px 12px 14px;border:1px solid #ECEBF3;border-radius:16px;box-shadow:var(--ocv-sh);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
   html:not([data-theme="light"]) #ocv .card{border-color:var(--line)}
-  #ocv .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(32,33,59,.18)}
+  #ocv .card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(32,33,59,.16)}
   #ocv .card b,#ocv .card small{margin-left:0;margin-right:0}
-  #ocv .card b{font-size:14px;font-weight:800;letter-spacing:-0.5px;color:#20213B;word-break:keep-all}
+  #ocv .card b{font-size:13.5px;font-weight:800;letter-spacing:-0.4px;color:#20213B;line-height:1.3;word-break:keep-all}
   html:not([data-theme="light"]) #ocv .card b{color:var(--tx)}
-  #ocv .cards .card small{font-size:11.5px;line-height:1.36;margin:4px 0 12px;color:#5B6775}
+  #ocv .cards .card small{font-size:11px;line-height:1.38;margin:4px 0 10px;color:#5B6775}
   html:not([data-theme="light"]) #ocv .cards .card small{color:var(--mut)}
-  #ocv .ring{width:78px;height:78px;margin:auto auto 0}
-  #ocv .ring i{gap:3px;font-size:11.5px;font-weight:700;padding-top:2px}
-  #ocv .ring i svg{width:18px;height:18px}
+  #ocv .card[data-oc="lc-exp"] .ring{--color:#635AA6!important}
+  #ocv .card[data-oc="lc-focus"] .ring{--color:#E08A3C!important}
+  #ocv .card[data-oc="lc-wrong"] .ring{--color:#4F7CAC!important}
+  #ocv .card[data-oc="lc-custom"] .ring{--color:#D65A5A!important}
+  #ocv .card[data-oc="lc-listen"] .ring{--color:#2A855A!important}
+  #ocv .ring{width:76px;height:76px;margin:auto auto 0}
+  #ocv .ring i{gap:2px;font-size:11.5px;font-weight:750;padding-top:2px;color:#20213B}
+  html:not([data-theme="light"]) #ocv .ring i{color:var(--tx)}
+  #ocv .ring i svg{width:16px;height:16px}
   #ocv .ring circle[pathLength]{animation:ocvRingFill .85s cubic-bezier(.22,.65,.25,1) both}
   @keyframes ocvRingFill{from{stroke-dasharray:0 100}}
 
-  /* 좌측 열 5: 훈련 카드 바로 아래 밀착된 높은 2주 스퍼트 교재 카드 + 48px 딥네이비 CTA 버튼 */
-  #ocv .surface.book{grid-column:1;grid-row:6;width:100%;height:auto;min-height:128px;margin:2px 0 0;padding:20px 26px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;background:var(--ocv-card)!important;box-shadow:var(--ocv-sh)!important;border:1px solid #ECEBF3!important;border-radius:18px;overflow:visible}
+  /* 좌측 열 하단: 5종 카드 바로 아래 밀착된 높은 2주 스퍼트 교재 카드 (margin-top 여백 없음 · 높이 확대) */
+  #ocv .surface.book{grid-column:1;grid-row:5;width:100%;height:auto;min-height:134px;margin:0;padding:22px 26px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;background:var(--ocv-card)!important;box-shadow:var(--ocv-sh)!important;border:1px solid #ECEBF3!important;border-radius:16px;overflow:visible}
   html:not([data-theme="light"]) #ocv .surface.book{border-color:var(--line)!important}
-  #ocv .stage{--w:76px;--h:96px;--d:13px;position:relative;width:92px;height:104px;margin:0;align-self:center;perspective:360px;-webkit-perspective:360px;flex:none;cursor:grab}
-  #ocv .stage .shadow{display:block;position:absolute;left:50%;transform:translateX(-50%);width:70px;height:10px;bottom:-3px;background:rgba(24,20,52,.22);filter:blur(6px);border-radius:50%;pointer-events:none}
+  #ocv .stage{--w:74px;--h:94px;--d:13px;position:relative;width:88px;height:100px;margin:0;align-self:center;perspective:360px;-webkit-perspective:360px;flex:none;cursor:grab}
+  #ocv .stage .shadow{display:block;position:absolute;left:50%;transform:translateX(-50%);width:68px;height:10px;bottom:-3px;background:rgba(24,20,52,.22);filter:blur(6px);border-radius:50%;pointer-events:none}
   #ocv .volume{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
   #ocv .ocv-mb{display:none!important}
   #ocv .ocv-dk{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;flex:1;min-width:0}
   #ocv .ocv-dk-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-  #ocv .ocv-dk-t{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:#20213B}
-  #ocv .ocv-dk-d{font-size:13.5px;font-weight:500;color:#5B6775;letter-spacing:-0.2px}
-  #ocv .ocv-dk-pill{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 24px;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:14px;font-weight:750;letter-spacing:-0.3px;white-space:nowrap;transition:opacity .15s,transform .14s}
-  #ocv .ocv-dk-pill svg{width:14px;height:14px;flex:none}
+  #ocv .ocv-dk-t{font-size:17px;font-weight:800;letter-spacing:-0.45px;color:#20213B}
+  #ocv .ocv-dk-d{font-size:13px;font-weight:500;color:#5B6775;letter-spacing:-0.2px}
+  #ocv .ocv-dk-pill{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 20px;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13px;font-weight:750;letter-spacing:-0.2px;white-space:nowrap;transition:opacity .15s,transform .14s}
+  #ocv .ocv-dk-pill svg{width:13px;height:13px;flex:none}
   #ocv .surface.book:hover .ocv-dk-pill{opacity:.92;transform:translateY(-1px)}
   html:not([data-theme="light"]) #ocv .ocv-dk-t{color:var(--tx)}
   html:not([data-theme="light"]) #ocv .ocv-dk-d{color:var(--mut)}
   html:not([data-theme="light"]) #ocv .ocv-dk-pill{background:#ECEAF8;color:#171822}
 
-  /* 우측 열: 내 오픽 배경 서베이(54px) + 세로 여백을 줄인 컴팩트 오늘의 퀘스트 */
-  #ocv .survey{grid-column:2;grid-row:2/7;position:relative;overflow:visible;align-self:start;width:100%;height:54px;margin:0;padding:0 18px;gap:12px;border:1px solid #ECEBF3;border-radius:16px;font-size:15px;letter-spacing:-0.3px;box-shadow:var(--ocv-sh)}
-  html:not([data-theme="light"]) #ocv .survey{border-color:var(--line)}
-  #ocv .survey svg{width:19px;height:21px}
-  #ocv .survey .arr{margin-left:auto}
-  #ocv .survey em,#ocv .survey em.set{right:22px;height:23px;padding:0px 11px;font-size:11.5px}
-  #ocv .arr{width:7px;height:7px;border-width:0 1.8px 1.8px 0}
-  #ocv .quests{grid-column:2;grid-row:2/7;align-self:start;width:100%;margin:66px 0 0;padding:17px 18px 16px;background:var(--ocv-card);border:1px solid #ECEBF3;border-radius:18px;box-shadow:var(--ocv-sh)}
+  /* 우측 열 상단: 이번 주 학습 리듬 화이트 카드 (사진1 위치 + 기존 날짜 링·하이라이트 링 100% 보존) */
+  #ocv .ocv-wk-box{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;background:var(--ocv-card);border:1px solid #ECEBF3;border-radius:16px;box-shadow:var(--ocv-sh)}
+  html:not([data-theme="light"]) #ocv .ocv-wk-box{border-color:var(--line)}
+  #ocv .ocv-wk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  #ocv .ocv-wk-hd b{font-size:15px;font-weight:800;color:#20213B;letter-spacing:-0.35px}
+  #ocv .ocv-wk-hd span{font-size:11.5px;font-weight:600;color:#7B8190}
+  html:not([data-theme="light"]) #ocv .ocv-wk-hd b{color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .ocv-wk-hd span{color:var(--mut)}
+  #ocv .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:auto;margin:0;padding:0;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+  #ocv .week button{width:100%;height:auto;padding:7px 0 8px;gap:6px;font-size:11.5px;font-weight:600;color:#6B7280;border-radius:20px;background:transparent;box-shadow:none}
+  #ocv .week span{width:38px;height:38px;aspect-ratio:auto;border-radius:50%;border:1.5px dashed #CFD0D8;font-size:11.5px;font-weight:650;letter-spacing:-0.2px;color:#20213B;box-shadow:none;background:#FFFFFF}
+  #ocv .week .future span{border:1.5px solid #EDEEF1;color:#94939C}
+  #ocv .week .today{background:#F4F5F9;border:0!important;border-radius:20px;box-shadow:none;font-weight:800;color:#20213B}
+  #ocv .week .today span{border:1.5px solid #DCDFE8;font-weight:800;background:#FFFFFF}
+  #ocv .week .done span{border:1.5px solid #44454F}
+  #ocv .week .dday span{border:1.5px solid #000000;background:#000000;color:#FFFFFF;font-size:10.5px;font-weight:700;letter-spacing:-0.3px}
+  #ocv .week .live span{position:relative;border:1.5px solid transparent}
+  #ocv .week .live span::before{inset:-1.5px;padding:2px;border-radius:50%}
+  html:not([data-theme="light"]) #ocv .week span{border-color:var(--line);background:var(--panel);color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .week .today{background:rgba(255,255,255,.06);color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .week .future span,html:not([data-theme="light"]) #ocv .week .today span{border-color:var(--line)}
+  html:not([data-theme="light"]) #ocv .week .done span{border-color:var(--mut)}
+  html:not([data-theme="light"]) #ocv .week .dday span{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+
+  /* 우측 열 하단: 오늘의 퀘스트 화이트 카드 (사진1 체크 원형 디자인 + 세로 여백 축소 + 보라색 배제 중립 톤) */
+  #ocv .quests{grid-column:2;grid-row:3/6;align-self:start;width:100%;margin:0;padding:18px 20px 14px;background:var(--ocv-card);border:1px solid #ECEBF3;border-radius:16px;box-shadow:var(--ocv-sh)}
   html:not([data-theme="light"]) #ocv .quests{border-color:var(--line)}
-  #ocv .quests h2{font-size:17.5px;font-weight:800;letter-spacing:-0.5px;color:#20213B;justify-content:space-between;gap:8px;margin:0 0 13px}
+  #ocv .quests h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:15.5px;font-weight:800;letter-spacing:-0.4px;color:#20213B}
   html:not([data-theme="light"]) #ocv .quests h2{color:var(--tx)}
-  #ocv .quests time{font-size:11.5px}
-  #ocv .quest{width:auto;margin:0 0 0 8px;padding:0 22px 13px 16px;font-size:13.5px;font-weight:650;line-height:1.34;letter-spacing:-0.3px;transition:color .15s}
-  #ocv .quest:hover{color:#6E62B4}
-  #ocv .quest:last-child{padding-bottom:2px}
-  #ocv .quest:before{left:-5.5px;top:3px;width:10px;height:10px;border-width:2px}
-  #ocv .quest .arr{right:2px;top:4px}
-  #ocv .quest .glass{top:-4px;left:6px;right:-4px;bottom:8px;border-radius:10px}
-  #ocv .quest:last-child .glass{bottom:-4px}
-  #ocv .chips{gap:5px;margin-top:6px}
-  #ocv .chips span{height:21px;padding:0 9px;display:inline-flex;align-items:center;font-size:11px;font-weight:650;border-radius:9999px}
-  #ocv .legal{grid-column:1/-1;grid-row:7;margin:4px 0 0}
+  #ocv .ocv-qt{display:inline-flex;align-items:center;gap:8px}
+  #ocv .ocv-qbadge{display:inline-flex;align-items:center;font-style:normal;font-size:11px;font-weight:800;height:21px;padding:0 8px;border-radius:999px;background:#F1F2F6;color:#20213B}
+  html:not([data-theme="light"]) #ocv .ocv-qbadge{background:var(--line);color:var(--tx)}
+  #ocv .quests time{font-size:11.5px;font-weight:600;color:#7B8190}
+  #ocv .qlist{display:flex;flex-direction:column;gap:2px}
+  #ocv .quest{position:relative;display:flex;align-items:center;gap:11px;width:100%;margin:0;padding:9px 10px;border-left:0;border-bottom:1px solid #F1F2F6;border-radius:11px;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-0.25px;color:#20213B;transition:background .15s}
+  #ocv .quest:last-child{border-bottom:0}
+  #ocv .quest:before{display:none!important}
+  #ocv .quest:hover{background:#F7F8FB;color:#20213B}
+  #ocv .quest.active{background:#F6F7FB;border-bottom-color:transparent}
+  #ocv .quest.done{color:#8E94A2}
+  html:not([data-theme="light"]) #ocv .quest{color:var(--tx);border-bottom-color:var(--line)}
+  html:not([data-theme="light"]) #ocv .quest:hover,html:not([data-theme="light"]) #ocv .quest.active{background:rgba(255,255,255,.06);color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .quest.done{color:var(--mut)}
+  #ocv .ocv-qchk{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.6px solid #CFD2DC;background:#FFFFFF;flex:none;color:transparent}
+  #ocv .quest.done .ocv-qchk{background:#20213B;border-color:#20213B;color:#D9EDB6}
+  #ocv .quest.active .ocv-qchk{border-color:#20213B;background:#FFFFFF}
+  #ocv .quest.active .ocv-qchk i{display:block;width:7px;height:7px;border-radius:50%;background:#20213B}
+  html:not([data-theme="light"]) #ocv .ocv-qchk{background:var(--panel);border-color:var(--line)}
+  html:not([data-theme="light"]) #ocv .quest.done .ocv-qchk{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+  html:not([data-theme="light"]) #ocv .quest.active .ocv-qchk{border-color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .quest.active .ocv-qchk i{background:var(--tx)}
+  #ocv .ocv-qbody{display:flex;flex-direction:column;flex:1;min-width:0}
+  #ocv .ocv-qtx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ocv .quest .arr{position:static;width:6px;height:6px;border-width:0 1.6px 1.6px 0;color:#9CA3AF;flex:none;margin-left:4px}
+  #ocv .quest .glass{top:0;left:0;right:0;bottom:0;border-radius:11px}
+  #ocv .chips{gap:5px;margin-top:4px}
+  #ocv .chips span,#ocv .chips span:first-child{height:19px;padding:0 7px;display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;border-radius:5px;background:#F1F2F6;color:#55586B}
+  #ocv .chips .pink{background:#F5EDED;color:#9F3A38}
+  html:not([data-theme="light"]) #ocv .chips span,html:not([data-theme="light"]) #ocv .chips span:first-child,html:not([data-theme="light"]) #ocv .chips .pink{background:var(--line);color:var(--mut)}
+  #ocv .legal{grid-column:1/-1;grid-row:6;margin:4px 0 0}
 
   /* 3. 필수표현(#xmv) · 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): --xvp 호버/스크롤 아코디언 + 풀폭 하단 액션 바 */
   html[data-theme="light"] :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){background:#FFFFFF}
@@ -23079,7 +23135,7 @@ window.koOf = function (en) {
   }, { threshold: 0, rootMargin: '0px 0px -35px 0px' }) : null;
 
   /* 2026-11-26 차오르는 막대 목록 (가로 · 세로). 색은 00_head «데이터 막대 공통» 블록 */
-  var FILL_H = '.rp2 .r2-tc .r2-t>i,.rp-tc .t>i,.rp-track>i,.skill-track>i,.xm-bar>i,.chkbar>i,.oq-trk>i';
+  var FILL_H = '.rp2 .r2-fam-bar>i,.rp2 .r2-tc .r2-t>i,.rp-tc .t>i,.rp-track>i,.skill-track>i,.xm-bar>i,.chkbar>i,.oq-trk>i';
   var FILL_V = '.rp2 .r2-trend>div>i,.rp-trend>div>i,.rp-colb>div>i,.tsr-bar>div>i,.stb>i';
 
   /* ---------- ② 그래프 ---------- */
@@ -30786,13 +30842,15 @@ window.OCV_ART = {
   function build() {
     var sc = $('sc-learn'); if (!sc) return null;
     root = document.createElement('div'); root.id = 'ocv'; root.className = 'ocv';
-    root.innerHTML = '<header class="ocv-hd"><h1 class="octt" aria-label="OC Training Center"><b>OC</b> <b>T</b>raining <b>C</b>enter</h1><button type="button" class="streak" data-act="track"></button></header>'
-      + '<div class="week" aria-label="이번 주 훈련 일정"></div>'
+    var CHK_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+    var CHV_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    root.innerHTML = '<header class="ocv-hd"><h1 class="octt" aria-label="OC Training Center"><span class="octt-main"><b>OC</b> <b>T</b>raining <b>C</b>enter</span><small class="ocv-pc-sub">오캔스픽 실전 스피킹 훈련소</small></h1><div class="ocv-hd-r"><button type="button" class="ocv-pc-sv" data-act="survey"><span>내 오픽 배경 서베이</span><em></em>' + CHV_SVG + '</button><button type="button" class="streak" data-act="track"></button></div></header>'
+      + '<div class="ocv-wk-box"><div class="ocv-wk-hd"><b>이번 주 학습 리듬</b><span class="ocv-wk-meta"></span></div><div class="week" aria-label="이번 주 훈련 일정"></div></div>'
       + '<button type="button" class="surface survey" data-act="survey"><i class="ocv-ic">' + icon('clip') + '</i><b>내 오픽 배경 서베이</b><em></em><i class="arr"></i></button>'
-      + '<button type="button" class="surface coaching" data-oc="lcOdal"><span><strong>오달이 14일 일일 코칭</strong><small></small></span><span class="dial"><span class="portrait"><img src="' + (ART.odal || '') + '" alt="노란 책을 읽는 오달이"></span></span><span class="count"></span></button>'
+      + '<button type="button" class="surface coaching" data-oc="lcOdal"><span class="ocv-ch-l"><strong>오달이 14일 일일 코칭</strong><small class="ocv-mb-sm"></small><small class="ocv-pc-sm"></small><span class="ocv-pc-cbtn"><span class="ocv-pc-cbtn-tx">오늘 코칭 이어하기</span>' + CHV_SVG + '</span></span><span class="dial"><span class="portrait"><img src="' + (ART.odal || '') + '" alt="노란 책을 읽는 오달이"></span></span><span class="count"></span></button>'
       + '<h2 class="training">필요한 훈련을 해보세요</h2><div class="cards"></div>'
       + '<button type="button" class="surface book" data-oc="lc-guide"><span class="stage"><span class="shadow" aria-hidden="true"></span><span class="volume"><span class="face front"><img src="' + (ART.front || '') + '" alt="오캔오픽 2주스퍼트 앞표지" draggable="false"><i class="bk-gro" aria-hidden="true"></i><i class="bk-shn" aria-hidden="true"></i></span><span class="face front-in" aria-hidden="true"></span><span class="face back"><img src="' + (ART.back || '') + '" alt="오캔오픽 2주스퍼트 뒷표지" draggable="false"><i class="bk-gro" aria-hidden="true"></i><i class="bk-shn" aria-hidden="true"></i></span><span class="face back-in" aria-hidden="true"></span><span class="face spine"><img src="' + (ART.spine || '') + '" alt="오캔오픽 2주스퍼트 책등" draggable="false"></span><span class="face spine-in" aria-hidden="true"></span><span class="face pages" aria-hidden="true"></span><span class="face p-top" aria-hidden="true"></span><span class="face p-bot" aria-hidden="true"></span></span></span><span class="ocv-mb"><b>오캔오픽 2주스퍼트</b><small>교재로 학습하기 ›</small></span><span class="ocv-dk"><span class="ocv-dk-copy"><strong class="ocv-dk-t">오캔오픽 2주 스퍼트</strong><span class="ocv-dk-d">입에서 말이 터져 나올 때까지 훈련시킵니다</span></span><span class="ocv-dk-pill"><span>교재 펼치기</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></span></span></button>'
-      + '<section class="quests" id="ocvQ"><h2>오늘의 퀘스트 <time></time></h2><div class="qlist"></div></section>'
+      + '<section class="quests" id="ocvQ"><h2><span class="ocv-qt">오늘의 퀘스트<em class="ocv-qbadge"></em></span> <time></time></h2><div class="qlist" data-chk="' + esc(CHK_SVG) + '"></div></section>'
       + '<div class="legal"><button type="button" class="legal-tgl" data-act="legal" aria-expanded="false"><span class="legal-tgl-tx">펼치기</span><svg class="legal-chv" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><div class="legal-links" hidden><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div></div>';
     var old = sc.querySelector('.octc'); sc.insertBefore(root, old ? old.nextSibling : null);
     var bkBtn = root.querySelector('.surface.book');
@@ -30811,16 +30869,41 @@ window.OCV_ART = {
     root.hidden = false; sc.classList.add('ocv-on');
     /* 연속 · 요일바 */
     var W = weekHTML();
-    root.querySelector('.streak').innerHTML = '<span class="ocv-fl-em">🔥  </span><svg class="ocv-fl-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3.2 5 5.1 5 9.4a5 5 0 0 1-10 0c0-2.4 1.3-4.3 2.6-5.7.3 1.5 1.2 2.4 2.2 2.6-.3-2.1.1-4.3 2.2-6.3Z"/></svg><span>' + W.streak + '일 연속</span>';
+    root.querySelector('.streak').innerHTML = '<span class="ocv-fl-em">🔥  </span><svg class="ocv-fl-ic" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.8 3.6 5.6 5.7 5.6 10.5a5.6 5.6 0 0 1-11.2 0c0-2.7 1.4-4.8 2.9-6.4.3 1.7 1.3 2.7 2.4 2.9-.3-2.3.2-4.8 2.3-7Z"/></svg><span class="ocv-st-mb">' + W.streak + '일 연속</span><span class="ocv-st-pc">' + W.streak + '일 연속 학습 중</span>';
     root.querySelector('.week').innerHTML = W.html;
+    var wkMeta = root.querySelector('.ocv-wk-meta');
+    if (wkMeta) {
+      var nowD = new Date(), ym = nowD.getFullYear() + '년 ' + (nowD.getMonth() + 1) + '월', dLeft = null;
+      try { if (window.dday && window.dday.get && window.dday.get()) dLeft = window.dday.days(); } catch (e) {}
+      wkMeta.textContent = ym + (dLeft == null ? '' : (dLeft > 0 ? ' · 목표 D-' + dLeft : dLeft === 0 ? ' · 오늘 D-day' : ' · D+' + Math.abs(dLeft)));
+    }
     /* 서베이 */
     var g = null; try { g = window.getSurveySummary ? window.getSurveySummary() : null; } catch (e) {}
-    var em = root.querySelector('.survey em'); em.className = g ? 'set' : ''; em.textContent = g ? (g.isEasy ? '국룰 서베이' : '맞춤 서베이') : '미설정';
+    var svTxt = g ? (g.isEasy ? '국룰 서베이' : '맞춤 서베이') : '미설정';
+    var em = root.querySelector('.survey em'); em.className = g ? 'set' : ''; em.textContent = svTxt;
+    var pcEm = root.querySelector('.ocv-pc-sv em'); if (pcEm) { pcEm.className = g ? 'set' : ''; pcEm.textContent = svTxt; }
+    /* 오늘의 퀘스트 데이터 선조회 (코칭 진행 문구 및 배지 동기화) */
+    var Q = null; try { Q = window.quest && window.quest.rows ? window.quest.rows() : null; } catch (e) {}
+    var rows = Q && Q.rows ? Q.rows : [];
+    var reqRows = rows.slice(0, 3), reqDone = reqRows.filter(function (r) { return !!r.done; }).length, reqTot = reqRows.length || 3;
     /* 코칭 (96_learn_ui octc() 와 같은 판정) */
     var dn = 1, fin = false, pend = false;
     try { dn = window.odalPlan.day(); fin = !!window.odalPlan.st(14).main; pend = !window.odalPlan.st(dn).main; } catch (e) {}
     var pct = fin ? 100 : Math.max(0, Math.min(100, Math.round(dn / 14 * 1000) / 10));
-    root.querySelector('.coaching small').innerHTML = fin ? '2주 코스 완주 ★' : (dn >= 1 ? 'Day ' + dn : '첫날') + ' · 코칭 진행 중' + (pend ? ' <i>●</i>' : '');
+    var mbSm = root.querySelector('.coaching .ocv-mb-sm');
+    if (mbSm) mbSm.innerHTML = fin ? '2주 코스 완주 ★' : (dn >= 1 ? 'Day ' + dn : '첫날') + ' · 코칭 진행 중' + (pend ? ' <i>●</i>' : '');
+    var pcSm = root.querySelector('.coaching .ocv-pc-sm');
+    if (pcSm) {
+      var thm = Q && Q.theme ? ' · ' + Q.theme : '';
+      var stepTx = fin ? '14일 전 과정 완주 완료'
+        : (reqDone === 0 ? '1교시 입풀기 진행 중'
+          : reqDone === 1 ? '1교시 완료 · 2교시 진행 중'
+            : reqDone === 2 ? '1·2교시 완료 · 3교시 실전 시험 대기'
+              : '오늘 코칭 완료');
+      pcSm.textContent = fin ? '2주 스퍼트 전 과정 완주 완료' : ((dn >= 1 ? 'Day ' + dn + thm : '첫날 · 오리엔테이션') + ' (' + stepTx + ')');
+    }
+    var cbtnTx = root.querySelector('.ocv-pc-cbtn-tx');
+    if (cbtnTx) cbtnTx.textContent = fin ? '코칭 복습하기' : '오늘 코칭 이어하기';
     var dialEl = root.querySelector('.dial');
     var reduceM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
     if (!reduceM && window.innerWidth >= 900 && pct > 0) {
@@ -30836,7 +30919,7 @@ window.OCV_ART = {
     } else {
       dialEl.style.background = 'conic-gradient(var(--ocv-dial) ' + pct + '%,var(--ocv-track) 0)';
     }
-    root.querySelector('.count').innerHTML = (fin ? 14 : dn) + ' / 14<small>(' + Math.round(pct) + '%)</small>';
+    root.querySelector('.count').innerHTML = '<b class="ocv-cnt-n">' + (fin ? 14 : dn) + ' / 14</b><small class="ocv-cnt-mb">(' + Math.round(pct) + '%)</small><small class="ocv-cnt-pc">진도율 ' + Math.round(pct) + '%</small>';
     if (window.syncOdalRing) { try { window.syncOdalRing(); } catch (e) {} }
     var cc = root.querySelector('.coaching'), ring = !!($('lcOdal') && $('lcOdal').classList.contains('oc-ring2')), hl = cc.querySelector('.ochl');   /* 온보딩 완료 · 새 Day 업데이트 하이라이트 링 (96_learn_ui ring2) */
     if (ring && !hl) { hl = document.createElement('span'); hl.className = 'ochl'; hl.setAttribute('aria-hidden', 'true'); cc.appendChild(hl); }
@@ -30849,12 +30932,20 @@ window.OCV_ART = {
         + '</svg><i>' + icon(c.ic) + esc(v.tx) + '</i></span></button>';
     }).join('');
     /* 오늘의 퀘스트 */
-    var Q = null; try { Q = window.quest && window.quest.rows ? window.quest.rows() : null; } catch (e) {}
-    var rows = Q && Q.rows ? Q.rows : [], dd = Q && Q.day != null ? Q.day : dn, day = (Q && Q.first) || !(dd >= 1) ? '첫날' : 'Day ' + dd;   /* 2026-12-05 사용자: Day 0 은 «첫날» */
+    var dd = Q && Q.day != null ? Q.day : dn, day = (Q && Q.first) || !(dd >= 1) ? '첫날' : 'Day ' + dd;   /* 2026-12-05 사용자: Day 0 은 «첫날» */
+    var qBadge = root.querySelector('.ocv-qbadge');
+    if (qBadge) qBadge.textContent = '필수 ' + reqDone + ' / ' + reqTot;
+    var chkRaw = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+    var actFound = false;
     root.querySelector('.qlist').innerHTML = rows.map(function (r) {
       var tg = TAG[r.id] || null;
-      return '<button type="button" class="quest' + (r.done ? ' done' : '') + '" data-go="' + esc(r.go) + '"><span class="glass" aria-hidden="true"></span>' + esc(r.t) + (r.done ? '<span class="ocv-sr"> (완료)</span>' : '') + '<i class="arr"></i>'
-        + '<span class="chips"><span>' + esc(day) + '</span>' + (tg ? '<span' + (tg[1] ? ' class="' + tg[1] + '"' : '') + '>' + esc(tg[0]) + '</span>' : '') + '</span></button>';
+      var isAct = !r.done && !actFound;
+      if (isAct) actFound = true;
+      return '<button type="button" class="quest' + (r.done ? ' done' : (isAct ? ' active' : '')) + '" data-go="' + esc(r.go) + '"><span class="glass" aria-hidden="true"></span>'
+        + '<span class="ocv-qchk" aria-hidden="true">' + (r.done ? chkRaw : (isAct ? '<i></i>' : '')) + '</span>'
+        + '<span class="ocv-qbody"><span class="ocv-qtx">' + esc(r.t) + '</span>' + (r.done ? '<span class="ocv-sr"> (완료)</span>' : '')
+        + '<span class="chips"><span>' + esc(day) + '</span>' + (tg ? '<span' + (tg[1] ? ' class="' + tg[1] + '"' : '') + '>' + esc(tg[0]) + '</span>' : '') + '</span></span>'
+        + '<i class="arr"></i></button>';
     }).join('');
     clock();
   }
@@ -30862,7 +30953,11 @@ window.OCV_ART = {
     var t = root && root.querySelector('.quests time'); if (!t) return;
     var d = new Date();
     t.setAttribute('datetime', key(d));
-    t.textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }) + ' ' + d.toLocaleTimeString('ko-KR');
+    if (window.innerWidth >= 900) {
+      t.textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
+    } else {
+      t.textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }) + ' ' + d.toLocaleTimeString('ko-KR');
+    }
   }
   setInterval(function () { var s = $('sc-learn'); if (s && s.classList.contains('on') && root && !root.hidden) clock(); }, 1000);
 
@@ -31792,8 +31887,8 @@ window.OCV_ART = {
   /* ---------- 모양 (PC 값 = 시안 실측 그대로 · 폰 값 = @media 아래) ---------- */
   var CSS = ''
     + 'html.rp2-on body{background:var(--r2bg)!important;background-image:none!important}html.rp2-on body::before,html.rp2-on body::after{display:none!important}'
-    + 'html[data-theme="light"].rp2-on body{background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.24) 0%,transparent 72%)!important;background-attachment:fixed!important}'
-    + 'html.rp2-on{--r2bg:#F6F6FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#6E62B4;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#EAE8F3;--r2bar:#D5D0EA;--r2day:#20213B}'
+    + 'html[data-theme="light"].rp2-on body{background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.06) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.22) 0%,transparent 72%)!important;background-attachment:fixed!important}'
+    + 'html.rp2-on{--r2bg:#F6F6FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#5F569E;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#ECEEF3;--r2bar:#DCE0EA;--r2day:#20213B}'
     + 'html.rp2-on:not([data-theme="light"]){--r2bg:var(--bg);--r2card:var(--panel);--r2tx:var(--tx);--r2mut:var(--mut);--r2pp:var(--ac);--r2ln:var(--line);--r2ln2:var(--line);--r2trk:var(--line);--r2bar:rgba(255,255,255,.22);--r2day:#ECEAF8;--r2al:var(--tx)}'
     + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:1px solid #ECEBF3!important;border-radius:16px!important;box-shadow:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)!important}'
     + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0 0 48px!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
@@ -31820,7 +31915,7 @@ window.OCV_ART = {
     + '.rp2 .r2-cd{background:var(--r2card);border:1.5px solid var(--r2ln2);border-radius:6px;min-width:0}'   /* 49차 4: 위 박스 4개와 같은 테두리 */
     + '.rp2 .r2-cd h3{font-size:23px;font-weight:700;letter-spacing:-.4px}.rp2d .r2-cd h3{font-size:24.33px}'
     + '.rp2 .r2-dsc{margin:10px 0 0;font-size:14.5px;color:var(--r2mut);line-height:1.5;word-break:keep-all}'
-    + '.rp2 .r2-btng{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 30px;border-radius:999px;background:var(--r2card);color:var(--r2pp);font-size:17.3px;font-weight:700}'
+    + '.rp2 .r2-btng{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 30px;border-radius:999px;background:var(--r2card);border:1px solid var(--r2ln2);color:var(--r2tx);font-size:17.3px;font-weight:700}'
     + '.rp2 .r2-empty{border:1px dashed #D6D6DC;border-radius:4px;background:#FAFAFA;display:grid;place-items:center;font-size:19.6px;color:var(--r2mut);text-align:center}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-empty{background:none;border-color:var(--line)}'
     + '.rp2 .r2-num{font-size:36.8px;font-weight:800;letter-spacing:-.8px;line-height:1;white-space:nowrap}'
@@ -31838,7 +31933,8 @@ window.OCV_ART = {
     + '.rp2 .r2-rh .r2-tw{position:absolute;left:0;top:0;white-space:nowrap}'   /* 49차 4: 주제별 모범답안 제목과 같은 두 줄 (rp-t1 · rp-t2 값) */
     + '.rp2 .r2-rh .r2-t1{font-size:22px;font-weight:400;letter-spacing:-.5px;line-height:29.7px}'
     + '.rp2 .r2-rh .r2-t{font-size:26px;font-weight:700;letter-spacing:-.9px;line-height:33.8px;margin-top:4px}'
-    + 'html .rp2 .r2-rh .r2-b{position:absolute;left:0;top:91px;height:41px;width:191px;border-radius:999px;background:var(--r2pp);color:#FFFFFF;font-size:18.6px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center}'
+    + 'html .rp2 .r2-rh .r2-b{position:absolute;left:0;top:91px;height:41px;width:191px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:18.6px;font-weight:600;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-rh .r2-b{background:#ECEAF8;color:#171822}'
     + '.rp2 .r2-sd4{position:absolute;left:348px;right:0;top:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}'
     + '.rp2 .r2-sd{position:relative;height:116px;background:var(--r2card);border:1.5px solid var(--r2ln2);border-radius:8px}'
     + '.rp2 .r2-sd small{position:absolute;left:24px;top:21px;font-size:17.5px;line-height:1;color:var(--r2mut);white-space:nowrap}'
@@ -31856,24 +31952,23 @@ window.OCV_ART = {
     + '.rp2 .r2-stc h3{padding:0 0 22px;border-bottom:1px solid #E6E6EA;margin:0 2px}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-stc h3{border-bottom-color:var(--line)}'
     + '.rp2 .r2-stc .r2-kv{margin-top:20px}.rp2 .r2-stc .r2-kv small{margin-bottom:16px}.rp2 .r2-stc .r2-kv .r2-num{font-size:36.8px}'
-    + '.rp2 .r2-tri{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:16px}'
-    + '.rp2 .r2-tc{padding:15px 0 13px;border-bottom:1px solid #EDEDF0;min-width:0}'
-    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-tc{border-bottom-color:var(--line)}'
-    + '.rp2 .r2-tc .r2-h{display:flex;justify-content:space-between;align-items:baseline}'
-    + '.rp2 .r2-tc .r2-h span{font-size:17.3px;font-weight:650}'
-    + '.rp2 .r2-tc .r2-h b{font-size:24.2px;font-weight:800;color:var(--r2pp);letter-spacing:-.5px}'
-    + '.rp2 .r2-tc .r2-r{display:flex;align-items:center;gap:10px;margin-top:7px}'
-    + '.rp2 .r2-tc .r2-r span{flex:0 0 42px;font-size:13.8px;color:var(--r2mut);white-space:nowrap}'
-    + '.rp2 .r2-tc .r2-r.r2-me span{color:var(--r2pp);font-weight:700}'
-    + '.rp2 .r2-tc .r2-t{flex:1;height:6px;border-radius:99px;background:var(--r2trk);overflow:hidden}'
-    + '.rp2 .r2-tc .r2-t i{display:block;height:100%;border-radius:99px}'
-    + '.rp2 .r2-tc .r2-r.r2-me i{background:linear-gradient(90deg,#5A4EA3,#7E72C6)}.rp2 .r2-tc .r2-r.r2-ih i{background:linear-gradient(90deg,#2A7347,#3C9864)}.rp2 .r2-tc .r2-r.r2-al i{background:linear-gradient(90deg,#20213B,#434563)}'
-    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-tc .r2-r.r2-al i{background:var(--tx);opacity:.82}'
-    + '.rp2 .r2-tc .r2-gap{margin-top:8px;text-align:right;font-size:13.8px;color:var(--r2mut)}'
-    + '.rp2 .r2-tc .r2-gap b{color:var(--r2pp);font-weight:650}'
+    + '.rp2 .r2-fchd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}'
+    + '.rp2 .r2-fchd span{font-size:14.2px;font-weight:600;color:var(--r2mut);white-space:nowrap}'
+    + '.rp2 .r2-famw{display:flex;flex-direction:column;justify-content:space-between;gap:16px;margin-top:26px;flex:1}'
+    + '.rp2 .r2-fam{display:grid;grid-template-columns:108px 1fr 122px;align-items:center;gap:16px}'
+    + '.rp2 .r2-fam-n b{display:block;font-size:16.8px;font-weight:750;color:var(--r2tx);line-height:1.25}'
+    + '.rp2 .r2-fam-n small{display:block;font-size:13px;font-weight:500;color:#8D94A2;margin-top:3px;line-height:1.2}'
+    + '.rp2 .r2-fam-bar{position:relative;height:11px;background:var(--r2trk);border-radius:999px;overflow:visible}'
+    + '.rp2 .r2-fam-bar i{display:block;height:100%;border-radius:999px;background:#635AA6}'
+    + '.rp2 .r2-fam-tick{position:absolute;left:76%;top:-5px;height:21px;border-left:1.8px dashed #0F8A5F;pointer-events:none}'
+    + '.rp2 .r2-fam-s{text-align:right;font-size:14px;font-weight:700;color:var(--r2mut);white-space:nowrap;line-height:1.2}'
+    + '.rp2 .r2-fam-s b{font-size:19.5px;font-weight:800;color:var(--r2tx);margin-right:6px;font-variant-numeric:tabular-nums}'
+    + '.rp2 .r2-fam-s .st-hi{color:#0F8A5F}'
+    + '.rp2 .r2-fam-s .st-lo{color:#6B7280}'
+    + '.rp2 .r2-rc.r2-famc{display:flex;flex-direction:column}'
     + '.rp2 .r2-trend{display:flex;align-items:flex-end;justify-content:center;gap:28px;height:124px;margin-top:24px}'
     + '.rp2 .r2-trend div{width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:15px;color:var(--r2mut)}'
-    + '.rp2 .r2-trend i{display:block;width:100%;background:linear-gradient(0deg,#5A4EA3,#7E72C6);border-radius:6px 6px 0px 0px}'
+    + '.rp2 .r2-trend i{display:block;width:100%;background:linear-gradient(0deg,#2C2F4C,#474C72);border-radius:6px 6px 0px 0px}'
     + '.rp2 .r2-trend b{font-size:15px;color:var(--r2tx)}'
     + '.rp2 .r2-rings{display:flex;justify-content:space-around;margin-top:20px}'
     + '.rp2 .r2-rg{text-align:center;font-size:16.1px;color:var(--r2mut)}'
@@ -31974,10 +32069,15 @@ window.OCV_ART = {
     + '.rp2 .r2-rc .r2-empty{height:200px;margin-top:16px}.rp2 .r2-trc .r2-empty{height:100px;margin-top:14px}'
     + '.rp2 .r2-radar{width:320px;margin-top:6px;font-size:14.65px}'   /* 육각형 6개 키워드 -1.5pt(-2px) 축소: 14.65 × 320/360 = 13.02px */
     + '.rp2 .r2-stc h3{padding-bottom:14px}.rp2 .r2-stc .r2-kv{margin-top:14px}.rp2 .r2-stc .r2-kv small{margin-bottom:8px}.rp2 .r2-stc .r2-kv .r2-num{font-size:17px}'
-    + '.rp2 .r2-tri{grid-template-columns:1fr;margin-top:8px}'
-    + '.rp2 .r2-tc{padding:12px 0 10px}'
-    + '.rp2 .r2-tc .r2-h span{font-size:13.5px}.rp2 .r2-tc .r2-h b{font-size:16px}'
-    + '.rp2 .r2-tc .r2-r{margin-top:5px}.rp2 .r2-tc .r2-r span{flex-basis:38px;font-size:11px}.rp2 .r2-tc .r2-gap{font-size:11px;margin-top:6px}'
+    + '.rp2 .r2-fchd span{font-size:11.5px}'
+    + '.rp2 .r2-famw{gap:13px;margin-top:16px}'
+    + '.rp2 .r2-fam{grid-template-columns:84px 1fr 94px;gap:10px}'
+    + '.rp2 .r2-fam-n b{font-size:13px}'
+    + '.rp2 .r2-fam-n small{font-size:11px;margin-top:2px}'
+    + '.rp2 .r2-fam-bar{height:9px}'
+    + '.rp2 .r2-fam-tick{top:-4px;height:17px;border-left-width:1.5px}'
+    + '.rp2 .r2-fam-s{font-size:11.5px}'
+    + '.rp2 .r2-fam-s b{font-size:14.5px;margin-right:4px}'
     + '.rp2 .r2-trend{gap:18px;height:110px;margin-top:16px}.rp2 .r2-trend div{width:34px;font-size:11.5px}.rp2 .r2-trend b{font-size:11.5px}'
     + '.rp2 .r2-rings{margin-top:14px}.rp2 .r2-rg{font-size:11.5px}.rp2 .r2-rg svg{width:78px;height:78px;margin-bottom:8px}.rp2 .r2-rg b{font-size:13px}'
     + '.rp2 .r2-cta{margin-top:18px}'
@@ -32009,7 +32109,7 @@ window.OCV_ART = {
     cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', bolt: '<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>',
     left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
   };
-  var GA = [90, 78, 163], GZ = [126, 114, 198];
+  var GA = [40, 44, 74], GZ = [74, 80, 118];
   function gc(t) { return 'rgb(' + GA.map(function (a, i) { return Math.round(a + (GZ[i] - a) * t); }).join(',') + ')'; }
   /* 원 게이지: 12시부터 파랑 → 보라 (조각마다 색). g.gring = 92_motion 이 조각을 차례로 드러낸다 */
   function arc(cx, cy, r, w, p) {
@@ -32023,8 +32123,8 @@ window.OCV_ART = {
     return h + '<circle cx="' + (cx + r * Math.cos(ae)).toFixed(2) + '" cy="' + (cy + r * Math.sin(ae)).toFixed(2) + '" r="' + (w / 2) + '" fill="' + gc(1) + '"/></g>';
   }
   var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
-    + '<linearGradient id="r2gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A4EA3"/><stop offset="1" stop-color="#7E72C6"/></linearGradient>'
-    + '<linearGradient id="r2gRad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E62B4" stop-opacity=".28"/><stop offset="1" stop-color="#8F82CA" stop-opacity=".24"/></linearGradient></defs></svg>';
+    + '<linearGradient id="r2gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#564E96"/><stop offset="1" stop-color="#6E65B2"/></linearGradient>'
+    + '<linearGradient id="r2gRad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#635AA6" stop-opacity=".22"/><stop offset="1" stop-color="#7B72BD" stop-opacity=".18"/></linearGradient></defs></svg>';
   /* 시간: 초 → «1시간 5분» · small 이면 단위를 작게 */
   function hm(s, small) {
     s = Math.round(s || 0); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
@@ -32059,20 +32159,23 @@ window.OCV_ART = {
       var p = pt(i, 124), dx = i === 1 || i === 2 ? 14 : i === 4 || i === 5 ? -14 : 0;
       var y = i === 0 ? (agg ? p[1] + 2 : p[1] + 11) : i === 3 ? p[1] - 11 : p[1];
       h += '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="1em" font-weight="600" fill="currentColor">' + esc(LB[k]) + '</text>';
-      if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2pp)">' + (agg[k] || 0) + '</text>';
+      if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2tx)">' + (agg[k] || 0) + '</text>';
     });
-    return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:rgba(110,98,180,.28);box-shadow:inset 0 0 0 1.5px #6E62B4"></i>내 실력</span>' : '')
+    return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:rgba(99,90,166,.22);box-shadow:inset 0 0 0 1.5px #635AA6"></i>내 실력</span>' : '')
       + '<span><i style="box-shadow:inset 0 0 0 1.5px #2F7E4F;border-radius:3px;background:repeating-linear-gradient(90deg,var(--r2card) 0 2px,transparent 2px 4px)"></i>IH 기준 76</span><span><i class="r2-alsw"></i>AL 기준 88</span></div>';
   }
   function tri(agg) {
     var LB = window.CONSULT_LABELS;
-    return '<div class="r2-tri">' + AX.map(function (k) {
+    return '<div class="r2-famw">' + AX.map(function (k) {
       var v = Math.max(0, Math.min(100, Math.round(agg[k] || 0)));
-      var gap = v < IH ? 'IH까지 -' + (IH - v) + '점 · AL까지 -' + (AL - v) + '점' : v < AL ? '<b>IH 통과</b> · AL까지 -' + (AL - v) + '점' : '<b>AL 기준 달성</b>';
-      return '<div class="r2-tc"><div class="r2-h"><span>' + esc(LB[k]) + '</span><b class="r2-cnt">' + v + '점</b></div>'
-        + '<div class="r2-r r2-me"><span>나</span><div class="r2-t"><i style="width:' + v + '%"></i></div></div>'
-        + '<div class="r2-r r2-ih"><span>IH 76</span><div class="r2-t"><i style="width:76%"></i></div></div>'
-        + '<div class="r2-r r2-al"><span>AL 88</span><div class="r2-t"><i style="width:88%"></i></div></div><div class="r2-gap">' + gap + '</div></div>';
+      var sub = v >= AL ? 'AL 기준 달성' : v >= IH ? 'AL까지 -' + (AL - v) + '점' : 'IH까지 -' + (IH - v) + '점';
+      var st = v >= AL ? '<b class="r2-cnt">' + v + '</b><span class="st-hi">우수 · AL권</span>'
+        : v >= IH ? '<b class="r2-cnt">' + v + '</b><span class="st-hi">안정 · IH권</span>'
+          : v >= 68 ? '<b class="r2-cnt">' + v + '</b><span>보통 · 유지</span>'
+            : '<b class="r2-cnt">' + v + '</b><span class="st-lo">집중 보완</span>';
+      return '<div class="r2-fam"><div class="r2-fam-n"><b>' + esc(LB[k]) + '</b><small>' + sub + '</small></div>'
+        + '<div class="r2-fam-bar"><i style="width:' + v + '%"></i><u class="r2-fam-tick" aria-hidden="true"></u></div>'
+        + '<div class="r2-fam-s">' + st + '</div></div>';
     }).join('') + '</div>';
   }
   function rg(v, max, label, sub) {
@@ -32091,7 +32194,7 @@ window.OCV_ART = {
       + '<div class="r2-sd"><small>모의고사</small><div class="r2-v r2-cnt">' + (C.sessions || 0) + '<i>회</i></div></div>'
       + '<div class="r2-sd"><small>최근 7일</small><div class="r2-v r2-cnt">' + hm(stT.week(), true) + '</div></div></div></div>';
     h += '<div class="r2-g2"><div class="r2-cd r2-rc r2-rad"><h3>오픽 실력</h3><p class="r2-dsc">6가지 지표로 잰 실력이에요. 점선이 IH 기준(76점), 바깥 실선이 AL 기준 (88점)이에요.</p><div class="r2-rbx">' + radar(has ? n.agg : null) + '</div></div>'
-      + '<div class="r2-cd r2-rc"><h3>평가 영역별 IH · AL 기준 비교</h3>' + (has ? tri(n.agg) : '<div class="r2-empty">첫 모의고사 뒤에 채워져요</div>') + '</div></div>';
+      + '<div class="r2-cd r2-rc r2-famc"><div class="r2-fchd"><h3>평가 영역별 IH · AL 기준 비교</h3><span>세로 점선 : IH 기준선 (76점)</span></div>' + (has ? tri(n.agg) : '<div class="r2-empty">첫 모의고사 뒤에 채워져요</div>') + '</div></div>';
     var last = ss.slice(-8);
     h += '<div class="r2-g2"><div class="r2-cd r2-rc r2-trc"><h3>등급 추이</h3><p class="r2-dsc">최근 모의고사 ' + last.length + '회의 종합 점수예요.</p>'
       + (last.length ? '<div class="r2-trend">' + last.map(function (s) { var sc = s.summary ? window.sessScore(s) : null, o = sc ? sc.overall : 0; return '<div><b>' + esc(sc ? sc.level : '') + '</b><i style="height:' + Math.max(4, o) + '%"></i><span class="r2-cnt">' + o + '</span></div>'; }).join('') + '</div>' : '<div class="r2-empty">첫 모의고사 뒤에 채워져요</div>') + '</div>'
