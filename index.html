@@ -31981,8 +31981,10 @@ window.OCV_ART = {
     + 'html .rp2 .r2-q{width:20px;height:20px;border-radius:50%;border:0;background:var(--r2card);color:var(--r2mut);font-size:13.8px;font-weight:700;display:inline-grid;place-items:center;position:relative;flex:none;letter-spacing:0;line-height:1;padding:0}'
     + '.rp2 .r2-q span{display:none;position:absolute;left:50%;top:28px;transform:translateX(-50%);background:#20213B;color:#FFFFFF;font-size:15px;font-weight:500;line-height:1.5;padding:9px 12px;border-radius:6px;width:max-content;max-width:300px;text-align:left;letter-spacing:-.1px;z-index:5;white-space:normal}'
     + '.rp2 .r2-q:hover span,.rp2 .r2-q.r2-open span{display:block}'
-    + '.rp2 .r2-st4w{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}'
+    + '.rp2 .r2-st4w{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:16px;margin-top:34px;align-items:center}'
     + '.rp2 .r2-st4{height:134px;position:relative}'
+    + '.rp2 .r2-st4.r2-gauge-slot{height:auto;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:flex;align-items:center;justify-content:center;padding:0}'
+    + '.rp2 .r2-tg-svg{display:block;width:214px;max-width:100%;height:auto;overflow:visible}'
     + '.rp2 .r2-st4 .r2-ico{position:absolute;left:26px;top:19px;width:30px;height:30px;stroke-width:1.5}'
     + '.rp2 .r2-st4 .r2-lb{position:absolute;left:82px;top:34px;transform:translateY(-50%);font-size:19.2px;line-height:1;white-space:nowrap}'
     + '.rp2 .r2-st4 .r2-num{position:absolute;left:82px;top:63px;font-size:39.6px}'
@@ -32023,20 +32025,24 @@ window.OCV_ART = {
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-calc .r2-tot{border-top-color:var(--line)}'
     + '.rp2 .r2-calc .r2-tot small{font-size:17.3px;color:var(--r2mut);display:block;margin-bottom:14px}'
     + '.rp2 .r2-calc .r2-tot .r2-num{font-size:34.5px}'
-    + '.rp2 .r2-wk{padding:30px 22px 30px 26px}'
-    + '.rp2 .r2-whd{display:flex;align-items:flex-start;justify-content:space-between}'
-    + '.rp2 .r2-seg{display:grid;grid-template-columns:repeat(3,68px);position:relative;padding:3px;border:0;border-radius:999px;background:#E2E5EC;overflow:visible;margin-top:-10px;flex:none}'
+    + '.rp2 .r2-wk{padding:26px 24px 26px 26px}'
+    + '.rp2 .r2-whd{display:flex;align-items:center;justify-content:space-between;gap:12px}'
+    + '.rp2 .r2-seg{display:grid;grid-template-columns:repeat(3,68px);position:relative;padding:3px;border:0;border-radius:999px;background:#E2E5EC;overflow:visible;margin-top:0;flex:none}'
     + '.rp2 .r2-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:999px;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .22s cubic-bezier(.22,1,.36,1)}'
     + '.rp2 .r2-seg:has(button:nth-child(2).r2-on)::before{transform:translateX(100%)}.rp2 .r2-seg:has(button:nth-child(3).r2-on)::before{transform:translateX(200%)}'
     + 'html .rp2 .r2-seg button{position:relative;z-index:1;height:32px;border:0;border-radius:999px;background:transparent;box-shadow:none;font-size:17.3px;font-weight:600;color:#787878;display:grid;place-items:center}'
     + 'html .rp2 .r2-seg button.r2-on{background:transparent;color:#171717;font-weight:800}'
-    + '.rp2 .r2-wk .r2-dsc{margin-top:20px}'
-    + '.rp2 .r2-wk .r2-kv{border-top:1px solid #E6E6EA;margin-top:18px;padding-top:20px}'
-    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-wk .r2-kv{border-top-color:var(--line)}'
-    + '.rp2 .r2-wk .r2-kv small{margin-bottom:16px}'
-    + '.rp2 .r2-chart{display:block;width:100%;margin-top:22px;overflow:visible}'
+    + '.rp2 .r2-wk .r2-kv{border-top:0;margin-top:20px;padding-top:0;text-align:left}'
+    + '.rp2 .r2-wk .r2-kv>div{padding:2px 0 2px 22px}'
+    + '.rp2 .r2-wk .r2-kv>div:first-child{padding-left:0}'
+    + '.rp2 .r2-wk .r2-kv>div+div{border-left:1px solid #E5E7EB}'
+    + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-wk .r2-kv>div+div{border-left-color:var(--line)}'
+    + '.rp2 .r2-wk .r2-kv small{font-size:15px;font-weight:500;color:var(--r2mut);margin-bottom:8px}'
+    + '.rp2 .r2-wk .r2-kv .r2-num{font-size:30px;letter-spacing:-.7px}'
+    + '.rp2 .r2-wk .r2-kv .r2-num i{font-size:21px}'
+    + '.rp2 .r2-chart{display:block;width:100%;margin-top:18px;overflow:visible}'
     + '.rp2 .r2-chart text{font-family:inherit}'
-    + '.rp2 .r2-wk .r2-lgd{margin-top:14px}'
+    + '.rp2 .r2-wk .r2-lgd{margin-top:12px}'
     /* 모션 준비 상태 (92_motion 이 grow-ready → grow-in) */
     + '.rp2 .r2-gb.grow-ready{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.05s cubic-bezier(.22,.65,.25,1)}'
     + '.rp2 .r2-gb.grow-ready.grow-in{transform:none}'
@@ -32086,6 +32092,8 @@ window.OCV_ART = {
     + '.rp2 .r2-h1{position:relative}html .rp2 .r2-q{width:18px;height:18px;font-size:11px;position:static}.rp2 .r2-q span{font-size:12px;max-width:none;width:auto;left:0;right:0;top:calc(100% + 8px);transform:none}'
     + '.rp2 .r2-st4w{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}'
     + '.rp2 .r2-st4{height:86px}'
+    + '.rp2 .r2-st4.r2-gauge-slot{grid-column:1/-1;height:auto;padding:4px 0 6px}'
+    + '.rp2 .r2-tg-svg{width:196px}'
     + '.rp2 .r2-st4 .r2-ico{left:14px;top:14px;width:22px;height:22px}'
     + '.rp2 .r2-st4 .r2-lb{left:44px;top:25px;font-size:13px}'
     + '.rp2 .r2-st4 .r2-num{left:44px;top:46px;font-size:17px}.rp2 .r2-st4 .r2-num i{font-size:12px}'
@@ -32094,9 +32102,9 @@ window.OCV_ART = {
     + '.rp2 .r2-cal .r2-dy{height:42px}.rp2 .r2-cal .r2-dy span{width:34px;height:34px;font-size:13.5px}'
     + '.rp2 .r2-tleg{gap:16px;font-size:12px;margin-top:10px}.rp2 .r2-tleg span{gap:6px}.rp2 .r2-tleg i{width:10px;height:10px}'
     + '.rp2 .r2-calc .r2-tot{margin-top:14px;padding-top:12px}.rp2 .r2-calc .r2-tot small{font-size:13.33px;margin-bottom:8px}.rp2 .r2-calc .r2-tot .r2-num{font-size:18.33px}.rp2 .r2-calc .r2-tot .r2-num i{font-size:13.33px}'
-    + '.rp2 .r2-seg{grid-template-columns:repeat(3,52px);margin-top:-4px}'
+    + '.rp2 .r2-seg{grid-template-columns:repeat(3,52px);margin-top:0}'
     + 'html .rp2 .r2-seg button{height:30px;font-size:13px}'
-    + '.rp2 .r2-wk .r2-dsc{margin-top:10px}.rp2 .r2-wk .r2-kv{margin-top:12px;padding-top:12px}.rp2 .r2-wk .r2-kv small{margin-bottom:8px}'
+    + '.rp2 .r2-wk .r2-kv{margin-top:14px;padding-top:0}.rp2 .r2-wk .r2-kv>div{padding:2px 0 2px 12px}.rp2 .r2-wk .r2-kv>div:first-child{padding-left:0}.rp2 .r2-wk .r2-kv small{font-size:11.5px;margin-bottom:5px}.rp2 .r2-wk .r2-kv .r2-num{font-size:17px}.rp2 .r2-wk .r2-kv .r2-num i{font-size:12px}'
     + '.rp2 .r2-chart{margin-top:14px}.rp2 .r2-wk .r2-lgd{margin-top:10px}'
     + '}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -32290,14 +32298,45 @@ window.OCV_ART = {
       kv = [['이 달 합계', hm(ms, true)], ['하루 평균', hm(ms / now.getDate(), true)], ['공부한 날', md + '<i>일</i>']];
       ch = bars(lm, (now.getMonth() + 1) + '월 공부 시간');
     }
-    return '<div class="r2-whd"><h3>' + t + '</h3>' + seg + '</div><p class="r2-dsc">' + s + '</p><div class="r2-kv">' + kv.map(function (x) { return '<div><small>' + x[0] + '</small><div class="r2-num' + (/\d/.test(x[1]) ? ' r2-cnt' : '') + '">' + x[1] + '</div></div>'; }).join('') + '</div>' + ch;
+    return '<div class="r2-whd"><h3>' + t + '</h3>' + seg + '</div><div class="r2-kv">' + kv.map(function (x) { return '<div><small>' + x[0] + '</small><div class="r2-num' + (/\d/.test(x[1]) ? ' r2-cnt' : '') + '">' + x[1] + '</div></div>'; }).join('') + '</div>' + ch;
+  }
+  function todayGaugeSVG(todaySec, gSec) {
+    var gMin = Math.max(60, Math.round(gSec / 60)), curMin = Math.max(0, Math.floor((todaySec || 0) / 60));
+    var ratio = Math.max(0, Math.min(1, curMin / gMin));
+    var cx = 110, cy = 104, r = 78, a0 = 150, sweep = 240;
+    var rad = function (deg) { return deg * Math.PI / 180; };
+    var pt = function (deg, rr) { return [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))]; };
+    var arcD = function (d1, d2) {
+      var p1 = pt(d1, r), p2 = pt(d2, r), la = (d2 - d1) > 180 ? 1 : 0;
+      return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + la + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+    };
+    var endDeg = a0 + sweep * ratio;
+    var nIn = pt(endDeg, r - 22), nOut = pt(endDeg, r + 5);
+    var ticks = '';
+    for (var i = 0; i <= 6; i++) {
+      var td = a0 + sweep * (i / 6), tp = pt(td, r - 20), tv = Math.round(gMin * (i / 6));
+      ticks += '<text x="' + tp[0].toFixed(1) + '" y="' + (tp[1] + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9CA3AF">' + tv + '</text>';
+    }
+    var gHrs = Math.round(gMin / 60);
+    var gLabel = gHrs + '시간 (' + gMin + '분)';
+    return '<svg class="r2-tg-svg" viewBox="0 0 220 198" role="img" aria-label="오늘 공부 ' + curMin + '분, 목표 ' + gLabel + '">'
+      + '<defs><linearGradient id="r2TgGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
+      + '<path d="' + arcD(a0, a0 + sweep) + '" fill="none" stroke="#E8EAF0" stroke-width="11" stroke-linecap="round"/>'
+      + (ratio > 0.005 ? '<path d="' + arcD(a0, endDeg) + '" fill="none" stroke="url(#r2TgGrad)" stroke-width="11" stroke-linecap="round"/>' : '')
+      + (ratio > 0.005 ? '<line x1="' + nIn[0].toFixed(1) + '" y1="' + nIn[1].toFixed(1) + '" x2="' + nOut[0].toFixed(1) + '" y2="' + nOut[1].toFixed(1) + '" stroke="#435CE8" stroke-width="2.2" stroke-linecap="round"/>' : '')
+      + ticks
+      + '<text class="r2-cnt" x="' + cx + '" y="114" text-anchor="middle" font-size="38" font-weight="400" fill="#18221D" letter-spacing="-1.2">' + curMin + '</text>'
+      + '<text x="' + cx + '" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#8C93A0">오늘 공부 (분)</text>'
+      + '<text x="' + cx + '" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9CA3AF">목표 공부 시간</text>'
+      + '<text x="' + cx + '" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#20213B">' + gLabel + '</text>'
+      + '</svg>';
   }
   function track() {
     var stT = window.studyTime, nm = uname(), n = stT.streak(), now = day0(new Date()), md = 0;
     for (var d = 1; d <= now.getDate(); d++) if (sec(new Date(now.getFullYear(), now.getMonth(), d)) >= DONE) md++;
     return '<div class="rp2 rp2t">' + '<p class="r2-sub">' + (n ? (nm ? esc(nm) + '님은 ' : '') + n + '일 연속 공부 중이에요.' : '오늘 5분이면 연속 기록을 시작해요.') + '</p>'
       + '<h2 class="r2-h1">학습 추적<button type="button" class="r2-q" aria-label="설명 보기">?<span>공부 시간은 타이틀 화면을 뺀 체류 시간이에요. 하루 5분 이상이면 연속으로 쳐요.</span></button></h2>'
-      + '<div class="r2-st4w"><div class="r2-cd r2-st4">' + ic(I.clock) + '<span class="r2-lb">오늘 공부</span><div class="r2-num r2-cnt">' + hm(stT.today(), true) + '</div></div>'
+      + '<div class="r2-st4w"><div class="r2-st4 r2-gauge-slot">' + todayGaugeSVG(stT.today(), goalSec()) + '</div>'
       + '<div class="r2-cd r2-st4">' + ic(I.layers) + '<span class="r2-lb">누적 공부</span><div class="r2-num r2-cnt">' + hm(stT.total(), true) + '</div></div>'
       + '<div class="r2-cd r2-st4">' + ic(I.cal) + '<span class="r2-lb">공부한 날</span><div class="r2-num r2-cnt">' + md + '<i>일</i></div></div>'
       + '<div class="r2-cd r2-st4">' + ic(I.bolt) + '<span class="r2-lb">최장 연속</span><div class="r2-num r2-cnt">' + longest() + '<i>일</i></div></div></div>'
