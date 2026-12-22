@@ -47177,6 +47177,8 @@ window.DEFAV = [
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-rules{background:var(--panel2);color:var(--tx)}'
       + '.bdr-rules .bdr-lead{margin:0px 0px 8px;font-size:13.5px;line-height:21px;font-weight:400;color:#3C4053}'
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-rules .bdr-lead{color:var(--tx)}'
+      + '.bdr-rules .bdr-payout{margin:8px 0px 0px;font-size:13px;line-height:20px;font-weight:400;color:#3C4053}'
+      + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-rules .bdr-payout{color:var(--tx)}'
       + '.bdr-rules strong{color:#46499A;font-weight:700;white-space:nowrap}'
       + 'html:not([data-theme="light"]):not(.fr5-on) .bdr-card .bdr-rules strong{color:#D8B4FE}'
       + '.bdr-tagrow{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}'
@@ -47231,7 +47233,7 @@ window.DEFAV = [
       /* 저장 안내 토스트 */
       + '.oc-save-toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-12px);z-index:10050;width:max-content;max-width:calc(100% - 32px);padding:13px 22px;border-radius:28px;background:#16171C;color:#FFFFFF;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;font-weight:600;line-height:21px;letter-spacing:-0.2px;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;box-shadow:0px 8px 28px rgba(0,0,0,0.28);transition:opacity 220ms ease,transform 260ms cubic-bezier(0.2,0.7,0.2,1)}'
       + '.oc-save-toast.is-on{opacity:1;transform:translate(-50%,0px)}'
-      + '@media(min-width:900px){.oc-save-toast{max-width:660px}#sc-freeres .bdr-card{padding:18px 20px 20px;height:100%}#sc-freeres .bdr-card .bdr-title{font-size:19px;line-height:26px}#sc-freeres .bdr-hero{height:142px;margin-top:10px}#sc-freeres .bdr-rules{margin-top:10px;padding:12px 14px;font-size:12.5px;line-height:19px}#sc-freeres .bdr-rules .bdr-lead{font-size:12.5px;line-height:19px;margin-bottom:6px}#sc-freeres .oc-flow{margin-top:12px}#sc-freeres .oc-flow button.oc-pill{height:48px}#sc-freeres .oc-flow input.oc-sbx-inp{height:48px}}'
+      + '@media(min-width:900px){.oc-save-toast{max-width:660px}#sc-freeres .bdr-card{padding:18px 20px 20px;height:100%}#sc-freeres .bdr-card .bdr-title{font-size:19px;line-height:26px}#sc-freeres .bdr-hero{height:142px;margin-top:10px}#sc-freeres .bdr-rules{margin-top:10px;padding:12px 14px;font-size:12.5px;line-height:19px}#sc-freeres .bdr-rules .bdr-lead{font-size:12.5px;line-height:19px;margin-bottom:6px}#sc-freeres .bdr-rules .bdr-payout{font-size:12.5px;line-height:19px;margin-top:6px}#sc-freeres .oc-flow{margin-top:12px}#sc-freeres .oc-flow button.oc-pill{height:48px}#sc-freeres .oc-flow input.oc-sbx-inp{height:48px}}'
       + '@media(max-width:600px){.bdr-card{padding:20px 18px 22px}.rp2 .bdr-card{padding:20px 18px 22px;margin:16px 0px 0px}}'
       + '@media (prefers-reduced-motion:reduce){.oc-unfold,.oc-unfold.is-open,.oc-save-toast{transition:none}}';
     var st = document.createElement('style');
@@ -47248,6 +47250,7 @@ window.DEFAV = [
     return '<div class="bdr-rules">'
       + '<p class="bdr-lead">결제여부 상관없이 아래 1초 결과화면 저장으로 받은 내 진단 결과 이미지나 학습화면을 네이버 블로그에 전체공개로 올려주세요.</p>'
       + '저장된 이미지 <strong>4장 이상</strong>과 솔직한 후기 <strong>300자 이상</strong>을 작성하고 아래 해시태그 5개를 본문에 넣어 주세요.'
+      + '<p class="bdr-payout">기프티콘은 <strong>매주 화요일 · 금요일</strong>에 신청하신 번호로 일괄 발송됩니다.</p>'
       + '<div class="bdr-tagrow"><span class="bdr-tags">' + HASHTAGS.split(' ').map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span><button type="button" class="bdr-tag-btn" data-oc-copytag="1">해시태그 복사</button></div>'
       + '</div>';
   }
@@ -48214,10 +48217,9 @@ window.DEFAV = [
 })();
 
 /* ===== 79t_coffee_popup.js ===== */
-/* ===== 전 회원 대상 스타벅스 아메리카노 100% 증정 블로그 후기 이벤트 팝업 (2026-12-20 사진2+가이드3p+사진3 디자인 통합) =====
-   - View 1: 사진2 포스터 유지
-   - View 2: 3단계 시각 가이드 캐러셀
-   - View 3: 사진3 정장 오달이 디자인 + 기존 앱 전용 [1초 결과화면 저장] -> [블로그 쓰러 가기] -> [기프티콘 신청완료!] 기능 100% 유지
+/* ===== 전 회원 대상 스타벅스 아메리카노 100% 증정 블로그 후기 이벤트 팝업 (2026-12-23 2단계 직결 간소화) =====
+   - View 1: 아메리카노 포스터 배너
+   - View 3: 정장 오달이 신청 페이지 (3단계 시각 가이드 슬라이드 3장 전면 삭제 · 배너에서 신청 페이지 직결)
    - 녹음 · 평가 화면(sc-exam, sc-texam, sc-grading, sc-check, sc-quiz, sc-speed, sc-custom)에서는 절대 노출하지 않음.
    - 외부 웹 결제 링크 0건 (App Store 3.1.1 100% 준수). */
 (function () {
@@ -48254,50 +48256,7 @@ window.DEFAV = [
     + '#ocSbuxPop .oc-sbx-cta-wrap{background:#FFFFFF;padding:14px 16px 16px;border:0px;border-radius:0px}'
     + '#ocSbuxPop button.oc-sbx-cta{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0px 16px;background:#20213B;color:#FFFFFF;border:0px;border-radius:9999px;font-size:15px;line-height:20px;font-weight:700;letter-spacing:-0.2px;cursor:pointer;transition:background-color 0.15s ease}'
     + '#ocSbuxPop button.oc-sbx-cta:hover{background:#15162B}'
-    /* View 2: 3단계 시각 가이드 캐러셀 */
-    + '#ocSbuxPop .oc-bg-step[hidden]{display:none!important}'
-    + '#ocSbuxPop .oc-bg-art{position:relative;height:316px;overflow:hidden;background:linear-gradient(90deg,#FFFFFF 4%,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 76%,#FFFFFF 96%),linear-gradient(180deg,#FFFFFF 0%,#F4F5FA 38%,#ECEFF7 100%)}'
-    + '#ocSbuxPop .oc-bg-art::after{content:"";position:absolute;left:0px;right:0px;bottom:0px;height:36px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 100%);pointer-events:none}'
-    + '#ocSbuxPop .oc-bg-phone{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:286px;min-height:296px;background:#FFFFFF;border:0px;border-radius:22px;box-shadow:0px 10px 32px rgba(32,33,59,0.09);padding:16px 18px 22px}'
-    + '#ocSbuxPop .oc-bg-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:13px;line-height:18px;font-weight:700;color:#242634}'
-    + '#ocSbuxPop .oc-bg-brand{display:flex;align-items:center;gap:6px}'
-    + '#ocSbuxPop .oc-bg-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#03C75A;color:#FFFFFF;font-size:12px;line-height:12px;font-weight:900}'
-    + '#ocSbuxPop .oc-bg-green{color:#008453;font-size:12px;line-height:16px;font-weight:700}'
-    + '#ocSbuxPop .oc-bg-ptitle{font-size:13px;line-height:19px;font-weight:800;color:#20213B;letter-spacing:-0.45px;white-space:nowrap}'
-    + '#ocSbuxPop .oc-bg-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0px}'
-    + '#ocSbuxPop .oc-bg-shot{position:relative;height:70px;border:0px;border-radius:8px;padding:7px 5px;background:#F3F4F8;display:flex;flex-direction:column;align-items:center;gap:4px}'
-    + '#ocSbuxPop .oc-bg-shot::before,#ocSbuxPop .oc-bg-shot::after{content:"";display:block;border-radius:9999px;background:#D6D9E4}'
-    + '#ocSbuxPop .oc-bg-shot::before{width:76%;height:4px;background:#A5AAC0}'
-    + '#ocSbuxPop .oc-bg-shot::after{width:100%;height:7px;background:#E2E5EE}'
-    + '#ocSbuxPop .oc-bg-shot svg{width:34px;height:36px;flex:0 0 auto}'
-    + '#ocSbuxPop .oc-bg-shot i{position:absolute;top:-5px;right:-3px;width:18px;height:18px;border-radius:50%;background:#21223E;color:#FFFFFF;font-style:normal;font-size:10px;line-height:18px;font-weight:700;text-align:center;box-shadow:0px 0px 0px 2px #FFFFFF}'
-    + '#ocSbuxPop .oc-bg-line{height:6px;width:100%;border-radius:9999px;background:#E7EAF2;margin:8px 0px}'
-    + '#ocSbuxPop .oc-bg-line.short{width:64%}'
-    + '#ocSbuxPop .oc-bg-focus{position:absolute;left:50%;transform:translateX(-50%);top:222px;width:332px;max-width:calc(100% - 36px);background:#FFFFFF;border:0px;border-radius:16px;box-shadow:0px 8px 24px rgba(32,33,59,0.12);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#262845;font-size:14.5px;line-height:20px;font-weight:700;letter-spacing:-0.3px;z-index:3}'
-    + '#ocSbuxPop .oc-bg-focus b{color:#454AA0;font-weight:800}'
-    + '#ocSbuxPop .oc-bg-tick{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#EDEEF6;color:#494EA6;margin-right:6px;flex:0 0 auto;vertical-align:-4px}'
-    + '#ocSbuxPop .oc-bg-tick svg{width:12px;height:12px}'
-    + '#ocSbuxPop .oc-bg-copy{top:180px;display:block;padding:15px 16px;text-align:center}'
-    + '#ocSbuxPop .oc-bg-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0px auto 10px;max-width:260px;font-size:13.5px;line-height:20px;font-weight:700;color:#344681;letter-spacing:-0.3px}'
-    + '#ocSbuxPop button.oc-bg-copybtn{background:transparent;border:0px;padding:4px 8px;color:#292B4C;font-size:14px;line-height:20px;font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer}'
-    + '#ocSbuxPop .oc-bg-coffee{display:flex;align-items:center;gap:10px;font-size:15px;line-height:21px;font-weight:800;color:#20213B;margin-bottom:10px}'
-    + '#ocSbuxPop .oc-bg-coffee-ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#F3F4F8;flex:0 0 auto}'
-    + '#ocSbuxPop .oc-bg-coffee-ic svg{width:24px;height:24px}'
-    + '#ocSbuxPop .oc-bg-flbl{font-size:12px;line-height:16px;font-weight:700;color:#3C4053;margin:10px 0px 4px}'
-    + '#ocSbuxPop .oc-bg-fbox{height:34px;border:1px solid #E2E5EE;border-radius:9999px;background:#FFFFFF;padding:0px 12px;display:flex;align-items:center;font-size:12px;line-height:16px;color:#8B92A5}'
-    + '#ocSbuxPop .oc-bg-apply{top:226px;display:block;padding:6px;border-radius:9999px}'
-    + '#ocSbuxPop button.oc-bg-applybtn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0px;border-radius:9999px;background:#21223E;color:#FFFFFF;font-size:15px;line-height:20px;font-weight:700;letter-spacing:-0.2px;cursor:pointer}'
-    + '#ocSbuxPop button.oc-bg-applybtn:hover{background:#313358}'
-    + '#ocSbuxPop .oc-bg-caption{height:98px;padding:8px 20px 0px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:26px;font-weight:700;letter-spacing:-0.5px;color:#30323A;word-break:keep-all}'
-    + '#ocSbuxPop .oc-bg-nav{margin:0px 24px;height:66px;border-top:1px solid #E8E9EE;display:flex;align-items:center;justify-content:space-between}'
-    + '#ocSbuxPop .oc-bg-navbtn{min-width:56px;height:44px;background:transparent;border:0px;padding:0px;color:#434551;font-size:16px;line-height:22px;font-weight:600;cursor:pointer}'
-    + '#ocSbuxPop .oc-bg-navbtn.prev{text-align:left}'
-    + '#ocSbuxPop .oc-bg-navbtn.next{text-align:right;color:#20213B;font-weight:700}'
-    + '#ocSbuxPop .oc-bg-navbtn.is-hidden{visibility:hidden;pointer-events:none}'
-    + '#ocSbuxPop .oc-bg-dots{display:flex;align-items:center;gap:7px}'
-    + '#ocSbuxPop .oc-bg-dot{width:8px;height:8px;border:0px;border-radius:9999px;background:#C5C7CE;padding:0px;cursor:pointer;transition:width 0.18s ease,background-color 0.18s ease}'
-    + '#ocSbuxPop .oc-bg-dot.on{width:22px;background:#444651}'
-    /* View 3: 사진3 정장 오달이 헤더 + 앱 기존 optimized 1초 저장 플로우 */
+    /* View 3: 정장 오달이 헤더 + 앱 기존 optimized 1초 저장 플로우 */
     + '#ocSbuxPop .oc-sbx-step3{padding:24px 22px 22px;background:#FFFFFF;color:#20213B;text-align:left}'
     + '#ocSbuxPop .oc-sbx-hero{position:relative;min-height:112px;display:flex;align-items:center;padding-right:118px;margin-bottom:8px}'
     + '#ocSbuxPop .oc-sbx-h1{margin:0px;font-size:22px;line-height:29px;font-weight:800;letter-spacing:-0.6px;color:#20213B}'
@@ -48313,13 +48272,6 @@ window.DEFAV = [
     + '@media (max-width:480px){'
     + '#ocSbuxPop .oc-sbx-shell,#ocSbuxPop .oc-sbx-shell.is-wide{width:356px}'
     + '#ocSbuxPop .oc-sbx-modal.is-v2,#ocSbuxPop .oc-sbx-modal.is-v3{border-radius:23px}'
-    + '#ocSbuxPop .oc-bg-art{height:296px}'
-    + '#ocSbuxPop .oc-bg-phone{width:268px;top:24px;padding:14px 16px 20px}'
-    + '#ocSbuxPop .oc-bg-focus{width:308px;top:210px;padding:12px 14px;font-size:13.5px}'
-    + '#ocSbuxPop .oc-bg-copy{top:168px}'
-    + '#ocSbuxPop .oc-bg-apply{top:216px}'
-    + '#ocSbuxPop .oc-bg-caption{height:90px;font-size:16px;line-height:24px}'
-    + '#ocSbuxPop .oc-bg-nav{margin:0px 20px;height:60px}'
     + '#ocSbuxPop .oc-sbx-step3{padding:22px 18px 20px}'
     + '#ocSbuxPop .oc-sbx-hero{min-height:102px;padding-right:104px}'
     + '#ocSbuxPop .oc-sbx-h1{font-size:20px;line-height:27px}'
@@ -48331,30 +48283,6 @@ window.DEFAV = [
 
   function flowApi() { return window.ocanBlogFlow || null; }
 
-  function copyTags(btn) {
-    var done = function () {
-      if (!btn) return;
-      btn.textContent = '복사했어요';
-      clearTimeout(btn.__t);
-      btn.__t = setTimeout(function () { btn.textContent = '해시태그 복사'; }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(HASHTAGS).then(done).catch(function () { fallbackCopy(done); });
-      return;
-    }
-    fallbackCopy(done);
-  }
-  function fallbackCopy(cb) {
-    var ta = document.createElement('textarea');
-    ta.value = HASHTAGS;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;left:-9999px;top:0px;width:1px;height:1px;opacity:0';
-    (document.body || document.documentElement).appendChild(ta);
-    try { ta.focus({ preventScroll: true }); ta.select(); document.execCommand('copy'); } catch (e) {}
-    if (ta.parentNode) ta.parentNode.removeChild(ta);
-    if (cb) cb();
-  }
-
   function buildInnerHTML() {
     var fl = flowApi();
     var guide = fl && fl.guideHTML ? fl.guideHTML() : '';
@@ -48362,7 +48290,7 @@ window.DEFAV = [
       + '<div class="oc-sbx-modal" role="dialog" aria-modal="true" aria-labelledby="ocSbuxTitle">'
       + '<button type="button" id="ocSbuxTopX" aria-label="닫기">' + X_ICON + '</button>'
       + '<div class="oc-sbx-scroll" id="ocSbuxScroll">'
-      /* View 1: 사진2 포스터 유지 */
+      /* View 1: 아메리카노 포스터 배너 유지 */
       + '<div class="oc-sbx-view" id="ocSbuxView1">'
       + '<h2 class="oc-sbx-sr" id="ocSbuxTitle">블로그 후기 참여 전원 스타벅스 아메리카노 증정</h2>'
       + '<button type="button" class="oc-sbx-banner-btn" id="ocSbuxBannerBtn" aria-label="블로그 후기 이벤트 참여하기">'
@@ -48372,58 +48300,7 @@ window.DEFAV = [
       + '<button type="button" class="oc-sbx-cta" id="ocSbuxGoStep2">이벤트 참여하고 커피 받기</button>'
       + '</div>'
       + '</div>'
-      /* View 2: 3단계 시각 가이드 캐러셀 */
-      + '<div class="oc-sbx-view" id="ocSbuxView2" hidden>'
-      + '<div class="oc-bg-step" data-gstep="0">'
-      + '<div class="oc-bg-art">'
-      + '<div class="oc-bg-phone">'
-      + '<div class="oc-bg-bar"><span class="oc-bg-brand"><b class="oc-bg-n">N</b>블로그</span><span class="oc-bg-green">전체공개</span></div>'
-      + '<div class="oc-bg-ptitle">블로그 후기 남기고 아메리카노 받기</div>'
-      + '<div class="oc-bg-mini">'
-      + '<div class="oc-bg-shot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke="#CDD3F7" stroke-width="6" fill="none"/><path d="M24 8A16 16 0 1 1 9 30" stroke="#7074CD" stroke-width="6" fill="none" stroke-linecap="round"/></svg><i>1</i></div>'
-      + '<div class="oc-bg-shot"><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke="#48A7A4" stroke-width="7" stroke-linecap="round" d="M9 40V27M20 40V17M31 40V23M42 40V8"/></svg><i>2</i></div>'
-      + '<div class="oc-bg-shot"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="5" fill="#FFFFFF"/><path stroke="#868CD0" stroke-width="3" stroke-linecap="round" d="M14 15H34M14 22H30M14 29H34"/></svg><i>3</i></div>'
-      + '<div class="oc-bg-shot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#61B8B0"/><path fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M14 24L21 31L35 16"/></svg><i>4</i></div>'
-      + '</div>'
-      + '<div class="oc-bg-line"></div><div class="oc-bg-line short"></div><div class="oc-bg-line"></div>'
-      + '</div>'
-      + '<div class="oc-bg-focus"><span><span class="oc-bg-tick"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7.2L5.8 10L11 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>화면 캡처 <b>4장 이상</b></span><span>후기 <b>300자 이상</b></span></div>'
-      + '</div>'
-      + '<div class="oc-bg-caption">무료 진단 결과표나 학습 화면을 캡처해<br>네이버 블로그에 후기를 써 주세요</div>'
-      + '</div>'
-      + '<div class="oc-bg-step" data-gstep="1" hidden>'
-      + '<div class="oc-bg-art">'
-      + '<div class="oc-bg-phone">'
-      + '<div class="oc-bg-bar"><span class="oc-bg-brand"><b class="oc-bg-n">N</b>블로그</span><span class="oc-bg-green">전체공개</span></div>'
-      + '<div class="oc-bg-ptitle">오캔스픽 학습 후기</div>'
-      + '<div class="oc-bg-line"></div><div class="oc-bg-line short"></div><div class="oc-bg-line"></div><div class="oc-bg-line short"></div><div class="oc-bg-line"></div>'
-      + '</div>'
-      + '<div class="oc-bg-focus oc-bg-copy"><div class="oc-bg-tags"><span>#오캔스픽</span><span>#오픽독학</span><span>#오픽모의고사</span><span>#오픽</span><span>#오픽공부</span></div><button type="button" class="oc-bg-copybtn" id="ocBgCopyBtn">해시태그 복사</button></div>'
-      + '</div>'
-      + '<div class="oc-bg-caption">필수 해시태그 5개를 본문에 넣고<br>전체공개로 발행해 주세요</div>'
-      + '</div>'
-      + '<div class="oc-bg-step" data-gstep="2" hidden>'
-      + '<div class="oc-bg-art">'
-      + '<div class="oc-bg-phone">'
-      + '<div class="oc-bg-coffee"><span class="oc-bg-coffee-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#513731" d="M8 10H40L36 44H12Z"/><path fill="#BE865B" d="M9 19H39L37 35H11Z"/><path fill="#322A36" d="M5 7H43V12H5ZM9 3H39V8H9Z"/><ellipse cx="24" cy="27" rx="5" ry="7" fill="#FFF1DB" transform="rotate(32 24 27)"/></svg></span><span>아메리카노 받기</span></div>'
-      + '<div class="oc-bg-flbl">블로그 게시글 URL</div><div class="oc-bg-fbox">https://blog.naver.com/...</div>'
-      + '<div class="oc-bg-flbl">휴대폰 번호</div><div class="oc-bg-fbox">010-0000-0000</div>'
-      + '</div>'
-      + '<div class="oc-bg-focus oc-bg-apply"><button type="button" class="oc-bg-applybtn" id="ocBgApplyBtn">아메리카노 신청하기</button></div>'
-      + '</div>'
-      + '<div class="oc-bg-caption">게시글 URL과 휴대폰 번호를 입력하고<br>아메리카노를 신청해 주세요</div>'
-      + '</div>'
-      + '<div class="oc-bg-nav">'
-      + '<button type="button" class="oc-bg-navbtn prev is-hidden" id="ocBgPrev">이전</button>'
-      + '<div class="oc-bg-dots" aria-label="안내 단계">'
-      + '<button type="button" class="oc-bg-dot on" data-gdot="0" aria-label="1페이지"></button>'
-      + '<button type="button" class="oc-bg-dot" data-gdot="1" aria-label="2페이지"></button>'
-      + '<button type="button" class="oc-bg-dot" data-gdot="2" aria-label="3페이지"></button>'
-      + '</div>'
-      + '<button type="button" class="oc-bg-navbtn next" id="ocBgNext">다음</button>'
-      + '</div>'
-      + '</div>'
-      /* View 3: 사진3 정장 오달이 디자인 + 앱 기존 optimized [1초 결과화면 저장] 기능 유지 */
+      /* View 3: 정장 오달이 신청 페이지 (배너 클릭 시 즉시 전환) */
       + '<div class="oc-sbx-view" id="ocSbuxView3" hidden>'
       + '<div class="oc-sbx-step3">'
       + '<div class="oc-sbx-hero">'
@@ -48514,7 +48391,6 @@ window.DEFAV = [
   }
 
   var popEl = null;
-  var guideIdx = 0;
 
   function ensureDOM() {
     if (popEl && popEl.parentNode) return popEl;
@@ -48538,38 +48414,21 @@ window.DEFAV = [
     return popEl;
   }
 
-  function showGuideSlide(pop, idx) {
-    guideIdx = Math.max(0, Math.min(2, idx));
-    var steps = pop.querySelectorAll('.oc-bg-step');
-    var dots = pop.querySelectorAll('.oc-bg-dot');
-    for (var i = 0; i < steps.length; i++) steps[i].hidden = (i !== guideIdx);
-    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === guideIdx);
-    var prev = pop.querySelector('#ocBgPrev');
-    var next = pop.querySelector('#ocBgNext');
-    if (prev) prev.classList.toggle('is-hidden', guideIdx === 0);
-    if (next) next.textContent = guideIdx === 2 ? '확인' : '다음';
-    var sc = pop.querySelector('#ocSbuxScroll');
-    if (sc) sc.scrollTop = 0;
-  }
-
   function showStep(pop, n) {
-    var view = (n === 2 || n === 3) ? n : 1;
+    var view = (n === 2 || n === 3) ? 3 : 1;
     var v1 = pop.querySelector('#ocSbuxView1');
-    var v2 = pop.querySelector('#ocSbuxView2');
     var v3 = pop.querySelector('#ocSbuxView3');
     var sc = pop.querySelector('#ocSbuxScroll');
     var shell = pop.querySelector('#ocSbuxShell');
     var modal = pop.querySelector('.oc-sbx-modal');
     var fl = flowApi();
     if (v1) v1.hidden = (view !== 1);
-    if (v2) v2.hidden = (view !== 2);
     if (v3) v3.hidden = (view !== 3);
-    if (shell) shell.classList.toggle('is-wide', view === 2 || view === 3);
+    if (shell) shell.classList.toggle('is-wide', view === 3);
     if (modal) {
-      modal.classList.toggle('is-v2', view === 2);
+      modal.classList.remove('is-v2');
       modal.classList.toggle('is-v3', view === 3);
     }
-    if (view === 2) showGuideSlide(pop, guideIdx);
     if (view === 3 && fl && fl.sync) fl.sync();
     if (fl && fl.save) {
       var cur = fl.load();
@@ -48592,8 +48451,7 @@ window.DEFAV = [
     if (isIosBlocked()) return false;
     if (!force && !isSafeToShow()) return false;
     var pop = ensureDOM();
-    if (view === 2) guideIdx = 0;
-    showStep(pop, (view === 2 || view === 3) ? view : 1);
+    showStep(pop, (view === 2 || view === 3) ? 3 : 1);
     pop.classList.add('on');
     pop.setAttribute('aria-hidden', 'false');
     return true;
@@ -48603,11 +48461,6 @@ window.DEFAV = [
     var fl = flowApi();
     var ban = pop.querySelector('#ocSbuxBannerBtn');
     var go2 = pop.querySelector('#ocSbuxGoStep2');
-    var bgPrev = pop.querySelector('#ocBgPrev');
-    var bgNext = pop.querySelector('#ocBgNext');
-    var bgApply = pop.querySelector('#ocBgApplyBtn');
-    var bgCopy = pop.querySelector('#ocBgCopyBtn');
-    var dots = pop.querySelectorAll('.oc-bg-dot');
     var nv = pop.querySelector('#ocSbuxNever');
     var tx = pop.querySelector('#ocSbuxTopX');
     var mount = pop.querySelector('#ocSbuxFormMount');
@@ -48615,34 +48468,14 @@ window.DEFAV = [
       if (fl.bindCopy) fl.bindCopy(pop);
       if (mount && fl.mount) fl.mount(mount, { inPopup: true, source: 'sbux_popup' });
     }
-    if (ban) ban.addEventListener('click', function () { guideIdx = 0; showStep(pop, 2); });
-    if (go2) go2.addEventListener('click', function () { guideIdx = 0; showStep(pop, 2); });
-    if (bgPrev) bgPrev.addEventListener('click', function () { showGuideSlide(pop, guideIdx - 1); });
-    if (bgNext) bgNext.addEventListener('click', function () {
-      if (guideIdx < 2) showGuideSlide(pop, guideIdx + 1);
-      else showStep(pop, 3);
-    });
-    if (bgApply) bgApply.addEventListener('click', function () { showStep(pop, 3); });
-    if (bgCopy) bgCopy.addEventListener('click', function () { copyTags(bgCopy); });
-    for (var i = 0; i < dots.length; i++) {
-      (function (dot) {
-        dot.addEventListener('click', function () {
-          showGuideSlide(pop, Number(dot.getAttribute('data-gdot') || '0'));
-        });
-      })(dots[i]);
-    }
+    if (ban) ban.addEventListener('click', function () { showStep(pop, 3); });
+    if (go2) go2.addEventListener('click', function () { showStep(pop, 3); });
     if (nv) nv.addEventListener('click', function () { closePop('forever'); });
     if (tx) tx.addEventListener('click', function () { closePop('session'); });
     pop.addEventListener('click', function (e) { if (e.target === pop) closePop('session'); });
     document.addEventListener('keydown', function (e) {
       if (!pop.classList.contains('on')) return;
       if (e.key === 'Escape') closePop('session');
-      else if (pop.querySelector('.oc-sbx-modal.is-v2') && e.key === 'ArrowRight') {
-        if (guideIdx < 2) showGuideSlide(pop, guideIdx + 1);
-        else showStep(pop, 3);
-      } else if (pop.querySelector('.oc-sbx-modal.is-v2') && e.key === 'ArrowLeft') {
-        showGuideSlide(pop, guideIdx - 1);
-      }
     });
   }
 
