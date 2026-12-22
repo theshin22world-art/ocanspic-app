@@ -7327,15 +7327,15 @@ body:has(#sc-learn.on) .appbg i::before{inset:-14%;left:-14%;top:-14%;right:auto
 #ocv .survey .arr{margin-left:auto}
 #ocv .survey em,#ocv .survey em.set{position:absolute;top:0px;right:20px;transform:translateY(-50%);margin:0px !important;gap:0px !important;height:22px;padding:0px 10px;display:inline-flex !important;align-items:center;justify-content:center;border:0px;border-radius:9999px;background:linear-gradient(90deg,#E44306 0%,#EF5E1E 52%,#FA7E35 100%);box-shadow:inset 0px 1px 0px rgba(255,255,255,0.26),inset 0px -1px 0px rgba(168,40,2,0.28),0px 2px 6px rgba(228,67,6,0.22);color:#FFFFFF;font-style:normal;font-size:11px;font-weight:700;line-height:1;letter-spacing:-0.3px;white-space:nowrap;pointer-events:none;z-index:2}
 #ocv .arr{display:inline-block;width:1.7cqw;height:1.7cqw;border:solid currentColor;border-width:0 .32cqw .32cqw 0;transform:rotate(-45deg)}
-#ocv .coaching{position:relative;height:32.9cqw;margin-top:3.65cqw;padding:0 4.5cqw 0 4.8cqw;justify-content:space-between}
-#ocv .coaching strong{display:block;font-size:calc(5.1cqw);letter-spacing:-.25cqw;font-weight:700}
+#ocv .coaching{position:relative;height:32.9cqw;margin-top:3.65cqw;padding:0 3.8cqw 0 4.4cqw;justify-content:space-between}
+#ocv .coaching strong{display:block;font-size:calc(5.1cqw);letter-spacing:-.25cqw;font-weight:700;white-space:nowrap}
 #ocv .coaching small,#ocv .book small{display:block;font-size:3.15cqw;color:#434752;margin-top:1.75cqw}
 #ocv .coaching small i{font-style:normal;color:#D2313F;margin-left:.65cqw}
-#ocv .dial{position:relative;width:27cqw;height:27cqw;border-radius:50%;background:conic-gradient(var(--ocv-dial) 7.14%,var(--ocv-track) 0);display:grid;place-items:center;margin-left:auto;margin-right:3.2cqw;flex:none}
+#ocv .dial{position:relative;width:27cqw;height:27cqw;border-radius:50%;background:conic-gradient(var(--ocv-dial) 7.14%,var(--ocv-track) 0);display:grid;place-items:center;margin-left:auto;margin-right:2.6cqw;flex:none}
 #ocv .dial::before{content:"";position:absolute;inset:8%;background:white;border-radius:50%}
 #ocv .portrait{position:relative;width:74%;height:74%;border-radius:50%;overflow:hidden;background:white}
 #ocv .dial .portrait img{display:block;width:100%;height:100%;object-fit:cover}
-#ocv .count{text-align:center;font-size:3.3cqw;font-weight:600}
+#ocv .count{text-align:center;font-size:3.3cqw;font-weight:600;white-space:nowrap;flex:none}
 #ocv .count small{margin:.8cqw 0 0;font-weight:400}
 #ocv .coaching>.ochl{position:absolute;inset:0;padding:1.8px;border-radius:inherit;z-index:3;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 #ocv .coaching>.ochl::before{content:"";position:absolute;top:50%;left:50%;width:300%;height:0;padding-top:300%;background:conic-gradient(#6E62B4,#A594F9,#D9EDB6,#98E6D4,#FFFFFF,#8F82CA,#6E62B4);transform:translate(-50%,-50%);animation:ocvHl 3.2s linear infinite}
@@ -7702,11 +7702,15 @@ html .ocp .odp .ri-list{max-height:none!important;overflow:visible!important}
 /* 48차 4 사용자 지시: AI 동의 받는 곳 목록은 아이폰 앱에서만 처음부터 펼침 (5.1.2(i)) · 접기 단추 숨김 */
 html .ocp .aicf.ios .ocp-tg{display:none}
 /* ===== 2026-12-05 49차 2 (사용자 지시) OCTC 제목: 사용자 그림과 같은 글씨(Pretendard ExtraBold) · "OC" 주황 #FE6A02 · 남색 #1A1D37 (그림에서 뽑은 색) · 2pt 크게 · 위 여백 없음 ===== */
-#ocv h1.octt{font-family:"Pretendard Variable",Pretendard,sans-serif!important;font-weight:800;font-size:calc(5.45cqw + 3pt);letter-spacing:-.04em;color:#1A1D37}
+#ocv h1.octt{font-family:"Pretendard Variable",Pretendard,sans-serif!important;font-weight:800;font-size:calc(5.45cqw + 3pt);letter-spacing:-.04em;color:#20213B}
 #ocv h1.octt b{font:inherit;color:#6E62B4}
 html:not([data-theme="light"]) #ocv h1.octt{color:var(--tx)}
 #ocv .ocv-hd{height:auto;padding:5.4cqw 0 2.6cqw}   /* 2026-12-06 사용자: 제목 위 여백 조금 더 (2.2 → 5.4cqw) */
 .wrap:has(#sc-learn.on.ocv-on){padding-top:0!important}
+html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background-color:#F6F6FA!important;background-image:radial-gradient(640px 460px at 0% 0%,rgba(110,98,180,.085) 0%,transparent 72%),radial-gradient(600px 440px at 100% 100%,rgba(217,237,182,.24) 0%,transparent 72%)!important;background-attachment:fixed!important}
+html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:none!important}
+html[data-theme="light"] #ocv{--ocv-purple:#6E62B4;--ocv-dial:#6E62B4;--ocv-sh:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)}
+html[data-theme="light"] #ocv :is(.streak,.surface,.card){border:1px solid #ECEBF3}
 /* OCTC 배경 선(155deg 축) 기준 파스텔 방사 감쇠 곡선 + 버전 B 연동 (최대 색 강도 기존 이하 유지 · 흰 면적 축소) */
 body:has(#sc-learn.on) .appbg .b1::before{background:linear-gradient(155deg,rgba(143,130,206,0.205) 0%,rgba(150,138,214,0.152) 19%,rgba(158,147,221,0.082) 34%,rgba(166,157,227,0.024) 44%,transparent 49.5%),radial-gradient(160% 56% at 30% 11%,rgba(143,128,212,0.062) 0%,rgba(152,139,219,0.032) 56%,transparent 92%);animation:oc-axis-lavender 4.8s cubic-bezier(.45,0,.55,1) infinite}
 body:has(#sc-learn.on) .appbg .b2::before{background:linear-gradient(335deg,rgba(205,237,160,0.325) 0%,rgba(211,239,172,0.232) 20%,rgba(217,242,184,0.116) 35%,rgba(223,245,195,0.034) 45%,transparent 50.5%),radial-gradient(160% 56% at 72% 89%,rgba(200,236,152,0.085) 0%,rgba(212,240,174,0.044) 56%,transparent 92%);animation:oc-axis-lime 6.0s cubic-bezier(.45,0,.55,1) infinite;animation-delay:-1.5s}
@@ -7993,24 +7997,25 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html.shell-guide .tabbar .tb-nav .tb.on{background:#ECE9F8;color:#6E62B4}
   html.shell-guide .tabbar .tb-set-rail{margin-top:0;height:38px}
 
-  /* 2. OCTC 데스크톱 V3 (라벤더+라임 오로라 메쉬 배경 복원 · 좌우 비대칭 2단 와이드 그리드 · cqw 전면 px 고정 · 3열 원형 링 훈련 카드) */
-  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background:#FFFFFF!important}
-  html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:block!important}
+  /* 2. OCTC 데스크톱 V3 (공식 홈페이지 DNA 통합 #F6F6FA + 4% 코너 오라 · 좌우 2단 와이드 그리드 · 주간 날짜 링 보존 · 5열 1줄 원형 링 카드 · 하단 높은 교재 카드 · 컴팩트 퀘스트) */
+  html[data-theme="light"] body:has(#sc-learn.on.ocv-on){background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.24) 0%,transparent 72%)!important;background-attachment:fixed!important}
+  html[data-theme="light"] body:has(#sc-learn.on.ocv-on) .appbg{display:none!important}
   body:has(#sc-learn.on.ocv-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}
-  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(320px,0.95fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:28px;row-gap:16px;align-items:start;max-width:1200px;width:100%;margin:0 auto;padding:28px 40px 18px;container-type:normal;--ocv-sh:0 2px 10px rgba(24,25,45,.06),0 1px 3px rgba(24,25,45,.04)}
+  #sc-learn.ocv-on #ocv{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(310px,0.92fr);grid-template-rows:auto auto auto auto auto auto auto;column-gap:24px;row-gap:12px;align-items:start;max-width:1240px;width:100%;margin:0 auto;padding:26px 36px 18px;container-type:normal;--ocv-sh:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)}
   html:not([data-theme="light"]) #sc-learn.ocv-on #ocv{--ocv-sh:0 0 0 1px var(--line)}
-  #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 6px;padding:0}
+  #ocv .ocv-hd{grid-column:1/-1;grid-row:1;height:auto;margin:0 0 4px;padding:0}
   #ocv h1.octt{font-size:30px;font-weight:800;letter-spacing:-0.9px}
-  #ocv .streak{height:36px;padding:0 16px;border-radius:9999px;border:0;font-size:13px;font-weight:700;gap:6px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:var(--ocv-sh)}
+  #ocv .streak{height:36px;padding:0 16px;border-radius:9999px;border:1px solid #ECEBF3;font-size:13px;font-weight:700;gap:6px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:var(--ocv-sh)}
+  html:not([data-theme="light"]) #ocv .streak{border-color:var(--line)}
   #ocv .streak .ocv-fl-em{display:none}
   #ocv .streak .ocv-fl-ic{display:block;width:15px;height:15px;flex:none}
 
-  /* 좌측 열 1: 박스 없는 주간 캘린더 링 (모든 모바일 cqw 테두리 · 그림자 px 덮어쓰기) */
-  #ocv .week{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:auto;margin:0;padding:6px 2px;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+  /* 좌측 열 1: 박스 없는 주간 캘린더 링 (하이라이트 링 포함 기존 날짜 링 100% 보존) */
+  #ocv .week{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:auto;margin:0;padding:4px 2px;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
   #ocv .week button{width:100%;height:auto;padding:8px 0;gap:7px;font-size:12.5px;font-weight:500;border-radius:22px;background:transparent;box-shadow:none}
   #ocv .week span{width:42px;height:42px;aspect-ratio:auto;border-radius:50%;border:1.5px dashed #CFD0D8;font-size:13px;font-weight:600;letter-spacing:-0.2px;box-shadow:none}
   #ocv .week .future span{border:1.5px solid #EDEEF1;color:#94939C}
-  #ocv .week .today{background:var(--ocv-card);border-radius:22px;box-shadow:var(--ocv-sh);font-weight:800}
+  #ocv .week .today{background:var(--ocv-card);border:0!important;border-radius:22px;box-shadow:var(--ocv-sh);font-weight:800}
   #ocv .week .today span{border:1.5px solid #EDEEF1;font-weight:800}
   #ocv .week .done span{border:1.5px solid #44454F}
   #ocv .week .dday span{border:1.5px solid #000000;background:#000000;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:-0.3px}
@@ -8021,10 +8026,12 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html:not([data-theme="light"]) #ocv .week .done span{border-color:var(--mut)}
   html:not([data-theme="light"]) #ocv .week .dday span{background:var(--tx);border-color:var(--tx);color:var(--bg)}
 
-  /* 좌측 열 2: 오달이 14일 일일 코칭 다이얼 카드 */
-  #ocv .coaching{grid-column:1;grid-row:3;width:100%;height:auto;min-height:138px;margin:0;padding:18px 24px;border:0;border-radius:18px;box-shadow:var(--ocv-sh);transition:transform .15s ease}
+  /* 좌측 열 2: 오달이 14일 일일 코칭 다이얼 카드 (검정알약·라임원 배지 없음, 하이라이트 링 유지) */
+  #ocv .coaching{grid-column:1;grid-row:3;width:100%;height:auto;min-height:138px;margin:0;padding:18px 24px;border:1px solid #ECEBF3;border-radius:18px;box-shadow:var(--ocv-sh);transition:transform .15s ease}
+  html:not([data-theme="light"]) #ocv .coaching{border-color:var(--line)}
   #ocv .coaching:hover{transform:translateY(-1px)}
-  #ocv .coaching strong{font-size:22px;font-weight:800;letter-spacing:-0.9px}
+  #ocv .coaching strong{font-size:22px;font-weight:800;letter-spacing:-0.9px;color:#20213B}
+  html:not([data-theme="light"]) #ocv .coaching strong{color:var(--tx)}
   #ocv .coaching small{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-top:8px}
   #ocv .coaching small i{margin-left:2px;font-size:10px}
   #ocv .dial{width:112px;height:112px;margin-left:auto;margin-right:16px}
@@ -8033,56 +8040,64 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   #ocv .count{font-size:15px;font-weight:750;min-width:48px}
   #ocv .count small{display:block;font-size:13px;margin-top:4px}
 
-  /* 좌측 열 3: 박스 없는 인터랙티브 6면 3D 2주 스퍼트 개념서 + 우측 끝 다크 네이비 알약 + SVG 꺽쇠 */
-  #ocv .surface.book{grid-column:1;grid-row:4;width:100%;height:auto;min-height:108px;margin:0;padding:8px 4px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;overflow:visible}
-  #ocv .stage{--w:72px;--h:90px;--d:12.5px;position:relative;width:88px;height:100px;margin:0;align-self:center;perspective:360px;-webkit-perspective:360px;flex:none;cursor:grab}
-  #ocv .stage .shadow{display:block;position:absolute;left:50%;transform:translateX(-50%);width:68px;height:10px;bottom:-3px;background:rgba(24,20,52,.22);filter:blur(6px);border-radius:50%;pointer-events:none}
+  /* 좌측 열 3·4: 필요한 훈련을 해보세요 + 원형 그래프 5열 1줄 카드 (아래 불필요한 빈 여백 0px) */
+  #ocv .training{grid-column:1;grid-row:4;font-size:18px;font-weight:800;letter-spacing:-0.6px;color:#20213B;margin:4px 0 -2px 2px}
+  html:not([data-theme="light"]) #ocv .training{color:var(--tx)}
+  #ocv .cards{grid-column:1;grid-row:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;overflow:visible}
+  @media (min-width:900px) and (max-width:1159.98px){#ocv .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  #ocv .card{flex:none;width:100%;height:auto;min-height:172px;padding:15px 12px 14px;border:1px solid #ECEBF3;border-radius:16px;box-shadow:var(--ocv-sh);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
+  html:not([data-theme="light"]) #ocv .card{border-color:var(--line)}
+  #ocv .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(32,33,59,.18)}
+  #ocv .card b,#ocv .card small{margin-left:0;margin-right:0}
+  #ocv .card b{font-size:14px;font-weight:800;letter-spacing:-0.5px;color:#20213B;word-break:keep-all}
+  html:not([data-theme="light"]) #ocv .card b{color:var(--tx)}
+  #ocv .cards .card small{font-size:11.5px;line-height:1.36;margin:4px 0 12px;color:#5B6775}
+  html:not([data-theme="light"]) #ocv .cards .card small{color:var(--mut)}
+  #ocv .ring{width:78px;height:78px;margin:auto auto 0}
+  #ocv .ring i{gap:3px;font-size:11.5px;font-weight:700;padding-top:2px}
+  #ocv .ring i svg{width:18px;height:18px}
+  #ocv .ring circle[pathLength]{animation:ocvRingFill .85s cubic-bezier(.22,.65,.25,1) both}
+  @keyframes ocvRingFill{from{stroke-dasharray:0 100}}
+
+  /* 좌측 열 5: 훈련 카드 바로 아래 밀착된 높은 2주 스퍼트 교재 카드 + 48px 딥네이비 CTA 버튼 */
+  #ocv .surface.book{grid-column:1;grid-row:6;width:100%;height:auto;min-height:128px;margin:2px 0 0;padding:20px 26px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;background:var(--ocv-card)!important;box-shadow:var(--ocv-sh)!important;border:1px solid #ECEBF3!important;border-radius:18px;overflow:visible}
+  html:not([data-theme="light"]) #ocv .surface.book{border-color:var(--line)!important}
+  #ocv .stage{--w:76px;--h:96px;--d:13px;position:relative;width:92px;height:104px;margin:0;align-self:center;perspective:360px;-webkit-perspective:360px;flex:none;cursor:grab}
+  #ocv .stage .shadow{display:block;position:absolute;left:50%;transform:translateX(-50%);width:70px;height:10px;bottom:-3px;background:rgba(24,20,52,.22);filter:blur(6px);border-radius:50%;pointer-events:none}
   #ocv .volume{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
   #ocv .ocv-mb{display:none!important}
   #ocv .ocv-dk{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;flex:1;min-width:0}
-  #ocv .ocv-dk-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
-  #ocv .ocv-dk-t{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:#14151C}
-  #ocv .ocv-dk-d{font-size:13.5px;font-weight:500;color:#555765;letter-spacing:-0.2px}
-  #ocv .ocv-dk-pill{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 20px;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13.5px;font-weight:750;letter-spacing:-0.3px;white-space:nowrap;transition:opacity .15s,transform .14s}
+  #ocv .ocv-dk-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+  #ocv .ocv-dk-t{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:#20213B}
+  #ocv .ocv-dk-d{font-size:13.5px;font-weight:500;color:#5B6775;letter-spacing:-0.2px}
+  #ocv .ocv-dk-pill{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0 24px;border:0;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:14px;font-weight:750;letter-spacing:-0.3px;white-space:nowrap;transition:opacity .15s,transform .14s}
   #ocv .ocv-dk-pill svg{width:14px;height:14px;flex:none}
   #ocv .surface.book:hover .ocv-dk-pill{opacity:.92;transform:translateY(-1px)}
   html:not([data-theme="light"]) #ocv .ocv-dk-t{color:var(--tx)}
   html:not([data-theme="light"]) #ocv .ocv-dk-d{color:var(--mut)}
   html:not([data-theme="light"]) #ocv .ocv-dk-pill{background:#ECEAF8;color:#171822}
 
-  /* 좌측 열 4·5: 필요한 훈련을 해보세요 + 원형 그래프 3열 카드 (윗줄 3장 + 아랫줄 2장) */
-  #ocv .training{grid-column:1;grid-row:5;font-size:18.5px;font-weight:800;letter-spacing:-0.6px;margin:4px 0 -4px 2px}
-  #ocv .cards{grid-column:1;grid-row:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;overflow:visible}
-  #ocv .card{flex:none;width:100%;height:auto;min-height:182px;padding:16px 15px 15px;border:0;border-radius:16px;box-shadow:var(--ocv-sh);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
-  #ocv .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,22,35,.09)}
-  #ocv .card b,#ocv .card small{margin-left:0;margin-right:0}
-  #ocv .card b{font-size:15.5px;font-weight:750;letter-spacing:-0.5px}
-  #ocv .cards .card small{font-size:12px;line-height:1.38;margin:5px 0 14px;color:#555765}
-  html:not([data-theme="light"]) #ocv .cards .card small{color:var(--mut)}
-  #ocv .ring{width:84px;height:84px;margin:auto auto 0}
-  #ocv .ring i{gap:3px;font-size:11.5px;font-weight:700;padding-top:2px}
-  #ocv .ring i svg{width:19px;height:19px}
-  #ocv .ring circle[pathLength]{animation:ocvRingFill .85s cubic-bezier(.22,.65,.25,1) both}
-  @keyframes ocvRingFill{from{stroke-dasharray:0 100}}
-
-  /* 우측 열: 내 오픽 배경 서베이(54px) + 오늘의 퀘스트(16px 간격 = margin-top 70px) */
-  #ocv .survey{grid-column:2;grid-row:2/7;position:relative;overflow:visible;align-self:start;width:100%;height:54px;margin:0;padding:0 18px;gap:12px;border:0;border-radius:16px;font-size:15px;letter-spacing:-0.3px;box-shadow:var(--ocv-sh)}
+  /* 우측 열: 내 오픽 배경 서베이(54px) + 세로 여백을 줄인 컴팩트 오늘의 퀘스트 */
+  #ocv .survey{grid-column:2;grid-row:2/7;position:relative;overflow:visible;align-self:start;width:100%;height:54px;margin:0;padding:0 18px;gap:12px;border:1px solid #ECEBF3;border-radius:16px;font-size:15px;letter-spacing:-0.3px;box-shadow:var(--ocv-sh)}
+  html:not([data-theme="light"]) #ocv .survey{border-color:var(--line)}
   #ocv .survey svg{width:19px;height:21px}
   #ocv .survey .arr{margin-left:auto}
   #ocv .survey em,#ocv .survey em.set{right:22px;height:23px;padding:0px 11px;font-size:11.5px}
   #ocv .arr{width:7px;height:7px;border-width:0 1.8px 1.8px 0}
-  #ocv .quests{grid-column:2;grid-row:2/7;align-self:start;width:100%;margin:70px 0 0;padding:20px 20px 22px;background:var(--ocv-card);border:0;border-radius:18px;box-shadow:var(--ocv-sh)}
-  #ocv .quests h2{font-size:18px;font-weight:800;letter-spacing:-0.5px;justify-content:space-between;gap:8px;margin:0 0 18px}
-  #ocv .quests time{font-size:12px}
-  #ocv .quest{width:auto;margin:0 0 0 8px;padding:0 24px 20px 18px;font-size:14px;font-weight:650;line-height:1.38;letter-spacing:-0.3px;transition:color .15s}
+  #ocv .quests{grid-column:2;grid-row:2/7;align-self:start;width:100%;margin:66px 0 0;padding:17px 18px 16px;background:var(--ocv-card);border:1px solid #ECEBF3;border-radius:18px;box-shadow:var(--ocv-sh)}
+  html:not([data-theme="light"]) #ocv .quests{border-color:var(--line)}
+  #ocv .quests h2{font-size:17.5px;font-weight:800;letter-spacing:-0.5px;color:#20213B;justify-content:space-between;gap:8px;margin:0 0 13px}
+  html:not([data-theme="light"]) #ocv .quests h2{color:var(--tx)}
+  #ocv .quests time{font-size:11.5px}
+  #ocv .quest{width:auto;margin:0 0 0 8px;padding:0 22px 13px 16px;font-size:13.5px;font-weight:650;line-height:1.34;letter-spacing:-0.3px;transition:color .15s}
   #ocv .quest:hover{color:#6E62B4}
   #ocv .quest:last-child{padding-bottom:2px}
   #ocv .quest:before{left:-5.5px;top:3px;width:10px;height:10px;border-width:2px}
   #ocv .quest .arr{right:2px;top:4px}
-  #ocv .quest .glass{top:-6px;left:6px;right:-4px;bottom:14px;border-radius:10px}
-  #ocv .quest:last-child .glass{bottom:-6px}
-  #ocv .chips{gap:6px;margin-top:9px}
-  #ocv .chips span{height:23px;padding:0 10px;display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;border-radius:9999px}
+  #ocv .quest .glass{top:-4px;left:6px;right:-4px;bottom:8px;border-radius:10px}
+  #ocv .quest:last-child .glass{bottom:-4px}
+  #ocv .chips{gap:5px;margin-top:6px}
+  #ocv .chips span{height:21px;padding:0 9px;display:inline-flex;align-items:center;font-size:11px;font-weight:650;border-radius:9999px}
   #ocv .legal{grid-column:1/-1;grid-row:7;margin:4px 0 0}
 
   /* 3. 필수표현(#xmv) · 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): --xvp 호버/스크롤 아코디언 + 풀폭 하단 액션 바 */
@@ -21275,21 +21290,21 @@ window.koOf = function (en) {
 
   /* ================= CSS ================= */
   var CSS = ''
-    + '.oc-vbar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:999px}'
-    + '.oc-vbar-btn{width:32px;height:32px;border-radius:50%;background:#5B44E8;color:#FFFFFF;border:0px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
-    + '.oc-vbar-btn.off{background:#E5E7EB;color:#9CA3AF}'
-    + '.oc-vbar-trk{flex:1;height:6px;border-radius:999px;background:#E5E7EB;position:relative;cursor:pointer;overflow:hidden}'
-    + '.oc-vbar-fill{height:100%;width:0%;border-radius:999px;background:#5B44E8}'
+    + '.oc-vbar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;background:#FFFFFF;border:1px solid #ECEBF3;border-radius:999px}'
+    + '.oc-vbar-btn{width:32px;height:32px;border-radius:50%;background:#6E62B4;color:#FFFFFF;border:0px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
+    + '.oc-vbar-btn.off{background:#ECEBF3;color:#9CA3AF}'
+    + '.oc-vbar-trk{flex:1;height:6px;border-radius:999px;background:#ECEBF3;position:relative;cursor:pointer;overflow:hidden}'
+    + '.oc-vbar-fill{height:100%;width:0%;border-radius:999px;background:#6E62B4}'
     + '.oc-vbar-time{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#4B5563;flex:none;min-width:68px;text-align:right}'
     /* Unified #resPcB across PC, narrow PC, and mobile */
-    + 'html[data-theme="light"].res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
+    + 'html[data-theme="light"].res-pcb-on body{background-color:#F6F6FA !important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,0.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,0.24) 0%,transparent 72%) !important;background-attachment:fixed !important}'
     + 'html[data-theme="light"].res-pcb-on body::before,html[data-theme="light"].res-pcb-on body::after,html[data-theme="light"].res-pcb-on .appbg{display:none !important}'
     + 'html.res-pcb-on .wrap{max-width:none !important;padding:0px 0px 48px !important;margin:0px !important}'
     + 'html.res-pcb-on #sc-result{max-width:none !important}'
     + '#sc-result > .tsr{max-width:1180px;margin:0px auto;padding:26px 32px 84px}'
     + '#sc-result > .tsr > #resTop,#sc-result > .tsr > .tsr-card,#sc-result > .tsr > .tsr-row{display:none !important}'
-    + '#resPcB{display:block;color:#141622;font-size:13px;word-break:keep-all}'
-    + '#sc-result #resBlogReward .bdr-card{margin-top:18px;border:1px solid #E5E7EB;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04);border-radius:16px}'
+    + '#resPcB{display:block;color:#20213B;font-size:13px;word-break:keep-all}'
+    + '#sc-result #resBlogReward .bdr-card{margin-top:18px;border:1px solid #ECEBF3;box-shadow:0px 10px 28px -20px rgba(32, 33, 59, 0.16),0px 1px 3px rgba(32, 33, 59, 0.04);border-radius:16px}'
     /* Header */
     + '#resPcB .pcb-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:18px}'
     + '#resPcB .pcb-hd-l{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0}'
@@ -21297,87 +21312,87 @@ window.koOf = function (en) {
     + '#resPcB .pcb-back{appearance:none;width:26px;height:32px;margin-right:2px;border-radius:0px;background:transparent;border:0px;box-shadow:none;color:#111827;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px;transition:opacity 0.15s ease}'
     + '#resPcB .pcb-back:hover{background:transparent;opacity:0.7}'
     + '@media (min-width: 900px){#resPcB .pcb-back{display:none !important}}'
-    + '#resPcB .pcb-t{font-size:22px;font-weight:800;color:#141622;line-height:28px;margin:0px;white-space:nowrap;word-break:keep-all;letter-spacing:-0.4px}'
-    + '#resPcB .pcb-sub{font-size:13px;color:#6B7280;margin:2px 0px 0px;line-height:18px;word-break:keep-all}'
+    + '#resPcB .pcb-t{font-size:22px;font-weight:800;color:#20213B;line-height:28px;margin:0px;white-space:nowrap;word-break:keep-all;letter-spacing:-0.4px}'
+    + '#resPcB .pcb-sub{font-size:13px;color:#5B6775;margin:2px 0px 0px;line-height:18px;word-break:keep-all}'
     + '#resPcB .pcb-hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}'
-    + '#resPcB .pcb-seg{display:inline-flex;background:#ECEEF2;padding:3px;border-radius:999px;max-width:100%}'
-    + '#resPcB .pcb-seg button{height:32px;padding:0px 14px;border-radius:999px;border:0px;background:transparent;color:#4B5563;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color 0.16s ease,color 0.16s ease}'
-    + '#resPcB .pcb-seg button.on{background:#FFFFFF;color:#141622;box-shadow:0px 1px 3px rgba(15, 23, 42, 0.08)}'
-    + '#resPcB .pcb-ai{height:38px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D5D8E0;color:#1F2430;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}'
-    + '#resPcB .pcb-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}'
+    + '#resPcB .pcb-seg{display:inline-flex;background:#ECEBF3;padding:3px;border-radius:999px;max-width:100%}'
+    + '#resPcB .pcb-seg button{height:32px;padding:0px 14px;border-radius:999px;border:0px;background:transparent;color:#5B6775;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color 0.16s ease,color 0.16s ease}'
+    + '#resPcB .pcb-seg button.on{background:#FFFFFF;color:#20213B;box-shadow:0px 1px 3px rgba(32, 33, 59, 0.08)}'
+    + '#resPcB .pcb-ai{height:38px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #DCD9E8;color:#20213B;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}'
+    + '#resPcB .pcb-cta{height:38px;padding:0px 18px;border-radius:999px;background:#6E62B4;color:#FFFFFF;border:0px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}'
     /* Cards & Hero Strip */
-    + '#resPcB .pcb-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04)}'
+    + '#resPcB .pcb-card{background:#FFFFFF;border:1px solid #ECEBF3;border-radius:16px;box-shadow:0px 10px 28px -20px rgba(32, 33, 59, 0.16),0px 1px 3px rgba(32, 33, 59, 0.04)}'
     + '#resPcB .pcb-hero-strip{display:grid;grid-template-columns:268px minmax(320px, 1fr) 296px;margin-bottom:16px;overflow:hidden}'
-    + '#resPcB .pcb-ring-col{display:flex;align-items:center;gap:12px;padding:20px 16px;border-right:1px solid #ECEEF2;min-width:0}'
+    + '#resPcB .pcb-ring-col{display:flex;align-items:center;gap:12px;padding:20px 16px;border-right:1px solid #ECEBF3;min-width:0}'
     + '#resPcB .pcb-ring{position:relative;width:112px;height:112px;flex:none}'
     + '#resPcB .pcb-ring svg{display:block;width:112px;height:112px}'
     + '#resPcB .pcb-ring-c{position:absolute;left:0px;top:0px;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}'
     + '#resPcB .pcb-ring-c small{font-size:10px;color:#6B7280;line-height:14px}'
-    + '#resPcB .pcb-ring-c b{font-size:26px;font-weight:900;color:#5B44E8;line-height:30px}'
+    + '#resPcB .pcb-ring-c b{font-size:26px;font-weight:900;color:#6E62B4;line-height:30px}'
     + '#resPcB .pcb-ring-c span{font-size:11px;color:#6B7280;line-height:15px;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-ring-i{min-width:0;display:flex;flex-direction:column;gap:8px}'
     + '#resPcB .pcb-delta{display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:999px;border:0px;font-size:11px;font-weight:700;line-height:15px;background:#ECFDF5;color:#0F8A5F;white-space:nowrap}'
     + '#resPcB .pcb-delta.n{background:#F3F4F6;color:#4B5563}'
     + '#resPcB .pcb-gap{font-size:12px;color:#4B5563;line-height:18px;margin:0px;word-break:keep-all}'
-    + '#resPcB .pcb-gap b{color:#141622}'
-    + '#resPcB .pcb-ladder-col{padding:20px 22px;border-right:1px solid #ECEEF2;min-width:0}'
+    + '#resPcB .pcb-gap b{color:#20213B}'
+    + '#resPcB .pcb-ladder-col{padding:20px 22px;border-right:1px solid #ECEBF3;min-width:0}'
     + '#resPcB .pcb-lad-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}'
     + '#resPcB .pcb-lad-hd b{font-size:12px;font-weight:700;color:#4B5563}'
     + '#resPcB .pcb-lad-hd span{font-size:12px;color:#6B7280;white-space:nowrap}'
     + '#resPcB .pcb-lad{position:relative;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr))}'
-    + '#resPcB .pcb-lad-trk{position:absolute;left:7.142857%;right:7.142857%;top:9px;height:4px;background:#E5E7EB;border-radius:999px}'
-    + '#resPcB .pcb-lad-fill{height:4px;background:#5B44E8;border-radius:999px}'
+    + '#resPcB .pcb-lad-trk{position:absolute;left:7.142857%;right:7.142857%;top:9px;height:4px;background:#ECEBF3;border-radius:999px}'
+    + '#resPcB .pcb-lad-fill{height:4px;background:#6E62B4;border-radius:999px}'
     + '#resPcB .pcb-lad-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}'
     + '#resPcB .pcb-lad-d{height:22px;display:flex;align-items:center;justify-content:center}'
     + '#resPcB .pcb-lad-d i{display:block;border-radius:50%;box-sizing:border-box}'
-    + '#resPcB .pcb-lad-n.pass .pcb-lad-d i{width:14px;height:14px;background:#5B44E8}'
-    + '#resPcB .pcb-lad-n.cur .pcb-lad-d i{width:22px;height:22px;background:#FFFFFF;border:6px solid #5B44E8;box-shadow:0px 0px 0px 4px rgba(91, 68, 232, 0.14)}'
+    + '#resPcB .pcb-lad-n.pass .pcb-lad-d i{width:14px;height:14px;background:#6E62B4}'
+    + '#resPcB .pcb-lad-n.cur .pcb-lad-d i{width:22px;height:22px;background:#FFFFFF;border:6px solid #6E62B4;box-shadow:0px 0px 0px 4px rgba(110, 98, 180, 0.16)}'
     + '#resPcB .pcb-lad-n.goal .pcb-lad-d i{width:16px;height:16px;background:#FFFFFF;border:2px dashed #0F8A5F}'
     + '#resPcB .pcb-lad-n.fut .pcb-lad-d i{width:14px;height:14px;background:#FFFFFF;border:2px solid #D1D5DB}'
     + '#resPcB .pcb-lad-n span{font-size:11.5px;font-weight:700;color:#9CA3AF;white-space:nowrap}'
     + '#resPcB .pcb-lad-n.pass span{color:#4B5563}'
-    + '#resPcB .pcb-lad-n.cur span{color:#5B44E8;font-weight:900}'
+    + '#resPcB .pcb-lad-n.cur span{color:#6E62B4;font-weight:900}'
     + '#resPcB .pcb-lad-n.goal span{color:#0F8A5F}'
     + '#resPcB .pcb-hist{font-size:12px;color:#6B7280;margin:16px 0px 0px;line-height:18px;word-break:keep-all}'
     + '#resPcB .pcb-kpi4{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;min-width:0}'
-    + '#resPcB .pcb-kpi{background:#F7F8FA;border:0px;border-radius:12px;padding:11px 14px;min-width:0}'
+    + '#resPcB .pcb-kpi{background:#F6F6FA;border:0px;border-radius:12px;padding:11px 14px;min-width:0}'
     + '#resPcB .pcb-kpi small{display:block;font-size:11px;color:#6B7280;line-height:15px}'
-    + '#resPcB .pcb-kpi b{font-size:20px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums;line-height:26px}'
+    + '#resPcB .pcb-kpi b{font-size:20px;font-weight:800;color:#20213B;font-variant-numeric:tabular-nums;line-height:26px}'
     + '#resPcB .pcb-kpi i{font-style:normal;font-size:11px;color:#6B7280;margin-left:3px}'
     /* Mid Grid */
     + '#resPcB .pcb-mid-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px;margin-bottom:0px}'
     + '#resPcB .pcb-pad{padding:20px 22px;min-width:0}'
     + '#resPcB .pcb-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}'
-    + '#resPcB .pcb-ch h3{font-size:15px;font-weight:800;color:#141622;margin:0px}'
+    + '#resPcB .pcb-ch h3{font-size:15px;font-weight:800;color:#20213B;margin:0px}'
     + '#resPcB .pcb-ch span{font-size:11.5px;color:#6B7280}'
     + '#resPcB .pcb-fam{display:grid;grid-template-columns:96px 1fr 98px;align-items:center;gap:12px;margin-bottom:13px}'
-    + '#resPcB .pcb-fam-n b{display:block;font-size:13px;font-weight:700;color:#1F2430;line-height:17px}'
+    + '#resPcB .pcb-fam-n b{display:block;font-size:13px;font-weight:700;color:#20213B;line-height:17px}'
     + '#resPcB .pcb-fam-n small{font-size:11px;color:#9CA3AF}'
-    + '#resPcB .pcb-fam-bar{position:relative;height:9px;background:#ECEEF2;border-radius:999px;overflow:visible}'
-    + '#resPcB .pcb-fam-fill{height:9px;border-radius:999px;background:#5B44E8}'
+    + '#resPcB .pcb-fam-bar{position:relative;height:9px;background:#ECEBF3;border-radius:999px;overflow:visible}'
+    + '#resPcB .pcb-fam-fill{height:9px;border-radius:999px;background:#6E62B4}'
     + '#resPcB .pcb-fam-fill.lo{background:#E25548}'
     + '#resPcB .pcb-tick{position:absolute;left:76%;top:-4px;height:17px;border-left:1.5px dashed #0F8A5F}'
     + '#resPcB .pcb-fam-s{text-align:right;font-size:12px;font-weight:700;line-height:16px;color:#4B5563;white-space:nowrap}'
-    + '#resPcB .pcb-fam-s b{font-size:15px;font-weight:900;color:#141622;margin-right:4px;font-variant-numeric:tabular-nums}'
+    + '#resPcB .pcb-fam-s b{font-size:15px;font-weight:900;color:#20213B;margin-right:4px;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-fam-s .st-hi{color:#0F8A5F}'
     + '#resPcB .pcb-fam-s .st-lo{color:#D9483B}'
-    + '#resPcB .pcb-spk-sec{border-top:1px solid #ECEEF2;margin-top:18px;padding-top:14px}'
+    + '#resPcB .pcb-spk-sec{border-top:1px solid #ECEBF3;margin-top:18px;padding-top:14px}'
     + '#resPcB .pcb-spk-hd{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px;flex-wrap:wrap}'
     + '#resPcB .pcb-spk-hd b{font-size:12px;font-weight:700;color:#4B5563}'
     + '#resPcB .pcb-spk-hd span{font-size:11.5px;color:#6B7280}'
-    + '#resPcB .pcb-spk{display:flex;align-items:flex-end;gap:6px;height:112px;border-bottom:1px solid #E5E7EB}'
+    + '#resPcB .pcb-spk{display:flex;align-items:flex-end;gap:6px;height:112px;border-bottom:1px solid #ECEBF3}'
     + '#resPcB .pcb-spk-c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;cursor:pointer;background:transparent;border:0px;padding:0px}'
     + '#resPcB .pcb-spk-c em{font-style:normal;font-size:10px;font-variant-numeric:tabular-nums;color:#4B5563;line-height:13px}'
-    + '#resPcB .pcb-spk-c i{display:block;width:100%;max-width:26px;border-radius:6px 6px 0px 0px;background:#6E59EB;transform-origin:center bottom}'
+    + '#resPcB .pcb-spk-c i{display:block;width:100%;max-width:26px;border-radius:6px 6px 0px 0px;background:#7E72C6;transform-origin:center bottom}'
     + '#resPcB .pcb-spk-c i.lo{background:#E25548}'
     + '#resPcB .pcb-spk-c i.hi{background:#0F8A5F}'
     + '#resPcB .pcb-spk-c i.z{background:#D1D5DB}'
     + '#resPcB .pcb-spk-l{display:flex;gap:6px;margin-top:6px}'
     + '#resPcB .pcb-spk-l span{flex:1;min-width:0;text-align:center;font-size:11px;color:#6B7280}'
     + '#resPcB .pcb-radar{display:block;margin:0px auto;max-width:286px;width:100%;height:auto}'
-    + '#resPcB .pcb-rx{background:#F7F8FA;border:0px;border-radius:12px;padding:11px 14px;margin-top:10px}'
+    + '#resPcB .pcb-rx{background:#F6F6FA;border:0px;border-radius:12px;padding:11px 14px;margin-top:10px}'
     + '#resPcB .pcb-rx small{display:block;font-size:11px;font-weight:800;color:#6B7280;line-height:15px}'
-    + '#resPcB .pcb-rx b{font-size:13px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums}'
+    + '#resPcB .pcb-rx b{font-size:13px;font-weight:800;color:#20213B;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-rx p{margin:3px 0px 0px;font-size:12px;color:#4B5563;line-height:17px}'
     /* Collapsible Question Notes Section */
     + '#resPcB #pcbQSec{margin-top:24px}'
@@ -21390,7 +21405,7 @@ window.koOf = function (en) {
     + '#resPcB .pcb-toggle{height:36px;padding:0px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D5D8E0;font-size:12.5px;font-weight:700;color:#1F2430;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}'
     + '#resPcB .pcb-q-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}'
     + '#resPcB #pcbMoreGrid{margin-top:16px}'
-    + '#resPcB .pcb-qcard{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:20px 22px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04);display:flex;flex-direction:column;gap:12px;min-width:0}'
+    + '#resPcB .pcb-qcard{background:#FFFFFF;border:1px solid #ECEBF3;border-radius:16px;padding:20px 22px;box-shadow:0px 10px 28px -20px rgba(32, 33, 59, 0.16),0px 1px 3px rgba(32, 33, 59, 0.04);display:flex;flex-direction:column;gap:12px;min-width:0}'
     + '#resPcB .pcb-qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}'
     + '#resPcB .pcb-qtop-l{min-width:0}'
     + '#resPcB .pcb-qpill{display:inline-block;padding:3px 10px;border-radius:999px;border:0px;background:#F3F4F6;color:#374151;font-size:11.5px;font-weight:700;line-height:16px}'
@@ -21401,24 +21416,24 @@ window.koOf = function (en) {
     + '#resPcB .pcb-qscore.lo{color:#D9483B}'
     + '#resPcB .pcb-qscore.hi{color:#0F8A5F}'
     + '#resPcB .pcb-qscore.na{font-size:14px;color:#6B7280}'
-    + '#resPcB .pcb-qbox{background:#F7F8FA;border:0px;border-radius:12px;padding:12px 14px}'
+    + '#resPcB .pcb-qbox{background:#F6F6FA;border:0px;border-radius:12px;padding:12px 14px}'
     + '#resPcB .pcb-qbox.fix{background:#F6FBF8}'
     + '#resPcB .pcb-qbox small{display:block;font-size:11px;font-weight:800;color:#6B7280;line-height:15px;margin-bottom:4px}'
     + '#resPcB .pcb-qbox.fix small{color:#0F8A5F}'
     + '#resPcB .pcb-qen{font-size:13px;font-weight:600;color:#1F2430;line-height:19px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}'
     + '#resPcB .pcb-qko{font-size:12px;color:#6B7280;margin-top:4px;line-height:17px}'
-    + '#resPcB .pcb-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#5B44E8;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
-    + '#resPcB .pcb-spk-btn.on{background:#5B44E8;color:#FFFFFF}'
+    + '#resPcB .pcb-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #ECEBF3;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#resPcB .pcb-spk-btn.on{background:#6E62B4;color:#FFFFFF}'
     + '#resPcB .pcb-qtx{font-size:13px;color:#1F2430;line-height:20px;word-break:break-word}'
     + '#resPcB .pcb-qtx.empty{color:#9CA3AF}'
     + '#resPcB .pcb-fixp{margin:0px 0px 4px;font-size:12.5px;color:#1F2430;line-height:19px}'
     + '#resPcB .pcb-fixp b{color:#0F8A5F}'
     + '#resPcB .pcb-mm{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px}'
-    + '#resPcB .pcb-mm div{background:#F7F8FA;border:0px;border-radius:10px;padding:9px 8px;text-align:center}'
+    + '#resPcB .pcb-mm div{background:#F6F6FA;border:0px;border-radius:10px;padding:9px 8px;text-align:center}'
     + '#resPcB .pcb-mm small{display:block;font-size:10.5px;color:#6B7280;line-height:14px}'
-    + '#resPcB .pcb-mm b{font-size:13px;font-weight:800;color:#141622;font-variant-numeric:tabular-nums}'
+    + '#resPcB .pcb-mm b{font-size:13px;font-weight:800;color:#20213B;font-variant-numeric:tabular-nums}'
     + '#resPcB .pcb-qact{display:flex;gap:8px}'
-    + '#resPcB .pcb-qact .p{flex:1;height:36px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0px 14px}'
+    + '#resPcB .pcb-qact .p{flex:1;height:36px;border-radius:999px;background:#6E62B4;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0px 14px}'
     + '#resPcB .pcb-qact .s{height:36px;padding:0px 14px;border-radius:999px;background:#FFFFFF;color:#374151;border:1px solid #D5D8E0;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}'
     /* Motion states */
     + '#resPcB .pcb-anim-card{opacity:0;transform:translateY(16px);transition:opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)}'
@@ -21756,8 +21771,8 @@ window.koOf = function (en) {
 
   function ringHTML(ov, lv) {
     var C = 2 * Math.PI * 48, off = C * (1 - Math.max(0, Math.min(100, ov || 0)) / 100);
-    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="pcb-ring-track" cx="56" cy="56" r="48" fill="none" stroke="#ECEEF2" stroke-width="9"/>'
-      + '<circle class="pcb-ring-arc" cx="56" cy="56" r="48" fill="none" stroke="#5B44E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" data-c="' + C.toFixed(2) + '" data-off="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
+    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="pcb-ring-track" cx="56" cy="56" r="48" fill="none" stroke="#ECEBF3" stroke-width="9"/>'
+      + '<circle class="pcb-ring-arc" cx="56" cy="56" r="48" fill="none" stroke="#6E62B4" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" data-c="' + C.toFixed(2) + '" data-off="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
       + '<div class="pcb-ring-c"><small>예상 등급</small><b>' + (lv ? esc(lv) : '미산출') + '</b><span data-cnt="' + (ov || 0) + '" data-cnt-mode="score100">' + (ov || 0) + ' / 100점</span></div></div>';
   }
   function ladderHTML(lv, goalL) {
@@ -21775,21 +21790,21 @@ window.koOf = function (en) {
     var pt = function (i, v, rr) { var a = -Math.PI / 2 + i * 2 * Math.PI / n, r = (rr || R) * v / 100; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
     var poly = function (f) { return KEYS.map(function (k, i) { var p = pt(i, f(k)); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
     var h = '<svg class="pcb-radar" viewBox="0 0 290 224" role="img" aria-label="6대 채점 기준 균형도">';
-    [33, 66, 100].forEach(function (v) { h += '<polygon class="pcb-rad-grid" points="' + poly(function () { return v; }) + '" fill="none" stroke="#E5E7EB" stroke-width="1"/>'; });
-    KEYS.forEach(function (k, i) { var p = pt(i, 100); h += '<line class="pcb-rad-axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#ECEEF2" stroke-width="1"/>'; });
+    [33, 66, 100].forEach(function (v) { h += '<polygon class="pcb-rad-grid" points="' + poly(function () { return v; }) + '" fill="none" stroke="#ECEBF3" stroke-width="1"/>'; });
+    KEYS.forEach(function (k, i) { var p = pt(i, 100); h += '<line class="pcb-rad-axis" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#ECEBF3" stroke-width="1"/>'; });
     h += '<polygon points="' + poly(function () { return 76; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.5" stroke-dasharray="3 3"/>';
-    h += '<g class="pcb-radar-user"><polygon points="' + poly(function (k) { return Math.max(0, Math.min(100, sub[k] || 0)); }) + '" fill="rgba(91, 68, 232, 0.14)" stroke="#5B44E8" stroke-width="2.2" stroke-linejoin="round"/>';
+    h += '<g class="pcb-radar-user"><polygon points="' + poly(function (k) { return Math.max(0, Math.min(100, sub[k] || 0)); }) + '" fill="rgba(110, 98, 180, 0.16)" stroke="#6E62B4" stroke-width="2.2" stroke-linejoin="round"/>';
     KEYS.forEach(function (k, i) {
       var p = pt(i, Math.max(0, Math.min(100, sub[k] || 0)));
-      h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + (k === weakK ? '#E25548' : '#5B44E8') + '"/>';
+      h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + (k === weakK ? '#E25548' : '#6E62B4') + '"/>';
     });
     h += '</g>';
     KEYS.forEach(function (k, i) {
       var v = sub[k] || 0;
       var lp = pt(i, 100, R + 16), anchor = Math.abs(lp[0] - cx) < 6 ? 'middle' : (lp[0] > cx ? 'start' : 'end');
       var ty = lp[1] + (i === 0 ? -8 : (i === 3 ? 6 : -2));
-      h += '<text class="pcb-rad-lbl" x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#374151">' + esc(SUBLABEL[k]) + '</text>'
-        + '<text class="pcb-radar-num" data-cnt="' + v + '" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#5B44E8') + '">' + v + '</text>';
+      h += '<text class="pcb-rad-lbl" x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#20213B">' + esc(SUBLABEL[k]) + '</text>'
+        + '<text class="pcb-radar-num" data-cnt="' + v + '" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#6E62B4') + '">' + v + '</text>';
     });
     return h + '</svg>';
   }
@@ -22141,7 +22156,7 @@ window.koOf = function (en) {
   var ICON_PAUSE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 
   var CSS = ''
-    + 'html[data-theme="light"].hist-v3-on body{background:#F7F8FA !important;background-image:none !important}'
+    + 'html[data-theme="light"].hist-v3-on body{background-color:#F6F6FA !important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,0.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,0.24) 0%,transparent 72%) !important;background-attachment:fixed !important}'
     + 'html[data-theme="light"].hist-v3-on body::before,html[data-theme="light"].hist-v3-on body::after,html[data-theme="light"].hist-v3-on .appbg{display:none !important}'
     + '@media (min-width: 900px){'
     + 'html.shell-consult.hist-v3-on #sc-history{max-width:1080px !important;width:100% !important;margin:0px auto !important;padding:26px 32px 56px !important}'
@@ -22150,24 +22165,24 @@ window.koOf = function (en) {
     + '@media (max-width: 899.98px){'
     + 'html.hist-v3-on #sc-history > #hBody.tsr{padding:16px 14px 40px !important}'
     + '}'
-    + '#hBody .hv-root{color:#141622;font-size:13px;line-height:1.45;word-break:keep-all;min-width:0;box-sizing:border-box}'
+    + '#hBody .hv-root{color:#20213B;font-size:13px;line-height:1.45;word-break:keep-all;min-width:0;box-sizing:border-box}'
     + '#hBody .hv-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}'
     + '#hBody .hv-hd-l{display:flex;align-items:center;gap:12px;min-width:0}'
     + '#hBody .hv-back{appearance:none;width:26px;height:32px;margin-right:2px;border-radius:0px;background:transparent;border:0px;box-shadow:none;color:#111827;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px;transition:opacity 0.15s ease}'
     + '#hBody .hv-back:hover{background:transparent;opacity:0.7}'
     + '@media (min-width: 900px){#hBody .hv-back{display:none !important}}'
-    + '#hBody .hv-t{font-size:21px;font-weight:800;color:#141622;line-height:27px;margin:0px;letter-spacing:-0.4px}'
-    + '#hBody .hv-sub{font-size:12.5px;color:#6B7280;margin:2px 0px 0px;line-height:18px}'
-    + '#hBody .hv-cta{height:38px;padding:0px 18px;border-radius:999px;background:#5B44E8;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}'
+    + '#hBody .hv-t{font-size:21px;font-weight:800;color:#20213B;line-height:27px;margin:0px;letter-spacing:-0.4px}'
+    + '#hBody .hv-sub{font-size:12.5px;color:#5B6775;margin:2px 0px 0px;line-height:18px}'
+    + '#hBody .hv-cta{height:38px;padding:0px 18px;border-radius:999px;background:#6E62B4;color:#FFFFFF;border:0px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}'
     + '#hBody .hv-back-db{height:36px;padding:0px 15px;border-radius:999px;background:#20213B;color:#FFFFFF;border:0px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}'
     /* Image-2 Tabs: solid 7px rounded-rect active chip + borderless/backgroundless text inactive tabs */
     + '#hBody .hv-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}'
     + '#hBody .hv-tab{border:0px !important;border-radius:7px !important;background-color:transparent !important;color:#71717A !important;padding:6px 12px !important;font-size:12.5px !important;font-weight:600 !important;box-shadow:none !important;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:18px;transition:background-color 0.14s ease,color 0.14s ease}'
-    + '#hBody .hv-tab:hover:not(.on){background-color:#ECEEF4 !important;color:#141622 !important}'
-    + '#hBody .hv-tab.on{background-color:#5B44E8 !important;color:#FFFFFF !important;font-weight:700 !important;padding:6px 14px !important;border:0px !important;border-radius:7px !important;box-shadow:none !important}'
+    + '#hBody .hv-tab:hover:not(.on){background-color:#ECEBF3 !important;color:#20213B !important}'
+    + '#hBody .hv-tab.on{background-color:#6E62B4 !important;color:#FFFFFF !important;font-weight:700 !important;padding:6px 14px !important;border:0px !important;border-radius:7px !important;box-shadow:none !important}'
     + '#hBody .hv-tab span{font-size:11.5px;font-weight:700;opacity:0.86}'
     /* White cards */
-    + '#hBody .hv-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0px 2px 10px rgba(15, 23, 42, 0.04);min-width:0;box-sizing:border-box}'
+    + '#hBody .hv-card{background:#FFFFFF;border:1px solid #ECEBF3;border-radius:16px;box-shadow:0px 10px 28px -20px rgba(32, 33, 59, 0.16),0px 1px 3px rgba(32, 33, 59, 0.04);min-width:0;box-sizing:border-box}'
     + '#hBody .hv-pad{padding:20px 22px}'
     + '#hBody .hv-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:0px;font-size:11px;font-weight:700;line-height:15px;white-space:nowrap}'
     + '#hBody .hv-pill.g{background:#ECFDF5;color:#0F8A5F}'
@@ -22190,10 +22205,10 @@ window.koOf = function (en) {
     + '#hBody .hv-mob-rail.multi::-webkit-scrollbar{display:none}'
     + '#hBody .hv-mob-rail.multi > .hv-mob-col{flex:0 0 calc(100% - 28px);max-width:calc(100% - 28px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:10px}'
     + '#hBody .hv-sess-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;margin-bottom:22px}'
-    + '#hBody .hv-sess{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:13px 16px;box-shadow:0px 2px 8px rgba(15, 23, 42, 0.03);display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:inherit;cursor:pointer;font:inherit;min-width:0;box-sizing:border-box}'
-    + '#hBody .hv-sess:hover{border-color:#5B44E8}'
+    + '#hBody .hv-sess{background:#FFFFFF;border:1px solid #ECEBF3;border-radius:14px;padding:13px 16px;box-shadow:0px 10px 28px -22px rgba(32, 33, 59, 0.15),0px 1px 3px rgba(32, 33, 59, 0.04);display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:inherit;cursor:pointer;font:inherit;min-width:0;box-sizing:border-box}'
+    + '#hBody .hv-sess:hover{border-color:#6E62B4}'
     + '#hBody .hv-lvp{min-width:46px;height:28px;padding:0px 10px;border-radius:999px;background:#20213B;color:#FFFFFF;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}'
-    + '#hBody .hv-lvp.im{background:#5B44E8}'
+    + '#hBody .hv-lvp.im{background:#6E62B4}'
     + '#hBody .hv-lvp.hi{background:#0F8A5F}'
     + '#hBody .hv-lvp.lo{background:#E25548}'
     + '#hBody .hv-sess-tx{flex:1;min-width:0}'
@@ -22210,10 +22225,10 @@ window.koOf = function (en) {
     + '#hBody .hv-db-hd h2{font-size:16px;font-weight:800;color:#141622;margin:0px}'
     + '#hBody .hv-db-hd span{font-size:12px;color:#6B7280}'
     + '#hBody .hv-kpi4{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-bottom:14px}'
-    + '#hBody .hv-kpi{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:14px 16px;box-shadow:0px 2px 8px rgba(15, 23, 42, 0.03);min-width:0;box-sizing:border-box}'
+    + '#hBody .hv-kpi{background:#FFFFFF;border:1px solid #ECEBF3;border-radius:14px;padding:14px 16px;box-shadow:0px 10px 28px -22px rgba(32, 33, 59, 0.15),0px 1px 3px rgba(32, 33, 59, 0.04);min-width:0;box-sizing:border-box}'
     + '#hBody .hv-kpi small{display:block;font-size:11.5px;font-weight:600;color:#6B7280;line-height:16px}'
-    + '#hBody .hv-kpi b{display:block;font-size:21px;font-weight:900;color:#141622;line-height:28px;margin-top:2px;font-variant-numeric:tabular-nums}'
-    + '#hBody .hv-kpi b.ac{color:#5B44E8}'
+    + '#hBody .hv-kpi b{display:block;font-size:21px;font-weight:900;color:#20213B;line-height:28px;margin-top:2px;font-variant-numeric:tabular-nums}'
+    + '#hBody .hv-kpi b.ac{color:#6E62B4}'
     + '#hBody .hv-kpi b.gn{color:#0F8A5F}'
     + '#hBody .hv-kpi i{font-style:normal;font-size:12px;font-weight:600;color:#6B7280;margin-left:3px}'
     + '#hBody .hv-kpi > span{display:block;font-size:11px;color:#6B7280;margin-top:2px}'
@@ -22231,11 +22246,11 @@ window.koOf = function (en) {
     + '#hBody .hv-row:last-of-type{margin-bottom:0px}'
     + '#hBody .hv-row-n b{display:block;font-size:12.5px;font-weight:700;color:#1F2430;line-height:16px}'
     + '#hBody .hv-row-n small{font-size:10.5px;color:#9CA3AF}'
-    + '#hBody .hv-bar{position:relative;height:9px;background:#ECEEF2;border-radius:999px}'
-    + '#hBody .hv-bar-f{height:9px;border-radius:999px;background:#5B44E8}'
+    + '#hBody .hv-bar{position:relative;height:9px;background:#ECEBF3;border-radius:999px}'
+    + '#hBody .hv-bar-f{height:9px;border-radius:999px;background:#6E62B4}'
     + '#hBody .hv-bar-f.hi{background:#0F8A5F}'
     + '#hBody .hv-bar-f.lo{background:#E25548}'
-    + '#hBody .hv-bar-f.mid{background:#7A56E6}'
+    + '#hBody .hv-bar-f.mid{background:#7E72C6}'
     + '#hBody .hv-tick-ih{position:absolute;left:76%;top:-4px;height:17px;border-left:1.5px dashed #0F8A5F}'
     + '#hBody .hv-row-s{text-align:right;font-size:11.5px;font-weight:700;color:#4B5563;white-space:nowrap}'
     + '#hBody .hv-row-s b{font-size:14.5px;font-weight:900;color:#141622;margin-right:3px;font-variant-numeric:tabular-nums}'
@@ -22258,7 +22273,7 @@ window.koOf = function (en) {
     + '#hBody .hv-ring svg{display:block;width:104px;height:104px}'
     + '#hBody .hv-ring-c{position:absolute;left:0px;top:0px;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}'
     + '#hBody .hv-ring-c small{font-size:10px;color:#6B7280;line-height:13px}'
-    + '#hBody .hv-ring-c b{font-size:24px;font-weight:900;color:#5B44E8;line-height:28px}'
+    + '#hBody .hv-ring-c b{font-size:24px;font-weight:900;color:#6E62B4;line-height:28px}'
     + '#hBody .hv-ring-c span{font-size:10.5px;color:#6B7280;line-height:13px}'
     + '#hBody .hv-det-meta{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px}'
     + '#hBody .hv-det-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}'
@@ -22275,8 +22290,8 @@ window.koOf = function (en) {
     + '#hBody .hv-qprompt-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}'
     + '#hBody .hv-qprompt b{display:block;font-size:13px;font-weight:700;color:#141622;line-height:20px}'
     + '#hBody .hv-qprompt p{margin:6px 0px 0px;font-size:12px;color:#4B5563;line-height:18px}'
-    + '#hBody .hv-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;color:#5B44E8;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
-    + '#hBody .hv-spk-btn.on{background:#5B44E8;color:#FFFFFF}'
+    + '#hBody .hv-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #ECEBF3;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#hBody .hv-spk-btn.on{background:#6E62B4;color:#FFFFFF}'
     + '#hBody .hv-ans-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}'
     + '#hBody .hv-ans-col{padding-top:12px;border-top:1px solid #E5E7EB}'
     + '#hBody .hv-ans-col.good{border-top-color:#0F8A5F}'
@@ -22284,10 +22299,10 @@ window.koOf = function (en) {
     + '#hBody .hv-ans-col p{margin:0px;font-size:12.5px;color:#374151;line-height:20px;word-break:break-word}'
     + '#hBody .hv-ans-col p.empty{color:#9CA3AF}'
     + '#hBody .hv-vbar{display:flex;align-items:center;gap:10px;background:#F7F8FA;border:0px;border-radius:0px;padding:8px 10px;margin-top:10px}'
-    + '#hBody .hv-vbtn{width:28px;height:28px;border-radius:50%;background:#5B44E8;color:#FFFFFF;border:0px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
+    + '#hBody .hv-vbtn{width:28px;height:28px;border-radius:50%;background:#6E62B4;color:#FFFFFF;border:0px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0px}'
     + '#hBody .hv-vbtn.off{background:#D1D5DB;color:#6B7280}'
     + '#hBody .hv-vtrk{flex:1;height:5px;border-radius:999px;background:#D5D8E0;position:relative;overflow:hidden;cursor:pointer}'
-    + '#hBody .hv-vfill{position:absolute;left:0px;top:0px;bottom:0px;width:0%;background:#5B44E8;border-radius:999px}'
+    + '#hBody .hv-vfill{position:absolute;left:0px;top:0px;bottom:0px;width:0%;background:#6E62B4;border-radius:999px}'
     + '#hBody .hv-vtime{font-size:11px;font-weight:700;color:#4B5563;font-variant-numeric:tabular-nums;white-space:nowrap}'
     + '#hBody .hv-crit-row{display:grid;grid-template-columns:76px 1fr 38px;align-items:center;gap:10px;margin-bottom:11px}'
     + '#hBody .hv-crit-row:last-child{margin-bottom:0px}'
@@ -22550,7 +22565,7 @@ window.koOf = function (en) {
     var dots = coords.map(function (c) {
       var isPeak = c.r.ov === peakV && rows.length > 1;
       var isCur = c.r.sess.id === latestId;
-      var col = isPeak ? '#0F8A5F' : '#5B44E8';
+      var col = isPeak ? '#0F8A5F' : '#6E62B4';
       var rr = (isPeak || isCur) ? 6 : 4.5;
       return '<g class="hv-dot-hit" data-open-id="' + esc(c.r.sess.id) + '">'
         + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="14" fill="transparent"/>'
@@ -22560,10 +22575,10 @@ window.koOf = function (en) {
         + '<text x="' + c.x.toFixed(1) + '" y="' + (H - 2).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#9CA3AF">' + esc(c.r.lv) + '</text></g>';
     }).join('');
     return '<svg class="hv-svg-line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 회차별 종합 점수 꺾은선 그래프">'
-      + '<defs><linearGradient id="hvAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5B44E8" stop-opacity="0.16"/><stop offset="100%" stop-color="#5B44E8" stop-opacity="0.01"/></linearGradient></defs>'
+      + '<defs><linearGradient id="hvAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6E62B4" stop-opacity="0.16"/><stop offset="100%" stop-color="#6E62B4" stop-opacity="0.01"/></linearGradient></defs>'
       + grids + band
       + (areaD ? '<path d="' + areaD + '" fill="url(#hvAreaG)"/>' : '')
-      + (rows.length > 1 ? '<path class="hv-line-path" d="' + lineD + '" fill="none" stroke="#5B44E8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
+      + (rows.length > 1 ? '<path class="hv-line-path" d="' + lineD + '" fill="none" stroke="#6E62B4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
       + dots + '</svg>';
   }
   function radarSVG(agg) {
@@ -22575,17 +22590,17 @@ window.koOf = function (en) {
     for (var i = 0; i < 6; i++) { var p = pt(i, 100); h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E5E7EB" stroke-width="1"/>'; }
     h += '<polygon points="' + poly(function () { return 88; }) + '" fill="none" stroke="#374151" stroke-width="1" stroke-opacity="0.45"/>';
     h += '<polygon points="' + poly(function () { return 76; }) + '" fill="none" stroke="#0F8A5F" stroke-width="1.3" stroke-dasharray="4 3"/>';
-    h += '<g class="hv-rad-user"><polygon points="' + poly(function (idx) { return Math.max(0, Math.min(100, agg[KEYS[idx]] || 0)); }) + '" fill="rgba(91, 68, 232, 0.16)" stroke="#5B44E8" stroke-width="2"/>';
+    h += '<g class="hv-rad-user"><polygon points="' + poly(function (idx) { return Math.max(0, Math.min(100, agg[KEYS[idx]] || 0)); }) + '" fill="rgba(110, 98, 180, 0.16)" stroke="#6E62B4" stroke-width="2"/>';
     for (var j = 0; j < 6; j++) {
       var val = Math.max(0, Math.min(100, agg[KEYS[j]] || 0));
       var q = pt(j, val);
-      h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="#5B44E8"/>';
+      h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="#6E62B4"/>';
     }
     h += '</g>';
     for (var j2 = 0; j2 < 6; j2++) {
       var val2 = Math.max(0, Math.min(100, agg[KEYS[j2]] || 0));
       var lp = pt(j2, 123), dx = (j2 === 1 || j2 === 2) ? 10 : (j2 === 4 || j2 === 5) ? -10 : 0, dy = (j2 === 0) ? -3 : (j2 === 3) ? 4 : 0;
-      var scCol = val2 < 58 ? '#D9483B' : '#5B44E8';
+      var scCol = val2 < 58 ? '#D9483B' : '#6E62B4';
       h += '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">' + SUBLABEL[KEYS[j2]] + '</text>'
         + '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val2 + '</text>';
     }
@@ -22758,7 +22773,7 @@ window.koOf = function (en) {
 
       + '<section class="hv-card hv-pad hv-line-card">'
       +   '<div class="hv-ch"><h3>최근 ' + lineRows.length + '회 종합 점수 추이 (꺾은선 그래프)</h3>'
-      +   '<div class="hv-line-lgd"><span><i style="border-top:2.5px solid #5B44E8"></i>회차별 점수</span><span><i style="border-top:2px dashed #0F8A5F"></i>IH 합격 기준 (76점)</span></div></div>'
+      +   '<div class="hv-line-lgd"><span><i style="border-top:2.5px solid #6E62B4"></i>회차별 점수</span><span><i style="border-top:2px dashed #0F8A5F"></i>IH 합격 기준 (76점)</span></div></div>'
       +   lineChartSVG(lineRows, desc[0].sess.id)
       + '</section>'
 
@@ -22781,7 +22796,7 @@ window.koOf = function (en) {
       +   '<div class="hv-card hv-pad">'
       +     '<div class="hv-ch"><h3>6대 채점 기준 누적 균형도</h3><span>누적 평균 vs 목표 IH</span></div>'
       +     radarSVG(agg)
-      +     '<div class="hv-lgd"><span><i style="background:rgba(91,68,232,0.28);border:1.5px solid #5B44E8"></i>내 평균</span><span><i style="border:1.5px dashed #0F8A5F"></i>IH 76</span><span><i style="border:1.5px solid #374151"></i>AL 88</span></div>'
+      +     '<div class="hv-lgd"><span><i style="background:rgba(110,98,180,0.28);border:1.5px solid #6E62B4"></i>내 평균</span><span><i style="border:1.5px dashed #0F8A5F"></i>IH 76</span><span><i style="border:1.5px solid #374151"></i>AL 88</span></div>'
       +     '<div class="hv-topic-box"><b>발화 피지컬 누적 변화 (첫 회차 대비 최근)</b>'
       +       '<div class="hv-topic-row">'
       +         '<div class="hv-tp-col"><small>평균 발화 속도</small><div class="hv-tp-line"><span>첫 회 ' + mFirst.wpm + ' wpm</span><b class="' + (mLast.wpm >= mFirst.wpm ? 'st-hi' : '') + '">' + mLast.wpm + ' wpm</b></div></div>'
@@ -22854,7 +22869,7 @@ window.koOf = function (en) {
       + '</div>'
 
       + '<section class="hv-card hv-det-hero">'
-      +   '<div class="hv-ring-col"><div class="hv-ring">' + ringSVG(target.ov / 100, '#5B44E8')
+      +   '<div class="hv-ring-col"><div class="hv-ring">' + ringSVG(target.ov / 100, '#6E62B4')
       +     '<div class="hv-ring-c"><small>' + target.no + '회차 등급</small><b>' + esc(target.lv) + '</b><span>' + target.ov + ' / 100점</span></div></div>'
       +     '<div>' + deltaPill + '<p style="margin:8px 0px 0px;font-size:12px;color:#4B5563;line-height:17px">' + gapTxt + '</p></div></div>'
       +   '<div class="hv-det-meta">'
@@ -22896,7 +22911,7 @@ window.koOf = function (en) {
       +     '<div class="hv-ch"><h3>이 회차 6대 채점 기준</h3><span>목표 IH 76점</span></div>'
       +     KEYS.map(function (k) {
               var v = Math.max(0, Math.min(100, target.sc.sub[k] || 0));
-              var col = v >= 76 ? '#0F8A5F' : (v < 60 ? '#E25548' : '#5B44E8');
+              var col = v >= 76 ? '#0F8A5F' : (v < 60 ? '#E25548' : '#6E62B4');
               return '<div class="hv-crit-row"><span>' + SUBLABEL[k] + '</span>'
                 + '<div class="hv-bar"><div class="hv-bar-f" style="width:' + v + '%;background:' + col + '"></div><span class="hv-tick-ih"></span></div>'
                 + '<b>' + v + '</b></div>';
@@ -31701,7 +31716,7 @@ window.OCV_ART = {
     var W = 640, H = 200, L = 44, B = 26, n = list.length, max = Math.max(goal * 0.25, 600);
     list.forEach(function (x) { max = Math.max(max, x.s); });
     max = Math.ceil(max / 1800) * 1800;
-    var bw = (W - L) / n, h = '<svg class="tk-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(lab) + '"><defs><linearGradient id="tkBarG" gradientUnits="userSpaceOnUse" x1="0" y1="' + (H - B) + '" x2="0" y2="10"><stop offset="0" stop-color="#4C62F0"/><stop offset=".55" stop-color="#7A56E6"/><stop offset="1" stop-color="#B05CD6"/></linearGradient></defs>';
+    var bw = (W - L) / n, h = '<svg class="tk-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(lab) + '"><defs><linearGradient id="tkBarG" gradientUnits="userSpaceOnUse" x1="0" y1="' + (H - B) + '" x2="0" y2="10"><stop offset="0" stop-color="#5A4EA3"/><stop offset=".55" stop-color="#6E62B4"/><stop offset="1" stop-color="#8B7FD1"/></linearGradient></defs>';
     for (var g = 0; g <= 3; g++) { var y = (H - B) - (H - B - 10) * g / 3; h += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + hm(max * g / 3) + '</text>'; }
     list.forEach(function (x, i) {
       var bh = x.s ? Math.max(3, (H - B - 10) * x.s / max) : 0, bx = L + i * bw + bw * .22, w = bw * .56;
@@ -31809,9 +31824,10 @@ window.OCV_ART = {
   /* ---------- 모양 (PC 값 = 시안 실측 그대로 · 폰 값 = @media 아래) ---------- */
   var CSS = ''
     + 'html.rp2-on body{background:var(--r2bg)!important;background-image:none!important}html.rp2-on body::before,html.rp2-on body::after{display:none!important}'
-    + 'html.rp2-on{--r2bg:#F7F8FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#4F515C;--r2pp:#441A7A;--r2ln:#EAEAEC;--r2ln2:#E4E4EA;--r2trk:#E2E0EE;--r2bar:#CFC6E3;--r2day:#25233B}'
+    + 'html[data-theme="light"].rp2-on body{background-color:#F6F6FA!important;background-image:radial-gradient(680px 480px at 0% 0%,rgba(110,98,180,.085) 0%,transparent 72%),radial-gradient(640px 460px at 100% 100%,rgba(217,237,182,.24) 0%,transparent 72%)!important;background-attachment:fixed!important}'
+    + 'html.rp2-on{--r2bg:#F6F6FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#6E62B4;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#EAE8F3;--r2bar:#D5D0EA;--r2day:#20213B}'
     + 'html.rp2-on:not([data-theme="light"]){--r2bg:var(--bg);--r2card:var(--panel);--r2tx:var(--tx);--r2mut:var(--mut);--r2pp:var(--ac);--r2ln:var(--line);--r2ln2:var(--line);--r2trk:var(--line);--r2bar:rgba(255,255,255,.22);--r2day:#ECEAF8;--r2al:var(--tx)}'
-    + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:0!important;border-radius:11px!important;box-shadow:0 1px 2px rgba(23,24,43,.04),0 4px 11px rgba(35,36,50,.086)!important}'   /* 2026-12-05 49차 11: 흰 바탕 + 문제 집중 공략하기 카드와 같은 그림자, 테두리 없음 (사용자 확정) */
+    + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:1px solid #ECEBF3!important;border-radius:16px!important;box-shadow:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)!important}'
     + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0 0 48px!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
     + '.rp2{color:var(--r2tx);letter-spacing:-.2px;box-sizing:border-box}.rp2 *{box-sizing:border-box}'
     + 'html .rp2 :is(h1,h2,h3,p){margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none}'
@@ -31883,13 +31899,13 @@ window.OCV_ART = {
     + '.rp2 .r2-tc .r2-r.r2-me span{color:var(--r2pp);font-weight:700}'
     + '.rp2 .r2-tc .r2-t{flex:1;height:6px;border-radius:99px;background:var(--r2trk);overflow:hidden}'
     + '.rp2 .r2-tc .r2-t i{display:block;height:100%;border-radius:99px}'
-    + '.rp2 .r2-tc .r2-r.r2-me i{background:linear-gradient(90deg,#4C62F0,#9558DF)}.rp2 .r2-tc .r2-r.r2-ih i{background:linear-gradient(90deg,#2A7347,#3C9864)}.rp2 .r2-tc .r2-r.r2-al i{background:linear-gradient(90deg,#2E2F45,#4D4E66)}'
+    + '.rp2 .r2-tc .r2-r.r2-me i{background:linear-gradient(90deg,#5A4EA3,#7E72C6)}.rp2 .r2-tc .r2-r.r2-ih i{background:linear-gradient(90deg,#2A7347,#3C9864)}.rp2 .r2-tc .r2-r.r2-al i{background:linear-gradient(90deg,#20213B,#434563)}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-tc .r2-r.r2-al i{background:var(--tx);opacity:.82}'
     + '.rp2 .r2-tc .r2-gap{margin-top:8px;text-align:right;font-size:13.8px;color:var(--r2mut)}'
     + '.rp2 .r2-tc .r2-gap b{color:var(--r2pp);font-weight:650}'
     + '.rp2 .r2-trend{display:flex;align-items:flex-end;justify-content:center;gap:28px;height:124px;margin-top:24px}'
     + '.rp2 .r2-trend div{width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:15px;color:var(--r2mut)}'
-    + '.rp2 .r2-trend i{display:block;width:100%;background:linear-gradient(0deg,#4C62F0,#9558DF);border-radius:6px 6px 0px 0px}'
+    + '.rp2 .r2-trend i{display:block;width:100%;background:linear-gradient(0deg,#5A4EA3,#7E72C6);border-radius:6px 6px 0px 0px}'
     + '.rp2 .r2-trend b{font-size:15px;color:var(--r2tx)}'
     + '.rp2 .r2-rings{display:flex;justify-content:space-around;margin-top:20px}'
     + '.rp2 .r2-rg{text-align:center;font-size:16.1px;color:var(--r2mut)}'
@@ -32025,7 +32041,7 @@ window.OCV_ART = {
     cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', bolt: '<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>',
     left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>'
   };
-  var GA = [76, 98, 240], GZ = [149, 88, 223];
+  var GA = [90, 78, 163], GZ = [126, 114, 198];
   function gc(t) { return 'rgb(' + GA.map(function (a, i) { return Math.round(a + (GZ[i] - a) * t); }).join(',') + ')'; }
   /* 원 게이지: 12시부터 파랑 → 보라 (조각마다 색). g.gring = 92_motion 이 조각을 차례로 드러낸다 */
   function arc(cx, cy, r, w, p) {
@@ -32039,8 +32055,8 @@ window.OCV_ART = {
     return h + '<circle cx="' + (cx + r * Math.cos(ae)).toFixed(2) + '" cy="' + (cy + r * Math.sin(ae)).toFixed(2) + '" r="' + (w / 2) + '" fill="' + gc(1) + '"/></g>';
   }
   var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
-    + '<linearGradient id="r2gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4C62F0"/><stop offset="1" stop-color="#9558DF"/></linearGradient>'
-    + '<linearGradient id="r2gRad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C62F0" stop-opacity=".34"/><stop offset="1" stop-color="#9558DF" stop-opacity=".34"/></linearGradient></defs></svg>';
+    + '<linearGradient id="r2gB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A4EA3"/><stop offset="1" stop-color="#7E72C6"/></linearGradient>'
+    + '<linearGradient id="r2gRad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E62B4" stop-opacity=".28"/><stop offset="1" stop-color="#8F82CA" stop-opacity=".24"/></linearGradient></defs></svg>';
   /* 시간: 초 → «1시간 5분» · small 이면 단위를 작게 */
   function hm(s, small) {
     s = Math.round(s || 0); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
@@ -32077,7 +32093,7 @@ window.OCV_ART = {
       h += '<text x="' + (p[0] + dx).toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="1em" font-weight="600" fill="currentColor">' + esc(LB[k]) + '</text>';
       if (agg) h += '<text class="r2-cnt" x="' + (p[0] + dx).toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-size="0.93em" font-weight="800" fill="var(--r2pp)">' + (agg[k] || 0) + '</text>';
     });
-    return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:linear-gradient(135deg,rgba(76,98,240,.4),rgba(149,88,223,.4));box-shadow:inset 0 0 0 1.5px #6F5DE8"></i>내 실력</span>' : '')
+    return h + '</svg><div class="r2-lgd">' + (agg ? '<span><i style="background:rgba(110,98,180,.28);box-shadow:inset 0 0 0 1.5px #6E62B4"></i>내 실력</span>' : '')
       + '<span><i style="box-shadow:inset 0 0 0 1.5px #2F7E4F;border-radius:3px;background:repeating-linear-gradient(90deg,var(--r2card) 0 2px,transparent 2px 4px)"></i>IH 기준 76</span><span><i class="r2-alsw"></i>AL 기준 88</span></div>';
   }
   function tri(agg) {
@@ -46319,18 +46335,18 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '.ocps-mask.on{opacity:1}'
     + '.ocps-x{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:16px;z-index:9930;width:40px;height:40px;padding:0;margin:0;border:0;background:none;color:rgba(255,255,255,0.88);display:flex;align-items:center;justify-content:center;cursor:pointer}'
     + '.ocps-x:active{opacity:.6}'
-    + '.ocps-stage{position:relative;width:100%;max-width:920px;display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-height:0}'
-    + '.ocps-fx{width:100%;aspect-ratio:16 / 9;max-height:56vh;display:flex;align-items:center;justify-content:center;pointer-events:none}'
-    + '.ocps-fx svg{width:100%!important;height:100%!important;display:block}'
+    + '.ocps-stage{position:relative;width:100%;max-width:860px;display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-height:0;overflow:visible!important}'
+    + '.ocps-fx{width:min(94vw,740px);aspect-ratio:16 / 9;max-height:52vh;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:visible!important}'
+    + '.ocps-fx svg{width:100%!important;height:100%!important;display:block;overflow:visible!important}'
     + '.ocps-bot{position:relative;z-index:9920;width:100%;max-width:370px;display:flex;flex-direction:column;align-items:center;flex:none;margin-top:0;opacity:0;transform:translateY(34px) scale(0.95);transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .48s cubic-bezier(.22,1.2,.36,1);pointer-events:none}'
     + '.ocps-bot.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}'
     + '.ocps-head{width:88px;height:79px;margin-bottom:-14px;position:relative;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.32));display:flex;align-items:center;justify-content:center}'
     + '.ocps-head .obfc{width:88px!important;height:79px!important}'
     + '.ocps-card{width:100%;background:#FFFFFF;border:0;border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 46px rgba(0,0,0,0.34);box-sizing:border-box}'
-    + '.ocps-msg{margin:0;font-size:17px;line-height:1.48;font-weight:700;letter-spacing:-0.45px;color:#1A1B2E;word-break:keep-all}'
-    + '.ocps-msg b{color:#6145E9;font-weight:800}'
-    + '.ocps-sub{margin:8px 0 0;font-size:13px;line-height:1.4;font-weight:500;color:#6E7085}'
-    + '.ocps-ok{margin-top:18px;width:100%;height:46px;border:0;border-radius:999px;background:#6145E9;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-0.3px;cursor:pointer;display:flex;align-items:center;justify-content:center}'
+    + '.ocps-msg{margin:0;font-size:17px;line-height:1.48;font-weight:700;letter-spacing:-0.45px;color:#20213B;word-break:keep-all}'
+    + '.ocps-msg b{color:#6E62B4;font-weight:800}'
+    + '.ocps-sub{margin:8px 0 0;font-size:13px;line-height:1.4;font-weight:500;color:#5B6775}'
+    + '.ocps-ok{margin-top:18px;width:100%;height:46px;border:0;border-radius:999px;background:#6E62B4;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-0.3px;cursor:pointer;display:flex;align-items:center;justify-content:center}'
     + '.ocps-ok:active{transform:scale(0.98)}'
     + '@media(min-width:900px){.ocps-fx{max-height:54vh}.ocps-card{padding:28px 26px 22px}}'
     /* 연속 학습 축하 통창: odali-flutter.html 디자인 그대로, 전 단위 px 고정 */
@@ -46469,20 +46485,81 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     return imp;
   }
 
-  function buildPassData(collected, keepPurple) {
+  function shapePtsAt(ksK, t) {
+    if (!ksK) return null;
+    if (!Array.isArray(ksK)) return ksK.v || null;
+    if (!ksK.length) return null;
+    if (t <= ksK[0].t) return ksK[0].s && ksK[0].s[0] ? ksK[0].s[0].v : null;
+    var last = ksK[ksK.length - 1];
+    if (t >= last.t) return last.s && last.s[0] ? last.s[0].v : null;
+    for (var i = 0; i < ksK.length - 1; i++) {
+      var a = ksK[i], b = ksK[i + 1];
+      if (t >= a.t && t <= b.t) {
+        var u = b.t === a.t ? 0 : (t - a.t) / (b.t - a.t);
+        var va = a.s && a.s[0] ? a.s[0].v : null;
+        var vb = b.s && b.s[0] ? b.s[0].v : null;
+        if (!va || !vb) return va || vb;
+        return va.map(function (pt, idx) {
+          return [pt[0] + (vb[idx][0] - pt[0]) * u, pt[1] + (vb[idx][1] - pt[1]) * u];
+        });
+      }
+    }
+    return last.s && last.s[0] ? last.s[0].v : null;
+  }
+
+  function collectLayerLocalBoundsAt(shapes, t, box) {
+    if (!Array.isArray(shapes)) return;
+    for (var i = 0; i < shapes.length; i++) {
+      var sh = shapes[i];
+      if (!sh) continue;
+      if (sh.it) collectLayerLocalBoundsAt(sh.it, t, box);
+      if (sh.ty === 'sh' && sh.ks && sh.ks.k) {
+        var pts = shapePtsAt(sh.ks.k, t);
+        if (pts) {
+          for (var j = 0; j < pts.length; j++) {
+            var x = pts[j][0], y = pts[j][1];
+            if (x < box.minX) box.minX = x;
+            if (x > box.maxX) box.maxX = x;
+            if (y < box.minY) box.minY = y;
+            if (y > box.maxY) box.maxY = y;
+          }
+        }
+      }
+    }
+  }
+
+  function unclipLottieSvg(container) {
+    if (!container) return;
+    var svg = container.querySelector('svg');
+    if (!svg) return;
+    svg.style.overflow = 'visible';
+    Array.prototype.forEach.call(svg.children, function (ch) {
+      if (ch && ch.tagName && ch.tagName.toLowerCase() === 'g' && ch.hasAttribute('clip-path')) {
+        ch.removeAttribute('clip-path');
+      }
+    });
+  }
+
+  function buildPassData(collected, keepPurple, opt) {
+    opt = opt || {};
+    var isFail = !!opt.failed;
     var base = window.OCAN_PASS_PURPLE_LOTTIE;
     if (!base) return null;
-    var n = Math.max(1, Math.min(STAMP_TOTAL, Math.round(collected || 1)));
+    var n = isFail
+      ? Math.max(0, Math.min(STAMP_TOTAL, Math.round(collected || 0)))
+      : Math.max(1, Math.min(STAMP_TOTAL, Math.round(collected || 1)));
     var data = clone(base);
     if (!keepPurple) {
       data.layers = data.layers.filter(function (l) { return l.nm !== 'Purple backdrop'; });
     }
-    var spotsLayer = null, impLayer = null, camLayer = null;
+    var spotsLayer = null, impLayer = null, camLayer = null, couponLayer = null, upLayer = null;
     for (var i = 0; i < data.layers.length; i++) {
       var ly = data.layers[i];
       if (ly.ind === 4 || ly.nm === '14 stamp spaces') spotsLayer = ly;
       if (ly.ind === 5 || ly.nm === 'Pass impression') impLayer = ly;
       if (ly.ind === 2 || ly.nm === 'Coupon camera') camLayer = ly;
+      if (ly.ind === 3 || ly.nm === 'Stamp coupon') couponLayer = ly;
+      if (ly.ind === 8 || ly.nm === 'Upright stamp') upLayer = ly;
     }
     if (!spotsLayer || !impLayer) return data;
     var getSpot = function (idx) {
@@ -46492,6 +46569,35 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       }
       return null;
     };
+
+    if (isFail) {
+      /* 실패 모드: 도장 타격 · 그림자 · 임팩트 제거, 기존 획득 도장(1..n)만 유지하고 쿠폰만 등장(0~52프레임) */
+      data.layers = data.layers.filter(function (l) {
+        return l.nm !== 'Upright stamp' && l.nm !== 'Impact' && l.nm !== 'Contact shadow';
+      });
+      var failIdx = data.layers.indexOf(impLayer);
+      var keptImps = [];
+      for (var fk = 1; fk <= n; fk++) {
+        var fsk = getSpot(fk);
+        if (fsk) keptImps.push(buildImpressionLayer(impLayer, fsk, 50 + fk, 0, 56));
+      }
+      if (failIdx >= 0) {
+        Array.prototype.splice.apply(data.layers, [failIdx, 1].concat(keptImps));
+      }
+      if (camLayer && camLayer.ks) {
+        ['p', 's', 'r'].forEach(function (prop) {
+          var kp = camLayer.ks[prop];
+          if (kp && Array.isArray(kp.k)) {
+            kp.k = kp.k.filter(function (kf) { return kf.t <= 51; });
+          }
+        });
+      }
+      data.op = 54;
+      for (var fl = 0; fl < data.layers.length; fl++) {
+        data.layers[fl].op = 54;
+      }
+      return data;
+    }
 
     /* 1~n-1 번째 기스탬프 복제 + n번째 신규 스탬프 위치 매핑 */
     var insertIdx = data.layers.indexOf(impLayer);
@@ -46530,6 +46636,88 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         kf.s = [round2(kf.s[0] - w * camSc * rx), round2(kf.s[1] - w * camSc * ry)];
       }
     }
+
+    /* 전체 쿠폰 및 3D 도장이 직사각형 틀에 잘리지 않고 화면 안에 온전히 들어오도록 월드 마스터 카메라(ind:99) 래핑 */
+    if (camLayer && couponLayer && !opt.noReframe) {
+      var cpList = (camLayer.ks.p && Array.isArray(camLayer.ks.p.k)) ? camLayer.ks.p.k : [];
+      var csList = (camLayer.ks.s && Array.isArray(camLayer.ks.s.k)) ? camLayer.ks.s.k : [];
+      var crList = (camLayer.ks.r && Array.isArray(camLayer.ks.r.k)) ? camLayer.ks.r.k : [];
+      var upPList = (upLayer && upLayer.ks && upLayer.ks.p && Array.isArray(upLayer.ks.p.k)) ? upLayer.ks.p.k : [];
+      var upSList = (upLayer && upLayer.ks && upLayer.ks.s && Array.isArray(upLayer.ks.s.k)) ? upLayer.ks.s.k : [];
+      var TS = [0, 48, 51, 56, 62, 68, 74, 80, 86, 92, 98, 104, 110, 116, 120, 126, 132, 138, 144, 150, 158, 168, 180, 194, 210, 226, 240, 248, 300];
+      var mpKfs = [], msKfs = [];
+      for (var ti = 0; ti < TS.length; ti++) {
+        var ft = TS[ti];
+        var isEnd = (ti === TS.length - 1);
+        var px = 960, py = 540, scPct = 100;
+        if (ft > 51 && ft < 248) {
+          var lb = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+          collectLayerLocalBoundsAt(couponLayer.shapes, ft, lb);
+          if (isFinite(lb.minX)) {
+            var cP = interpVec(cpList, ft);
+            var cSc = (interpVec(csList, ft)[0] || 100) / 100;
+            var cRot = (interpVec(crList, ft)[0] || 0) * Math.PI / 180;
+            var corners = [[lb.minX, lb.minY], [lb.maxX, lb.minY], [lb.maxX, lb.maxY], [lb.minX, lb.maxY]];
+            var wMinX = Infinity, wMaxX = -Infinity, wMinY = Infinity, wMaxY = -Infinity;
+            for (var cni = 0; cni < 4; cni++) {
+              var lx = corners[cni][0], ly0 = corners[cni][1];
+              var wx = cP[0] + cSc * (lx * Math.cos(cRot) - ly0 * Math.sin(cRot));
+              var wy = cP[1] + cSc * (lx * Math.sin(cRot) + ly0 * Math.cos(cRot));
+              if (wx < wMinX) wMinX = wx; if (wx > wMaxX) wMaxX = wx;
+              if (wy < wMinY) wMinY = wy; if (wy > wMaxY) wMaxY = wy;
+            }
+            if (ft >= 84 && ft <= 144 && upPList.length) {
+              var sw = ft < 94 ? smooth01((ft - 84) / 10) : (ft > 134 ? 1 - smooth01((ft - 134) / 10) : 1);
+              var uP = interpVec(upPList, ft);
+              var uSc = (interpVec(upSList, ft)[0] || 100) / 100;
+              var stampTop = uP[1] - 268 * uSc;
+              wMinY = wMinY + (Math.min(wMinY, stampTop) - wMinY) * sw;
+            }
+            var wW = Math.max(1, wMaxX - wMinX), wH = Math.max(1, wMaxY - wMinY);
+            var fit = Math.min(1, 1740 / wW, 960 / wH);
+            var wCx = (wMinX + wMaxX) / 2, wCy = (wMinY + wMaxY) / 2;
+            var bw = ft < 68 ? smooth01((ft - 51) / 17) : (ft > 224 ? 1 - smooth01((ft - 224) / 24) : 1);
+            var sEff = 1 + (fit - 1) * bw;
+            var rawPx = 960 - sEff * (wCx - 960);
+            var rawPy = 540 - sEff * (wCy - 540);
+            px = round2(960 + (rawPx - 960) * bw);
+            py = round2(540 + (rawPy - 540) * bw);
+            scPct = round2(sEff * 100);
+          }
+        }
+        mpKfs.push(isEnd
+          ? { t: ft, s: [px, py] }
+          : { t: ft, s: [px, py], i: { x: 0.667, y: 0.667 }, o: { x: 0.333, y: 0.333 } });
+        msKfs.push(isEnd
+          ? { t: ft, s: [scPct, scPct] }
+          : { t: ft, s: [scPct, scPct], i: { x: 0.667, y: 0.667 }, o: { x: 0.333, y: 0.333 } });
+      }
+      for (var li = 0; li < data.layers.length; li++) {
+        var topLy = data.layers[li];
+        if (!topLy.parent && topLy.nm !== 'Purple backdrop') {
+          topLy.parent = 99;
+        }
+      }
+      data.layers.push({
+        ddd: 0,
+        ind: 99,
+        ty: 3,
+        nm: 'Master frame',
+        sr: 1,
+        ks: {
+          o: { a: 0, k: 100 },
+          r: { a: 0, k: 0 },
+          p: { a: 1, k: mpKfs },
+          a: { a: 0, k: [960, 540] },
+          s: { a: 1, k: msKfs }
+        },
+        ao: 0,
+        ip: 0,
+        op: 300,
+        st: 0,
+        bm: 0
+      });
+    }
     return data;
   }
 
@@ -46546,24 +46734,32 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function showPassStamp(dayN, collected, opt) {
     opt = opt || {};
-    var n = Math.max(1, Math.min(STAMP_TOTAL, Math.round(collected || 1)));
+    var isFail = !!opt.failed;
+    var n = isFail
+      ? Math.max(0, Math.min(STAMP_TOTAL, Math.round(collected || 0)))
+      : Math.max(1, Math.min(STAMP_TOTAL, Math.round(collected || 1)));
     var keepPurple = !!opt.keepPurpleBackdrop;
     destroyPass();
     passOpen = true;
 
     var mask = document.createElement('div');
     mask.id = 'ocPassStampMask';
-    mask.className = 'ocps-mask' + (keepPurple ? ' purple' : '');
+    mask.className = 'ocps-mask' + (keepPurple ? ' purple' : '') + (isFail ? ' is-fail' : '');
     mask.setAttribute('role', 'dialog');
     mask.setAttribute('aria-modal', 'true');
-    mask.setAttribute('aria-label', '데일리 AI 시험 통과 도장');
+    mask.setAttribute('aria-label', isFail ? '데일리 AI 시험 결과 안내' : '데일리 AI 시험 통과 도장');
 
     var headHtml = '';
     try { headHtml = window.obFaceHTML ? window.obFaceHTML() : ''; } catch (e) {}
-    var msgHtml = n >= STAMP_TOTAL
-      ? '축하해 <b>' + n + '개</b> 다 모았어!<br>2주 데일리 코칭 완주 성공이야!'
-      : '축하해 <b>' + n + '개</b> 모았어!<br>우리 14개를 다 모아보자!';
-    var subTx = (dayN != null && dayN >= 1) ? ('Day ' + dayN + ' 실전 AI 평가 통과') : '데일리 AI 평가 통과';
+    var msgHtml = isFail
+      ? '<b>아쉽게 실패!</b><br>그렇지만 간단 테스트만 해도<br>다음 진도를 열 수 있어요.'
+      : (n >= STAMP_TOTAL
+        ? '축하해 <b>' + n + '개</b> 다 모았어!<br>2주 데일리 코칭 완주 성공이야!'
+        : '축하해 <b>' + n + '개</b> 모았어!<br>우리 14개를 다 모아보자!');
+    var subTx = isFail
+      ? ((dayN != null && dayN >= 1 ? 'Day ' + dayN + ' ' : '') + '실전 AI 평가 목표 미달 · 현재 도장 ' + n + ' / ' + STAMP_TOTAL)
+      : (((dayN != null && dayN >= 1) ? ('Day ' + dayN + ' 실전 AI 평가 통과') : '데일리 AI 평가 통과') + ' · ' + n + ' / ' + STAMP_TOTAL);
+    var okLabel = isFail ? (opt.okLabel || '간단 테스트 하러 가기') : '확인';
 
     mask.innerHTML = ''
       + '<button type="button" class="ocps-x" id="ocpsClose" aria-label="닫기">' + CLOSE_SVG + '</button>'
@@ -46572,15 +46768,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       +   (headHtml ? '<div class="ocps-head">' + headHtml + '</div>' : '')
       +   '<div class="ocps-card">'
       +     '<p class="ocps-msg">' + msgHtml + '</p>'
-      +     '<p class="ocps-sub">' + esc(subTx) + ' · ' + n + ' / ' + STAMP_TOTAL + '</p>'
-      +     '<button type="button" class="ocps-ok" id="ocpsOk">확인</button>'
+      +     '<p class="ocps-sub">' + esc(subTx) + '</p>'
+      +     '<button type="button" class="ocps-ok" id="ocpsOk">' + esc(okLabel) + '</button>'
       +   '</div>'
       + '</div>';
     document.body.appendChild(mask);
     requestAnimationFrame(function () { mask.classList.add('on'); });
 
     var closed = false;
-    var closeModal = function () {
+    var closeModal = function (viaAction) {
       if (closed) return;
       closed = true;
       mask.classList.remove('on');
@@ -46588,15 +46784,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (passAudio) { try { passAudio.pause(); } catch (e) {} passAudio = null; }
       setTimeout(function () {
         destroyPass();
-        if (typeof opt.onClose === 'function') opt.onClose();
+        if (viaAction && typeof opt.onAction === 'function') opt.onAction();
+        else if (typeof opt.onClose === 'function') opt.onClose();
       }, 200);
     };
-    mask.querySelector('#ocpsClose').onclick = closeModal;
-    mask.querySelector('#ocpsOk').onclick = closeModal;
+    mask.querySelector('#ocpsClose').onclick = function () { closeModal(false); };
+    mask.querySelector('#ocpsOk').onclick = function () { closeModal(true); };
 
     var fx = mask.querySelector('#ocpsFx');
     var bot = mask.querySelector('#ocpsBot');
-    var animData = buildPassData(n, keepPurple);
+    var animData = buildPassData(n, keepPurple, { failed: isFail });
     var sfxOn = true;
     try { sfxOn = !(window.store && window.store.s && window.store.s().sfx === 'off'); } catch (e) {}
 
@@ -46608,9 +46805,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         autoplay: false,
         animationData: animData
       });
+      unclipLottieSvg(fx);
       if (reducedMotion()) {
-        passAnim.goToAndStop(299, true);
+        passAnim.goToAndStop(isFail ? 51 : 299, true);
+        unclipLottieSvg(fx);
         bot.classList.add('show');
+      } else if (isFail) {
+        passAnim.goToAndPlay(0, true);
+        passTimers.push(setTimeout(function () {
+          if (!closed && bot) bot.classList.add('show');
+        }, 620));
       } else {
         if (sfxOn && window.OCAN_PASS_SFX_URI) {
           try {
@@ -47100,7 +47304,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         return l.nm !== 'Purple backdrop' && l.nm !== 'Upright stamp' && l.nm !== 'Impact' && l.nm !== 'Contact shadow' && l.nm !== 'Pass impression';
       });
     } else {
-      data = buildPassData(cnt, false);
+      data = buildPassData(cnt, false, { noReframe: true });
       data.layers = data.layers.filter(function (l) {
         return l.nm !== 'Upright stamp' && l.nm !== 'Impact' && l.nm !== 'Contact shadow';
       });
@@ -47132,7 +47336,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   window.ocanRenderCoupon = renderStaticCoupon;
 
-  window.ocanPassStamp = { show: showPassStamp, destroy: destroyPass, buildData: buildPassData, renderCoupon: renderStaticCoupon };
+  window.ocanPassStamp = { show: showPassStamp, destroy: destroyPass, buildData: buildPassData, renderCoupon: renderStaticCoupon, getAnim: function () { return passAnim; } };
   window.ocanStreakConfetti = {
     show: showStreakConfetti,
     destroy: destroyConfetti,
@@ -49004,7 +49208,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     });
   }
   document.addEventListener('opic:sync', function () { try { syncSaved(); } catch (e) {} });
-  function mainDone(n, m) { var st = P.st(n); return m.go === 'trial' ? !!st.trialDone : !!st.main; }
+  function mainDone(n, m) { var st = P.st(n); return m.go === 'trial' ? !!st.trialDone : st.main === 'gold'; }
   /* 2026-11-26 지령서 TASK #011 과제 3 · 4 · 5: 라운지와 미션을 서로 다른 블록으로.
      라운지 = 제목 · 설명 · 버튼(1줄 3등분: 배운 문장 연습하기 | 교재 다시읽기 | OCTC로 가기 · 추가 표현은 그 위 한 줄 · Day 11~ 는 2열) + 완수하면 오른쪽 위 CERTIFIED 도장 */
   var STAMP_SRC = window.OCAN_PASS_SEAL_URI || '';
@@ -49652,7 +49856,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function pickDefaultPeriod(n, st) {
     if (pend && pend.n === n) return 3;
-    if (st && ((st.main && !st.stampSeen) || (st.rescue && !st.main) || (n === 14 && st.main && !st.letter))) return 3;
+    if (st && ((st.main === 'gold' && !st.stampSeen) || (st.rescue && st.main !== 'gold') || (n === 14 && st.main && !st.letter))) return 3;
     if (periodByDay[n]) return periodByDay[n];
     if (!isP1Done(st)) return 1;
     if (!isP2Done(st)) return 2;
@@ -50085,7 +50289,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var rawMainLabel = (D.mains && D.mains[0] && D.mains[0].label) ? D.mains[0].label : ('Day ' + n + ' 데일리 실전 AI 시험');
       var examTitle = rawMainLabel.replace(/실전 AI 평가 도전$/, '데일리 실전 AI 시험');
       var leftTries = Math.max(0, 3 - (st.fails || 0));
-      var rightStat = st.main === 'gold' ? 'PASS 통과 완료' : (n === 0 ? '첫날 체험 미션' : ('남은 기회 ' + leftTries + ' / 3'));
+      var rightStat = st.main === 'gold' ? 'PASS 통과 완료' : (st.main === 'pass' ? '다음 진도 해금됨' : (n === 0 ? '첫날 체험 미션' : ('남은 기회 ' + leftTries + ' / 3')));
       var nextDayNum = Math.min(14, n + 1);
       var subCopy = n === 0
         ? '첫날은 가볍게 Q1 자기소개 실전 마이크를 체험하거나 바로 Day 1 코칭을 열 수 있어요.'
@@ -50098,12 +50302,12 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         var dn = mainDone(n, m), dis = m.go === 'next' && (!st.main || d0.cur > 0);
         var isDone = dn && m.go !== 'next';
         var isSub = !m.pri && D.mains.length > 1;
-        var ctaLabel = (D.mains.length === 1 && !isDone) ? '실전 AI 시험 시작하기' : m.label;
+        var ctaLabel = (D.mains.length === 1 && !isDone) ? (st.main === 'pass' ? 'PASS 도장 받기 재도전' : '실전 AI 시험 시작하기') : m.label;
         return '<button type="button" class="oc3p-exam-cta' + (isDone ? ' is-done' : '') + (isSub ? ' is-sub' : '') + '" data-go="m' + idx + '"' + (dis ? ' disabled' : '') + '>'
           + (isDone ? IC.chk : IC.mic) + '<span>' + esc(ctaLabel) + '</span></button>';
       }).join('');
-      if (st.main && n === 1 && d0.max > d0.cur && n === d0.cur) {
-        btnsHtml += '<button type="button" class="oc3p-exam-cta is-sub" data-go="early"><span>기세 몰아서 다음 Day 바로 열기</span></button>';
+      if (st.main && n >= 1 && n < 14 && d0.max > d0.cur && n === d0.cur) {
+        btnsHtml += '<button type="button" class="oc3p-exam-cta is-sub" data-go="early"><span>Day ' + (n + 1) + ' 다음 진도 바로 열기</span></button>';
       }
       var cdMs = viewN == null ? cooldownRemainMs(n) : 0;
       if (cdMs > 0) btnsHtml += '<span class="ocm-cd" data-ocmcd="' + n + '">' + esc(cooldownInlineText(cdMs)) + '</span>';
@@ -50125,10 +50329,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
     steps.push(function (nx) {
       var s = P.st(n), myT = tok;
-      var freshClear = !!(s.main && !st0.stampSeen && viewN == null);
+      var freshClear = !!(s.main === 'gold' && !st0.stampSeen && viewN == null);
       if (n === 14 && s.main) {
         finishSeq(n, function () { nx(); });
-      } else if (s.rescue && !s.main) {
+      } else if (s.rescue && s.main !== 'gold') {
         lastLive = { kind: null, at: 0 };
         rescue(n, nx);
       } else if (freshClear) {
@@ -50355,7 +50559,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var ov = sceneOverride;
     if (ov && ov.indexOf('service:') === 0) return ov;
     var pd = P.load(), ex = window.dday && window.dday.get(), dd = ex ? window.dday.days() : null;
-    var lessonFirst = viewN != null || ov === 'lesson' || !!(pend && pend.n === n) || !!(st.main && !st.stampSeen) || !!(n === 14 && st.main && !st.letter) || !!(st.rescue && !st.main);
+    var lessonFirst = viewN != null || ov === 'lesson' || !!(pend && pend.n === n) || !!(st.main === 'gold' && !st.stampSeen) || !!(n === 14 && st.main && !st.letter) || !!(st.rescue && st.main !== 'gold');
     if (lessonFirst) { P.touchVisit(); return 'lesson'; }
     if (ex && dd < 0 && pd.afterExamSeen !== ex) { P.touchVisit(); return 'service:after'; }
     if (ex && dd === 0 && pd.cheerSeenDate !== P.today()) { P.touchVisit(); return 'service:cheer'; }
@@ -50410,13 +50614,23 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   function anyEnd(n, instant) { return endBar(n, instant); }   /* 2026-11-26 v2 일차는 loungeBarV2 · missionBarV2 (refreshEnd 가 제자리 갱신) */
   function rescue(n, cb) {
-    var R = RESCUE[P.st(n).cause || 'D'] || RESCUE.D;   /* 2026-11-13 직전 평가의 감점 원인 1순위에 맞춘 처방 · 2026-12-22 미통과 시 도장 미지급, 3회 발화 후 쿨타임만 해제해 실전 재도전 */
+    var R = RESCUE[P.st(n).cause || 'D'] || RESCUE.D;
     say(R[0], function () {
       recCard(P.lv() === 'IH' ? RESCUE_IH[P.st(n).cause || 'D'] : R[1], function () {
-        P.set(n, { rescue: false, fails: 0, cooldownUntil: 0 });
+        if (n >= 1 && n < 14 && P.st(n).main !== 'gold') P.clear(n, 'pass');
+        P.set(n, { rescue: false, fails: 0, cooldownUntil: 0, stampSeen: Date.now() });
         log.querySelectorAll('.ocmission-wrap').forEach(function (e) { e.remove(); });
-        toast('재도전 기회가 열렸어요!');
-        say('입 풀기 완료! 방금 연습한 문장 그대로 넣어서 오늘 실전 평가 진짜 통과하고 도장 찍으러 가쟈!', function () {
+        paintPeriodTabs(n);
+        var bossBtns = log.querySelector('.oc3p-boss-btns');
+        if (bossBtns && n >= 1 && n < 14 && !bossBtns.querySelector('[data-go="early"]')) {
+          var stEl = log.querySelector('.oc3p-boss .oc3p-stat');
+          if (stEl) stEl.textContent = '다음 진도 해금됨';
+          var priSpan = bossBtns.querySelector('[data-go="m0"] span');
+          if (priSpan) priSpan.textContent = 'PASS 도장 받기 재도전';
+          bossBtns.insertAdjacentHTML('beforeend', '<button type="button" class="oc3p-exam-cta is-sub" data-go="early"><span>Day ' + (n + 1) + ' 다음 진도 바로 열기</span></button>');
+        }
+        toast('간단 테스트 통과! 다음 진도가 열렸어요.');
+        say('간단 테스트 통과!! 약속대로 **다음 Day 진도**를 바로 열어뒀엉ㅎㅎ 지금 바로 다음 진도로 넘어가도 되구, 위 버튼으로 오늘 실전 AI 시험에 다시 도전해서 PASS 도장까지 챙겨가도 돼!', function () {
           if (DAYS[n].v2) { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, false); }
           else { log.querySelectorAll('.ocend').forEach(function (e) { e.remove(); }); anyEnd(n); }
           if (cb) cb();
@@ -50558,22 +50772,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           P.clear(f.n, 'gold'); P.set(f.n, { rescue: false, cooldownUntil: 0 });
           pend = { n: f.n, gold: true, lv: lv };
         }
-      } else if (st.main) {
+      } else if (st.main === 'gold') {
         P.set(f.n, { runs: runs, lv: lv });
       } else if (sttOnlyFailure(sess) && (st.sttFree || 0) < 3) {
-        /* 기술적 음성인식 장애: 횟수 · 대기 시간 · 패자부활 어느 것도 건드리지 않는다 (일차당 3번까지만 면제해 무음 반복으로 악용되지 않게) */
         P.set(f.n, { sttFree: (st.sttFree || 0) + 1 });
         pend = { n: f.n, sttRetry: true };
       } else {
         var fails = (st.fails || 0) + 1;
         sess._odalFailCounted = true;
-        if (fails >= DAILY_MAX_TRIES) {
-          P.set(f.n, { runs: runs, fails: fails, lv: lv, rescue: true, cause: causeOf(sess), cooldownUntil: 0 });
-          pend = { n: f.n, gold: false, rescue: true, lv: lv };
-        } else {
-          P.set(f.n, { runs: runs, fails: fails, lv: lv, rescue: false, cause: causeOf(sess), cooldownUntil: Date.now() + DAILY_CD_MS });
-          pend = { n: f.n, gold: false, retryLeft: DAILY_MAX_TRIES - fails, lv: lv };
-        }
+        P.set(f.n, { runs: runs, fails: fails, lv: lv, rescue: true, cause: causeOf(sess), cooldownUntil: 0 });
+        pend = { n: f.n, gold: false, rescue: true, lv: lv };
       }
     }
     return r;
@@ -50603,11 +50811,9 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     el.style.cssText = 'max-width:960px;margin:12px auto 0;padding:14px 16px;border:0;border-radius:0;box-shadow:0 2px 14px rgba(17,19,28,.06),0 0 1px rgba(17,19,28,.08);background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#1F1F1F';
     var failMsg = p.earlyQuit
       ? '오달이: 시험을 중간에 멈춰서 오늘 패스 도장은 아직 안 찍혔어! 준비되면 끝까지 완주해서 도장 받쟈'
-      : p.rescue
-      ? '오달이: 으앙 아까워ㅠ 오늘 패스 기준은 ' + passMinLv(p.n) + '(' + passMinScore(p.n) + '점) 이상인데 ' + p.lv + '이었어! 패자부활 보충 훈련 받고 재도전하러 와'
-      : '오달이: 으앙 아까워ㅠ 오늘 패스 기준은 ' + passMinLv(p.n) + '(' + passMinScore(p.n) + '점) 이상인데 ' + p.lv + '이었어! 라운지에서 더 다지고 다시 도전해 보쟈 (남은 기회 ' + (p.retryLeft || 1) + '회)';
+      : '오달이: 아쉽게 실패! 그렇지만 공부방에서 간단 테스트만 해도 다음 진도를 열 수 있어요 (오늘 목표 ' + passMinLv(p.n) + ' ' + passMinScore(p.n) + '점 이상 · 현재 ' + p.lv + ')';
     var msg = p.sttRetry ? '오달이: 방금 내 목소리는 녹음됐는데 음성 인식 연결이 잠시 흔들려서 글자로 안 적혔어ㅠ 도전 횟수 차감이나 10분 대기 없이 바로 다시 측정해 줄게!' : p.trial ? '오달이: 1번 실전 체험 끝!! 이제 Day 1 코칭 열러 가쟈' : p.more ? '오달이: 한 판 더! ' + p.more + '번만 더 완주하면 오늘 진도 끝이얌' : (p.gold ? window.odalFill(L.gold) : failMsg);
-    el.innerHTML = '<b style="font-size:14px;flex:1;min-width:200px">' + esc(msg) + '</b><button type="button" class="btn pill pill sm">' + (p.gold || p.more || p.trial || p.earlyQuit || !p.rescue ? '오달이한테 돌아가기' : '오달이 패자부활 찬스 받기') + '</button>';
+    el.innerHTML = '<b style="font-size:14px;flex:1;min-width:200px">' + esc(msg) + '</b><button type="button" class="btn pill pill sm">' + (p.gold || p.more || p.trial || p.earlyQuit ? '오달이한테 돌아가기' : '간단 테스트로 다음 진도 열기') + '</button>';
     el.querySelector('button').onclick = function () { pend = null; el.remove(); forceLesson = true; open(); };
     top.parentNode.insertBefore(el, top);
     if (p.gold && p.n >= 1 && p.n <= 14 && !P.st(p.n).passAnimSeen && window.ocanPassStamp) {
@@ -50621,6 +50827,18 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           if (window.ocanStreakConfetti && window.ocanStreakConfetti.checkAfterStamp) {
             window.ocanStreakConfetti.checkAfterStamp(true);
           }
+        }
+      });
+    } else if (!p.gold && !p.trial && !p.sttRetry && !p.more && p.n >= 1 && p.n <= 14 && !p._failModalShown && window.ocanPassStamp) {
+      p._failModalShown = 1;
+      window.ocanPassStamp.show(p.n, collectedGoldCount(), {
+        failed: true,
+        okLabel: p.earlyQuit ? '오달이 공부방으로 돌아가기' : '간단 테스트로 다음 진도 열기',
+        onAction: function () {
+          pend = null;
+          if (el.parentNode) el.remove();
+          forceLesson = true;
+          open();
         }
       });
     } else if (p.gold && p.n != null && p.n >= 1 && !(DAYS[p.n] && DAYS[p.n].v2)) {
