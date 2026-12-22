@@ -21367,7 +21367,7 @@ window.koOf = function (en) {
     + '#resPcB .pcb-lad-hd span{font-size:12px;color:#6B7280;white-space:nowrap}'
     + '#resPcB .pcb-lad{position:relative;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr))}'
     + '#resPcB .pcb-lad-trk{position:absolute;left:7.142857%;right:7.142857%;top:9px;height:4px;background:#ECEBF3;border-radius:999px}'
-    + '#resPcB .pcb-lad-fill{height:4px;background:#6E62B4;border-radius:999px}'
+    + '#resPcB .pcb-lad-fill{height:4px;background:linear-gradient(90deg,#C026A6 0%,#7C3AED 50%,#435CE8 100%);border-radius:999px}'
     + '#resPcB .pcb-lad-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}'
     + '#resPcB .pcb-lad-d{height:22px;display:flex;align-items:center;justify-content:center}'
     + '#resPcB .pcb-lad-d i{display:block;border-radius:50%;box-sizing:border-box}'
@@ -21684,6 +21684,13 @@ window.koOf = function (en) {
       if (mode === 'mmss') return pad2MMSS(v);
       if (mode === 'score100') return Math.round(v) + ' / 100점';
       if (mode === 'pt') return Math.round(v) + '점';
+      if (mode === 'signedPt') {
+        var rv = Math.round(v);
+        return (target >= 0 ? '+' : '-') + Math.abs(rv) + '점';
+      }
+      if (mode === 'pct') return Math.round(v) + '%';
+      if (mode === 'wpm') return Math.round(v) + ' wpm';
+      if (mode === 'words') return Math.round(v) + '단어';
       return String(Math.round(v));
     }
     el.textContent = format(0);
@@ -21795,10 +21802,18 @@ window.koOf = function (en) {
   function sessionsAll() { try { return (window.store && window.store.get().sessions) || []; } catch (e) { return []; } }
   function itemScore(sc, it) { return it && it.result ? sc.itemScore(it) : null; }
 
+  function ladStopColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    var c0 = [192, 38, 166], c1 = [124, 58, 237], c2 = [67, 92, 232];
+    var a = t <= 0.5 ? c0 : c1, b = t <= 0.5 ? c1 : c2, u = t <= 0.5 ? (t * 2) : ((t - 0.5) * 2);
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * u) + ',' + Math.round(a[1] + (b[1] - a[1]) * u) + ',' + Math.round(a[2] + (b[2] - a[2]) * u) + ')';
+  }
   function ringHTML(ov, lv) {
     var C = 2 * Math.PI * 48, off = C * (1 - Math.max(0, Math.min(100, ov || 0)) / 100);
-    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112"><circle class="pcb-ring-track" cx="56" cy="56" r="48" fill="none" stroke="#ECEBF3" stroke-width="9"/>'
-      + '<circle class="pcb-ring-arc" cx="56" cy="56" r="48" fill="none" stroke="#6E62B4" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" data-c="' + C.toFixed(2) + '" data-off="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
+    return '<div class="pcb-ring"><svg width="112" height="112" viewBox="0 0 112 112">'
+      + '<defs><linearGradient id="pcbHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
+      + '<circle class="pcb-ring-track" cx="56" cy="56" r="48" fill="none" stroke="#ECEBF3" stroke-width="9"/>'
+      + '<circle class="pcb-ring-arc" cx="56" cy="56" r="48" fill="none" stroke="url(#pcbHeroGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '" data-c="' + C.toFixed(2) + '" data-off="' + off.toFixed(2) + '" transform="rotate(-90 56 56)"/></svg>'
       + '<div class="pcb-ring-c"><small>예상 등급</small><b>' + (lv ? esc(lv) : '미산출') + '</b><span data-cnt="' + (ov || 0) + '" data-cnt-mode="score100">' + (ov || 0) + ' / 100점</span></div></div>';
   }
   function ladderHTML(lv, goalL) {
@@ -21807,7 +21822,12 @@ window.koOf = function (en) {
     var h = '<div class="pcb-lad"><div class="pcb-lad-trk"><div class="pcb-lad-fill" data-target-w="' + pct + '" style="width:' + pct + '%"></div></div>';
     LAD.forEach(function (n, i) {
       var cls = i === ci ? 'cur' : (i < ci ? 'pass' : (i === gi ? 'goal' : 'fut'));
-      h += '<div class="pcb-lad-n ' + cls + '"><div class="pcb-lad-d"><i></i></div><span>' + n + '</span></div>';
+      var t = ci <= 0 ? 0 : (i / ci);
+      var col = ladStopColor(t);
+      var dotStyle = cls === 'pass' ? ' style="background:' + col + '"'
+        : (cls === 'cur' ? ' style="border-color:' + col + ';box-shadow:0px 0px 0px 4px rgba(67,92,232,0.16)"' : '');
+      var lblStyle = cls === 'cur' ? ' style="color:' + col + '"' : '';
+      h += '<div class="pcb-lad-n ' + cls + '"><div class="pcb-lad-d"><i' + dotStyle + '></i></div><span' + lblStyle + '>' + n + '</span></div>';
     });
     return h + '</div>';
   }
@@ -21874,11 +21894,12 @@ window.koOf = function (en) {
       + '<div class="pcb-qbox"><small>내 원래 답변</small><div class="pcb-qtx' + (it.transcript ? '' : ' empty') + '">' + (it.transcript ? esc(it.transcript) : '(녹음된 답변 텍스트가 없습니다)') + '</div>' + vbarHTML(it, sess.id) + '</div>'
       + '<div class="pcb-qbox fix"><small>IH · AL 원어민 구어체 교정 가이드</small>' + feedbackHTML(it, sess) + '</div>';
     if (m) {
-      var pr = m.pauseRatio != null ? Math.round(m.pauseRatio * 100) + '%' : (m.totalSec > 0 ? Math.max(0, Math.round((1 - (m.speechSec || 0) / m.totalSec) * 100)) + '%' : '0%');
-      h += '<div class="pcb-mm"><div><small>발화 속도</small><b>' + Math.round(m.artRate || m.wpm || 0) + ' wpm</b></div>'
-        + '<div><small>발화 분량</small><b>' + (m.wc || 0) + '단어</b></div>'
-        + '<div><small>쉼 비율</small><b>' + pr + '</b></div>'
-        + '<div><small>어휘 다양도</small><b>' + Math.round((m.uniqueRatio || 0) * 100) + '%</b></div></div>';
+      var prVal = m.pauseRatio != null ? Math.round(m.pauseRatio * 100) : (m.totalSec > 0 ? Math.max(0, Math.round((1 - (m.speechSec || 0) / m.totalSec) * 100)) : 0);
+      var wpmVal = Math.round(m.artRate || m.wpm || 0), wcVal = m.wc || 0, uqVal = Math.round((m.uniqueRatio || 0) * 100);
+      h += '<div class="pcb-mm"><div><small>발화 속도</small><b data-cnt="' + wpmVal + '" data-cnt-mode="wpm">' + wpmVal + ' wpm</b></div>'
+        + '<div><small>발화 분량</small><b data-cnt="' + wcVal + '" data-cnt-mode="words">' + wcVal + '단어</b></div>'
+        + '<div><small>쉼 비율</small><b data-cnt="' + prVal + '" data-cnt-mode="pct">' + prVal + '%</b></div>'
+        + '<div><small>어휘 다양도</small><b data-cnt="' + uqVal + '" data-cnt-mode="pct">' + uqVal + '%</b></div></div>';
     }
     h += '<div class="pcb-qact"><button type="button" class="p" data-act="drill" data-no="' + esc(it.no) + '">질문 발음 듣기 · 따라 말하기</button>'
       + '<button type="button" class="s" data-act="note" data-no="' + esc(it.no) + '">내 노트에 담기</button></div></div>';
@@ -21909,11 +21930,11 @@ window.koOf = function (en) {
     if (!prev) deltaHTML = '<span class="pcb-delta n">첫 실전 응시 리포트</span>';
     else {
       var dv = ov - prev.overall;
-      deltaHTML = '<span class="pcb-delta' + (dv >= 0 ? '' : ' n') + '">직전 회차 대비 ' + (dv >= 0 ? '+' : '') + dv + '점</span>';
+      deltaHTML = '<span class="pcb-delta' + (dv >= 0 ? '' : ' n') + '">직전 회차 대비 <span data-cnt="' + dv + '" data-cnt-mode="signedPt">' + (dv >= 0 ? '+' : '') + dv + '점</span></span>';
     }
     var gapHTML = !lv ? '<p class="pcb-gap">응답을 채점하면 목표까지 남은 점수가 표시돼요.</p>'
       : (ov >= goal.min ? '<p class="pcb-gap">목표 등급 달성권에 진입했어요!</p>'
-        : '<p class="pcb-gap">목표 <b>' + esc(goal.l) + '</b>까지 <b>' + (goal.min - ov) + '점</b> 남았어요</p>');
+        : '<p class="pcb-gap">목표 <b>' + esc(goal.l) + '</b>까지 <b data-cnt="' + (goal.min - ov) + '" data-cnt-mode="pt">' + (goal.min - ov) + '점</b> 남았어요</p>');
     var histLine;
     if (!prev) histLine = '이번이 첫 응시예요. 다음 회차부터 성적 추이가 이어서 표시돼요.';
     else {
@@ -22354,9 +22375,11 @@ window.koOf = function (en) {
     + '#hBody .hv-bar-f{transition:width 0.85s cubic-bezier(0.22, 0.65, 0.25, 1)}'
     + '#hBody .hv-ring-arc{transition:stroke-dashoffset 0.95s cubic-bezier(0.22, 0.65, 0.25, 1)}'
     + '#hBody .hv-line-path{transition:stroke-dashoffset 1.05s cubic-bezier(0.22, 0.65, 0.25, 1)}'
+    + '#hBody .hv-line-area{transition:opacity 0.85s ease 0.1s}'
+    + '#hBody .hv-line-area.hv-area-pre{opacity:0}'
     + '#hBody .hv-rad-user{transform-origin:135px 122px;transition:opacity 0.68s ease,transform 0.82s cubic-bezier(0.22, 1, 0.36, 1)}'
     + '#hBody .hv-rad-user.hv-rad-pre{opacity:0;transform:scale(0.12)}'
-    + '@media (prefers-reduced-motion: reduce){#hBody .hv-bar-f,#hBody .hv-ring-arc,#hBody .hv-line-path,#hBody .hv-rad-user{transition:none !important;opacity:1 !important;transform:none !important}}'
+    + '@media (prefers-reduced-motion: reduce){#hBody .hv-bar-f,#hBody .hv-ring-arc,#hBody .hv-line-path,#hBody .hv-line-area,#hBody .hv-rad-user{transition:none !important;opacity:1 !important;transform:none !important}}'
     /* Responsive */
     + '@media (min-width: 900px){'
     + '#hBody .hv-mob-cnt,#hBody .hv-mob-only{display:none !important}'
@@ -22445,10 +22468,17 @@ window.koOf = function (en) {
     try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
   }
   function hvCountEl(el, target, mode) {
-    if (!el || isReduced() || !target) return;
-    var start = null, dur = 700;
+    if (!el || isReduced()) return;
+    target = Number(target) || 0;
+    if (target === 0) return;
+    var start = null, dur = 740;
     function fmt(v) {
       if (mode === 'mmss') return fmtMMSS(v);
+      if (mode === 'pt') return Math.round(v) + '점';
+      if (mode === 'signedPt') return (target >= 0 ? '+' : '-') + Math.abs(Math.round(v)) + '점';
+      if (mode === 'score100') return Math.round(v) + ' / 100점';
+      if (mode === 'wpm') return Math.round(v) + ' wpm';
+      if (mode === 'words') return Math.round(v) + '단어';
       return String(Math.round(v));
     }
     el.textContent = fmt(0);
@@ -22473,6 +22503,7 @@ window.koOf = function (en) {
     var arc = host.querySelector('.hv-ring-arc');
     if (arc && arc.dataset.off != null) arc.style.strokeDashoffset = arc.dataset.c || '276.5';
     var lp = host.querySelector('.hv-line-path');
+    var la = host.querySelector('.hv-line-area');
     if (lp && lp.getTotalLength) {
       try {
         var len = lp.getTotalLength();
@@ -22480,6 +22511,7 @@ window.koOf = function (en) {
         lp.style.strokeDashoffset = len.toFixed(1);
       } catch (e) {}
     }
+    if (la) la.classList.add('hv-area-pre');
     var ru = host.querySelector('.hv-rad-user');
     if (ru) ru.classList.add('hv-rad-pre');
     requestAnimationFrame(function () {
@@ -22491,6 +22523,7 @@ window.koOf = function (en) {
         });
         if (arc && arc.dataset.off != null) arc.style.strokeDashoffset = arc.dataset.off;
         if (lp) lp.style.strokeDashoffset = '0';
+        if (la) la.classList.remove('hv-area-pre');
         if (ru) ru.classList.remove('hv-rad-pre');
       });
     });
@@ -22562,10 +22595,12 @@ window.koOf = function (en) {
   }
 
   /* SVG Helpers */
-  function ringSVG(pct, col) {
+  function ringSVG(pct) {
     var r = 44, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
-    return '<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="' + r + '" fill="none" stroke="#ECEEF2" stroke-width="8"/>'
-      + '<circle class="hv-ring-arc" cx="52" cy="52" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" data-c="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>';
+    return '<svg viewBox="0 0 104 104">'
+      + '<defs><linearGradient id="hvHeroGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
+      + '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="#ECEEF2" stroke-width="8"/>'
+      + '<circle class="hv-ring-arc" cx="52" cy="52" r="' + r + '" fill="none" stroke="url(#hvHeroGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" data-c="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>';
   }
   function lineChartSVG(rows, latestId) {
     var W = 960, H = 228, L = 48, R = 28, T = 28, B = 40;
@@ -22596,14 +22631,14 @@ window.koOf = function (en) {
       return '<g class="hv-dot-hit" data-open-id="' + esc(c.r.sess.id) + '">'
         + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="14" fill="transparent"/>'
         + '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + rr + '" fill="' + (isCur ? col : '#FFFFFF') + '" stroke="' + col + '" stroke-width="2.5"/>'
-        + '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 13).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + col + '">' + c.r.ov + '점</text>'
+        + '<text data-hcnt="' + c.r.ov + '" data-hcnt-mode="pt" x="' + c.x.toFixed(1) + '" y="' + (c.y - 13).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + col + '">' + c.r.ov + '점</text>'
         + '<text x="' + c.x.toFixed(1) + '" y="' + (H - 16).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="' + (isCur ? '800' : '600') + '" fill="' + (isCur ? '#141622' : '#6B7280') + '">' + c.r.no + '회</text>'
         + '<text x="' + c.x.toFixed(1) + '" y="' + (H - 2).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#9CA3AF">' + esc(c.r.lv) + '</text></g>';
     }).join('');
     return '<svg class="hv-svg-line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 회차별 종합 점수 꺾은선 그래프">'
       + '<defs><linearGradient id="hvAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6E62B4" stop-opacity="0.16"/><stop offset="100%" stop-color="#6E62B4" stop-opacity="0.01"/></linearGradient></defs>'
       + grids + band
-      + (areaD ? '<path d="' + areaD + '" fill="url(#hvAreaG)"/>' : '')
+      + (areaD ? '<path class="hv-line-area" d="' + areaD + '" fill="url(#hvAreaG)"/>' : '')
       + (rows.length > 1 ? '<path class="hv-line-path" d="' + lineD + '" fill="none" stroke="#6E62B4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : '')
       + dots + '</svg>';
   }
@@ -22628,7 +22663,7 @@ window.koOf = function (en) {
       var lp = pt(j2, 123), dx = (j2 === 1 || j2 === 2) ? 10 : (j2 === 4 || j2 === 5) ? -10 : 0, dy = (j2 === 0) ? -3 : (j2 === 3) ? 4 : 0;
       var scCol = val2 < 58 ? '#D9483B' : '#6E62B4';
       h += '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">' + SUBLABEL[KEYS[j2]] + '</text>'
-        + '<text x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val2 + '</text>';
+        + '<text data-hcnt="' + val2 + '" x="' + (lp[0] + dx).toFixed(1) + '" y="' + (lp[1] + dy + 9).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + scCol + '">' + val2 + '</text>';
     }
     return h + '</svg>';
   }
@@ -22737,12 +22772,13 @@ window.koOf = function (en) {
     var lineRows = buildMeta(allChron).slice(-10);
 
     function renderSessCard(x, bestObj, totalLen) {
+      var isDeltaNum = x.delta != null && !(x.ov === bestObj.ov && totalLen > 1);
       var deltaTxt = x.delta == null ? '기준 회차' : (x.ov === bestObj.ov && totalLen > 1 ? '최고 기록' : ((x.delta >= 0 ? '+' : '') + x.delta + '점'));
       var deltaCls = x.delta == null ? '' : (x.delta >= 0 ? 'st-hi' : 'st-lo');
       return '<button type="button" class="hv-sess" data-open-id="' + esc(x.sess.id) + '">'
         + '<span class="hv-lvp ' + lvCls(x.lv) + '">' + esc(x.lv) + '</span>'
         + '<div class="hv-sess-tx"><b>' + x.no + '회 · ' + esc(fmtDateFull(x.sess.date)) + '</b><small>' + esc(modeLabel(x.sess)) + (x.sess.early ? ' · 중단' : '') + '</small></div>'
-        + '<div class="hv-sess-sc"><b>' + x.ov + '점</b><span class="' + deltaCls + '">' + esc(deltaTxt) + '</span></div>'
+        + '<div class="hv-sess-sc"><b data-hcnt="' + x.ov + '" data-hcnt-mode="pt">' + x.ov + '점</b><span class="' + deltaCls + '"' + (isDeltaNum ? ' data-hcnt="' + x.delta + '" data-hcnt-mode="signedPt"' : '') + '>' + esc(deltaTxt) + '</span></div>'
         + '<span class="hv-chev">' + CHEV_R + '</span></button>';
     }
 
@@ -22811,12 +22847,12 @@ window.koOf = function (en) {
               var stTxt = f.avg == null ? '데이터 없음' : (f.avg >= 76 ? 'IH권' : (f.avg < 62 ? '보완 필요' : '안정 진입'));
               return '<div class="hv-row"><div class="hv-row-n"><b>' + esc(f.n) + '</b><small>' + esc(f.sub) + '</small></div>'
                 + '<div class="hv-bar"><div class="hv-bar-f ' + cls + '" style="width:' + (f.avg == null ? 0 : Math.min(100, f.avg)) + '%"></div><span class="hv-tick-ih"></span></div>'
-                + '<div class="hv-row-s">' + (f.avg == null ? '<span>' + stTxt + '</span>' : ('<b>' + f.avg + '</b><span class="' + (cls === 'hi' ? 'st-hi' : (cls === 'lo' ? 'st-lo' : '')) + '">' + stTxt + '</span>')) + '</div></div>';
+                + '<div class="hv-row-s">' + (f.avg == null ? '<span>' + stTxt + '</span>' : ('<b data-hcnt="' + f.avg + '">' + f.avg + '</b><span class="' + (cls === 'hi' ? 'st-hi' : (cls === 'lo' ? 'st-lo' : '')) + '">' + stTxt + '</span>')) + '</div></div>';
             }).join('')
       +     '<div class="hv-topic-box"><b>누적 주제별 강점 · 약점 TOP 2</b>'
       +       '<div class="hv-topic-row">'
-      +         '<div class="hv-tp-col"><small>강점 주제</small>' + (topStrong.length ? topStrong.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-hi">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
-      +         '<div class="hv-tp-col"><small>약점 주제</small>' + (topWeak.length ? topWeak.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-lo">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
+      +         '<div class="hv-tp-col"><small>강점 주제</small>' + (topStrong.length ? topStrong.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-hi" data-hcnt="' + t.avg + '" data-hcnt-mode="pt">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
+      +         '<div class="hv-tp-col"><small>약점 주제</small>' + (topWeak.length ? topWeak.map(function (t) { return '<div class="hv-tp-line"><span>' + esc(t.k) + '</span><b class="st-lo" data-hcnt="' + t.avg + '" data-hcnt-mode="pt">' + t.avg + '점</b></div>'; }).join('') : '<div class="hv-tp-line"><span>기록 쌓는 중</span><b>-</b></div>') + '</div>'
       +       '</div></div>'
       +   '</div>'
       +   '<div class="hv-card hv-pad">'
@@ -22825,8 +22861,8 @@ window.koOf = function (en) {
       +     '<div class="hv-lgd"><span><i style="background:rgba(110,98,180,0.28);border:1.5px solid #6E62B4"></i>내 평균</span><span><i style="border:1.5px dashed #0F8A5F"></i>IH 76</span><span><i style="border:1.5px solid #374151"></i>AL 88</span></div>'
       +     '<div class="hv-topic-box"><b>발화 피지컬 누적 변화 (첫 회차 대비 최근)</b>'
       +       '<div class="hv-topic-row">'
-      +         '<div class="hv-tp-col"><small>평균 발화 속도</small><div class="hv-tp-line"><span>첫 회 ' + mFirst.wpm + ' wpm</span><b class="' + (mLast.wpm >= mFirst.wpm ? 'st-hi' : '') + '">' + mLast.wpm + ' wpm</b></div></div>'
-      +         '<div class="hv-tp-col"><small>문항당 평균 단어</small><div class="hv-tp-line"><span>첫 회 ' + avgWFirst + '단어</span><b class="' + (avgWLast >= avgWFirst ? 'st-hi' : '') + '">' + avgWLast + '단어</b></div></div>'
+      +         '<div class="hv-tp-col"><small>평균 발화 속도</small><div class="hv-tp-line"><span>첫 회 <i data-hcnt="' + mFirst.wpm + '" style="font-style:normal">' + mFirst.wpm + '</i> wpm</span><b class="' + (mLast.wpm >= mFirst.wpm ? 'st-hi' : '') + '" data-hcnt="' + mLast.wpm + '" data-hcnt-mode="wpm">' + mLast.wpm + ' wpm</b></div></div>'
+      +         '<div class="hv-tp-col"><small>문항당 평균 단어</small><div class="hv-tp-line"><span>첫 회 <i data-hcnt="' + avgWFirst + '" style="font-style:normal">' + avgWFirst + '</i>단어</span><b class="' + (avgWLast >= avgWFirst ? 'st-hi' : '') + '" data-hcnt="' + avgWLast + '" data-hcnt-mode="words">' + avgWLast + '단어</b></div></div>'
       +       '</div></div>'
       +   '</div>'
       + '</section></div>';
@@ -22895,8 +22931,8 @@ window.koOf = function (en) {
       + '</div>'
 
       + '<section class="hv-card hv-det-hero">'
-      +   '<div class="hv-ring-col"><div class="hv-ring">' + ringSVG(target.ov / 100, '#6E62B4')
-      +     '<div class="hv-ring-c"><small>' + target.no + '회차 등급</small><b>' + esc(target.lv) + '</b><span>' + target.ov + ' / 100점</span></div></div>'
+      +   '<div class="hv-ring-col"><div class="hv-ring">' + ringSVG(target.ov / 100)
+      +     '<div class="hv-ring-c"><small>' + target.no + '회차 등급</small><b>' + esc(target.lv) + '</b><span data-hcnt="' + target.ov + '" data-hcnt-mode="score100">' + target.ov + ' / 100점</span></div></div>'
       +     '<div>' + deltaPill + '<p style="margin:8px 0px 0px;font-size:12px;color:#4B5563;line-height:17px">' + gapTxt + '</p></div></div>'
       +   '<div class="hv-det-meta">'
       +     '<div class="hv-det-title"><h2>제' + target.no + '회 · ' + esc(modeLabel(sess)) + '</h2><span>' + esc(fmtDateFull(sess.date)) + '</span></div>'
@@ -22940,7 +22976,7 @@ window.koOf = function (en) {
               var col = v >= 76 ? '#0F8A5F' : (v < 60 ? '#E25548' : '#6E62B4');
               return '<div class="hv-crit-row"><span>' + SUBLABEL[k] + '</span>'
                 + '<div class="hv-bar"><div class="hv-bar-f" style="width:' + v + '%;background:' + col + '"></div><span class="hv-tick-ih"></span></div>'
-                + '<b>' + v + '</b></div>';
+                + '<b data-hcnt="' + v + '">' + v + '</b></div>';
             }).join('')
       +     '<div class="hv-rx-note"><small>최우선 보완 포인트</small>'
       +       '<p>' + SUBLABEL[weakK] + ' ' + (target.sc.sub[weakK] || 0) + '점. ' + PRESCRIBE[weakK] + '</p></div>'
@@ -30871,7 +30907,7 @@ window.OCV_ART = {
     root.hidden = false; sc.classList.add('ocv-on');
     /* 연속 · 요일바 */
     var W = weekHTML();
-    root.querySelector('.streak').innerHTML = '<span class="ocv-fl-em">🔥  </span><svg class="ocv-fl-ic" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.8 3.6 5.6 5.7 5.6 10.5a5.6 5.6 0 0 1-11.2 0c0-2.7 1.4-4.8 2.9-6.4.3 1.7 1.3 2.7 2.4 2.9-.3-2.3.2-4.8 2.3-7Z"/></svg><span class="ocv-st-mb">' + W.streak + '일 연속</span><span class="ocv-st-pc">' + W.streak + '일 연속 학습 중</span>';
+    root.querySelector('.streak').innerHTML = '<span class="ocv-fl-em">🔥  </span><svg class="ocv-fl-ic" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.8 3.6 5.6 5.7 5.6 10.5a5.6 5.6 0 0 1-11.2 0c0-2.7 1.4-4.8 2.9-6.4.3 1.7 1.3 2.7 2.4 2.9-.3-2.3.2-4.8 2.3-7Z"/></svg><span class="ocv-st-mb" data-ocv-cnt="' + W.streak + '" data-ocv-suf="일 연속">' + W.streak + '일 연속</span><span class="ocv-st-pc" data-ocv-cnt="' + W.streak + '" data-ocv-suf="일 연속 학습 중">' + W.streak + '일 연속 학습 중</span>';
     root.querySelector('.week').innerHTML = W.html;
     var wkMeta = root.querySelector('.ocv-wk-meta');
     if (wkMeta) {
@@ -30908,10 +30944,10 @@ window.OCV_ART = {
     if (cbtnTx) cbtnTx.textContent = fin ? '코칭 복습하기' : '오늘 코칭 이어하기';
     var dialEl = root.querySelector('.dial');
     var reduceM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if (!reduceM && window.innerWidth >= 900 && pct > 0) {
+    if (!reduceM && pct > 0) {
       var t0 = performance.now();
       var stepDial = function (now) {
-        var k = Math.max(0, Math.min(1, (now - t0) / 750));
+        var k = Math.max(0, Math.min(1, (now - t0) / 780));
         var e = 1 - Math.pow(1 - k, 3);
         dialEl.style.background = 'conic-gradient(var(--ocv-dial) ' + (pct * e).toFixed(2) + '%,var(--ocv-track) 0)';
         if (k < 1) requestAnimationFrame(stepDial);
@@ -30921,7 +30957,8 @@ window.OCV_ART = {
     } else {
       dialEl.style.background = 'conic-gradient(var(--ocv-dial) ' + pct + '%,var(--ocv-track) 0)';
     }
-    root.querySelector('.count').innerHTML = '<b class="ocv-cnt-n">' + (fin ? 14 : dn) + ' / 14</b><small class="ocv-cnt-mb">(' + Math.round(pct) + '%)</small><small class="ocv-cnt-pc">진도율 ' + Math.round(pct) + '%</small>';
+    var curDayNum = fin ? 14 : dn, roundPct = Math.round(pct);
+    root.querySelector('.count').innerHTML = '<b class="ocv-cnt-n"><span data-ocv-cnt="' + curDayNum + '">' + curDayNum + '</span> / 14</b><small class="ocv-cnt-mb">(<span data-ocv-cnt="' + roundPct + '">' + roundPct + '</span>%)</small><small class="ocv-cnt-pc">진도율 <span data-ocv-cnt="' + roundPct + '">' + roundPct + '</span>%</small>';
     if (window.syncOdalRing) { try { window.syncOdalRing(); } catch (e) {} }
     var cc = root.querySelector('.coaching'), ring = !!($('lcOdal') && $('lcOdal').classList.contains('oc-ring2')), hl = cc.querySelector('.ochl');   /* 온보딩 완료 · 새 Day 업데이트 하이라이트 링 (96_learn_ui ring2) */
     if (ring && !hl) { hl = document.createElement('span'); hl.className = 'ochl'; hl.setAttribute('aria-hidden', 'true'); cc.appendChild(hl); }
@@ -30929,14 +30966,16 @@ window.OCV_ART = {
     /* 훈련 카드 (예전 카드가 숨겨진 것은 빼고) */
     root.querySelector('.cards').innerHTML = CARDS.filter(function (c) { var o = $(c.id); return o && !o.hidden; }).map(function (c) {
       var v = ringVal(c.id);
+      var mNum = /^(\d+)(.*)$/.exec(String(v.tx || ''));
+      var txHtml = mNum ? ('<span data-ocv-cnt="' + mNum[1] + '">' + mNum[1] + '</span>' + esc(mNum[2])) : esc(v.tx);
       return '<button type="button" class="card" data-oc="' + c.id + '"><b>' + esc(c.t) + '</b><small>' + esc(c.d) + '</small><span class="ring" style="--color:' + c.c + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--ocv-track)" stroke-width="8"/>'
-        + (v.pct > 0 ? '<circle cx="50" cy="50" r="45" pathLength="100" fill="none" stroke="var(--color)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + v.pct + ' 100" transform="rotate(-90 50 50)"/>' : '')
-        + '</svg><i>' + icon(c.ic) + esc(v.tx) + '</i></span></button>';
+        + (v.pct > 0 ? '<circle class="ocv-rcirc" data-pct="' + v.pct + '" cx="50" cy="50" r="45" pathLength="100" fill="none" stroke="var(--color)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + v.pct + ' 100" transform="rotate(-90 50 50)"/>' : '')
+        + '</svg><i>' + icon(c.ic) + txHtml + '</i></span></button>';
     }).join('');
     /* 오늘의 퀘스트 */
     var dd = Q && Q.day != null ? Q.day : dn, day = (Q && Q.first) || !(dd >= 1) ? '첫날' : 'Day ' + dd;   /* 2026-12-05 사용자: Day 0 은 «첫날» */
     var qBadge = root.querySelector('.ocv-qbadge');
-    if (qBadge) qBadge.textContent = '필수 ' + reqDone + ' / ' + reqTot;
+    if (qBadge) qBadge.innerHTML = '필수 <span data-ocv-cnt="' + reqDone + '">' + reqDone + '</span> / ' + reqTot;
     var chkRaw = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
     var actFound = false;
     root.querySelector('.qlist').innerHTML = rows.map(function (r) {
@@ -30950,6 +30989,31 @@ window.OCV_ART = {
         + '<i class="arr"></i></button>';
     }).join('');
     clock();
+    if (!reduceM && sc.classList.contains('on')) {
+      var rCircs = root.querySelectorAll('.ocv-rcirc');
+      var cNodes = root.querySelectorAll('[data-ocv-cnt]');
+      if (rCircs.length || cNodes.length) {
+        var mt0 = null, mdur = 760;
+        rCircs.forEach(function (rc) { rc.setAttribute('stroke-dasharray', '0 100'); });
+        cNodes.forEach(function (cn) { cn.textContent = '0' + (cn.getAttribute('data-ocv-suf') || ''); });
+        var stepOcv = function (now) {
+          if (mt0 === null) mt0 = now;
+          var p = Math.min(1, (now - mt0) / mdur);
+          var e = p >= 1 ? 1 : (1 - Math.pow(1 - p, 3));
+          rCircs.forEach(function (rc) {
+            var tp = +rc.getAttribute('data-pct') || 0;
+            rc.setAttribute('stroke-dasharray', (tp * e).toFixed(2) + ' 100');
+          });
+          cNodes.forEach(function (cn) {
+            var tv = +cn.getAttribute('data-ocv-cnt') || 0;
+            var suf = cn.getAttribute('data-ocv-suf') || '';
+            cn.textContent = Math.round(tv * e) + suf;
+          });
+          if (p < 1) requestAnimationFrame(stepOcv);
+        };
+        requestAnimationFrame(stepOcv);
+      }
+    }
   }
   function clock() {
     var t = root && root.querySelector('.quests time'); if (!t) return;
@@ -31426,6 +31490,30 @@ window.OCV_ART = {
     $('thvStreakTx').textContent = streak + '일';
     $('thvStreak').setAttribute('aria-label', '연속 학습 ' + streak + '일');
 
+    if (paintThv._wantMotion && !reduced && sc.classList.contains('on')) {
+      paintThv._wantMotion = false;
+      var dMatch = /^(D[-+])(\d+)$/.exec(dNumText);
+      if (dMatch || streak > 0) {
+        var dPre = dMatch ? dMatch[1] : '', dTarget = dMatch ? (+dMatch[2] || 0) : 0;
+        var tt0 = null, tdur = 720;
+        var stepThvNum = function (now) {
+          if (tt0 === null) tt0 = now;
+          var p = Math.min(1, (now - tt0) / tdur);
+          var e = p >= 1 ? 1 : (1 - Math.pow(1 - p, 3));
+          if (dMatch) {
+            var dvTxt = dPre + Math.round(dTarget * e);
+            $('thvMobDNum').textContent = dvTxt;
+            $('thvPcDNum').textContent = dvTxt;
+          }
+          if (streak > 0) {
+            $('thvStreakTx').textContent = Math.round(streak * e) + '일';
+          }
+          if (p < 1) requestAnimationFrame(stepThvNum);
+        };
+        requestAnimationFrame(stepThvNum);
+      }
+    }
+
     var g = null;
     try { g = window.latestMyGoal ? window.latestMyGoal() : null; } catch (e2) {}
     var body = g && g.body ? String(g.body).replace(/\r/g, '').trim() : '';
@@ -31642,8 +31730,10 @@ window.OCV_ART = {
   });
 
   /* ---- 앱 이벤트 후킹 (실시간 동기화) ---- */
+  paintThv._wantMotion = true;
   document.addEventListener('opic:nav', function (e) {
     if (e.detail && e.detail.id === 'sc-title') {
+      paintThv._wantMotion = true;
       paintThv();
     } else {
       stopAnim();
@@ -31948,7 +32038,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-dg-chd h3{font-size:18.5px;font-weight:800;letter-spacing:-.45px;color:#171923}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-chd h3{color:var(--tx)}'
     + '.rp2 .r2-dg-chd span{font-size:13px;font-weight:600;color:#8C93A0;white-space:nowrap}'
-    + '.rp2 .r2-dg-chd span b{color:#2563EB;font-weight:800}'
+    + '.rp2 .r2-dg-chd span b{color:#6E62B4;font-weight:800}'
     /* 1행 좌: 현재 실력 (말발굽 그래프 + 정중앙 텍스트) */
     + '.rp2 .r2-dg-curb{display:flex;align-items:center;gap:24px;margin-top:10px;flex:1}'
     + '.rp2 .r2-dg-hs{display:block;width:206px;flex:none;height:auto;overflow:visible}'
@@ -31982,31 +32072,36 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-rxb{color:var(--tx)}'
     + '.rp2 .r2-dg-rxm{font-size:12.5px;font-weight:600;color:#8C93A0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}'
     + '.rp2 .r2-dg-rxm svg{width:13px;height:13px;stroke:#9CA3AF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
-    /* 2행 좌: 영역별 점수 비교 */
+    /* 2행 좌: 영역별 점수 비교 (사진4 컬러 통일: #6E62B4 게이지 바 + #0F8A5F 초록 점선 IH 기준선) */
     + '.rp2 .r2-dg-blgd{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:12.2px;font-weight:600;color:#6B7280}'
     + '.rp2 .r2-dg-blgd span{display:inline-flex;align-items:center;gap:6px}'
-    + '.rp2 .r2-dg-blgd i.l-my{width:12px;height:3px;border-radius:2px;background:#2563EB;display:inline-block}'
-    + '.rp2 .r2-dg-blgd i.l-ih{width:12px;height:0;border-top:1.8px dashed #475569;display:inline-block}'
+    + '.rp2 .r2-dg-blgd i.l-my{width:12px;height:3px;border-radius:2px;background:#6E62B4;display:inline-block}'
+    + '.rp2 .r2-dg-blgd i.l-ih{width:12px;height:0;border-top:1.8px dashed #0F8A5F;display:inline-block}'
     + '.rp2 .r2-dg-blgd i.l-al{width:12px;height:0;border-top:1.6px solid #CBD5E1;display:inline-block}'
     + '.rp2 .r2-dg-bars{display:flex;flex-direction:column;justify-content:space-between;gap:17px;margin-top:22px;flex:1}'
     + '.rp2 .r2-dg-brow{display:grid;grid-template-columns:82px 1fr 94px;align-items:center;gap:14px}'
     + '.rp2 .r2-dg-bnm{font-size:14px;font-weight:750;color:#171923}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-bnm{color:var(--tx)}'
-    + '.rp2 .r2-dg-btrk{position:relative;height:8px;background:#ECEEF3;border-radius:999px;overflow:visible}'
+    + '.rp2 .r2-dg-btrk{position:relative;height:9px;background:#ECEBF3;border-radius:999px;overflow:visible}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-btrk{background:var(--r2trk)}'
-    + '.rp2 .r2-dg-btrk i{display:block;height:100%;border-radius:999px;background:#2563EB}'
-    + '.rp2 .r2-dg-tih{position:absolute;left:76%;top:-5px;height:18px;border-left:1.5px dashed #475569;pointer-events:none}'
-    + '.rp2 .r2-dg-tal{position:absolute;left:88%;top:-5px;height:18px;border-left:1.5px solid #CBD5E1;pointer-events:none}'
+    + '.rp2 .r2-dg-btrk i{display:block;height:100%;border-radius:999px;background:#6E62B4;transition:width .92s cubic-bezier(.22,.65,.25,1)}'
+    + '.rp2 .r2-dg-tih{position:absolute;left:76%;top:-4px;height:17px;border-left:1.5px dashed #0F8A5F;pointer-events:none}'
+    + '.rp2 .r2-dg-tal{position:absolute;left:88%;top:-4px;height:17px;border-left:1.5px solid #CBD5E1;pointer-events:none}'
     + '.rp2 .r2-dg-bsc{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;white-space:nowrap}'
     + '.rp2 .r2-dg-bsc b{font-size:15px;font-weight:800;color:#171923;font-variant-numeric:tabular-nums}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-dg-bsc b{color:var(--tx)}'
     + '.rp2 .r2-dg-bsc span{font-size:12px;font-weight:600;color:#8C93A0;min-width:52px;text-align:right}'
-    + '.rp2 .r2-dg-bsc span.ok{color:#4B5563;font-weight:700}'
+    + '.rp2 .r2-dg-bsc span.ok{color:#0F8A5F;font-weight:700}'
     /* 2행 우: 오픽 실력 균형도 (사진3 100% 일치) */
     + '.rp2 .r2-p3rad-wrap{flex:1;display:flex;align-items:center;justify-content:center;margin-top:8px}'
     + '.rp2 .r2-p3rad{display:block;width:100%;max-width:348px;height:auto;overflow:visible}'
-    /* 3행 좌: 모의고사 점수 추이 (꺾은선) */
+    + '.rp2 .r2-p3rad-user{transform-origin:145px 112px;transition:opacity .72s ease,transform .88s cubic-bezier(.22,1,.36,1)}'
+    + '.rp2 .r2-p3rad-user.r2-rad-pre{opacity:0;transform:scale(.08)}'
+    /* 3행 좌: 모의고사 점수 추이 (꺾은선 · 사진4 컬러 통일) */
     + '.rp2 .r2-dg-lsvg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}'
+    + '.rp2 .r2-dg-lpath{transition:stroke-dashoffset .98s cubic-bezier(.22,.65,.25,1)}'
+    + '.rp2 .r2-dg-larea{transition:opacity .82s ease .1s}'
+    + '.rp2 .r2-dg-larea.r2-area-pre{opacity:0}'
     /* 3행 우: 말하기 습관 */
     + '.rp2 .r2-dg-hlist{display:flex;flex-direction:column;justify-content:space-between;margin-top:14px;flex:1}'
     + '.rp2 .r2-dg-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #F1F2F6}'
@@ -32133,7 +32228,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 g.r2-lgrp.grow-ready{-webkit-clip-path:inset(-10px 100% -10px -10px);clip-path:inset(-10px 100% -10px -10px);transition:clip-path 1.05s cubic-bezier(.22,.65,.25,1),-webkit-clip-path 1.05s cubic-bezier(.22,.65,.25,1)}'
     + '.rp2 g.r2-lgrp.grow-ready.grow-in{-webkit-clip-path:inset(-10px -10px -10px -10px);clip-path:inset(-10px -10px -10px -10px)}'
     + '.rp2 g.r2-rgrid.grow-ready .r2-dr{stroke-dasharray:1 1;stroke-dashoffset:1}.rp2 g.r2-rgrid.grow-ready.grow-in .r2-dr{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.22,.65,.25,1) var(--r2d,0ms)}'
-    + '@media(prefers-reduced-motion:reduce){.rp2 g.r2-rgrid .r2-dr{stroke-dasharray:none!important}.rp2 .grow-ready{transform:none!important;clip-path:none!important;-webkit-clip-path:none!important}}'
+    + '@media(prefers-reduced-motion:reduce){.rp2 g.r2-rgrid .r2-dr{stroke-dasharray:none!important}.rp2 .grow-ready,.rp2 .r2-p3rad-user,.rp2 .r2-dg-lpath,.rp2 .r2-dg-larea,.rp2 .r2-dg-btrk i{transition:none!important;transform:none!important;opacity:1!important;clip-path:none!important;-webkit-clip-path:none!important}}'
     /* ---------- 폰 (900px 미만): 한 줄로 쌓기 · 가장 큰 글자 17px ---------- */
     + '@media(min-width:700px) and (max-width:899.98px){.rp2{margin:0 -20px!important;padding:22px 20px 32px!important}}'
     + '@media(max-width:899.98px){'
@@ -32185,6 +32280,8 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-tk-date{font-size:12px;padding-top:2px}'
     + 'html .rp2 .r2-q{width:18px;height:18px;font-size:11px;position:static}.rp2 .r2-q span{font-size:12px;max-width:none;width:auto;left:0;right:0;top:calc(100% + 8px);transform:none}'
     + '.rp2 .r2-tk-top{grid-template-columns:1fr;gap:14px}'
+    + '.rp2 .r2-g2t{grid-template-columns:1fr;gap:14px;margin-top:14px}'
+    + '.rp2 .r2-calc,.rp2 .r2-wk{padding:18px 16px}'
     + '.rp2 .r2-todayc{padding:18px 16px}'
     + '.rp2 .r2-today-hd h3{font-size:16px}'
     + '.rp2 .r2-today-goal{font-size:12px}'
@@ -32346,15 +32443,15 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       ticks += '<line x1="' + pIn[0].toFixed(1) + '" y1="' + pIn[1].toFixed(1) + '" x2="' + pOut[0].toFixed(1) + '" y2="' + pOut[1].toFixed(1) + '" stroke="#E2E5EE" stroke-width="1.3" stroke-linecap="round"/>';
     }
     var gIn = pt(goalDeg, r - 10), gOut = pt(goalDeg, r + 9);
-    return '<svg class="r2-dg-hs" viewBox="0 0 224 182" role="img" aria-label="현재 추정 등급 ' + (has ? curLevel + ' ' + curScore + '점' : '기록 없음') + '">'
+    return '<svg class="r2-dg-hs r2-hs-svg" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a0="' + a0 + '" data-end="' + curDeg.toFixed(2) + '" viewBox="0 0 224 182" role="img" aria-label="현재 추정 등급 ' + (has ? curLevel + ' ' + curScore + '점' : '기록 없음') + '">'
       + '<defs><linearGradient id="r2DgHsGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
       + '<path d="' + arcD(a0, a0 + sweep) + '" fill="none" stroke="#E8EAF0" stroke-width="11.5" stroke-linecap="round"/>'
       + ticks
-      + (curRatio > 0.01 ? '<path d="' + arcD(a0, curDeg) + '" fill="none" stroke="url(#r2DgHsGrad)" stroke-width="11.5" stroke-linecap="round"/>' : '')
+      + (curRatio > 0.01 ? '<path class="r2-hs-arc" d="' + arcD(a0, curDeg) + '" fill="none" stroke="url(#r2DgHsGrad)" stroke-width="11.5" stroke-linecap="round"/>' : '')
       + '<line x1="' + gIn[0].toFixed(1) + '" y1="' + gIn[1].toFixed(1) + '" x2="' + gOut[0].toFixed(1) + '" y2="' + gOut[1].toFixed(1) + '" stroke="#1F2430" stroke-width="2.3" stroke-linecap="round"/>'
       + '<text x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" dominant-baseline="central" font-size="11.8" font-weight="600" fill="#8C93A0">추정 등급</text>'
       + '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" dominant-baseline="central" font-size="35" font-weight="800" fill="#171923" letter-spacing="-1.1">' + esc(has ? curLevel : '-') + '</text>'
-      + '<text class="r2-cnt" x="' + cx + '" y="' + (cy + 27) + '" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="750" fill="' + (has ? '#2563EB' : '#9CA3AF') + '">' + (has ? curScore + '점' : '미응시') + '</text>'
+      + '<text class="' + (has ? 'r2-anim-num' : '') + '" x="' + cx + '" y="' + (cy + 27) + '" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="750" fill="' + (has ? '#2563EB' : '#9CA3AF') + '">' + (has ? curScore + '점' : '미응시') + '</text>'
       + '</svg>';
   }
 
@@ -32386,7 +32483,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       var ty = lp[1] + (i === 0 ? -9 : (i === 3 ? 6 : -3));
       h += '<text x="' + lp[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#20213B">' + esc(LB[k]) + '</text>';
       if (agg) {
-        h += '<text class="r2-cnt" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.2" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#6E62B4') + '">' + v + '</text>';
+        h += '<text class="r2-anim-num" x="' + lp[0].toFixed(1) + '" y="' + (ty + 13.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.2" font-weight="800" fill="' + (k === weakK ? '#D9483B' : '#6E62B4') + '">' + v + '</text>';
       }
     });
     return h + '</svg>';
@@ -32398,11 +32495,11 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     return '<div class="r2-dg-bars">' + sorted.map(function (k) {
       var v = Math.max(0, Math.min(100, Math.round(agg[k] || 0)));
       var gapTxt = v >= AL ? 'AL 도달' : (v >= IH ? 'IH 도달' : ((IH - v) + '점 부족'));
-      var okCls = v >= IH ? ' class="ok"' : '';
+      var spanCls = v >= IH ? ' class="ok"' : ' class="r2-anim-num"';
       return '<div class="r2-dg-brow">'
         + '<div class="r2-dg-bnm">' + esc(LB[k]) + '</div>'
-        + '<div class="r2-dg-btrk"><i style="width:' + v + '%"></i><u class="r2-dg-tih" aria-hidden="true"></u><u class="r2-dg-tal" aria-hidden="true"></u></div>'
-        + '<div class="r2-dg-bsc"><b class="r2-cnt">' + v + '</b><span' + okCls + '>' + gapTxt + '</span></div>'
+        + '<div class="r2-dg-btrk"><i data-tw="' + v + '" style="width:' + v + '%"></i><u class="r2-dg-tih" aria-hidden="true"></u><u class="r2-dg-tal" aria-hidden="true"></u></div>'
+        + '<div class="r2-dg-bsc"><b class="r2-anim-num">' + v + '</b><span' + spanCls + '>' + gapTxt + '</span></div>'
         + '</div>';
     }).join('') + '</div>';
   }
@@ -32434,18 +32531,18 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       : '';
     var nodes = pts.map(function (p, i) {
       var px = coords[i][0], py = coords[i][1], isLast = i === pts.length - 1;
-      return (isLast ? '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.5" fill="#2563EB" fill-opacity="0.14"/>' : '')
-        + '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isLast ? '5' : '3.8') + '" fill="' + (isLast ? '#2563EB' : '#FFFFFF') + '" stroke="#2563EB" stroke-width="2.2"/>'
-        + '<text x="' + px.toFixed(1) + '" y="' + (py - (isLast ? 11 : 9)).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isLast ? '#2563EB' : '#171923') + '">' + p.ov + '</text>'
+      return (isLast ? '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="8.5" fill="#6E62B4" fill-opacity="0.16"/>' : '')
+        + '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isLast ? '5' : '3.8') + '" fill="' + (isLast ? '#6E62B4' : '#FFFFFF') + '" stroke="#6E62B4" stroke-width="2.2"/>'
+        + '<text class="r2-anim-num" x="' + px.toFixed(1) + '" y="' + (py - (isLast ? 11 : 9)).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + (isLast ? '#6E62B4' : '#171923') + '">' + p.ov + '</text>'
         + '<text x="' + px.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="11.2" font-weight="' + (isLast ? '750' : '600') + '" fill="' + (isLast ? '#4B5563' : '#8C93A0') + '">' + p.no + '회 · ' + esc(p.lv) + '</text>';
     }).join('');
     return '<svg class="r2-dg-lsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="모의고사 점수 추이">'
-      + '<defs><linearGradient id="r2DgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.13"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>'
+      + '<defs><linearGradient id="r2DgArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6E62B4" stop-opacity="0.16"/><stop offset="100%" stop-color="#6E62B4" stop-opacity="0.01"/></linearGradient></defs>'
       + grid
-      + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ihY.toFixed(1) + '" y2="' + ihY.toFixed(1) + '" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3"/>'
-      + '<text x="' + (L + 8) + '" y="' + (ihY - 5).toFixed(1) + '" font-size="11" font-weight="800" fill="#64748B">IH</text>'
-      + (areaD ? '<path d="' + areaD + '" fill="url(#r2DgArea)"/>' : '')
-      + (pts.length >= 2 ? '<path d="' + lineD + '" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' : '')
+      + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ihY.toFixed(1) + '" y2="' + ihY.toFixed(1) + '" stroke="#0F8A5F" stroke-width="1.4" stroke-dasharray="4 3"/>'
+      + '<text x="' + (L + 8) + '" y="' + (ihY - 5).toFixed(1) + '" font-size="11" font-weight="800" fill="#0F8A5F">IH</text>'
+      + (areaD ? '<path class="r2-dg-larea" d="' + areaD + '" fill="url(#r2DgArea)"/>' : '')
+      + (pts.length >= 2 ? '<path class="r2-dg-lpath" d="' + lineD + '" fill="none" stroke="#6E62B4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' : '')
       + nodes
       + '</svg>';
   }
@@ -32508,14 +32605,14 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       /* 1행: 현재 실력(말발굽 그래프) + 오달이의 학습 제안(무배경) */
       + '<div class="r2-dg-g2">'
       +   '<div class="r2-cd r2-dg-pad">'
-      +     '<div class="r2-dg-chd"><h3>현재 실력</h3><span>' + (has ? sessCnt + '회차 기준' : '첫 응시 전') + '</span></div>'
+      +     '<div class="r2-dg-chd"><h3>현재 실력</h3><span>' + (has ? '<i class="r2-anim-num" style="font-style:normal">' + sessCnt + '</i>회차 기준' : '첫 응시 전') + '</span></div>'
       +     '<div class="r2-dg-curb">' + diagHorseshoeSVG(curScore, curLevel, goalMin, has)
       +       '<div class="r2-dg-curi">'
-      +         '<div class="r2-dg-rem">' + (!has ? '첫 모의고사로 <em>내 등급</em>을 확인해요' : (remGap > 0 ? '목표 ' + esc(GL) + '까지 <em>' + remGap + '점</em> 남았어요' : '목표 ' + esc(GL) + ' 기준을 <em>달성했어요</em>')) + '</div>'
+      +         '<div class="r2-dg-rem">' + (!has ? '첫 모의고사로 <em>내 등급</em>을 확인해요' : (remGap > 0 ? '목표 ' + esc(GL) + '까지 <em class="r2-anim-num">' + remGap + '점</em> 남았어요' : '목표 ' + esc(GL) + ' 기준을 <em>달성했어요</em>')) + '</div>'
       +         '<p class="r2-dg-sub">오캔스픽 목표 점수는 ' + goalMin + '점이에요.</p>'
       +         '<div class="r2-dg-meta">'
-      +           '<div class="r2-dg-mrow"><span>직전 대비</span><b>' + (!has ? '-' : (prevDiff == null ? '기준 회차' : ((prevDiff >= 0 ? '+' : '') + prevDiff + '점'))) + '</b></div>'
-      +           '<div class="r2-dg-mrow"><span>내 위치</span><b>' + (rankPct != null ? '상위 ' + rankPct + '%' : '-') + '</b></div>'
+      +           '<div class="r2-dg-mrow"><span>직전 대비</span><b' + (has && prevDiff != null ? ' class="r2-anim-num"' : '') + '>' + (!has ? '-' : (prevDiff == null ? '기준 회차' : ((prevDiff >= 0 ? '+' : '') + prevDiff + '점'))) + '</b></div>'
+      +           '<div class="r2-dg-mrow"><span>내 위치</span><b' + (rankPct != null ? ' class="r2-anim-num"' : '') + '>' + (rankPct != null ? '상위 ' + rankPct + '%' : '-') + '</b></div>'
       +         '</div>'
       +       '</div>'
       +     '</div>'
@@ -32555,15 +32652,15 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       /* 3행: 모의고사 점수 추이(꺾은선) + 말하기 습관 */
       + '<div class="r2-dg-g2">'
       +   '<div class="r2-cd r2-dg-pad">'
-      +     '<div class="r2-dg-chd"><h3>모의고사 점수 추이</h3><span>' + (firstDiff != null ? '첫 응시 대비 <b>' + (firstDiff >= 0 ? '+' : '') + firstDiff + '점</b>' : (recentPts.length ? '최근 ' + recentPts.length + '회 기록' : '응시 기록 대기')) + '</span></div>'
+      +     '<div class="r2-dg-chd"><h3>모의고사 점수 추이</h3><span>' + (firstDiff != null ? '첫 응시 대비 <b class="r2-anim-num">' + (firstDiff >= 0 ? '+' : '') + firstDiff + '점</b>' : (recentPts.length ? '최근 <i class="r2-anim-num" style="font-style:normal">' + recentPts.length + '</i>회 기록' : '응시 기록 대기')) + '</span></div>'
       +     (recentPts.length ? diagTrendLineSVG(recentPts) : '<div class="r2-dg-empty">첫 모의고사 뒤에 점수 추이 그래프가 채워져요</div>')
       +   '</div>'
       +   '<div class="r2-cd r2-dg-pad">'
       +     '<div class="r2-dg-chd"><h3>말하기 습관</h3><span>최근 모의고사 기준</span></div>'
       +     '<div class="r2-dg-hlist">'
-      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_TIME + '<span>문항당 평균 답변 시간</span></span><b class="r2-dg-hv">' + (L ? sc2 + '초' : '-') + '</b></div>'
-      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_WAV + '<span>분당 발화 단어 수</span></span><b class="r2-dg-hv">' + (L ? wpm + '단어' : '-') + '</b></div>'
-      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_SPK + '<span>암기한 듯한 답변</span></span><b class="r2-dg-hv">' + (L ? mm + '개' : '-') + '</b></div>'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_TIME + '<span>문항당 평균 답변 시간</span></span><b class="r2-dg-hv' + (L ? ' r2-anim-num' : '') + '">' + (L ? sc2 + '초' : '-') + '</b></div>'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_WAV + '<span>분당 발화 단어 수</span></span><b class="r2-dg-hv' + (L ? ' r2-anim-num' : '') + '">' + (L ? wpm + '단어' : '-') + '</b></div>'
+      +       '<div class="r2-dg-hrow"><span class="r2-dg-hl">' + IC_SPK + '<span>암기한 듯한 답변</span></span><b class="r2-dg-hv' + (L ? ' r2-anim-num' : '') + '">' + (L ? mm + '개' : '-') + '</b></div>'
       +     '</div>'
       +   '</div>'
       + '</div>'
@@ -32590,7 +32687,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       h += '<div class="r2-dy' + c + (today ? ' r2-td' : '') + '"' + (fut && !isDD ? '' : ' aria-label="' + dd + '일 ' + (isDD ? '시험일' : hm(s) + (live ? ' 연속 기록' : '')) + '"') + '><span>' + (isDD ? 'D-day' : dd) + '</span></div>';
     }
     return h + '</div><div class="r2-tleg"><span><i class="r2-lgl"></i>연속 기록</span><span><i style="box-shadow:inset 0 0 0 1.5px #44454f"></i>출석</span><span><i style="background:#000"></i>D-day</span></div>'
-      + '<div class="r2-tot"><small>월간 합계</small><div class="r2-num r2-cnt">' + hm(sum, true) + '</div></div>';
+      + '<div class="r2-tot"><small>월간 합계</small><div class="r2-num r2-anim-num">' + hm(sum, true) + '</div></div>';
   }
   /* 차트 크기: PC = 시안 그대로(600×300, 글자 15~16) · 폰 = 좁은 폭에 맞춘 360×230 (글자 11) */
   function geo() { return mob() ? { W: 360, H: 230, L: 40, R: 6, B: 26, ax: 11, wd: 11.5, lb: 11, lbs: 10, dot: 3.5, sw: 2 } : { W: 600, H: 300, L: 46, R: 10, B: 34, ax: 17.3, wd: 18.4, lb: 15, lbs: 13, dot: 5.5, sw: 2.4 }; }
@@ -32629,7 +32726,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         var x2 = pv > 0 ? (cx + gap / 2) : (cx - bw / 2);
         var cm = Math.round(cv / 60);
         h += '<path class="r2-gb" d="' + topRoundBarPath(x2, base - ch, bw, ch, 5) + '" fill="#2563EB"><title>이번 주 ' + w + '요일 · ' + hm(cv) + '</title></path>'
-          + '<text x="' + (x2 + bw / 2).toFixed(1) + '" y="' + (base - ch - 7).toFixed(1) + '" text-anchor="middle" font-size="' + G.val + '" font-weight="750" fill="#2563EB">' + cm + '</text>';
+          + '<text class="r2-anim-num" x="' + (x2 + bw / 2).toFixed(1) + '" y="' + (base - ch - 7).toFixed(1) + '" text-anchor="middle" font-size="' + G.val + '" font-weight="750" fill="#2563EB">' + cm + '</text>';
       }
       h += '<text x="' + cx.toFixed(1) + '" y="' + (G.H - 6) + '" text-anchor="middle" font-size="' + G.wd + '" font-weight="600" fill="#6B7280">' + w + '</text>';
     });
@@ -32685,7 +32782,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       note = (now.getMonth() + 1) + '월은 지금까지 ' + md + '일 출석해 총 ' + hm(ms) + ' 공부했어요.';
     }
     return '<div class="r2-whd"><h3>' + t + '</h3>' + seg + '</div><div class="r2-kv">'
-      + kv.map(function (x) { return '<div><small>' + x[0] + '</small><div class="r2-num' + (x[2] ? ' r2-pos' : '') + (/\d/.test(x[1]) ? ' r2-cnt' : '') + '">' + x[1] + '</div></div>'; }).join('')
+      + kv.map(function (x) { return '<div><small>' + x[0] + '</small><div class="r2-num' + (x[2] ? ' r2-pos' : '') + (/\d/.test(x[1]) ? ' r2-anim-num' : '') + '">' + x[1] + '</div></div>'; }).join('')
       + '</div>' + ch
       + '<div class="r2-wk-note">' + TREND_IC + '<span>' + esc(note) + '</span></div>';
   }
@@ -32726,13 +32823,13 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       var td = a0 + sweep * (i / 6), tp = pt(td, r - 20), tv = Math.round(gMin * (i / 6));
       ticks += '<text x="' + tp[0].toFixed(1) + '" y="' + (tp[1] + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9CA3AF">' + tv + '</text>';
     }
-    return '<svg class="r2-tg-svg" viewBox="0 0 220 162" role="img" aria-label="오늘 공부 ' + curMin + '분, 목표 ' + gMin + '분">'
+    return '<svg class="r2-tg-svg r2-hs-svg" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a0="' + a0 + '" data-end="' + endDeg.toFixed(2) + '" viewBox="0 0 220 162" role="img" aria-label="오늘 공부 ' + curMin + '분, 목표 ' + gMin + '분">'
       + '<defs><linearGradient id="r2TgGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C026A6"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#435CE8"/></linearGradient></defs>'
       + '<path d="' + arcD(a0, a0 + sweep) + '" fill="none" stroke="#E8EAF0" stroke-width="11" stroke-linecap="round"/>'
-      + (ratio > 0.005 ? '<path d="' + arcD(a0, endDeg) + '" fill="none" stroke="url(#r2TgGrad)" stroke-width="11" stroke-linecap="round"/>' : '')
-      + (ratio > 0.005 ? '<line x1="' + nIn[0].toFixed(1) + '" y1="' + nIn[1].toFixed(1) + '" x2="' + nOut[0].toFixed(1) + '" y2="' + nOut[1].toFixed(1) + '" stroke="#435CE8" stroke-width="2.2" stroke-linecap="round"/>' : '')
+      + (ratio > 0.005 ? '<path class="r2-hs-arc" d="' + arcD(a0, endDeg) + '" fill="none" stroke="url(#r2TgGrad)" stroke-width="11" stroke-linecap="round"/>' : '')
+      + (ratio > 0.005 ? '<line class="r2-hs-ndl" data-rin="' + (r - 22) + '" data-rout="' + (r + 5) + '" x1="' + nIn[0].toFixed(1) + '" y1="' + nIn[1].toFixed(1) + '" x2="' + nOut[0].toFixed(1) + '" y2="' + nOut[1].toFixed(1) + '" stroke="#435CE8" stroke-width="2.2" stroke-linecap="round"/>' : '')
       + ticks
-      + '<text class="r2-cnt" x="' + cx + '" y="112" text-anchor="middle" font-size="38" font-weight="400" fill="#18221D" letter-spacing="-1.2">' + curMin + '</text>'
+      + '<text class="r2-anim-num" x="' + cx + '" y="112" text-anchor="middle" font-size="38" font-weight="400" fill="#18221D" letter-spacing="-1.2">' + curMin + '</text>'
       + '<text x="' + cx + '" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#8C93A0">오늘 공부 (분)</text>'
       + '</svg>';
   }
@@ -32747,12 +32844,12 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   }
   function stampCouponHTML() {
     var passed = getPassedStampDays(), passCount = passed.length;
-    var title = passCount >= 14 ? '14일 도장을 모두 모았어요!' : (passCount > 0 ? '벌써 도장 ' + passCount + '개를 모았어요!' : '첫 번째 PASS 도장을 모아보세요!');
+    var title = passCount >= 14 ? '14일 도장을 모두 모았어요!' : (passCount > 0 ? '벌써 도장 <span class="r2-anim-num">' + passCount + '</span>개를 모았어요!' : '첫 번째 PASS 도장을 모아보세요!');
     var odSrc = window.OC_TRACK_ODARI_URI || '';
     var STAMP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14v2H5zM7 15h10l1 4H6zM10 15V9.5a2 2 0 1 1 4 0V15"/></svg>';
     return '<div class="r2-stamp-zone">'
       + '<div class="r2-stamp-l">'
-      + '<div class="r2-stamp-ey">' + STAMP_IC + '<span>14일 스탬프 챌린지</span><i></i><b>' + passCount + '</b><em>/ 14</em></div>'
+      + '<div class="r2-stamp-ey">' + STAMP_IC + '<span>14일 스탬프 챌린지</span><i></i><b class="r2-anim-num">' + passCount + '</b><em>/ 14</em></div>'
       + '<div class="r2-stamp-t">' + title + '</div>'
       + '<p class="r2-stamp-d">오늘도 시험을 통과하고 다음 도장을 받아보세요.</p>'
       + '<div class="r2-cpn-vec" id="r2TrackCoupon"></div></div>'
@@ -32769,18 +32866,18 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var CAL_SM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
     return '<div class="rp2 rp2t">'
       + '<div class="r2-tk-hd"><div><h2 class="r2-tk-h1">학습 추적</h2>'
-      + '<p class="r2-tk-sub">' + (n ? (nm ? esc(nm) + '님, ' : '') + '<b>' + n + '일 연속</b> 공부하고 있어요.' : '오늘 5분이면 연속 기록을 시작해요.') + '</p></div>'
+      + '<p class="r2-tk-sub">' + (n ? (nm ? esc(nm) + '님, ' : '') + '<b class="r2-anim-num">' + n + '일 연속</b> 공부하고 있어요.' : '오늘 5분이면 연속 기록을 시작해요.') + '</p></div>'
       + '<div class="r2-tk-date">' + CAL_SM + '<span>' + fullDate + '</span></div></div>'
       + '<div class="r2-tk-top">'
       + '<div class="r2-cd r2-todayc"><div class="r2-today-hd"><h3>오늘의 학습</h3><span class="r2-today-goal">' + TGT_IC + '하루 목표 ' + gMin + '분</span></div>'
       + '<div class="r2-today-body">' + todayGaugeSVG(tSec, gSec)
-      + '<div class="r2-today-info"><div class="r2-today-rem">' + (remMin > 0 ? '목표까지 <em>' + remMin + '분</em>' : '오늘 목표 <em class="ok">달성!</em>') + '</div>'
-      + '<div class="r2-today-sub">' + gMin + '분 중 ' + curMin + '분 공부했어요.</div>'
+      + '<div class="r2-today-info"><div class="r2-today-rem">' + (remMin > 0 ? '목표까지 <em class="r2-anim-num">' + remMin + '분</em>' : '오늘 목표 <em class="ok">달성!</em>') + '</div>'
+      + '<div class="r2-today-sub">' + gMin + '분 중 <span class="r2-anim-num">' + curMin + '</span>분 공부했어요.</div>'
       + '<div class="r2-today-div"></div>'
-      + '<div class="r2-today-spk"><span>' + WAV_IC + '실제 발화</span><b class="r2-cnt">' + spkMin + '분</b></div></div></div></div>'
+      + '<div class="r2-today-spk"><span>' + WAV_IC + '실제 발화</span><b class="r2-anim-num">' + spkMin + '분</b></div></div></div></div>'
       + stampCouponHTML()
       + '</div>'
-      + '<div class="r2-g2t"><div class="r2-cd r2-calc"><div class="r2-calh"><h3>공부 달력</h3><span class="r2-stk">' + (function () { var k = 0; try { k = window.studyTime.streak(); } catch (e) {} return '🔥  ' + k + '일 연속'; })() + '</span></div><div id="r2Cal">' + calendar() + '</div></div><div class="r2-cd r2-wk" id="r2Wk">' + period() + '</div></div></div>';
+      + '<div class="r2-g2t"><div class="r2-cd r2-calc"><div class="r2-calh"><h3>공부 달력</h3><span class="r2-stk r2-anim-num">' + (function () { var k = 0; try { k = window.studyTime.streak(); } catch (e) {} return '🔥  ' + k + '일 연속'; })() + '</span></div><div id="r2Cal">' + calendar() + '</div></div><div class="r2-cd r2-wk" id="r2Wk">' + period() + '</div></div></div>';
   }
 
   /* ---------- 위 막대 · 비율 맞추기 ---------- */
@@ -32820,13 +32917,171 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     fit();
     if (mob() !== lastMob) { lastMob = mob(); var on = document.querySelector('#cTabs button.on'); if (document.documentElement.classList.contains('rp2-on') && on) window.renderConsult(on.dataset.t); }   /* 폰 ↔ PC 경계를 넘으면 차트 크기를 다시 그린다 */
   });
+  /* ---------- 0부터 현재값까지 차오르는 통합 모션 (진단 리포트 · 학습 추적) ---------- */
+  function isReducedRp2() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  function runRp2Motion(scope) {
+    if (!scope || isReducedRp2()) return;
+    var animToken = (scope.__r2AnimToken = (scope.__r2AnimToken || 0) + 1);
+    /* 1) 말발굽 게이지 아크 & 바늘: 0(150deg) -> 목표 각도 */
+    scope.querySelectorAll('.r2-hs-svg').forEach(function (svg) {
+      var arcEl = svg.querySelector('.r2-hs-arc');
+      if (!arcEl) return;
+      var cx = +svg.getAttribute('data-cx') || 110;
+      var cy = +svg.getAttribute('data-cy') || 102;
+      var r = +svg.getAttribute('data-r') || 80;
+      var a0 = +svg.getAttribute('data-a0') || 150;
+      var endDeg = +svg.getAttribute('data-end') || a0;
+      var ndl = svg.querySelector('.r2-hs-ndl');
+      var rIn = ndl ? (+ndl.getAttribute('data-rin') || (r - 22)) : 0;
+      var rOut = ndl ? (+ndl.getAttribute('data-rout') || (r + 5)) : 0;
+      var rad = function (deg) { return deg * Math.PI / 180; };
+      var pt = function (deg, rr) { return [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))]; };
+      var arcD = function (d1, d2) {
+        if (d2 - d1 <= 0.3) return '';
+        var p1 = pt(d1, r), p2 = pt(d2, r), la = (d2 - d1) > 180 ? 1 : 0;
+        return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + la + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+      };
+      arcEl.setAttribute('d', '');
+      var t0 = null, dur = 920;
+      function stepHs(now) {
+        if (scope.__r2AnimToken !== animToken) return;
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        var curD = a0 + (endDeg - a0) * e;
+        arcEl.setAttribute('d', arcD(a0, curD));
+        if (ndl) {
+          var pI = pt(curD, rIn), pO = pt(curD, rOut);
+          ndl.setAttribute('x1', pI[0].toFixed(1)); ndl.setAttribute('y1', pI[1].toFixed(1));
+          ndl.setAttribute('x2', pO[0].toFixed(1)); ndl.setAttribute('y2', pO[1].toFixed(1));
+        }
+        if (p < 1) requestAnimationFrame(stepHs);
+      }
+      requestAnimationFrame(stepHs);
+    });
+    /* 2) 영역별 점수 비교 가로 게이지 바: 0% -> target% */
+    var hBars = scope.querySelectorAll('.r2-dg-btrk > i[data-tw]');
+    hBars.forEach(function (b) {
+      b.style.transition = 'none';
+      b.style.width = '0%';
+      void b.offsetWidth;
+      b.style.transition = '';
+    });
+    if (hBars.length) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          hBars.forEach(function (b, idx) {
+            b.style.transitionDelay = (idx * 45) + 'ms';
+            b.style.width = (b.getAttribute('data-tw') || '0') + '%';
+          });
+        });
+      });
+    }
+    /* 3) 오픽 실력 균형도 레이더: 중앙(0) -> 현재 다각형 */
+    var radUser = scope.querySelector('.r2-p3rad-user');
+    if (radUser) {
+      radUser.style.transition = 'none';
+      radUser.classList.add('r2-rad-pre');
+      void radUser.getBoundingClientRect();
+      radUser.style.transition = '';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { radUser.classList.remove('r2-rad-pre'); });
+      });
+    }
+    /* 4) 모의고사 점수 추이 꺾은선 & 면적: 좌측(0) -> 우측 차오름 */
+    var lpath = scope.querySelector('.r2-dg-lpath');
+    var larea = scope.querySelector('.r2-dg-larea');
+    if (lpath && lpath.getTotalLength) {
+      try {
+        var len = lpath.getTotalLength();
+        lpath.style.transition = 'none';
+        lpath.style.strokeDasharray = len.toFixed(1);
+        lpath.style.strokeDashoffset = len.toFixed(1);
+        if (larea) { larea.style.transition = 'none'; larea.classList.add('r2-area-pre'); }
+        void lpath.getBoundingClientRect();
+        lpath.style.transition = '';
+        if (larea) larea.style.transition = '';
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            lpath.style.strokeDashoffset = '0';
+            if (larea) larea.classList.remove('r2-area-pre');
+          });
+        });
+      } catch (e) {}
+    }
+    /* 5) 학습 추적 세로 막대(.r2-gb): 바닥(0) -> 현재 높이 */
+    var vBars = scope.querySelectorAll('.r2-gb');
+    vBars.forEach(function (gb) {
+      gb.__growDone = true;
+      gb.style.transition = 'none';
+      gb.classList.remove('grow-in');
+      gb.classList.add('grow-ready');
+      void gb.getBoundingClientRect();
+      gb.style.transition = '';
+    });
+    if (vBars.length) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          vBars.forEach(function (gb) { gb.classList.add('grow-in'); });
+        });
+      });
+    }
+    /* 6) 모든 데이터 숫자(.r2-anim-num): 0 -> 현재값 카운트업 (분모 고정 · 원본 캐시로 중복 호출 안전) */
+    var numItems = [];
+    scope.querySelectorAll('.r2-anim-num').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var parts = [], node;
+      while ((node = walker.nextNode())) {
+        var orig = node.__r2Orig != null ? node.__r2Orig : (node.__r2Orig = node.nodeValue);
+        if (!/\d/.test(orig)) continue;
+        parts.push({ node: node, orig: orig });
+      }
+      if (!parts.length) return;
+      var paint = function (t) {
+        parts.forEach(function (p) {
+          p.node.nodeValue = p.orig.replace(/\d[\d,]*(?:\.\d+)?/g, function (tok, pos) {
+            var before = p.orig.slice(0, pos);
+            if (/\/\s*$/.test(before)) return tok;
+            if (t >= 1) return tok;
+            var target = Number(tok.split(',').join(''));
+            var dec = (tok.split('.')[1] || '').length;
+            var val = target * t;
+            return dec ? val.toFixed(dec) : (tok.indexOf(',') >= 0 ? Math.round(val).toLocaleString('en-US') : String(Math.round(val)));
+          });
+        });
+      };
+      paint(0);
+      numItems.push(paint);
+    });
+    if (numItems.length) {
+      var nt0 = null, ndur = 780;
+      var tickNums = function (now) {
+        if (scope.__r2AnimToken !== animToken) return;
+        if (nt0 === null) nt0 = now;
+        var p = Math.min(1, (now - nt0) / ndur);
+        var e = p >= 1 ? 1 : (1 - Math.pow(1 - p, 3));
+        for (var ni = 0; ni < numItems.length; ni++) numItems[ni](e);
+        if (p < 1) requestAnimationFrame(tickNums);
+      };
+      requestAnimationFrame(tickNums);
+    }
+  }
+
   document.addEventListener('opic:nav', function (e) {
     if (e.detail && e.detail.id === 'sc-consult') {
       var on = document.querySelector('#cTabs button.on'), t = on && on.dataset.t;
       var toss = window.homeMode && window.homeMode() === 'toss';
       var ok = !toss && (t === 'diag' || t === 'track');
       setOn(ok);
-      if (ok && window.runReportMotion) setTimeout(window.runReportMotion, 25);
+      if (ok) {
+        setTimeout(function () {
+          var b = $('cBody');
+          if (b) runRp2Motion(b);
+          if (window.runReportMotion) window.runReportMotion();
+        }, 25);
+      }
     } else setOn(false);
   });
 
@@ -32838,12 +33093,12 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var wk = $('r2Wk'), cal = $('r2Cal');
     if (wk) wk.onclick = function (e) {
       var b = e.target.closest('[data-per]'); if (!b || b.dataset.per === ui.per) return;
-      ui.per = b.dataset.per; wk.innerHTML = period(); if (window.motionScan) window.motionScan();
+      ui.per = b.dataset.per; wk.innerHTML = period(); runRp2Motion(wk);
       var nb = wk.querySelector('[data-per="' + ui.per + '"]'); if (nb) nb.focus();
     };
     if (cal) cal.onclick = function (e) {
       var b = e.target.closest('[data-mon]'); if (!b || b.disabled) return;
-      ui.mon = Math.min(0, ui.mon + (+b.dataset.mon)); cal.innerHTML = calendar(); if (window.motionScan) window.motionScan();
+      ui.mon = Math.min(0, ui.mon + (+b.dataset.mon)); cal.innerHTML = calendar(); runRp2Motion(cal);
       var nb = cal.querySelector('[data-mon="' + b.dataset.mon + '"]'); if (nb && !nb.disabled) nb.focus();
     };
     box.querySelectorAll('[data-rx-act]').forEach(function (btn) {
@@ -32879,8 +33134,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (!box || toss || (t !== 'diag' && t !== 'track')) { setOn(false); return r; }
     if (t === 'track' && !document.querySelector('#sc-consult.on')) { ui.mon = 0; ui.per = 'week'; }
     box.innerHTML = t === 'diag' ? diag(window.buildConsult()) : track();
-    setOn(!!document.querySelector('#sc-consult.on')); bind(box);
-    if (window.runReportMotion) setTimeout(window.runReportMotion, 25);
+    var isShown = !!document.querySelector('#sc-consult.on');
+    setOn(isShown); bind(box);
+    if (isShown) setTimeout(function () { runRp2Motion(box); if (window.runReportMotion) window.runReportMotion(); }, 25);
     return r;
   };
 })();
