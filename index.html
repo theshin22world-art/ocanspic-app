@@ -7082,7 +7082,8 @@ html #sc-custom #cuAdd .cuprev>div{flex-direction:column;gap:2px}
 /* 퀴즈 중에는 「다짐」 버튼 숨김 (폰 · PC) */
 body:has(#sc-quiz.on) #goalFab{display:none!important}
 /* 2026-12-03 집중 화면(퀴즈 · 말하기 · 시험 · 듣기)에서는 떠 있는 버튼(다짐 · 퀘스트 · 오달이) 전부 숨김 (78_mission HIDE 와 같은 목록) */
-body:has(#sc-quiz.on,#sc-speed.on,#sc-tdrill.on,#sc-focus.on,#sc-exam.on,#sc-texam.on,#sc-check.on,#sc-listen.on) :is(.fab,.odfab,#goalFab,#misFab){display:none!important}
+body:has(#sc-quiz.on,#sc-speed.on,#sc-tdrill.on,#sc-exam.on,#sc-texam.on,#sc-check.on) :is(.fab,.odfab,#goalFab,#misFab){display:none!important}
+body:has(#sc-listen.on #lsSetup[style*="none"]) :is(.fab,.odfab,#goalFab,#misFab){display:none!important}
 /* 2026-12-03 터치 기기 · 폰에서는 PC 키보드 안내(↓ 말하기 · Enter 다음 · ← → 이동 등) 숨김 */
 @media (hover:none),(pointer:coarse){.drkeys,.qzkeys,.keyhint,div:has(>.kbd){display:none!important}}
 html.phonefs :is(.drkeys,.qzkeys,.keyhint,div:has(>.kbd)){display:none!important}
@@ -7334,7 +7335,7 @@ body:has(#sc-custom.on:not(.cu-edit)) #goalFab{display:none!important}
 }
 /* ===== 2026-12-05 틀린 문제(#xmvW) 새 화면: 사용자 시안 OCTC-Wrong-v2 그대로 (카테고리 선택 바 · 테두리 없는 하얀 드롭다운 · 1 / N · 카테고리 그림 카드 · 전체 시작 바) ===== */
 #sc-wrong>.xm-card{display:none!important}
-body:has(#sc-wrong.on) :is(.fab,.odfab,#goalFab,#misFab){display:none!important}   /* 집중 공략 · 듣기처럼: 떠 있는 버튼이 아래 «전체 시작» 바를 가리지 않게 */
+body:has(#sc-wrong.on) :is(.fab,#goalFab,#misFab){display:none!important}
 #xmvW .xv-main,#xmvW .xv-main *{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 #xmvW .xv-header{padding-bottom:22px}
 #xmvW .wsel{position:relative;margin:0 var(--pad);z-index:5}
@@ -8672,7 +8673,7 @@ html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
   html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:55}
   html.shell:not(.fr5-on) body #tabbar{opacity:0!important;pointer-events:none!important}
   html.shell:not(.fr5-on) body{padding-bottom:calc(96px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
-  html.shell:not(.fr5-on) body:has(#sc-learn.on.ocv-on) :is(.fab,.odfab,#goalFab,#misFab){margin-bottom:calc(82px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html.shell:not(.fr5-on) body:has(#sc-learn.on.ocv-on) :is(.fab,#goalFab,#misFab){margin-bottom:calc(82px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
   html.shell:not(.fr5-on) body:has(#sc-consult.on,#sc-guide.on[data-mode="opic"]) .odfab{bottom:calc(86px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
   html.shell:not(.fr5-on).nv-on body:has(#sc-consult.on) .odfab,html.shell:not(.fr5-on).cu-nv-on body:has(#sc-custom.on) .odfab{bottom:calc(128px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
   html.shell:not(.fr5-on) body:has(#sc-guide.on[data-mode="opic"]):has(#ocGuideGateBar:not([hidden])) .odfab{bottom:calc(148px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
@@ -8743,6 +8744,87 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
   #thv .thv-dock-it svg{width:22px;height:22px}
   #thv .thv-dock-c{width:55px;height:55px}
   #thv .thv-dock-c svg{width:25px;height:25px}
+}
+
+/* ===== 2026-12-23 ocan-v132: 전 페이지 하단 스크롤 여백 정규화(사진4 비율) · 다짐 FAB 영구 제거 · 전 페이지 오달이 FAB(#odalFab) 54x54 및 우하단 단일 좌표 통합 ===== */
+html body #goalFab,html body .fab.goalfab,html body #misFab{display:none!important}
+body:has(#cgGate.on,#sc-consent.on) #odalFab#odalFab#odalFab.odfab{display:none!important}
+#ocv .legal:has(.legal-links[hidden]){display:none!important}
+html body #odalFab#odalFab#odalFab.odfab{
+  width:54px!important;
+  height:54px!important;
+  min-width:54px!important;
+  min-height:54px!important;
+  margin:0!important;
+  padding:0!important;
+  zoom:1!important;
+}
+html body #odalFab#odalFab#odalFab.odfab .odface,html body #odalFab#odalFab#odalFab.odfab .odx{
+  position:absolute!important;
+  inset:0!important;
+  width:54px!important;
+  height:54px!important;
+}
+html body #odalFab#odalFab#odalFab.odfab .odface svg{
+  width:54px!important;
+  height:54px!important;
+}
+html body #odalFab#odalFab#odalFab.odfab .odx i{
+  width:46px!important;
+  height:46px!important;
+}
+@media (max-width:899.98px){
+  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:55}
+  html.shell:not(.fr5-on) body #tabbar{opacity:0!important;pointer-events:none!important}
+  /* 하단 캡슐 독(top=76px) 위로 사진4와 동일한 약 14px 여백만 남김 */
+  html.shell:not(.fr5-on) body{padding-bottom:calc(90px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html.shell:not(.fr5-on) body .wrap{padding-bottom:0!important}
+  html.shell:not(.fr5-on) body #sc-learn.ocv-on #ocv{padding-bottom:0!important}
+  html.shell:not(.fr5-on) body #sc-consult .rp{min-height:0!important}
+  html.shell:not(.fr5-on) body #sc-consult .rp-sec{padding-bottom:4px!important}
+  html.shell:not(.fr5-on) body #sc-consult #cBody>:not(.rp):last-child{margin-bottom:4px!important}
+  html.shell:not(.fr5-on) body .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:4px!important}
+  html.shell:not(.fr5-on) body:has(#ocGuideGateBar:not([hidden])) .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:66px!important}
+  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){bottom:calc(80px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
+  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-foot{padding:6px 76px 8px 14px!important}
+  html.shell:not(.fr5-on) body :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-action{width:100%!important;margin:0!important}
+  /* 모바일 독 활성 전 페이지 오달이 FAB 단일 좌표 고정 */
+  html.shell:not(.fr5-on) body #odalFab#odalFab#odalFab.odfab{
+    left:auto!important;
+    top:auto!important;
+    right:16px!important;
+    bottom:calc(84px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important;
+    margin:0!important;
+    transform:none!important;
+  }
+  /* 모바일 공부방(#sc-coach) 등 하단 독이 없는 전체화면: 우측 하단 여백 없이 동일 16px 간격 배치 */
+  html:not(.shell) body #odalFab#odalFab#odalFab.odfab{
+    left:auto!important;
+    top:auto!important;
+    right:16px!important;
+    bottom:calc(16px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important;
+    margin:0!important;
+    transform:none!important;
+  }
+}
+@media (min-width:900px){
+  /* PC 전 페이지 하단 스크롤 여백 정규화 (과도한 하단 빈 공간 제거) */
+  html.shell body .wrap{padding-bottom:24px}
+  body:has(#sc-learn.on.ocv-on) .wrap{padding-bottom:0!important}
+  #sc-learn.ocv-on #ocv{padding-bottom:22px!important}
+  html body #sc-coach .obph{padding-bottom:24px!important}
+  html.shell-consult :is(#sc-history,#sc-result){padding-bottom:24px!important}
+  .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:22px!important}
+  body:has(#ocGuideGateBar:not([hidden])) .wrap:has(#sc-guide.on[data-mode="opic"]){padding-bottom:86px!important}
+  /* PC 전 페이지(공부방 · OCTC · 컨설팅 · 시험결과 · 교재 · 훈련 5종) 오달이 FAB 100% 단일 좌표/크기 고정 */
+  html body #odalFab#odalFab#odalFab.odfab{
+    left:auto!important;
+    top:auto!important;
+    right:18px!important;
+    bottom:18px!important;
+    margin:0!important;
+    transform:none!important;
+  }
 }
 </style>
 
@@ -8902,7 +8984,7 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
   <template id="odSmileTpl"></template>
   <!-- ===== /상담실 온보딩 ===== -->
 
-  <section id="sc-title" class="screen on">
+  <section id="sc-title" class="screen">
     <!-- 2026-10-30: 홈 전면 개편 (핀테크형 목업) · 버튼 id는 그대로 유지(btn-learn/btn-start/btn-history/btn-settings) -->
     <div class="hm">
       <div class="hm-top">
@@ -8953,7 +9035,7 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
       </div>
       <div class="row sv-dock">
         <button class="btn ghost" id="svBack">이전</button>
-        <button class="btn ghost sm" id="svHome" style="display:none">← 타이틀로</button>
+        <button class="btn ghost sm" id="svHome" style="display:none">OCTC로</button>
         <span class="right"></span>
         <span id="svHint" class="sub"></span>
         <button class="btn" id="svNext">다음</button>
@@ -8970,7 +9052,7 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
       <div class="levels" id="lvList"></div>
       <div class="row" style="margin-top:20px">
         <button class="btn ghost" id="lvBack">이전</button>
-        <button class="btn ghost sm" id="lvHome" style="display:none">← 타이틀로</button>
+        <button class="btn ghost sm" id="lvHome" style="display:none">OCTC로</button>
         <span class="right"></span>
         <button class="btn" id="lvNext" disabled>다음</button>
       </div>
@@ -9074,7 +9156,7 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
   <!-- ===== 학습 모드 허브 ===== -->
   <section id="sc-learn" class="screen">
     <!-- 2026-11-08 OCTC(OC Training Center): 콘티 그대로. id 는 예전 서가와 같다(잠금 · 토스 전환 · 핸들러가 id 로 붙는다). 그리는 쪽: 96_learn_ui renderLearnHub · 93d_shell rows() · 93c_book hubBook -->
-    <button class="lbackchev" id="learnBack" aria-label="타이틀로" hidden></button>
+    <button class="lbackchev" id="learnBack" aria-label="OCTC로" hidden></button>
     <div class="octc">
       <h1 class="octitle"><i>OC</i> <i>T</i>raining <i>C</i>enter</h1>
       <div class="ddrow lhdd" data-ocdd="center" hidden></div>
@@ -19581,7 +19663,7 @@ window.koOf = function (en) {
   function studying() {
     if (document.visibilityState !== 'visible') return false;
     var on = document.querySelector('.screen.on');
-    if (!on || on.id === 'sc-title') return false;
+    if (!on || on.id === 'sc-title' || on.id === 'sc-first' || on.id === 'sc-login') return false;
     var speaking = !!(window.stt && window.stt.active);
     if (!speaking && Date.now() - lastInput > IDLE) return false;
     return true;
@@ -19669,15 +19751,23 @@ window.koOf = function (en) {
   /* 2026-11-08 이전 화면 기억: 결과 화면 꺽쇠가 “왔던 곳”으로 돌아간다 (window.navBack) */
   var curScreen = null;
   window.navBack = function (fallback) {
+    var toss = !!(window.homeMode && window.homeMode() === 'toss');
     var p = window.__scPrev;
-    if (p === 'sc-history') { if (window.homeMode && window.homeMode() === 'toss' && window.renderTossHistory) window.renderTossHistory(); else { renderHistory(); nav('sc-history'); } }
+    if (p === 'sc-history') { if (toss && window.renderTossHistory) window.renderTossHistory(); else { renderHistory(); nav('sc-history'); } }
     else if (p === 'sc-thistory' && window.renderTossHistory) window.renderTossHistory();
     else if (p === 'sc-learn') { window.renderLearnHub(); nav('sc-learn'); }
     else if (p === 'sc-consult') { window.renderConsult(); nav('sc-consult'); }
     else if (p === 'sc-title') nav('sc-title');
-    else nav(fallback || 'sc-title');
+    else nav(fallback || (toss ? 'sc-title' : 'sc-learn'));
   };
   function nav(id) {
+    var toss = !!(window.homeMode && window.homeMode() === 'toss');
+    if (id === 'sc-title' && !toss) {
+      id = 'sc-learn';
+      if (window.renderLearnHub) {
+        try { window.renderLearnHub(); } catch (e0) {}
+      }
+    }
     if (id === 'sc-speed' && !$(id) && window.__ensureSpeedDom) {
       try { window.__ensureSpeedDom(); } catch (e) {}
     }
@@ -20293,7 +20383,7 @@ window.koOf = function (en) {
   $('svHome').onclick = function () {
     window.__surveyThen = null;
     if (svIdx === 0) { window.__modeOnce = null; refreshTitle(); nav('sc-title'); return; }
-    window.ask('설문을 중단하고 타이틀로 돌아갈까요?\n지금까지 고른 항목은 저장되지 않습니다.', '타이틀로', '계속 작성', { foot: true }).then(function (ok) { if (ok) { window.__modeOnce = null; refreshTitle(); nav('sc-title'); } });
+    window.ask('설문을 중단하고 OCTC로 돌아갈까요?\n지금까지 고른 항목은 저장되지 않습니다.', 'OCTC로', '계속 작성', { foot: true }).then(function (ok) { if (ok) { window.__modeOnce = null; refreshTitle(); nav('sc-title'); } });
   };
   $('lvNext').onclick = function () { nav('sc-check'); };
   /* 화면 진입 안내 (설문 · 난이도): 본문 안의 안내 박스 대신 팝업으로 한 번 */
@@ -21555,9 +21645,9 @@ window.koOf = function (en) {
     /* Unified #resPcB across PC, narrow PC, and mobile */
     + 'html[data-theme="light"].res-pcb-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html[data-theme="light"].res-pcb-on body::before,html[data-theme="light"].res-pcb-on body::after,html[data-theme="light"].res-pcb-on .appbg{display:none !important}'
-    + 'html.res-pcb-on .wrap{max-width:none !important;padding:0px 0px 48px !important;margin:0px !important}'
+    + 'html.res-pcb-on .wrap{max-width:none !important;padding:0px !important;margin:0px !important}'
     + 'html.res-pcb-on #sc-result{max-width:none !important}'
-    + '#sc-result > .tsr{max-width:1180px;margin:0px auto;padding:26px 32px 84px}'
+    + '#sc-result > .tsr{max-width:1180px;margin:0px auto;padding:26px 32px 24px}'
     + '#sc-result > .tsr > #resTop,#sc-result > .tsr > .tsr-card,#sc-result > .tsr > .tsr-row{display:none !important}'
     + '#resPcB{display:block;color:#20213B;font-size:13px;word-break:keep-all}'
     + '#sc-result #resBlogReward .bdr-card{margin-top:18px;border:1px solid #ECEBF3;box-shadow:0px 10px 28px -20px rgba(32, 33, 59, 0.16),0px 1px 3px rgba(32, 33, 59, 0.04);border-radius:16px}'
@@ -21743,7 +21833,7 @@ window.koOf = function (en) {
     + '}'
     /* Mobile & Phone */
     + '@media (max-width: 899.98px){'
-    + '#sc-result > .tsr{max-width:none;margin:0px;padding:16px 14px 88px}'
+    + '#sc-result > .tsr{max-width:none;margin:0px;padding:16px 14px 4px}'
     + '#resPcB .pcb-t{font-size:20px;line-height:26px}'
     + '#resPcB .pcb-sub{font-size:12px;line-height:17px}'
     + '#resPcB .pcb-pad{padding:16px}'
@@ -22448,11 +22538,11 @@ window.koOf = function (en) {
     + 'html[data-theme="light"].hist-v3-on body{background:#F7F8FA !important;background-image:none !important}'
     + 'html[data-theme="light"].hist-v3-on body::before,html[data-theme="light"].hist-v3-on body::after,html[data-theme="light"].hist-v3-on .appbg{display:none !important}'
     + '@media (min-width: 900px){'
-    + 'html.shell-consult.hist-v3-on #sc-history{max-width:1080px !important;width:100% !important;margin:0px auto !important;padding:26px 32px 56px !important}'
+    + 'html.shell-consult.hist-v3-on #sc-history{max-width:1080px !important;width:100% !important;margin:0px auto !important;padding:26px 32px 24px !important}'
     + 'html.shell-consult.hist-v3-on #sc-history > #hBody.tsr{max-width:none !important;padding:0px !important;margin:0px !important}'
     + '}'
     + '@media (max-width: 899.98px){'
-    + 'html.hist-v3-on #sc-history > #hBody.tsr{padding:16px 14px 40px !important}'
+    + 'html.hist-v3-on #sc-history > #hBody.tsr{padding:16px 14px 4px !important}'
     + '}'
     + '#hBody .hv-root{color:#20213B;font-size:13px;line-height:1.45;word-break:keep-all;min-width:0;box-sizing:border-box}'
     + '#hBody .hv-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}'
@@ -31667,17 +31757,15 @@ window.OCV_ART = {
 })();
 
 /* ===== 97h_title_home.js ===== */
-/* ===== 홈(#sc-title) 시안 1 라이브 구현 (2026-12-22) =====
-   · 오픽 모드에서만 #sc-title.thv-on 활성 (토스 모드는 기존 .hm 유지)
-   · 기존 .hm 의 버튼(#btn-learn · #btn-start · #btn-recent · #btn-history · #btn-settings · #btn-ddmenu) 과
-     모든 리스너는 그대로 두고 #thv 에서 안전하게 프록시 클릭한다.
-   · 책 읽는 오달이 움직이는 배경(media/odari-wide-room.webm + odari-wide-room-poster.webp)을
-     캔버스에 그려 모바일 세로 / PC 가로 어느 비율에서도 이음매 없이 꽉 차게 표시한다. */
+/* ===== 글로벌 탭 내비게이션 통합 (2026-12-23 ocan-v132) =====
+   · 오픽 모드 타이틀(#sc-title) 폐기: 진입 즉시 OCTC(#sc-learn) 직행 (기존 #sc-title 안 프록시 버튼 #btn-* 은 DOM 보존)
+   · 모바일 통합 하단 캡슐 독(#ocvDock) 및 PC 좌측 사이드바(#tabbar) 공통 개편 (src/93d_shell.js 무수정):
+     1) 기존 '홈 / 타이틀로' 탭 -> '다짐' 탭 + 사진5 공식 문서·연필 벡터 아이콘 -> 나의 다짐(openGoalFeed) 오픈
+     2) 'OCTC' 탭 -> 기존 큐브 아이콘 폐기 + 집(House) 벡터 아이콘 배치
+     3) 정중앙 마이크 버튼 및 PC '실전 모의고사' -> 확인 팝업(모의고사를 시작하겠습니까? · N/30) 연결 */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var sc = $('sc-title');
-  if (!sc) return;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -31685,139 +31773,58 @@ window.OCV_ART = {
     });
   }
   function isToss() {
-    try { return window.homeMode && window.homeMode() === 'toss'; } catch (e) { return false; }
+    try { return !!(window.homeMode && window.homeMode() === 'toss'); } catch (e) { return false; }
   }
-  window.thvOn = function () { return sc.classList.contains('thv-on'); };
+  window.thvOn = function () { return false; };
+  window.paintTitleHome = function () {};
 
-  /* ---- 아이콘 SVG ---- */
+  /* ---- 공식 아이콘 SVG ---- */
+  var PLEDGE_PATH = 'M64 142L64 156L106 156L106 142ZM64 108L64 122L124 122L124 108ZM233 76L228 74L219 74L214 76L135 155L132 164L131 173L130 174L128 186L127 187L125 199L121 213L121 219L123 224L125 226L129 228L139 228L148 225L152 225L153 224L165 222L174 219L178 219L183 217L187 217L192 215L242 166L273 133L274 130L274 119L269 111ZM145 171L147 170L180 203L176 205L159 208L158 209L146 211L137 214L136 211L137 210L137 206L138 205L140 193L143 184ZM225 88L260 123L260 126L221 166L192 194L164 166L155 155L222 88ZM64 73L64 87L141 87L141 73ZM35 34L29 41L26 48L26 251L29 259L37 267L48 271L199 271L211 267L219 258L222 250L222 201L208 215L208 247L205 253L203 255L198 257L50 257L49 256L46 256L41 251L40 249L40 51L42 47L48 43L199 43L203 45L207 50L208 53L208 68L214 64L222 63L222 49L218 40L215 36L208 31L202 29L45 29Z';
+
   var IC = {
+    pledgeDock: '<svg viewBox="16 18 268 264" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="' + PLEDGE_PATH + '"/></svg>',
+    pledgeShell: '<svg class="tbn" viewBox="16 18 268 264" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="' + PLEDGE_PATH + '"/></svg>',
+    houseFallback: '<svg viewBox="671 350 325 325" fill="currentColor" aria-hidden="true"><path d="M833 419c7 0 12 3 18 8l91 74c5 4 7 9 7 16v131c0 8-5 13-13 13h-56c-8 0-12-5-12-13v-67c0-7-4-12-11-12h-47c-7 0-11 5-11 12v67c0 8-5 13-13 13h-56c-8 0-13-5-13-13V517c0-7 2-12 7-16l91-74c6-5 11-8 18-8zm0-55c6 0 11 2 16 6l53 43v-39c0-6 4-10 10-10h18c6 0 10 4 10 10v69l44 36c8 6 9 17 3 24-6 7-16 8-24 2L833 398 703 505c-8 6-18 5-24-2-6-7-5-18 3-24l135-109c5-4 10-6 16-6z"/></svg>',
+    houseShellFallback: '<svg class="tbn" viewBox="671 350 325 325" fill="currentColor" aria-hidden="true"><path d="M833 419c7 0 12 3 18 8l91 74c5 4 7 9 7 16v131c0 8-5 13-13 13h-56c-8 0-12-5-12-13v-67c0-7-4-12-11-12h-47c-7 0-11 5-11 12v67c0 8-5 13-13 13h-56c-8 0-13-5-13-13V517c0-7 2-12 7-16l91-74c6-5 11-8 18-8zm0-55c6 0 11 2 16 6l53 43v-39c0-6 4-10 10-10h18c6 0 10 4 10 10v69l44 36c8 6 9 17 3 24-6 7-16 8-24 2L833 398 703 505c-8 6-18 5-24-2-6-7-5-18 3-24l135-109c5-4 10-6 16-6z"/></svg>',
+    consultFallback: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12.5" width="3.8" height="8.5" rx="1" fill="currentColor"/><rect x="10.1" y="10" width="3.8" height="11" rx="1" fill="currentColor"/><rect x="16.2" y="11.5" width="3.8" height="9.5" rx="1" fill="currentColor"/><path d="M3.5 10.2 9.4 4.8l4.1 3.7 6.8-6" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 2.5h4.1v4.1" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
-    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>',
-    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>',
-    chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
-    /* 사진3 지정 공식 아이콘 3종 (집 굴뚝 지붕 · 3D 입체 큐브 · 3막대 상승 화살표 차트) */
-    home3: '<svg viewBox="671 350 325 325" fill="currentColor" aria-hidden="true"><path d="M833 419c7 0 12 3 18 8l91 74c5 4 7 9 7 16v131c0 8-5 13-13 13h-56c-8 0-12-5-12-13v-67c0-7-4-12-11-12h-47c-7 0-11 5-11 12v67c0 8-5 13-13 13h-56c-8 0-13-5-13-13V517c0-7 2-12 7-16l91-74c6-5 11-8 18-8zm0-55c6 0 11 2 16 6l53 43v-39c0-6 4-10 10-10h18c6 0 10 4 10 10v69l44 36c8 6 9 17 3 24-6 7-16 8-24 2L833 398 703 505c-8 6-18 5-24-2-6-7-5-18 3-24l135-109c5-4 10-6 16-6z"/></svg>',
-    octc3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4 7.3 4.7v5.2L12 12.2l4.7-2.3V4.7L12 2.4Z"/><path d="m7.3 4.7 4.7 2.3 4.7-2.3M12 7v5.2"/><path d="m7.3 10.6-4.6 2.2V18l4.6 2.3 4.7-2.3v-5.2l-4.7-2.2Z"/><path d="m2.7 12.8 4.6 2.3 4.7-2.3M7.3 15.1v5.2"/><path d="m16.7 10.6-4.7 2.2V18l4.7 2.3 4.6-2.3v-5.2l-4.6-2.2Z"/><path d="m12 12.8 4.7 2.3 4.6-2.3M16.7 15.1v5.2"/></svg>',
-    consult3: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12.5" width="3.8" height="8.5" rx="1" fill="currentColor"/><rect x="10.1" y="10" width="3.8" height="11" rx="1" fill="currentColor"/><rect x="16.2" y="11.5" width="3.8" height="9.5" rx="1" fill="currentColor"/><path d="M3.5 10.2 9.4 4.8l4.1 3.7 6.8-6" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 2.5h4.1v4.1" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>'
   };
 
-  /* ---- DOM 생성 ---- */
-  var root = document.createElement('div');
-  root.id = 'thv';
-  root.className = 'thv';
-  root.setAttribute('aria-label', '오캔스픽 홈');
-  root.innerHTML =
-    '<canvas id="thvCanvas" class="thv-canvas" aria-hidden="true"></canvas>'
-    + '<video id="thvVideo" class="thv-vid" muted loop playsinline autoplay preload="auto" poster="media/odari-wide-room-poster.webp" aria-hidden="true">'
-    +   '<source src="media/odari-wide-room.webm" type="video/webm">'
-    + '</video>'
-    + '<button type="button" id="thvOdariHit" class="thv-odari-hit" aria-label="과외쌤 오달이 대화 열기"></button>'
-    /* 배너/환경 알림 슬롯 */
-    + '<div id="thvWarn" class="thv-warn" style="display:none"></div>'
-    /* 모바일 상단 */
-    + '<header class="thv-mob-top">'
-    +   '<button type="button" id="thvMobUser" class="thv-circle" aria-label="내 프로필">나</button>'
-    +   '<button type="button" id="thvMobDday" class="thv-mob-dday" aria-label="시험일 설정">'
-    +     '<div class="thv-dday-num" id="thvMobDNum">D-day</div>'
-    +     '<div class="thv-dday-date" id="thvMobDDate">시험일을 설정해 주세요</div>'
-    +     '<div class="thv-dday-sub" id="thvMobDSub"></div>'
-    +   '</button>'
-    +   '<button type="button" id="thvMobSet" class="thv-circle" aria-label="설정">' + IC.gear + '</button>'
-    + '</header>'
-    /* PC 상단 (좌상단 알약 박스 제거 · 오캔스픽 워드마크 단독 확대) */
-    + '<header class="thv-pc-top">'
-    +   '<div class="thv-pc-logo" id="thvPcLogo"><img id="thvPcLogoImg" alt="OCansPic"></div>'
-    +   '<div class="thv-pc-topr">'
-    +     '<button type="button" id="thvPcUser" class="thv-user-pill" aria-label="내 정보 및 설정">'
-    +       '<span class="thv-avatar" id="thvPcAv">나</span>'
-    +       '<span id="thvPcUserTx">회원님</span>'
-    +     '</button>'
-    +     '<button type="button" id="thvPcSet" class="thv-circle" aria-label="설정">' + IC.gear + '</button>'
-    +   '</div>'
-    + '</header>'
-    /* 하단 컨트롤 스택 (모바일 하단 전체폭 · PC 좌측 수직 중앙 통합 컬럼) */
-    + '<section class="thv-stack" aria-label="홈 주요 메뉴">'
-    +   '<button type="button" id="thvPcDday" class="thv-pc-dday" aria-label="시험일 설정">'
-    +     '<div class="thv-pc-dday-num" id="thvPcDNum">D-day</div>'
-    +     '<div class="thv-pc-dday-meta">'
-    +       '<div class="thv-pc-dday-date" id="thvPcDDate">시험일을 설정해 주세요</div>'
-    +       '<div class="thv-pc-dday-sub" id="thvPcDSub"></div>'
-    +     '</div>'
-    +   '</button>'
-    +   '<div class="thv-quick-row">'
-    +     '<div class="thv-quick-left">'
-    +       '<button type="button" class="thv-qbtn" id="thvQDate">'
-    +         '<span class="thv-qic">' + IC.cal + '</span>'
-    +         '<span class="thv-qlb">시험일</span>'
-    +       '</button>'
-    +       '<button type="button" class="thv-qbtn" id="thvQGoals">'
-    +         '<span class="thv-qic">' + IC.list + '</span>'
-    +         '<span class="thv-qlb">다짐목록</span>'
-    +       '</button>'
-    +       '<button type="button" class="thv-qbtn" id="thvQRecent">'
-    +         '<span class="thv-qic">' + IC.chart + '</span>'
-    +         '<span class="thv-qlb">최근 모고</span>'
-    +       '</button>'
-    +       '<button type="button" class="thv-qbtn" id="thvQHistory">'
-    +         '<span class="thv-qic">' + IC.doc + '</span>'
-    +         '<span class="thv-qlb">시험결과</span>'
-    +       '</button>'
-    +     '</div>'
-    +     '<button type="button" class="thv-streak" id="thvStreak" aria-label="연속 학습 일수">'
-    +       IC.star
-    +       '<span id="thvStreakTx">0일</span>'
-    +     '</button>'
-    +   '</div>'
-    +   '<article class="thv-pledge" aria-label="오늘의 다짐">'
-    +     '<div class="thv-pledge-body" id="thvPledgeBody">'
-    +       '<div class="thv-pledge-hd">'
-    +         '<div class="thv-pledge-hdl">'
-    +           '<span class="thv-pledge-title">오늘의 다짐</span>'
-    +           '<span class="thv-day-chip" id="thvDayChip" style="display:none"></span>'
-    +         '</div>'
-    +         '<button type="button" class="thv-stars" id="thvStars" aria-label="다짐 달성 별점" style="display:none"></button>'
-    +       '</div>'
-    +       '<p class="thv-pledge-tx" id="thvPledgeTx"></p>'
-    +     '</div>'
-    +     '<div class="thv-strip">'
-    +       '<button type="button" class="thv-strip-l" id="thvWriteGoal">다짐 쓰기</button>'
-    +       '<button type="button" class="thv-strip-r" id="thvGoLearn">'
-    +         '<span>OC Training Center 입장하기</span>'
-    +         IC.chevR
-    +       '</button>'
-    +     '</div>'
-    +   '</article>'
-    +   '<nav class="thv-dock" aria-label="하단 내비게이션">'
-    +     '<button type="button" class="thv-dock-it on" id="thvNavHome">' + IC.home3 + '<span>홈</span></button>'
-    +     '<button type="button" class="thv-dock-it" id="thvNavOctc">' + IC.octc3 + '<span>OCTC</span></button>'
-    +     '<div class="thv-dock-cw">'
-    +       '<button type="button" class="thv-dock-c" id="thvNavMic" aria-label="오픽 모의고사 바로 응시">' + IC.mic + '</button>'
-    +     '</div>'
-    +     '<button type="button" class="thv-dock-it" id="thvNavConsult">' + IC.consult3 + '<span>맞춤 컨설팅</span></button>'
-    +     '<button type="button" class="thv-dock-it" id="thvNavSet">' + IC.gear + '<span>설정</span></button>'
-    +   '</nav>'
-    + '</section>';
+  var origHouseShellSvg = null;
+  var origHouseDockSvg = null;
+  var origConsultDockSvg = null;
 
-  sc.appendChild(root);
+  function captureShellOriginals() {
+    if (!origHouseShellSvg) {
+      var hs = document.querySelector('#tabbar .tb[data-tab="home"] svg.tbn');
+      if (hs && !hs.dataset.ocPledge) {
+        var cShell = hs.cloneNode(true);
+        cShell.setAttribute('class', 'tbn');
+        cShell.setAttribute('fill', 'currentColor');
+        cShell.setAttribute('aria-hidden', 'true');
+        origHouseShellSvg = cShell.outerHTML;
 
-  /* ---- 모바일 전 페이지 통합 하단 글래스모피즘 캡슐 독 (사진2 디자인 + 네온 제거 + 사진3 아이콘) ---- */
-  function dockIconFromShell(tabId, fallbackSvg) {
-    try {
-      var s = document.querySelector('#tabbar .tb[data-tab="' + tabId + '"] svg.tbn');
-      if (s) {
-        var c = s.cloneNode(true);
-        c.removeAttribute('class');
-        c.setAttribute('fill', 'currentColor');
-        c.setAttribute('aria-hidden', 'true');
-        return c.outerHTML;
+        var cDock = hs.cloneNode(true);
+        cDock.removeAttribute('class');
+        cDock.setAttribute('fill', 'currentColor');
+        cDock.setAttribute('aria-hidden', 'true');
+        origHouseDockSvg = cDock.outerHTML;
       }
-    } catch (e) {}
-    return fallbackSvg;
+    }
+    if (!origConsultDockSvg) {
+      var cs = document.querySelector('#tabbar .tb[data-tab="analysis"] svg.tbn');
+      if (cs) {
+        var cCon = cs.cloneNode(true);
+        cCon.removeAttribute('class');
+        cCon.setAttribute('fill', 'currentColor');
+        cCon.setAttribute('aria-hidden', 'true');
+        origConsultDockSvg = cCon.outerHTML;
+      }
+    }
   }
+
+  /* ---- 모바일 전 페이지 통합 하단 글래스모피즘 캡슐 독 (#ocvDock) ---- */
   var ocvDock = $('ocvDock');
   if (!ocvDock) {
     ocvDock = document.createElement('nav');
@@ -31825,64 +31832,87 @@ window.OCV_ART = {
     ocvDock.className = 'thv-dock ocv-dock';
     ocvDock.setAttribute('aria-label', '하단 내비게이션');
     ocvDock.innerHTML =
-      '<button type="button" class="thv-dock-it" id="ocvNavHome" data-dtab="home">' + dockIconFromShell('home', IC.home3) + '<span>홈</span></button>'
-      + '<button type="button" class="thv-dock-it on" id="ocvNavOctc" data-dtab="train">' + dockIconFromShell('train', IC.octc3) + '<span>OCTC</span></button>'
+      '<button type="button" class="thv-dock-it" id="ocvNavHome" data-dtab="goal">' + IC.pledgeDock + '<span>다짐</span></button>'
+      + '<button type="button" class="thv-dock-it on" id="ocvNavOctc" data-dtab="train">' + IC.houseFallback + '<span>OCTC</span></button>'
       + '<div class="thv-dock-cw">'
       +   '<button type="button" class="thv-dock-c" id="ocvNavMic" aria-label="오픽 모의고사 응시">' + IC.mic + '</button>'
       + '</div>'
-      + '<button type="button" class="thv-dock-it" id="ocvNavConsult" data-dtab="analysis">' + dockIconFromShell('analysis', IC.consult3) + '<span>맞춤 컨설팅</span></button>'
+      + '<button type="button" class="thv-dock-it" id="ocvNavConsult" data-dtab="analysis">' + IC.consultFallback + '<span>맞춤 컨설팅</span></button>'
       + '<button type="button" class="thv-dock-it" id="ocvNavSet">' + IC.gear + '<span>설정</span></button>';
     document.body.appendChild(ocvDock);
   }
-  function syncDockIconsAndActive(scrId) {
-    /* 93d_shell.js 가 #tabbar 의 원본 사진3 벡터(svg.tbn)를 생성한 뒤 두 독 모두 100% 동일 벡터로 동기화 */
-    var hSvg = dockIconFromShell('home', null);
-    var oSvg = dockIconFromShell('train', null);
-    var cSvg = dockIconFromShell('analysis', null);
-    var patchBtnIcon = function (btnId, svgHtml) {
+
+  function syncTabsAndIcons(scrId) {
+    captureShellOriginals();
+
+    /* 1) 모바일 #ocvDock 아이콘 동기화: 다짐(사진5) · OCTC(집 아이콘, 박스 아이콘 폐기) · 맞춤 컨설팅(차트) */
+    var patchDockBtn = function (btnId, svgHtml, labelTxt) {
       var b = $(btnId);
-      if (!b || !svgHtml || b.dataset.ic3Synced === '1') return;
+      if (!b || !svgHtml) return;
       var sp = b.querySelector('span');
-      b.innerHTML = svgHtml + (sp ? sp.outerHTML : '');
-      b.dataset.ic3Synced = '1';
+      var curTxt = sp ? sp.textContent : '';
+      if (b.dataset.icSynced === '1' && curTxt === labelTxt) return;
+      b.innerHTML = svgHtml + '<span>' + esc(labelTxt) + '</span>';
+      b.dataset.icSynced = '1';
     };
-    if (hSvg && oSvg && cSvg) {
-      patchBtnIcon('thvNavHome', hSvg);
-      patchBtnIcon('thvNavOctc', oSvg);
-      patchBtnIcon('thvNavConsult', cSvg);
-      patchBtnIcon('ocvNavHome', hSvg);
-      patchBtnIcon('ocvNavOctc', oSvg);
-      patchBtnIcon('ocvNavConsult', cSvg);
+    patchDockBtn('ocvNavHome', IC.pledgeDock, '다짐');
+    patchDockBtn('ocvNavOctc', origHouseDockSvg || IC.houseFallback, 'OCTC');
+    if (origConsultDockSvg) patchDockBtn('ocvNavConsult', origConsultDockSvg, '맞춤 컨설팅');
+
+    /* 2) PC 좌측 #tabbar 동기화 (src/93d_shell.js 수정 없이 런타임 동기화):
+          '홈/타이틀로' -> '다짐' + 사진5 아이콘, 'OCTC' -> 집 아이콘(큐브 아이콘 폐기) */
+    if (!isToss()) {
+      var tbHome = document.querySelector('#tabbar .tb[data-tab="home"]');
+      if (tbHome) {
+        var tbiH = tbHome.querySelector('.tbi');
+        if (tbiH && !tbiH.querySelector('[data-oc-pledge]')) {
+          tbiH.innerHTML = '<svg class="tbn" data-oc-pledge="1" viewBox="16 18 268 264" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="' + PLEDGE_PATH + '"/></svg>';
+        }
+        var tbtH = tbHome.querySelector('.tbt');
+        if (tbtH && tbtH.textContent !== '다짐') tbtH.textContent = '다짐';
+        tbHome.setAttribute('title', '다짐');
+        tbHome.setAttribute('aria-label', '다짐');
+      }
+      var tbTrain = document.querySelector('#tabbar .tb[data-tab="train"]');
+      if (tbTrain) {
+        var tbiT = tbTrain.querySelector('.tbi');
+        if (tbiT && !tbiT.dataset.ocHouseApplied) {
+          tbiT.innerHTML = origHouseShellSvg || IC.houseShellFallback;
+          tbiT.dataset.ocHouseApplied = '1';
+        }
+        var tbtT = tbTrain.querySelector('.tbt');
+        if (tbtT && tbtT.textContent !== 'OCTC') tbtT.textContent = 'OCTC';
+        tbTrain.setAttribute('title', 'OCTC');
+      }
     }
+
+    /* 3) 활성 탭 상태 반영 */
     var id = scrId;
     if (!id) {
       var curOn = document.querySelector('section.screen.on');
       id = curOn ? curOn.id : '';
     }
     var isAnalysis = (id === 'sc-consult' || id === 'sc-history' || id === 'sc-thistory' || id === 'sc-result' || id === 'sc-tresult');
-    var isHome = (id === 'sc-title');
-    var isTrain = !isHome && !isAnalysis;
+    var isTrain = !isAnalysis;
     var bHome = $('ocvNavHome'), bOctc = $('ocvNavOctc'), bCons = $('ocvNavConsult');
-    if (bHome) bHome.classList.toggle('on', isHome);
+    if (bHome) bHome.classList.remove('on');
     if (bOctc) bOctc.classList.toggle('on', isTrain);
     if (bCons) bCons.classList.toggle('on', isAnalysis);
   }
-  document.addEventListener('opic:nav', function (e) {
-    syncDockIconsAndActive(e && e.detail && e.detail.id);
-  });
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(syncDockIconsAndActive, 0); });
-  } else {
-    setTimeout(syncDockIconsAndActive, 0);
-  }
 
-  /* ---- 버튼 바인딩 (기존 리스너 프록시) ---- */
+  /* ---- 버튼 동작 바인딩 ---- */
   function clickId(id) { var el = $(id); if (el) el.click(); }
   function openSettings() { clickId('btn-settings'); }
-  function openDate() { clickId('btn-ddmenu'); }
-  function openLearn() { clickId('btn-learn'); }
-  function openRecent() { clickId('btn-recent'); }
-  function openHistory() { clickId('btn-history'); }
+  function openLearn() {
+    if (window.renderLearnHub) { try { window.renderLearnHub(); } catch (e) {} }
+    if (window.navScreen) window.navScreen('sc-learn');
+    else clickId('btn-learn');
+  }
+  function openGoals() {
+    if (window.openGoalFeed) window.openGoalFeed();
+    else if (window.openGoalPopup) window.openGoalPopup();
+  }
+
   function getMockQuotaText() {
     var cap = 0;
     try { cap = (window.mockCap && window.mockCap.cap && window.mockCap.cap()) || 0; } catch (e) {}
@@ -31908,6 +31938,7 @@ window.OCV_ART = {
     var nextNo = Math.min(cap, Math.max(1, (Number(u) || 0) + 1));
     return nextNo + '/' + cap;
   }
+
   function confirmOpenExam() {
     if (isToss()) { clickId('btn-start'); return; }
     try {
@@ -31932,46 +31963,9 @@ window.OCV_ART = {
     }
   }
   window.confirmAndOpenMockExam = confirmOpenExam;
-  function openGoals() {
-    if (window.openGoalFeed) window.openGoalFeed();
-  }
-  function openWriteGoal() {
-    if (window.openGoalPopup) window.openGoalPopup();
-  }
-  function openTrack() {
-    if (window.renderConsult && window.navScreen) {
-      window.renderConsult('track');
-      window.navScreen('sc-consult');
-    }
-  }
-  function openConsult() {
-    if (window.renderConsult && window.navScreen) {
-      window.renderConsult('diag');
-      window.navScreen('sc-consult');
-    }
-  }
 
-  $('thvMobUser').onclick = openSettings;
-  $('thvMobSet').onclick = openSettings;
-  $('thvPcUser').onclick = openSettings;
-  $('thvPcSet').onclick = openSettings;
-  $('thvMobDday').onclick = openDate;
-  $('thvPcDday').onclick = openDate;
-  $('thvQDate').onclick = openDate;
-  $('thvQGoals').onclick = openGoals;
-  $('thvQRecent').onclick = openRecent;
-  $('thvQHistory').onclick = openHistory;
-  $('thvStreak').onclick = openTrack;
-  $('thvWriteGoal').onclick = openWriteGoal;
-  $('thvGoLearn').onclick = openLearn;
-  $('thvNavHome').onclick = function () { if (!sc.classList.contains('on') && window.navScreen) window.navScreen('sc-title'); };
-  $('thvNavOctc').onclick = openLearn;
-  $('thvNavMic').onclick = confirmOpenExam;
-  $('thvNavConsult').onclick = openConsult;
-  $('thvNavSet').onclick = openSettings;
   $('ocvNavHome').onclick = function () {
-    document.documentElement.classList.remove('shell');
-    if (window.navScreen) window.navScreen('sc-title');
+    openGoals();
   };
   $('ocvNavOctc').onclick = function () {
     var lrn = $('sc-learn');
@@ -31998,420 +31992,36 @@ window.OCV_ART = {
     }
   };
   $('ocvNavSet').onclick = openSettings;
-  $('thvOdariHit').onclick = function () {
-    if (window.odalOpen) window.odalOpen();
-  };
-  $('thvStars').onclick = function (e) {
-    e.stopPropagation();
-    openGoals();
-  };
-  $('thvPledgeBody').onclick = function () {
-    var g = window.latestMyGoal ? window.latestMyGoal() : null;
-    if (g && g.body) openGoals();
-    else openWriteGoal();
-  };
 
-  /* ---- PC 좌상단 로고 소스 결정 (어두운 배경용 공식 워드마크 우선) ---- */
-  function syncLogo() {
-    var img = $('thvPcLogoImg');
-    if (!img) return;
-    var wmDark = document.querySelector('#sc-login img.wm-dark');
-    var src = (wmDark && wmDark.getAttribute('src')) || '';
-    if (!src) {
-      var hm = $('hmLogo');
-      if (hm && hm.getAttribute('src')) src = hm.getAttribute('src');
+  /* PC #tabbar 의 '다짐'(data-tab="home") 클릭을 캡처 단계에서 가로채어 타이틀 이동 대신 다짐장을 즉시 오픈 */
+  document.addEventListener('click', function (e) {
+    if (isToss()) return;
+    var hb = e.target && e.target.closest ? e.target.closest('#tabbar .tb[data-tab="home"]') : null;
+    if (hb) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      openGoals();
     }
-    if (src && img.getAttribute('src') !== src) img.src = src;
-  }
+  }, true);
 
-  /* ---- 상태값 읽기 & 화면 갱신 ---- */
-  function getNick() {
-    try {
-      var g = window.goalsNick && window.goalsNick.current && window.goalsNick.current();
-      if (g) return String(g).trim();
-    } catch (e) {}
-    try {
-      var a = window.auth && window.auth.name && window.auth.name();
-      if (a) return String(a).trim();
-    } catch (e2) {}
-    try {
-      var s = window.store && window.store.s && window.store.s();
-      if (s && (s.userName || s.nick)) return String(s.userName || s.nick).trim();
-    } catch (e3) {}
-    return '';
-  }
-  function getGrade() {
-    try {
-      var s = window.store && window.store.s && window.store.s();
-      if (s && (s.targetGrade || s.goalGrade || s.targetLevel)) return String(s.targetGrade || s.goalGrade || s.targetLevel);
-    } catch (e) {}
-    return 'IH';
-  }
-  function getStreak() {
-    try {
-      if (window.studyTime && typeof window.studyTime.streak === 'function') return Math.max(0, +window.studyTime.streak() || 0);
-    } catch (e) {}
-    return 0;
-  }
-  function parseExamDate() {
-    var raw = '';
-    try { raw = (window.dday && window.dday.get && window.dday.get()) || ''; } catch (e) {}
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || '');
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
-  }
-
-  function starsSvgRow(rating) {
-    var r = Math.max(0, Math.min(5, Math.round(+rating || 0)));
-    var out = '';
-    for (var i = 1; i <= 5; i++) {
-      out += '<span class="thv-st' + (i <= r ? ' on' : '') + '">' + IC.star + '</span>';
-    }
-    return out + '<span class="thv-st-tx">' + r + '/5</span>';
-  }
-
-  function syncBanner() {
-    var w = $('thvWarn');
-    if (!w) return;
-    var parts = [];
-    var env = $('envWarn');
-    if (env && env.innerHTML && env.textContent.trim()) {
-      parts.push(env.innerHTML.replace(/→|->/g, '·'));
-    }
-    var cb = sc.querySelector('.hm .cloud-ban');
-    if (cb && cb.textContent.trim()) {
-      parts.push('<div class="thv-warn-bar">' + esc(cb.textContent.trim()) + '</div>');
-    }
-    if (parts.length) {
-      w.innerHTML = parts.join('');
-      w.style.display = 'block';
-    } else {
-      w.innerHTML = '';
-      w.style.display = 'none';
-    }
-  }
-
-  function paintThv() {
-    var use = !isToss();
-    sc.classList.toggle('thv-on', use);
-    if (!use) {
-      stopAnim();
-      return;
-    }
-
-    syncLogo();
-
-    var nick = getNick();
-    var initial = nick ? nick.charAt(0) : '나';
-    var grade = getGrade();
-    var nickDisp = nick ? nick + '님' : '회원님';
-
-    $('thvMobUser').textContent = initial;
-    $('thvPcAv').textContent = initial;
-    $('thvPcUserTx').textContent = nickDisp + ' · 목표 ' + grade;
-
-    var dDays = null, dTier = null, dDate = parseExamDate();
-    try {
-      if (window.dday && window.dday.days) dDays = window.dday.days();
-      if (window.dday && window.dday.tier && dDays != null) dTier = window.dday.tier(dDays);
-    } catch (e) {}
-
-    var dNumText = dTier ? dTier.t : 'D-day';
-    var dDateText = dDate ? (dDate.getFullYear() + '년 ' + (dDate.getMonth() + 1) + '월 ' + dDate.getDate() + '일 오픽 시험') : '시험일을 설정해 주세요';
-    var dDatePcText = dDate ? (dDate.getFullYear() + '년 ' + (dDate.getMonth() + 1) + '월 ' + dDate.getDate() + '일 오픽 정기시험') : '목표 시험일을 설정해 주세요';
-
-    $('thvMobDNum').textContent = dNumText;
-    $('thvMobDDate').textContent = dDateText;
-    $('thvMobDSub').textContent = nickDisp + ' · 목표 등급 ' + grade;
-
-    $('thvPcDNum').textContent = dNumText;
-    $('thvPcDDate').textContent = dDatePcText;
-    $('thvPcDSub').textContent = nickDisp + ' · 목표 등급 ' + grade + ' · 14일 완성 코스 진행 중';
-
-    var streak = getStreak();
-    $('thvStreakTx').textContent = streak + '일';
-    $('thvStreak').setAttribute('aria-label', '연속 학습 ' + streak + '일');
-
-    if (paintThv._wantMotion && !reduced && sc.classList.contains('on')) {
-      paintThv._wantMotion = false;
-      var dMatch = /^(D[-+])(\d+)$/.exec(dNumText);
-      if (dMatch || streak > 0) {
-        var dPre = dMatch ? dMatch[1] : '', dTarget = dMatch ? (+dMatch[2] || 0) : 0;
-        var tt0 = null, tdur = 720;
-        var stepThvNum = function (now) {
-          if (tt0 === null) tt0 = now;
-          var p = Math.min(1, (now - tt0) / tdur);
-          var e = p >= 1 ? 1 : (1 - Math.pow(1 - p, 3));
-          if (dMatch) {
-            var dvTxt = dPre + Math.round(dTarget * e);
-            $('thvMobDNum').textContent = dvTxt;
-            $('thvPcDNum').textContent = dvTxt;
-          }
-          if (streak > 0) {
-            $('thvStreakTx').textContent = Math.round(streak * e) + '일';
-          }
-          if (p < 1) requestAnimationFrame(stepThvNum);
-        };
-        requestAnimationFrame(stepThvNum);
-      }
-    }
-
-    var g = null;
-    try { g = window.latestMyGoal ? window.latestMyGoal() : null; } catch (e2) {}
-    var body = g && g.body ? String(g.body).replace(/\r/g, '').trim() : '';
-    var dayChip = $('thvDayChip');
-    var starsEl = $('thvStars');
-    var txEl = $('thvPledgeTx');
-
-    var curOdalDay = null;
-    try { if (window.odalPlan && typeof window.odalPlan.day === 'function') curOdalDay = window.odalPlan.day(); } catch (e0) {}
-    var dayVal = curOdalDay != null ? curOdalDay : ((g && g.day_no != null && g.day_no !== '') ? g.day_no : '');
-    if (dayVal === '' || dayVal == null) {
-      try { if (window.quest && window.quest.dayIndex) dayVal = window.quest.dayIndex(); } catch (e3) {}
-    }
-    if (dayVal !== '' && dayVal != null) {
-      dayChip.textContent = (+dayVal === 0) ? '첫날' : ('Day ' + dayVal);
-      dayChip.style.display = 'inline-flex';
-    } else {
-      dayChip.style.display = 'none';
-    }
-
-    if (body) {
-      txEl.textContent = body;
-      txEl.classList.remove('empty');
-      if (g && g.self_rating != null && g.self_rating > 0) {
-        starsEl.innerHTML = starsSvgRow(g.self_rating);
-        starsEl.style.display = 'inline-flex';
-      } else {
-        starsEl.innerHTML = '';
-        starsEl.style.display = 'none';
-      }
-    } else {
-      txEl.textContent = '오늘의 학습 다짐을 적고 오달이와 첫 문장부터 입을 열어 보세요.';
-      txEl.classList.add('empty');
-      starsEl.innerHTML = '';
-      starsEl.style.display = 'none';
-    }
-
-    syncBanner();
-    resizeCanvas();
-    if (sc.classList.contains('on')) startAnim();
-    else stopAnim();
-  }
-  window.paintTitleHome = paintThv;
-
-  /* ---- 책 읽는 오달이 움직이는 캔버스 배경 ---- */
-  var canvas = $('thvCanvas');
-  var ctx = canvas.getContext('2d');
-  var video = $('thvVideo');
-  var poster = new Image();
-  var posterReady = false;
-  var rafId = 0;
-  var lastDrawTs = 0;
-  var offTop = document.createElement('canvas');
-  var offTopCtx = offTop.getContext('2d');
-  var offBot = document.createElement('canvas');
-  var offBotCtx = offBot.getContext('2d');
-  var W = 0, H = 0, vw = 0, vh = 0, dpr = 1;
-  var reduced = false;
-  try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
-  function resizeCanvas() {
-    var rect = root.getBoundingClientRect();
-    var nw = Math.round(rect.width || window.innerWidth || 390);
-    var nh = Math.round(rect.height || window.innerHeight || 844);
-    var ndpr = Math.min(2, window.devicePixelRatio || 1);
-    if (nw === vw && nh === vh && ndpr === dpr && W > 0) return;
-    vw = nw; vh = nh; dpr = ndpr;
-    W = Math.max(1, Math.round(vw * dpr));
-    H = Math.max(1, Math.round(vh * dpr));
-    canvas.width = W;
-    canvas.height = H;
-    canvas.style.width = vw + 'px';
-    canvas.style.height = vh + 'px';
-    positionOdariHit();
-    drawBest();
-  }
-
-  function frameGeom(sw, sh) {
-    if (vw < 900) {
-      var refW = 780;
-      var unit = W / refW;
-      var scale = (W * 1.92) / sw;
-      var maxScale = (H * 0.62) / sh;
-      if (vw >= 560) scale = Math.min(scale, maxScale * 1.18);
-      var dw = Math.round(sw * scale);
-      var dh = Math.round(sh * scale);
-      var dx = Math.round(W - dw + 14 * unit);
-      var dy = Math.round(Math.max(115 * dpr, Math.min(H * 0.24, H - dh - 268 * dpr)));
-      return { mode: 'mob', dx: dx, dy: dy, dw: dw, dh: dh };
-    }
-    var pScale = Math.max(W / sw, H / sh);
-    var pdw = Math.round(sw * pScale);
-    var pdh = Math.round(sh * pScale);
-    var pdx = Math.round(W - pdw);
-    var pdy = Math.round(H - pdh);
-    return { mode: 'pc', dx: pdx, dy: pdh ? pdy : 0, dw: pdw, dh: pdh };
-  }
-
-  function positionOdariHit() {
-    var hit = $('thvOdariHit');
-    if (!hit) return;
-    var sw = (video && video.videoWidth) || 2560;
-    var sh = (video && video.videoHeight) || 1440;
-    var g = frameGeom(sw, sh);
-    // 오달이는 원본 16:9(2560x1440) 기준 대략 x: 0.74~0.94, y: 0.48~0.95 위치
-    var x1 = (g.dx + g.dw * 0.74) / dpr;
-    var y1 = (g.dy + g.dh * 0.48) / dpr;
-    var bw = (g.dw * 0.20) / dpr;
-    var bh = (g.dh * 0.47) / dpr;
-    hit.style.left = Math.max(0, Math.round(x1)) + 'px';
-    hit.style.top = Math.max(0, Math.round(y1)) + 'px';
-    hit.style.width = Math.max(60, Math.round(bw)) + 'px';
-    hit.style.height = Math.max(80, Math.round(bh)) + 'px';
-  }
-
-  function drawScene(src, sw, sh) {
-    if (!ctx || !W || !H || !sw || !sh) return;
-    ctx.imageSmoothingEnabled = true;
-    try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
-    ctx.fillStyle = '#BB5F67';
-    ctx.fillRect(0, 0, W, H);
-    var g = frameGeom(sw, sh);
-
-    if (g.mode === 'mob') {
-      var dx = g.dx, dy = g.dy, dw = g.dw, dh = g.dh;
-      if (dy > 0) {
-        offTop.width = dw; offTop.height = 1;
-        offTopCtx.drawImage(src, 0, 2, sw, 1, 0, 0, dw, 1);
-        ctx.drawImage(offTop, 0, 0, dw, 1, dx, 0, dw, dy + 4);
-        if (dx > 0) ctx.drawImage(offTop, 0, 0, 2, 1, 0, 0, dx + 2, dy + 4);
-        if (dx + dw < W) ctx.drawImage(offTop, dw - 2, 0, 2, 1, dx + dw - 2, 0, W - (dx + dw) + 2, dy + 4);
-      }
-      if (dx > 0) ctx.drawImage(src, 0, 0, 2, sh, 0, dy, dx + 2, dh);
-      ctx.drawImage(src, 0, 0, sw, sh, dx, dy, dw, dh);
-      var botY = dy + dh;
-      if (botY < H) {
-        offBot.width = dw; offBot.height = 1;
-        offBotCtx.drawImage(src, 0, sh - 3, sw, 1, 0, 0, dw, 1);
-        ctx.drawImage(offBot, 0, 0, dw, 1, dx, botY - 2, dw, H - botY + 2);
-        if (dx > 0) ctx.drawImage(offBot, 0, 0, 2, 1, 0, botY - 2, dx + 2, H - botY + 2);
-        if (dx + dw < W) ctx.drawImage(offBot, dw - 2, 0, 2, 1, dx + dw - 2, botY - 2, W - (dx + dw) + 2, H - botY + 2);
-      }
-      var tgrad = ctx.createLinearGradient(0, 0, 0, Math.round(H * 0.24));
-      tgrad.addColorStop(0, 'rgba(64, 24, 32, 0.22)');
-      tgrad.addColorStop(1, 'rgba(64, 24, 32, 0)');
-      ctx.fillStyle = tgrad;
-      ctx.fillRect(0, 0, W, Math.round(H * 0.24));
-    } else {
-      ctx.drawImage(src, 0, 0, sw, sh, g.dx, g.dy, g.dw, g.dh);
-    }
-  }
-
-  function drawBest() {
-    if (vw >= 900) return;
-    if (video && video.readyState >= 2 && video.videoWidth > 0) {
-      drawScene(video, video.videoWidth, video.videoHeight);
-    } else if (posterReady && poster.naturalWidth > 0) {
-      drawScene(poster, poster.naturalWidth, poster.naturalHeight);
-    }
-  }
-
-  function tick(ts) {
-    rafId = 0;
-    if (vw >= 900 || !sc.classList.contains('on') || !sc.classList.contains('thv-on') || document.hidden) return;
-    if (!lastDrawTs || ts - lastDrawTs >= 32) {
-      lastDrawTs = ts;
-      drawBest();
-    }
-    rafId = window.requestAnimationFrame(tick);
-  }
-
-  function startAnim() {
-    if (!sc.classList.contains('on') || !sc.classList.contains('thv-on') || document.hidden) return;
-    if (vw < 900) drawBest();
-    if (reduced) return;
-    try {
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) {}
-    if (vw < 900 && !rafId) rafId = window.requestAnimationFrame(tick);
-  }
-
-  function stopAnim() {
-    if (rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    try { video.pause(); } catch (e) {}
-  }
-
-  poster.onload = function () {
-    posterReady = true;
-    drawBest();
-  };
-  poster.src = 'media/odari-wide-room-poster.webp';
-
-  video.addEventListener('loadeddata', function () { positionOdariHit(); drawBest(); });
-  video.addEventListener('playing', function () {
-    positionOdariHit();
-    if (vw < 900 && sc.classList.contains('on') && sc.classList.contains('thv-on') && !rafId && !reduced) {
-      rafId = window.requestAnimationFrame(tick);
-    }
-  });
-
-  if (window.ResizeObserver) {
-    new ResizeObserver(function () {
-      if (sc.classList.contains('on') && sc.classList.contains('thv-on')) resizeCanvas();
-    }).observe(sc);
-  } else {
-    window.addEventListener('resize', resizeCanvas);
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stopAnim();
-    else if (sc.classList.contains('on') && sc.classList.contains('thv-on')) startAnim();
-  });
-
-  /* ---- 앱 이벤트 후킹 (실시간 동기화) ---- */
-  paintThv._wantMotion = true;
   document.addEventListener('opic:nav', function (e) {
-    if (e.detail && e.detail.id === 'sc-title') {
-      paintThv._wantMotion = true;
-      paintThv();
-    } else {
-      stopAnim();
-    }
+    syncTabsAndIcons(e && e.detail && e.detail.id);
   });
-  document.addEventListener('goal:updated', paintThv);
-  document.addEventListener('app:signedin', function () { setTimeout(paintThv, 500); });
-  window.addEventListener('storage', paintThv);
-
-  function hookFn(obj, name) {
-    if (!obj || typeof obj[name] !== 'function' || obj[name].__thvWrapped) return;
-    var orig = obj[name];
-    var wrapped = function () {
-      var res = orig.apply(this, arguments);
-      try { paintThv(); } catch (e) {}
-      return res;
-    };
-    wrapped.__thvWrapped = true;
-    obj[name] = wrapped;
+  document.addEventListener('opic:mode', function () {
+    var tbiT = document.querySelector('#tabbar .tb[data-tab="train"] .tbi');
+    if (tbiT) delete tbiT.dataset.ocHouseApplied;
+    syncTabsAndIcons();
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(syncTabsAndIcons, 0);
+      setTimeout(syncTabsAndIcons, 300);
+    });
+  } else {
+    setTimeout(syncTabsAndIcons, 0);
+    setTimeout(syncTabsAndIcons, 300);
   }
-
-  function installHooks() {
-    hookFn(window.dday, 'paint');
-    hookFn(window, 'paintHello');
-    hookFn(window, 'paintHomeGoal');
-    hookFn(window, 'switchHomeMode');
-  }
-
-  installHooks();
-  setTimeout(function () { installHooks(); paintThv(); }, 0);
-  setTimeout(function () { installHooks(); paintThv(); }, 600);
-  setInterval(function () {
-    if (sc.classList.contains('on') && sc.classList.contains('thv-on')) paintThv();
-  }, 60000);
-  paintThv();
 })();
 
 /* ===== 96f_track.js ===== */
@@ -32631,7 +32241,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + 'html.rp2-on{--r2bg:#F7F8FA;--r2card:#FFFFFF;--r2tx:#20213B;--r2mut:#5B6775;--r2pp:#5F569E;--r2ln:#ECEBF3;--r2ln2:#ECEBF3;--r2trk:#ECEEF3;--r2bar:#DCE0EA;--r2day:#20213B}'
     + 'html.rp2-on:not([data-theme="light"]){--r2bg:var(--bg);--r2card:var(--panel);--r2tx:var(--tx);--r2mut:var(--mut);--r2pp:var(--ac);--r2ln:var(--line);--r2ln2:var(--line);--r2trk:var(--line);--r2bar:rgba(255,255,255,.22);--r2day:#ECEAF8;--r2al:var(--tx)}'
     + 'html[data-theme="light"] .rp2 .r2-cd,html[data-theme="light"] .rp2 .r2-sd{border:1px solid #ECEBF3!important;border-radius:16px!important;box-shadow:0 10px 28px -20px rgba(32,33,59,.16),0 1px 3px rgba(32,33,59,.04)!important}'
-    + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0 0 48px!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
+    + 'html.rp2-on .appbg{display:none!important}@media(min-width:900px){html.rp2-on .wrap{max-width:none!important;padding:0!important;margin:0!important}html.rp2-on #sc-consult{max-width:none!important}}'
     + '.rp2{color:var(--r2tx);letter-spacing:-.2px;box-sizing:border-box}.rp2 *{box-sizing:border-box}'
     + 'html .rp2 :is(h1,h2,h3,p){margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none}'
     + 'html .rp2 button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}'
@@ -32651,7 +32261,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '#rp2Top .r2-me img{width:32px;height:32px;border-radius:50%;display:block;object-fit:cover}'
     + '.rp2 .r2-ico,#rp2Top .r2-ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}'
     /* 본문 (PC) */
-    + '.rp2{zoom:var(--r2z,1);margin-left:var(--r2ml,0px);width:' + W0 + 'px;padding:96px 28px 48px}'
+    + '.rp2{zoom:var(--r2z,1);margin-left:var(--r2ml,0px);width:' + W0 + 'px;padding:96px 28px 24px}'
     + '.rp2 .r2-cd{background:var(--r2card);border:1.5px solid var(--r2ln2);border-radius:6px;min-width:0}'   /* 49차 4: 위 박스 4개와 같은 테두리 */
     + '.rp2 .r2-cd h3{font-size:23px;font-weight:700;letter-spacing:-.4px}.rp2d .r2-cd h3{font-size:24.33px}'
     + '.rp2 .r2-dsc{margin:10px 0 0;font-size:14.5px;color:var(--r2mut);line-height:1.5;word-break:keep-all}'
@@ -32669,7 +32279,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-lgd span{display:inline-flex;align-items:center;gap:8px}'
     + '.rp2 .r2-lgd i{width:14px;height:14px;border-radius:2px;display:inline-block;flex:none}.rp2 .r2-lgd i.r2-alsw{background:linear-gradient(90deg,#2E2F45,#4D4E66)}html.rp2-on:not([data-theme="light"]) .rp2 .r2-lgd i.r2-alsw{background:var(--tx)}'
     /* 진단 리포트 (사진2 레이아웃 + 사진1 컬러 통일 + 사진3 오픽 실력 균형도 · 최상단 여백 1행 축소) */
-    + '.rp2.rp2d{padding-top:20px;padding-bottom:40px}'
+    + '.rp2.rp2d{padding-top:20px;padding-bottom:24px}'
     + 'html.shell-consult .rp2.rp2d,html.shell-consult .rp2.rp2t{padding-top:20px!important}'
     + '.rp2 .r2-dg-hdr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}'
     + 'html .rp2 .r2-dg-btn{height:40px;padding:0 17px;border-radius:10px;background:#171923;color:#FFFFFF;font-size:13.5px;font-weight:750;letter-spacing:-.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}'
@@ -32759,7 +32369,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-dg-empty{flex:1;min-height:176px;margin-top:14px;border:1px dashed #DFE2EA;border-radius:12px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#8C93A0;text-align:center;padding:16px}'
     + '.rp2 .r2-dg-foot{margin-top:16px;font-size:12px;font-weight:500;color:#8C93A0}'
     /* 학습 추적 (최상단 여백 1행 축소) */
-    + '.rp2.rp2t{padding-top:20px;padding-bottom:34px}'
+    + '.rp2.rp2t{padding-top:20px;padding-bottom:24px}'
     + '.rp2 .r2-tk-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}'
     + '.rp2 .r2-tk-h1{font-size:28px;font-weight:800;letter-spacing:-.85px;line-height:1.22;color:#171923;display:flex;align-items:center;gap:8px}'
     + 'html.rp2-on:not([data-theme="light"]) .rp2 .r2-tk-h1{color:var(--tx)}'
@@ -32902,11 +32512,11 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 g.r2-rgrid.grow-ready .r2-dr{stroke-dasharray:1 1;stroke-dashoffset:1}.rp2 g.r2-rgrid.grow-ready.grow-in .r2-dr{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.22,.65,.25,1) var(--r2d,0ms)}'
     + '@media(prefers-reduced-motion:reduce){.rp2 g.r2-rgrid .r2-dr{stroke-dasharray:none!important}.rp2 .grow-ready,.rp2 .r2-p3rad-user,.rp2 .r2-dg-lpath,.rp2 .r2-dg-larea,.rp2 .r2-dg-btrk i{transition:none!important;transform:none!important;opacity:1!important;clip-path:none!important;-webkit-clip-path:none!important}}'
     /* ---------- 폰 (900px 미만): 한 줄로 쌓기 · 우측 범람 0px 고정 · 최상단 여백 1행 축소 · 말발굽만 +5% ---------- */
-    + '@media(min-width:700px) and (max-width:899.98px){.rp2{margin:0!important;width:100%!important;padding:8px 0 32px!important}}'
+    + '@media(min-width:700px) and (max-width:899.98px){.rp2{margin:0!important;width:100%!important;padding:8px 0 4px!important}}'
     + '@media(max-width:899.98px){'
     + 'html.rp2-on #sc-consult>.ghead{margin-bottom:14px!important}'
     + 'html.rp2-on #sc-consult #cBody{margin-top:0!important;width:100%;max-width:100%}'
-    + '.rp2{zoom:1;margin:0;width:100%;max-width:100%;padding:6px 0 32px}'
+    + '.rp2{zoom:1;margin:0;width:100%;max-width:100%;padding:6px 0 4px}'
     + '.rp2 .r2-cd{width:100%;max-width:100%;min-width:0}'
     + '.rp2 .r2-cd h3{font-size:15.93px}.rp2d .r2-cd h3{font-size:17.26px}'
     + '.rp2 .r2-dsc{font-size:12px;margin-top:6px}'
@@ -32915,7 +32525,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.rp2 .r2-num{font-size:17px;letter-spacing:-.4px}.rp2 .r2-num i{font-size:12px;letter-spacing:-.1px}'
     + '.rp2 .r2-kv small{font-size:12px;margin-bottom:8px}.rp2 .r2-kv .r2-num{font-size:17px}'
     + '.rp2 .r2-lgd{font-size:12px;gap:4px 16px}.rp2 .r2-lgd span{gap:6px}.rp2 .r2-lgd i{width:10px;height:10px}'
-    + '.rp2.rp2d{padding-top:6px;padding-bottom:32px}'
+    + '.rp2.rp2d,.rp2.rp2t{padding-top:6px;padding-bottom:4px}'
     + 'html.shell-consult .rp2.rp2d,html.shell-consult .rp2.rp2t{padding-top:6px!important}'
     + '.rp2 .r2-dg-hdr{width:100%;justify-content:space-between;margin-top:6px}'
     + 'html .rp2 .r2-dg-btn{height:36px;padding:0 14px;font-size:12.5px;border-radius:9px}'
@@ -37714,11 +37324,13 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (!(window.quest && window.quest.data)) return;
     /* 2026-11-25 상담실을 막 끝낸 직후 · 첫날 사용법 안내가 끝나기 전에는 저절로 띄우지 않는다 */
     if (window.__consultJust || window.__obStep || (window.quest.obDone && !window.quest.obDone())) return;
-    var t = $('sc-title'); if (!t || !t.classList.contains('on')) return;
+    var t = $('sc-learn') || $('sc-title');
+    var onHome = !!(($('sc-learn') && $('sc-learn').classList.contains('on')) || ($('sc-title') && $('sc-title').classList.contains('on')));
+    if (!t || !onHome) return;
     var m = $('qsMask'); if (!m) return;
     expiredShown = true; paywall('', {});
   }
-  document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-title') { paintBanner(); setTimeout(maybeExpiredPopup, 400); } });
+  document.addEventListener('opic:nav', function (e) { if (e.detail && (e.detail.id === 'sc-title' || e.detail.id === 'sc-learn')) { paintBanner(); setTimeout(maybeExpiredPopup, 400); } });
   document.addEventListener('opic:license', function () { setTimeout(maybeExpiredPopup, 400); });
   document.addEventListener('click', function (e) {
     if (!(e.target && e.target.id === 'setUpgrade')) return;
@@ -39377,7 +38989,8 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var P = window.ttsPack; tries = tries || 0;
     var tossM = !!(window.MODE_KEYS && window.MODE_KEYS.isToss()), need = tossM ? 'toss' : 'core';   /* 오캔토스 탭이면 토스 음성(toss.pack) */
     if (vpAsked || vpBusy || window.__vpAuto || !P || !P.wanted() || P.has(need)) return;   /* 2026-11-16 동의 관문이 자동으로 받는 중이면 묻지 않는다 (79k_consent) */
-    var title = $('sc-title'); if (!title || !title.classList.contains('on')) return;
+    var onHome = !!(($('sc-learn') && $('sc-learn').classList.contains('on')) || ($('sc-title') && $('sc-title').classList.contains('on')));
+    if (!onHome) return;
     if (!P.ready() || window.cloudBooting || document.querySelector('.mask.on, #qsSpot.on')) {   /* 첫날 안내(스포트라이트) 중에는 기다린다 */ if (tries < 20) setTimeout(function () { voicePackPopup(tries + 1); }, 3000); return; }
     vpAsked = true;
     popup('<button class="mx" type="button" id="vpX" aria-label="닫기"></button>' + mk('영어 음성')
@@ -39398,7 +39011,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       });
     };
   }
-  document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-title') setTimeout(voicePackPopup, 3500); });
+  document.addEventListener('opic:nav', function (e) { if (e.detail && (e.detail.id === 'sc-title' || e.detail.id === 'sc-learn')) setTimeout(voicePackPopup, 3500); });
 
   /* ================= 모의고사 AI 채점 (DeepSeek · Supabase Edge Function “grade”) ================= */
   function aiEnabled() { return !!(window.cloud && window.cloud.enabled && window.cloud.sb); }
@@ -40463,7 +40076,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   }
   function cheer(after) {
     /* 2026-12-05 48차 3 사용자 지시: 규격(.ocp) 적용 · "응원합니다!" 보라 그라데이션 유지 · 확인은 아래 줄 오른쪽 */
-    popup('<div class="ocp-in"><h3 class="ocp-t gcheer">응원합니다!</h3><p class="ocp-b">오른쪽 아래 “목표”에서\n다른 학습자의 다짐도 볼 수 있어요.</p></div>'
+    popup('<div class="ocp-in"><h3 class="ocp-t gcheer">응원합니다!</h3><p class="ocp-b">“다짐” 탭에서 날짜별 나의 다짐과\n달성 별점을 언제든 볼 수 있어요.</p></div>'
       + '<div class="ocp-ft"><span></span><button type="button" id="glOk">확인</button></div>', { cls: 'ocp' });
     var md = document.querySelector('#upMask .modal'); if (md) md.classList.add('ocp-short');   /* 제목 1줄 + 본문 2줄 = 289px */
     $('glOk').onclick = function () { popupClose(); if (after) setTimeout(after, 300); };
@@ -40702,20 +40315,11 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   document.addEventListener('opic:nav', function (e) { if (e.detail && e.detail.id === 'sc-title') paintHomeGoal(); });
   paintHomeGoal(); setTimeout(paintHomeGoal, 400);
 
-  /* ---------- “목표” FAB (미션 FAB 위) ---------- */
+  /* ---------- “다짐” FAB 폐기: 하단 · 좌측 “다짐” 탭으로 통합 (2026-12-23 ocan-v132) ---------- */
   var fab = document.createElement('button');
-  fab.className = 'fab goalfab'; fab.id = 'goalFab'; fab.style.display = 'none'; fab.title = '나의 다짐 기록';
+  fab.className = 'fab goalfab'; fab.id = 'goalFab'; fab.style.display = 'none'; fab.hidden = true; fab.title = '나의 다짐 기록';
   fab.innerHTML = '<span>다짐</span>';
-  document.body.appendChild(fab);
   fab.onclick = openFeed;
-  var origRefresh = window.refreshMission;
-  window.refreshMission = function () {
-    if (origRefresh) origRefresh();
-    var mis = $('misFab'); if (!mis) return;
-    fab.style.display = mis.style.display === 'none' ? 'none' : '';
-  };
-  setTimeout(function () { window.refreshMission(); }, 600);
-  document.addEventListener('app:signedin', function () { setTimeout(function () { window.refreshMission(); }, 2500); });
 
   /* ---------- CSS ---------- */
   var css = document.createElement('style');
@@ -40806,15 +40410,12 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   /* ================= 스타일 ================= */
   var css = document.createElement('style');
   css.textContent = ''
-    /* 홈 FAB (얼빡1) */
-    + '.odfab{position:fixed;right:20px;bottom:150px;width:' + FACE + 'px;height:' + FACE + 'px;z-index:55;cursor:pointer;background:none;border:0;padding:0;transition:bottom .22s cubic-bezier(.22,1,.36,1),right .22s cubic-bezier(.22,1,.36,1),width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.4,0,.2,1)}'
-    + '@media (max-width:560px){.odfab{right:14px;bottom:138px;width:54px;height:54px}}'
-    + 'html.storeapp .odfab{bottom:calc(150px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))}'
-    + '.odfab.solo{bottom:12px}@media (max-width:560px){.odfab.solo{bottom:8px}}html.storeapp .odfab.solo{bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))}'
-    + '.odfab .odface,.odfab .odx{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}'
-    + '.odfab .odface svg{width:100%;height:100%;display:block;transform:scaleX(-1);filter:drop-shadow(0 14px 18px rgba(20,22,32,.22))}'
-    + '.odfab .odx{opacity:0;pointer-events:none}.odfab .odx i{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 4px 8px rgba(32,33,59,.28),0 10px 26px rgba(32,33,59,.14);display:grid;place-items:center}.odfab .odx svg{width:20px;height:20px}'
-    + '@media (max-width:560px){.odfab .odx i{width:46px;height:46px}.odfab .odx svg{width:18px;height:18px}}'
+    /* 홈 FAB (얼빡1: 전 페이지 54x54 · 우하단 통합 고정) */
+    + '.odfab{position:fixed;right:18px;bottom:18px;width:54px;height:54px;z-index:55;cursor:pointer;background:none;border:0;padding:0;margin:0;transition:bottom .22s cubic-bezier(.22,1,.36,1),right .22s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.4,0,.2,1)}'
+    + '@media (max-width:899.98px){.odfab{right:16px;bottom:calc(84px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));width:54px;height:54px}}'
+    + '.odfab .odface,.odfab .odx{position:absolute;inset:0;width:54px;height:54px;display:grid;place-items:center;transition:opacity .2s}'
+    + '.odfab .odface svg{width:54px;height:54px;display:block;transform:scaleX(-1);filter:drop-shadow(0 12px 16px rgba(20,22,32,.20))}'
+    + '.odfab .odx{opacity:0;pointer-events:none}.odfab .odx i{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 4px 8px rgba(32,33,59,.28),0 10px 26px rgba(32,33,59,.14);display:grid;place-items:center}.odfab .odx svg{width:19px;height:19px}'
     + '.odfab.spin{animation:odspin .6s cubic-bezier(.3,0,.2,1) 1}@keyframes odspin{from{transform:rotate(-360deg) scale(.3);opacity:0}35%{opacity:1}to{transform:rotate(0) scale(1);opacity:1}}'
     + '.odfab.open{transform:rotate(360deg)}.odfab.open .odface{opacity:0;pointer-events:none}.odfab.open .odx{opacity:1;pointer-events:auto}'
     /* 학습교재 미니 말풍선 */
@@ -40826,9 +40427,12 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.odhint.lime{background:#D9EDB6}.odhint.lime::after{background:#D9EDB6}'
     /* 대화 패널 */
     + '.oddim{position:fixed;left:0;right:0;top:-120vh;bottom:-120vh;background:rgba(20,22,32,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:54}.oddim.on{opacity:1;pointer-events:auto}'
+    + '.oddim.coach-nodim,.oddim.on.coach-nodim{opacity:0!important;background:transparent!important;pointer-events:none!important}'
     + '.odpanel{position:fixed;right:20px;bottom:243px;width:' + PANEL_W + 'px;height:' + PANEL_H + 'px;background:#fff;border-radius:28px;box-shadow:0 24px 60px rgba(10,10,30,.35);z-index:56;display:flex;flex-direction:column;overflow:visible;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);font-family:var(--font,inherit);color:#1b1d26;text-align:left;user-select:text;-webkit-user-select:text}'
     + '.odpanel.on{opacity:1;transform:none;pointer-events:auto}'
-    + '.odpanel .odhd{position:relative;display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:12px;margin:0;padding:20px 24px 12px;border-radius:28px 28px 0 0}'
+    + '.odpanel.is-dragging{transition:none!important}'
+    + '.odpanel .odhd{position:relative;display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:12px;margin:0;padding:20px 24px 12px;border-radius:28px 28px 0 0;cursor:grab;touch-action:none}'
+    + '.odpanel.is-dragging .odhd{cursor:grabbing}'
     + '.odpanel .odhd img{height:15.4px;width:auto;max-width:none;margin:0;display:block}.odpanel .odhd span{font-size:13.5px;font-weight:700;color:#3a3d55;letter-spacing:-.01em}'
     + '.odpanel .odqm{width:18px;height:18px;min-width:0;min-height:0;flex:none;border-radius:50%;border:1.5px solid #b9bcd3;background:#fff;color:#6b6f8a;font-size:11px;font-weight:700;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center;margin-left:-4px;font-family:inherit}'
     + '.odpanel .odtip{display:none;position:absolute;left:24px;top:46px;background:#20213B;color:#fff;font-size:12.5px;line-height:1.5;padding:9px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(10,10,30,.25);max-width:260px;z-index:5;font-weight:400}'
@@ -41442,6 +41046,57 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
 
   /* ================= 패널 ================= */
   var fab, dim, panel, logEl, inp, tabsEl, open = false, curDay = null, hourTimer = null;
+  var customPos = null, dragInfo = null;
+  function clampDragPos(left, top, w, h) {
+    var W = window.innerWidth || 390, H = window.innerHeight || 844;
+    /* 페이지 경계 밖으로도 자유롭게 이동 가능 (최소 52px 헤더 손잡이만 화면 안에 유지) */
+    var minL = -(w - 52), maxL = W - 52;
+    var minT = -18, maxT = H - 44;
+    return {
+      left: Math.round(Math.max(minL, Math.min(maxL, left))),
+      top: Math.round(Math.max(minT, Math.min(maxT, top)))
+    };
+  }
+  function bindHeaderDrag() {
+    var hd = panel && panel.querySelector('.odhd');
+    if (!hd) return;
+    hd.addEventListener('pointerdown', function (e) {
+      if (!open) return;
+      if (e.button != null && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('button, a, input, textarea, .odtip')) return;
+      var r = panel.getBoundingClientRect();
+      dragInfo = {
+        id: e.pointerId,
+        sx: e.clientX,
+        sy: e.clientY,
+        sl: r.left,
+        st: r.top,
+        w: r.width,
+        h: r.height
+      };
+      panel.classList.add('is-dragging');
+      try { hd.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    hd.addEventListener('pointermove', function (e) {
+      if (!dragInfo || e.pointerId !== dragInfo.id) return;
+      var dx = e.clientX - dragInfo.sx, dy = e.clientY - dragInfo.sy;
+      var cl = clampDragPos(dragInfo.sl + dx, dragInfo.st + dy, dragInfo.w, dragInfo.h);
+      customPos = cl;
+      panel.style.right = 'auto';
+      panel.style.bottom = 'auto';
+      panel.style.left = cl.left + 'px';
+      panel.style.top = cl.top + 'px';
+    });
+    var endDrag = function (e) {
+      if (!dragInfo || (e && e.pointerId != null && e.pointerId !== dragInfo.id)) return;
+      try { if (e && e.pointerId != null) hd.releasePointerCapture(e.pointerId); } catch (err) {}
+      dragInfo = null;
+      if (panel) panel.classList.remove('is-dragging');
+    };
+    hd.addEventListener('pointerup', endDrag);
+    hd.addEventListener('pointercancel', endDrag);
+  }
   function build() {
     if (fab) return;
     fab = document.createElement('button'); fab.className = 'odfab'; fab.id = 'odalFab'; fab.type = 'button'; fab.title = '과외쌤 오달이한테 질문하기'; fab.style.display = 'none';
@@ -41453,6 +41108,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       + '<div class="odinp"><div class="odbar"><textarea id="odIn" placeholder="메시지 입력" rows="1" enterkeyhint="send"></textarea><button type="button" id="odSend" aria-label="보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div></div>';
     document.body.appendChild(dim); document.body.appendChild(panel); document.body.appendChild(fab);
     logEl = $('odLog'); inp = $('odIn'); tabsEl = $('odTabs');
+    bindHeaderDrag();
     fab.onclick = function () { if (open) { close(); return; } tryOpen(); };
     dim.onclick = close;
     $('odQm').onclick = function (e) { e.stopPropagation(); syncTip(); $('odTip').classList.toggle('on'); };
@@ -41534,25 +41190,41 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   /* FAB 위치: “목표” 위, 간격은 목표~미션 간격과 같게 + 14px */
   var baseH = window.innerHeight;
   var TOUCH = (navigator.maxTouchPoints || 0) > 1;   /* 아이패드(UA 는 Macintosh)도 키패드가 올라오므로 폰과 같은 분기 */
+  function syncCoachDimMode() {
+    if (!dim) return;
+    var cc = $('sc-coach');
+    var inCoach = !!(cc && cc.classList.contains('on'));
+    dim.classList.toggle('coach-nodim', inCoach);
+  }
   function place() {
     if (!fab) return;
-    var g = $('goalFab'), m = $('misFab'), H = window.innerHeight, W = window.innerWidth;
-    if (fab.classList.contains('solo') || document.documentElement.classList.contains('shell')) { fab.style.bottom = fab.style.right = ''; }   /* 하단 탭/기둥 화면 및 컨설팅·교재는 CSS 위치 + 빠른 하강 트랜지션 사용 */
-    else if (g && m && g.offsetWidth && m.offsetWidth) {
-      var gr = g.getBoundingClientRect(), mr = m.getBoundingClientRect(), gap = Math.max(8, gr.top - mr.bottom);
-      fab.style.bottom = Math.round(H - gr.top + gap - 6) + 'px'; fab.style.right = Math.round(W - gr.right) + 'px';
-    } else {
-      fab.style.bottom = fab.style.right = '';
-    }
+    /* 모든 페이지에서 CSS 단일 좌표/크기만 사용 (JS 인라인 좌표 완전 제거) */
+    fab.style.bottom = '';
+    fab.style.right = '';
+    fab.style.width = '';
+    fab.style.height = '';
+    syncCoachDimMode();
+    var H = window.innerHeight, W = window.innerWidth;
     var fr = fab.getBoundingClientRect();
-    var w = Math.min(W >= 769 ? 560 : PANEL_W, W - 24 - TAB_W), bottom = fab.offsetWidth ? Math.round(H - fr.top + 14) : 243;   /* 2026-11-26 넓은 화면(769px~): 자유 질문 창 560px (동의 화면과 같은 폭) */
-    var h = Math.min(PANEL_H, H - bottom - 12);
-    /* 폰 키패드가 올라오면: 대화창을 화면 맨 아래(키패드 바로 위)로 붙이고, 그 아래 버튼들은 키패드에 가려지게 */
+    var w = Math.min(W >= 769 ? 560 : PANEL_W, W - 24 - TAB_W);
+    var bottom = fab.offsetWidth ? Math.round(H - fr.top + 12) : 92;
+    var h = Math.min(PANEL_H, Math.max(260, H - bottom - 12));
     if (H > baseH) baseH = H;
     var vv = window.visualViewport, vh = vv ? vv.height : H, vtop = vv ? vv.offsetTop : 0;
-    panel.style.width = w + 'px'; panel.style.right = (W <= 560 ? 12 : 20) + 'px';
-    if (open && (W <= 560 || TOUCH) && document.activeElement === inp && (vh < H - 120 || H < baseH - 120)) {   /* 폰·태블릿: PC 는 늘 버튼 위 제자리 */
-      /* 키패드가 올라옴: 대화창 아래 끝을 키패드 바로 위(8px)에 붙이고, 높이는 보이는 영역 안으로. 아래 버튼들은 키패드에 가려짐 */
+    panel.style.width = w + 'px';
+    if (open && customPos) {
+      var cl = clampDragPos(customPos.left, customPos.top, w, h);
+      customPos = cl;
+      panel.style.height = h + 'px';
+      panel.style.right = 'auto';
+      panel.style.bottom = 'auto';
+      panel.style.left = cl.left + 'px';
+      panel.style.top = cl.top + 'px';
+      return;
+    }
+    panel.style.left = '';
+    panel.style.right = (W <= 560 ? 12 : 18) + 'px';
+    if (open && (W <= 560 || TOUCH) && document.activeElement === inp && (vh < H - 120 || H < baseH - 120)) {
       var kh = Math.min(PANEL_H, Math.round(vh) - 16);
       panel.style.top = Math.round(vtop + vh - 8 - kh) + 'px'; panel.style.bottom = 'auto'; panel.style.height = kh + 'px';
     } else {
@@ -41560,23 +41232,22 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     }
   }
   function showFab(on) { if (!fab) return; var vis = on || open; fab.style.display = vis ? 'block' : 'none'; if (vis) eyesStart(); else eyesStop(); if (on) { place(); setTimeout(function () { place(); paintNote(); }, 240); } if (!vis) hideHint(); paintNote(); }
-  /* 목표 FAB 와 같은 조건으로 보이기 */
+  /* 전 페이지 통합 오달이 FAB 노출 판정 (다짐 FAB 의존 제거 · 공부방 1·2·3교시 포함) */
+  var FAB_SCREENS = {
+    'sc-learn': 1, 'sc-coach': 1, 'sc-consult': 1, 'sc-result': 1, 'sc-history': 1,
+    'sc-guide': 1, 'sc-exp': 1, 'sc-focus': 1, 'sc-listen': 1, 'sc-custom': 1,
+    'sc-wrong': 1, 'sc-freeres': 1, 'sc-title': 1, 'sc-ttrain': 1, 'sc-tvoc': 1,
+    'sc-tresult': 1, 'sc-thistory': 1
+  };
   var origRefresh = window.refreshMission;
   window.refreshMission = function () {
     if (origRefresh) origRefresh();
-    var g = $('goalFab'), on = !!(g && g.style.display !== 'none');
-    if (on && window.quest && window.quest.obDone && !window.quest.obDone() && !flying) on = false;   /* 온보딩(첫날 안내) 중엔 숨김 */
-    if (on && window.innerWidth <= 560) { var ex = $('sc-exp'); if (ex && ex.classList.contains('on')) on = false; }   /* 모바일 필수표현 화면에선 숨김 */
-    if (on) { var qz = $('sc-quiz'); if (qz && qz.classList.contains('on')) on = false; }   /* 퀴즈 화면에선 숨김 (2026-12-04 훈련 화면 sc-drill 삭제) */
-    if (on) { var cc = $('sc-coach'); if (cc && cc.classList.contains('on')) on = false; }   /* 2026-11-13 오달이 코칭 화면에선 숨김 */
-    /* 2026-10-29: 전략·개인 맞춤 컨설팅엔 미션·목표 버튼이 없다 → 오달이만, 미션 버튼 자리에 */
-    var cs = $('sc-consult'), solo = !!(cs && cs.classList.contains('on'));
-    if (solo) {
-      var hasNm = !!((window.store && window.store.s().userName) || (window.auth && window.auth.name && window.auth.name()));
-      on = hasNm && !document.querySelector('.mask.on') && !(window.quest && window.quest.obDone && !window.quest.obDone());
-    }
-    var tt = $('sc-title'), soloT = !!(tt && tt.classList.contains('on'));   /* 2026-12-13 타이틀 홈: 다짐 FAB 를 없애고 오달이 FAB 단독 (컨설팅과 같은 54px · 같은 우측 좌표) */
-    if (fab) fab.classList.toggle('solo', solo || soloT);
+    var curEl = document.querySelector('section.screen.on');
+    var curId = curEl ? curEl.id : '';
+    var hasNm = !!((window.store && window.store.s && window.store.s().userName) || (window.auth && window.auth.name && window.auth.name()));
+    var obActive = !!(window.__obStep || (window.quest && window.quest.obDone && !window.quest.obDone() && !flying));
+    var on = !!(hasNm && !obActive && FAB_SCREENS[curId]);
+    if (fab) fab.classList.remove('solo');
     showFab(on);
   };
 
@@ -41588,14 +41259,14 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     openPanel();
   }
   function openPanel() {
-    open = true; syncTip(); hideHint(); paintNote(); fab.classList.add('open'); dim.classList.add('on'); place(); panel.classList.add('on');
+    open = true; customPos = null; dragInfo = null; syncCoachDimMode(); syncTip(); hideHint(); paintNote(); fab.classList.add('open'); dim.classList.add('on'); place(); panel.classList.add('on');
     setTimeout(function () { ensureToday(); eyesStart(); if (inp && window.innerWidth > 560 && !TOUCH) inp.focus(); }, 300);
     clearInterval(hourTimer); hourTimer = setInterval(function () { prune(); if (!isPass14() && !D.stamps.length && D.queue.length) flushQueue(); }, 30000);
     document.dispatchEvent(new CustomEvent('opic:odal', { detail: { open: true } }));
   }
   function close() {
     hideOdalCopyMini();
-    open = false; fab.classList.remove('open'); dim.classList.remove('on'); panel.classList.remove('on');  paintNote(); if (fab.style.display === 'none') eyesStop(); clearInterval(hourTimer); hourTimer = null;
+    open = false; customPos = null; dragInfo = null; if (panel) { panel.classList.remove('is-dragging'); panel.style.left = ''; } fab.classList.remove('open'); dim.classList.remove('on', 'coach-nodim'); panel.classList.remove('on'); paintNote(); if (fab.style.display === 'none') eyesStop(); clearInterval(hourTimer); hourTimer = null;
     var t = $('odTip'); if (t) t.classList.remove('on');
     if (window.refreshMission) window.refreshMission();
     document.dispatchEvent(new CustomEvent('opic:odal', { detail: { open: false } }));
@@ -41829,7 +41500,10 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function init() {
     build(); hangWatch();
     setTimeout(function () { if (window.refreshMission) window.refreshMission(); }, 700);
-    document.addEventListener('opic:nav', function () { if (open) close(); });
+    document.addEventListener('opic:nav', function () {
+      if (open) close();
+      if (window.refreshMission) setTimeout(window.refreshMission, 0);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
@@ -50314,7 +49988,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   css.textContent = ''
     + '#sc-coach{--coach-top:env(safe-area-inset-top,0px);background:#FFFFFF;color:#1F1F1F;word-break:keep-all;-webkit-user-select:none;-webkit-touch-callout:none;user-select:none}#sc-coach.on{display:block;animation:none}html.coach-immersive #sc-coach{--coach-top:max(var(--status-h,0px),var(--safe-top,0px),env(safe-area-inset-top,0px))}'
     + '#sc-coach.on::after{content:"";position:fixed;left:0;right:0;bottom:0;height:max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px));background:#FFFFFF;z-index:10;pointer-events:none}'
-    + '#sc-coach .obph{max-width:430px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:16px 22px calc(28px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));background:#FFFFFF;box-sizing:border-box}'
+    + '#sc-coach .obph{max-width:430px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:16px 22px calc(18px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));background:#FFFFFF;box-sizing:border-box}'
     + 'html body #sc-coach .obph .obtop{display:flex;align-items:center;gap:14px;height:54px;flex:none;background:transparent;margin:-16px -22px 0;padding:0 18px;border-bottom:1px solid transparent;box-shadow:none;position:sticky;top:0;z-index:9;transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease}'
     + 'html body #sc-coach.oc-solid .obph .obtop{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:#EDEDED;box-shadow:0 2px 8px rgba(20,22,32,.04)}'
     + '#sc-coach .obx{width:36px;height:36px;border-radius:0;background:transparent;border:0;display:grid;place-items:center;cursor:pointer;color:#FFFFFF;flex:none;padding:0;transition:color .2s ease}#sc-coach .obx svg{width:20px;height:20px;filter:drop-shadow(0 1px 3px rgba(20,22,32,.56))}#sc-coach.oc-solid .obx{color:#1F1F1F}#sc-coach.oc-solid .obx svg{filter:none}'
@@ -51635,6 +51309,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .ocb-ft-h svg{width:19px;height:19px;color:#2877C2;flex:none}'
     + '#sc-coach .ocb-ft small{font-size:11px;font-weight:600;color:#2266A6}'
     + '#sc-coach .oc-blue p.ocb-ft-p{font:500 13px/1.6 "Noto Sans KR",sans-serif!important;letter-spacing:-.04em!important;color:#50647A!important;word-break:keep-all;margin:7px 0 12px!important}'
+    + '#sc-coach .oc-blue p.ocb-ft-p:has(+p.ocb-hint:not([hidden])){margin-bottom:8px!important}'
+    + '#sc-coach .oc-blue p.ocb-hint{font:500 11.8px/1.48 "Noto Sans KR",sans-serif!important;letter-spacing:-.035em!important;color:#5A6E85!important;word-break:keep-all;margin:0 0 7px!important;padding:0!important;background:none!important;border:0!important}'
     + '#sc-coach .ocb-ta{width:100%;background:#FFFFFF;border:1px solid #D7E4F0;resize:none;border-radius:12px;display:block;padding:12px 13px;height:86px;font:500 13.5px/1.55 "Noto Sans KR",sans-serif;color:#19283C;outline-color:#3682C6;word-break:keep-all;box-sizing:border-box}'
     + '#sc-coach .ocb-ta::placeholder{color:#738195}'
     + '#sc-coach .ocb-cta{width:100%;margin-top:11px;background:#185997;border:0;border-radius:12px;height:46px;color:#FFFFFF;font:700 15px "Noto Sans KR",sans-serif;box-shadow:0 3px 7px rgba(22,78,134,.08);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}'
@@ -51676,6 +51352,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['도입', '구조', '환경', '엔딩'],
       myLabs: ['집의 첫인상', '좋아하는 공간', '그곳에서 하는 일', '좋아하는 이유'],
       prompt: '집의 특징과 좋아하는 공간을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*원룸 · 아파트 · 침실 · 책상 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 복층 오피스텔에 살아요. 창가 빈백에 앉아 노을을 보며 음악 듣는 걸 좋아해요.',
       catName: 'Q2 집 · 방 묘사 (내 답변)',
       art: BLUE_SVG_ROOM,
@@ -51692,6 +51369,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['대조', '시작', '루틴', '엔딩'],
       myLabs: ['바쁜 평일 배경', '주말 아침 시작', '나만의 메인 루틴', '재충전 마무리'],
       prompt: '평일과 다른 나만의 주말 집콕 루틴을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*집콕 휴식 · 커피 · 영상 시청 · 산책 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 평일엔 야근하느라 바빠요. 주말엔 늦잠 자고 아이스커피 내려서 넷플릭스를 봐요.',
       catName: 'Q3 평소 주말 루틴 (내 답변)',
       art: BLUE_SVG_CAFE
@@ -51702,6 +51380,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['배경', '돌발', '해결', '엔딩'],
       myLabs: ['순조로운 시작', '갑작스러운 돌발', '다행스러운 해결', '느낀 감정과 안도'],
       prompt: '최근 겪었던 당황스러운 해프닝과 해결 과정을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*카페 · 매장 · 예약 · 외출 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 카페에 가방을 두고 나왔는데 지갑이 들어 있었어요. 다행히 직원이 보관해 줬어요.',
       catName: 'Q4 과거 돌발 에피소드 (내 답변)',
       art: BLUE_SVG_CAFE
@@ -51712,6 +51391,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['예전', '전환', '계기', '엔딩'],
       myLabs: ['시작 전 모습', '우연한 계기', '처음 해본 인상', '지금 달라진 일상'],
       prompt: '처음 이 취미나 활동을 시작하게 된 계기와 요즘 변화를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*산책 · 러닝 · 음악 · 카페 탐방 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 친구 추천으로 동네 러닝을 시작했어요. 처음엔 숨이 찼지만 지금은 체력이 좋아졌어요.',
       catName: 'Q6 입문 계기와 변화 (내 답변)',
       art: BLUE_SVG_CAFE
@@ -51722,6 +51402,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['소개', '관계', '특징', '엔딩'],
       myLabs: ['인물 소개', '가까워진 계기', '함께 하는 활동', '소중한 이유'],
       prompt: '자주 만나는 친구나 가족의 성격과 함께 하는 일을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*친한 친구 · 가족 · 동료와의 일상 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 대학 동기 민지는 엄청 밝고 유머러스해요. 주말마다 맛집 투어를 같이 다녀요.',
       catName: 'Q8 주변 인물 묘사 (내 답변)',
       art: BLUE_SVG_CAFE
@@ -51732,6 +51413,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['인사', '기본', '세부', '확인'],
       myLabs: ['전화 목적 인사', '일정 · 시간 문의', '비용 · 할인 문의', '예약 방법 확인'],
       prompt: '전화해서 물어보고 싶은 상황과 궁금한 조건을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*예약 · 영업시간 · 요금 · 할인 문의 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 주말 원데이 클래스 영업시간이랑 수강료, 학생 할인이 되는지 물어보고 싶어요.',
       catName: 'Q11 롤플레이 질문하기 (내 답변)',
       art: BLUE_SVG_PHONE
@@ -51742,6 +51424,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['상황', '사정', '대안', '엔딩'],
       myLabs: ['문제 상황 알림', '부득이한 사정 사과', '해결 대안 두 가지', '선택권 넘기기'],
       prompt: '갑자기 생긴 사정과 제안하고 싶은 해결 대안 2가지를 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*일정 변경 · 예약 취소 · 교환 요청 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 갑자기 회사 야근이 잡혀서 못 가요. 다음 주말로 미루거나 환불받고 싶어요.',
       catName: 'Q12 롤플레이 대안 제시 (내 답변)',
       art: BLUE_SVG_PHONE
@@ -51752,6 +51435,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['결론', '과거', '현재', '의견'],
       myLabs: ['한 줄 변화 요약', '예전 오프라인 방식', '요즘 디지털 변화', '내가 느끼는 장점'],
       prompt: '예전과 비교해 요즘 일상에서 가장 크게 달라진 점을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*스마트폰 앱 · 온라인 예약 · 배달 변화 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 예전엔 은행 업무 보러 번호표 뽑고 기다렸는데 요즘은 스마트폰 앱으로 1분이면 끝나요.',
       catName: 'Q14 과거 · 현재 비교 (내 답변)',
       art: BLUE_SVG_PHONE
@@ -51762,6 +51446,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       labs: ['방패', '원인', '사례', '실천'],
       myLabs: ['비전문가 쿠션 도입', '요즘 생기는 문제', '내 주변 체감 사례', '일상 속 작은 해결책'],
       prompt: '요즘 자주 느끼는 사회 현상이나 주변 고민과 내 생각을 한글로 적어 주세요.<br>AI가 질문에 맞춰 영어 답변을 만들어 드려요.',
+      topicHint: '*일회용품 · 스마트폰 의존 · 여가 부족 주제로 내 이야기를 쓰면 활용가능한 질문이 많아져요!',
       ph: '예) 배달 음식이 편해진 만큼 일회용 쓰레기가 너무 많이 나와요. 다회용기 사용을 늘리면 좋겠어요.',
       catName: 'Q15 사회 이슈 의견 (내 답변)',
       art: BLUE_SVG_ROOM
@@ -51869,6 +51554,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       + '<section class="ocb-steps' + (viewMine ? ' mine' : '') + '">' + articles + '</section>'
       + '<footer class="ocb-ft"><div class="ocb-row"><h4 class="ocb-ft-h">' + BLUE_STAR_SVG + '<span>' + footTitle + '</span></h4><small>' + footBadge + '</small></div>'
       + '<p class="ocb-ft-p">' + footPrompt + '</p>'
+      + (M.topicHint ? '<p class="ocb-hint"' + ((hasMine && !isEditing) ? ' hidden' : '') + '>' + esc(M.topicHint) + '</p>' : '')
       + '<textarea class="ocb-ta" aria-label="내 이야기 입력" maxlength="240" placeholder="' + esc(M.ph) + '"' + ((hasMine && !isEditing) ? ' hidden' : '') + (!hasMine && !canTune ? ' disabled' : '') + '>' + esc((o && o.myStory) || '') + '</textarea>'
       + '<button type="button" class="ocb-cta" data-ocbbuild="' + esc(k) + '"' + ctaDisabled + '>' + ctaText + '</button>'
       + '<output class="ocb-out" aria-live="polite"></output>'
@@ -52144,12 +51830,11 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .oc-q13-cbox b{display:block;margin-top:4px;font-size:13.3px;font-weight:800;color:#151821;letter-spacing:-0.048em;word-break:keep-all}'
     + '@media(min-width:480px){#sc-coach .oc-q13-cbox b{font-size:14.2px}}'
     + '#sc-coach .oc-q13-init{margin-top:16px}'
-    + '#sc-coach .oc-q13-odrow{display:flex;align-items:flex-start;gap:10px}'
-    + '#sc-coach .oc-q13-odrow .obav{flex:none;margin-top:2px}'
-    + '#sc-coach .oc-q13-odbub-frame{flex:1;min-width:0;background:#F5F6F8;border-radius:14px;padding:6px}'
-    + '#sc-coach .oc-q13-odbub{background:#FFFFFF;border-radius:11px;padding:11px 13px;font-size:13px;font-weight:600;line-height:1.56;color:#1E222D;word-break:keep-all;box-shadow:0 1px 3px rgba(17,19,28,.03)}'
-    + '#sc-coach .oc-q13-pullbtn{width:100%;height:52px;margin-top:16px;border:0;border-radius:999px;background:#6C7689;color:#FFFFFF;font:600 16px "Noto Sans KR",sans-serif;letter-spacing:-0.03em;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .16s ease,opacity .16s ease}'
-    + '#sc-coach .oc-q13-pullbtn:hover{background:#5D677A}'
+    + '#sc-coach .oc-q13-init .obask.oc-q13-odask{margin-top:0;max-width:100%}'
+    + '#sc-coach .oc-q13-init .obask.oc-q13-odask .obbub{word-break:keep-all}'
+    + '#sc-coach .oc-q13-pullbtn{width:100%;height:50px;margin-top:16px;border:0;border-radius:999px;background:#1E62B5;color:#FFFFFF;font:700 15.5px "Noto Sans KR",sans-serif;letter-spacing:-0.03em;box-shadow:0 3px 8px rgba(24,89,151,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .16s ease,opacity .16s ease}'
+    + '#sc-coach .oc-q13-pullbtn:hover{background:#185299}'
+    + '#sc-coach .oc-q13-pullbtn:active{background:#13447F}'
     + '#sc-coach .oc-q13-pullbtn:disabled{opacity:.72;cursor:default}'
     + '#sc-coach .oc-q13-exp{margin-top:18px;animation:fade .22s ease}'
     + '#sc-coach .oc-q13-ehd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}'
@@ -52253,8 +51938,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (!isExpanded) {
         card.innerHTML = topCommonHTML()
           + '<div class="oc-q13-init">'
-          +   '<div class="oc-q13-odrow">' + avatar(true)
-          +     '<div class="oc-q13-odbub-frame"><div class="oc-q13-odbub">영화관 예매, 호텔 예약, 쇼핑몰 교환 롤플레이가 끝나고 어떻게 내 얘기를 엮을까? 우리가 Day3 때 직접 만들었던 문장을 적용해보자!</div></div>'
+          +   '<div class="obask oc-q13-odask">' + avatar(true)
+          +     '<div class="obbub">영화관 예매, 호텔 예약, 쇼핑몰 교환 롤플레이가 끝나고 어떻게 내 얘기를 엮을까? 우리가 Day3 때 직접 만들었던 문장을 적용해보자!</div>'
           +   '</div>'
           +   '<button type="button" class="oc-q13-pullbtn" data-q13pull' + (loading ? ' disabled' : '') + '>'
           +     (loading ? 'AI가 Day 3 대본과 13번 문맥을 맞추는 중...' : 'Day3 내 대본 가져오기')
@@ -56452,7 +56137,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   function route(id) {
     /* 2) 타이틀에서는 앱을 나간다 (한 번 더 뒤로) */
-    if (id === 'sc-title' || id === 'sc-login' || id === 'sc-first') { try { history.back(); } catch (e) {} return; }
+    var isOpicRoot = (id === 'sc-learn' && !(window.homeMode && window.homeMode() === 'toss'));
+    if (id === 'sc-title' || isOpicRoot || id === 'sc-login' || id === 'sc-first') { try { history.back(); } catch (e) {} return; }
     /* 상담실 온보딩: 한 화면 뒤로, 첫 화면이면 앱을 나간다 */
     if (id === 'sc-ob') { if (window.obConsult && window.obConsult.back()) return; if (window.auth && window.auth.preOb) { window.navScreen('sc-first'); return; } try { history.back(); } catch (e) {} return; }   /* 2026-11-06: 로그인 전 상담실 첫 장에서 뒤로 = 첫 화면 */
     /* 3) 시험 중에는 뒤로 가기를 막고, 스피드 퀴즈는 일시정지 창을 띄운다 */
@@ -56560,7 +56246,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var on = document.querySelector('section.screen.on');
     if (!on) {
       var A = window.auth;
-      var fallbackId = 'sc-title';
+      var fallbackId = (window.homeMode && window.homeMode() === 'toss') ? 'sc-title' : 'sc-learn';
       if (A && typeof A.needsLogin === 'function' && A.needsLogin()) fallbackId = 'sc-first';
       else if (A && typeof A.needsName === 'function' && A.needsName()) fallbackId = 'sc-ob';
       if (window.navScreen) window.navScreen(fallbackId);
