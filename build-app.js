@@ -11,7 +11,7 @@ const inject = [
   '<link rel="manifest" href="/manifest.webmanifest">',
   '<link rel="icon" type="image/png" href="/favicon.png">',
   '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">',
-  '<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>'
+  '<script>if("serviceWorker" in navigator){(function(){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had||rl)return;if(document.querySelector("#sc-exam.on,#sc-quiz.on"))return;rl=true;location.reload();});addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(function(r){try{r.update();}catch(e){}document.addEventListener("visibilitychange",function(){if(!document.hidden){try{r.update();}catch(e){}}});}).catch(function(){});});})();}</script>'
 ].join('\n');
 // 기존 viewport 메타가 있으면 제거 후 새로 삽입
 html = html.replace(/<meta name="viewport"[^>]*>\s*/i, '');
