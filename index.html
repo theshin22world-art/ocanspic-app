@@ -1298,7 +1298,17 @@ html[data-theme="dark"] .xsubs{background:var(--panel);border-top-color:var(--tx
 #qsMask .ia-pv li{counter-increment:ia;position:relative;padding:9px 0 9px 26px;border-bottom:1px solid #E4E3F0}
 #qsMask .ia-pv li::before{content:counter(ia);position:absolute;left:2px;top:10px;font-size:12px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
 #qsMask .ia-pv .en{margin:0;font-size:14.5px;line-height:1.55;color:var(--tx)}
+#qsMask .ia-pv .en b{font-weight:750;color:var(--tx)}
 #qsMask .ia-pv .ko{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim)}
+#qsMask .ia-box{margin-top:14px}
+#qsMask .ia-hint{margin:0 0 7px;font-size:12px;line-height:1.48;color:var(--dim);font-weight:500;word-break:keep-all}
+#qsMask .ia-ta{display:block;width:100%;min-height:94px;padding:12px 13px;border:1px solid #D9DCE8;border-radius:12px;background:#F9FAFD;font:inherit;font-size:13.8px;line-height:1.58;color:var(--tx);resize:vertical;outline:none;box-sizing:border-box;word-break:keep-all}
+#qsMask .ia-ta:focus{border-color:#20213B;background:#FFFFFF}
+#qsMask .ia-ta::placeholder{color:#8A90A2}
+#qsMask .ia-gen-row{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#qsMask .ia-gen-btn{width:100%;min-height:44px;border-radius:11px;font-size:14.2px;font-weight:750}
+#qsMask .ia-err{margin:7px 0 0;font-size:12px;color:#C83A3A;font-weight:600}
+#qsMask .ia-err:empty{display:none}
 #qsMask .ia-done{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #E4E3F0}
 #qsMask .ia-done li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #E4E3F0;font-size:14px}
 #qsMask .ia-done li b{color:var(--tx);font-weight:650;flex:none}#qsMask .ia-done li span{color:var(--mut);text-align:right}
@@ -16314,6 +16324,695 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
   };
 })();
 
+/* ===== 2026-12-23 (ocan-v135) 끊겨 있는 영어 표현(~) 문법 성분 인라인 볼드 표기 + ? 미니박스 상세 가이드 (PC · 모바일 공통) =====
+   - 볼드 패턴 문자열 안에 [주어+동사], [(that) 주어+동사], [명사], [동사원형] 등을 직접 포함해 한눈에 결합 성분을 알 수 있게 한다.
+   - 특히 'to' 는 (1) 방향·대상 전치사 to + [명사] 와 (2) to부정사 to + [동사원형] 을 전수 구분해 인라인 태그와 ? 미니박스에 명시한다.
+   - TTS(data-say / it.en) 및 STT 매칭용 원본 영어 문자열은 절대 오염시키지 않고 화면 렌더링 HTML에만 적용한다. */
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* 1. 핵심 패턴별 정밀 오버라이드 사전 (1교시 전 일차 Warm-up + 교재 내 다중 슬롯·혼동 주의 구문) */
+  var EXACT = {
+    "Actually, the first thing is ~": {
+      disp: "Actually, the first thing is [명사/that 주어+동사] ~",
+      hd: "be동사 보어 · 뒤에 [명사] 또는 [that 주어+동사]",
+      desc: "<b>is</b> 뒤에는 떠오르는 대상인 <b>명사</b>를 바로 놓거나, <b>that + 주어 + 동사</b> 문장을 이어 말할 수 있어요.",
+      ex: "예) the first thing is <b>my daily routine</b> / is <b>that I live alone</b>"
+    },
+    "I'm really into ~": {
+      disp: "I'm really into [명사/-ing] ~",
+      hd: "전치사 into · 뒤에 [명사] 또는 [동명사 -ing]",
+      desc: "<b>into</b>는 전치사이므로 동사원형이 올 수 없어요. 좋아하는 <b>명사</b>나 동작을 나타내는 <b>동명사(-ing)</b>를 붙여 주세요.",
+      ex: "예) really into <b>jazz music</b> (O) · into <b>decorating</b> my room (O)"
+    },
+    "I'm into ~": {
+      disp: "I'm into [명사/-ing] ~",
+      hd: "전치사 into · 뒤에 [명사] 또는 [동명사 -ing]",
+      desc: "<b>into</b>는 전치사이므로 동사원형 대신 <b>명사</b> 또는 <b>동명사(-ing)</b>가 바로 와야 해요.",
+      ex: "예) I'm into <b>indie movies</b> / into <b>working out</b>"
+    },
+    "I'm a big fan of ~": {
+      disp: "I'm a big fan of [명사/-ing] ~",
+      hd: "전치사 of · 뒤에 [명사] 또는 [동명사 -ing]",
+      desc: "전치사 <b>of</b> 뒤에는 좋아하는 대상인 <b>명사</b> 또는 <b>동명사(-ing)</b>가 와야 해요. 동사원형은 올 수 없어요.",
+      ex: "예) a big fan of <b>warm lighting</b> (O) · fan of <b>taking walks</b> (O)"
+    },
+    "What I love most is ~": {
+      disp: "What I love most is [명사/that 주어+동사] ~",
+      hd: "강조 보어 · 뒤에 [명사] 또는 [that 주어+동사]",
+      desc: "<b>is</b> 뒤에 가장 좋아하는 <b>명사</b>를 짧게 말하거나, <b>that + 주어 + 동사</b>로 이유 문장을 길게 이어 줄 수 있어요.",
+      ex: "예) What I love most is <b>the peaceful vibe</b> / is <b>that it's super quiet</b>"
+    },
+    "That's mainly because ~": {
+      disp: "That's mainly because [주어+동사] ~",
+      hd: "접속사 because · 뒤에 [주어+동사]",
+      desc: "<b>because</b>는 접속사이므로 명사만 단독으로 두지 말고 반드시 <b>주어 + 동사</b>가 갖춘 문장을 이어 주세요. (명사만 쓸 때는 <b>because of + 명사</b>)",
+      ex: "예) mainly because <b>I'm swamped on weekdays</b> (O)"
+    },
+    "Since + [ 주어 + 동사 ], ~": {
+      disp: "Since [주어+동사], [주어+동사] ~",
+      hd: "이유 접속사 Since · 뒤에 [주어+동사]",
+      desc: "'~하기 때문에' 뜻의 접속사 <b>Since</b> 뒤에 원인 <b>주어 + 동사</b>를 먼저 말하고, 콤마 뒤에 결과 <b>주어 + 동사</b>를 이어 주세요.",
+      ex: "예) Since <b>I sit all week</b>, <b>I stretch on weekends</b>."
+    },
+    "Since [주어+동사], [주어+동사] ~": {
+      disp: "Since [주어+동사], [주어+동사] ~",
+      hd: "이유 접속사 Since · 뒤에 [주어+동사]",
+      desc: "'~하기 때문에' 뜻의 접속사 <b>Since</b> 뒤에 원인 <b>주어 + 동사</b>를 먼저 말하고, 콤마 뒤에 결과 <b>주어 + 동사</b>를 이어 주세요.",
+      ex: "예) Since <b>I sit all week</b>, <b>I stretch on weekends</b>."
+    },
+    "Thanks to ~, I can ...": {
+      disp: "Thanks to [명사], I can [동사원형] ~",
+      hd: "전치사 to [명사] + 조동사 can [동사원형]",
+      desc: "여기서 <b>Thanks to</b>의 <b>to</b>는 대상·원인을 가리키는 <b>전치사 to</b>라서 동사원형이 아니라 <b>명사(또는 -ing)</b>가 와야 해요. 뒤의 조동사 <b>can</b> 뒤에는 <b>동사원형</b>이 옵니다.",
+      ex: "예) Thanks to <b>that routine</b>, I can <b>recharge</b> myself."
+    },
+    "Thanks to [명사], I can [동사원형] ~": {
+      disp: "Thanks to [명사], I can [동사원형] ~",
+      hd: "전치사 to [명사] + 조동사 can [동사원형]",
+      desc: "여기서 <b>Thanks to</b>의 <b>to</b>는 대상·원인을 가리키는 <b>전치사 to</b>라서 동사원형이 아니라 <b>명사(또는 -ing)</b>가 와야 해요. 뒤의 조동사 <b>can</b> 뒤에는 <b>동사원형</b>이 옵니다.",
+      ex: "예) Thanks to <b>that routine</b>, I can <b>recharge</b> myself."
+    },
+    "To make matters worse, ~": {
+      disp: "To make matters worse, [주어+과거동사] ~",
+      hd: "과거 위기 연결부사 · 뒤에 [주어+과거동사]",
+      desc: "과거 돌발 에피소드에서 사건을 고조시키는 연결어예요. 콤마 뒤에 <b>주어 + 과거동사</b> 문장을 바로 이어 시제를 고정하세요.",
+      ex: "예) To make matters worse, <b>my phone battery died</b>."
+    },
+    "Looking back, it was ~": {
+      disp: "Looking back, it was [형용사/명사] ~",
+      hd: "be동사 보어 · 뒤에 [형용사] 또는 [명사]",
+      desc: "<b>it was</b> 뒤에는 그날의 감상을 요약하는 <b>형용사</b>(`unforgettable`, `fun`)나 <b>a + 형용사 + 명사</b>가 이어집니다.",
+      ex: "예) Looking back, it was <b>quite a memorable day</b>."
+    },
+    "The reason why ~ is that ...": {
+      disp: "The reason why [주어+동사] is that [주어+동사] ~",
+      hd: "복문 뼈대 · 양쪽 모두 [주어+동사]",
+      desc: "<b>why</b> 뒤에는 내가 하는 행동(<b>주어 + 동사</b>)을, <b>is that</b> 뒤에는 진짜 이유(<b>주어 + 동사</b>)를 넣어 한 문장으로 묶어 주는 IH 핵심 복문이에요.",
+      ex: "예) The reason why <b>I go there</b> is that <b>it feels calm</b>."
+    },
+    "The reason why [주어+동사] is that [주어+동사] ~": {
+      disp: "The reason why [주어+동사] is that [주어+동사] ~",
+      hd: "복문 뼈대 · 양쪽 모두 [주어+동사]",
+      desc: "<b>why</b> 뒤에는 내가 하는 행동(<b>주어 + 동사</b>)을, <b>is that</b> 뒤에는 진짜 이유(<b>주어 + 동사</b>)를 넣어 한 문장으로 묶어 주는 IH 핵심 복문이에요.",
+      ex: "예) The reason why <b>I go there</b> is that <b>it feels calm</b>."
+    },
+    "What makes it special is that ~": {
+      disp: "What makes it special is that [주어+동사] ~",
+      hd: "접속사 that절 · 뒤에 [주어+동사]",
+      desc: "<b>is that</b> 뒤에는 그 대상이 특별한 이유를 완전한 <b>주어 + 동사</b> 문장으로 풀어 써 주세요.",
+      ex: "예) What makes it special is that <b>the view is great</b>."
+    },
+    "Whenever I need a break, I tend to ~": {
+      disp: "Whenever I need a break, I tend to [동사원형] ~",
+      hd: "to부정사 · 뒤에 [동사원형]",
+      desc: "<b>tend to</b>('~하는 편이다')의 <b>to</b>는 방향 전치사가 아니라 <b>to부정사</b>예요. 명사나 `-ing`가 아닌 <b>동사원형</b>이 바로 와야 합니다.",
+      ex: "예) I tend to <b>walk</b> outside (O) · tend to walking (X)"
+    },
+    "Anyway, that's pretty much how ~": {
+      disp: "Anyway, that's pretty much how [주어+동사] ~",
+      hd: "간접절 how · 뒤에 [주어+동사]",
+      desc: "관계부사·간접의문사 <b>how</b> 뒤에는 도치 없이 <b>주어 + 동사</b> 평서문 어순이 그대로 이어집니다.",
+      ex: "예) that's pretty much how <b>I got into it</b>."
+    },
+    "I'd say, + [ 주어 + 동사 ]": {
+      disp: "I'd say, [주어+동사] ~",
+      hd: "의견 도입절 · 뒤에 [주어+동사]",
+      desc: "<b>I'd say</b>('제 생각엔 ~라고 봐요') 뒤에는 내 의견을 담은 <b>주어 + 동사</b> 평서문이 바로 이어집니다.",
+      ex: "예) I'd say, <b>online banking saves a lot of time</b>."
+    },
+    "I would say (=I'd say,) + [ 주어 + 동사 ~ ]": {
+      disp: "I would say (=I'd say,) [주어+동사] ~",
+      hd: "의견 도입절 · 뒤에 [주어+동사]",
+      desc: "<b>I would say / I'd say</b> 뒤에는 `I think`와 똑같이 내 의견을 말하는 <b>주어 + 동사</b> 문장을 바로 붙여 주세요.",
+      ex: "예) I'd say, <b>online banking saves a lot of time</b>."
+    },
+    "In my view, + [ 주어 + 동사 ]": {
+      disp: "In my view, [주어+동사] ~",
+      hd: "의견 부사구 · 뒤에 [주어+동사]",
+      desc: "콤마(,)로 의견 도입구를 연 뒤, 핵심 생각을 <b>주어 + 동사</b> 완전한 문장으로 이어 주세요.",
+      ex: "예) In my view, <b>recycling is super important today</b>."
+    },
+    "In my view, [ 주어 + 동사 ~ ]": {
+      disp: "In my view, [주어+동사] ~",
+      hd: "의견 부사구 · 뒤에 [주어+동사]",
+      desc: "콤마(,)로 의견 도입구를 연 뒤, 핵심 생각을 <b>주어 + 동사</b> 완전한 문장으로 이어 주세요.",
+      ex: "예) In my view, <b>recycling is a great daily habit</b>."
+    },
+    "It seems to me that [ 주어 + 동사 ~ ]": {
+      disp: "It seems to me that [주어+동사] ~",
+      hd: "접속사 that절 · 뒤에 [주어+동사]",
+      desc: "여기서 `to me`의 `to`는 대상을 나타내는 전치사(`me` 결합 완료)이고, 끝의 접속사 <b>that</b> 뒤에는 반드시 <b>주어 + 동사</b> 문장이 옵니다.",
+      ex: "예) It seems to me that <b>people are busier these days</b>."
+    },
+    "Personally, I feel like ~": {
+      disp: "Personally, I feel like [주어+동사] ~",
+      hd: "회화 접속사 like · 뒤에 [주어+동사]",
+      desc: "구어체에서 <b>feel like</b> 뒤에는 <b>주어 + 동사</b> 문장(또는 <b>명사/-ing</b>)을 자연스럽게 바로 이어 말할 수 있어요.",
+      ex: "예) Personally, I feel like <b>technology makes life easier</b>."
+    },
+    "I was wondering if ~": {
+      disp: "I was wondering if [주어+동사] ~",
+      hd: "간접의문문 if · 뒤에 [주어+동사]",
+      desc: "'혹시 ~인지'를 묻는 접속사 <b>if</b> 뒤에는 `do I ~` 의문문 어순이 아니라 반드시 <b>주어 + 동사</b> 평서문 어순이 와야 해요.",
+      ex: "예) wondering if <b>I need</b> to book (O) · if do I need (X)"
+    },
+    "Do you happen to know ~?": {
+      disp: "Do you happen to know [(that) 주어+동사] ~?",
+      hd: "know 목적절 · 뒤에 [(that) 주어+동사]",
+      desc: "<b>know</b> 뒤에는 <b>(that) 주어 + 동사</b> 또는 <b>의문사(how much / if 등) + 주어 + 동사</b>가 평서문 어순으로 와요. 짧은 명사를 바로 붙여도 됩니다.",
+      ex: "예) know <b>(that) the store is open</b>? · know <b>how much the ticket is</b>? (O)"
+    },
+    "Could you give me some details on ~?": {
+      disp: "Could you give me some details on [명사] ~?",
+      hd: "전치사 on · 뒤에 [명사]",
+      desc: "'~에 대한 세부 정보'를 뜻하는 <b>on</b>은 전치사이므로 뒤에 주어+동사나 동사원형이 아니라 반드시 <b>명사(또는 동명사 -ing)</b>가 와야 해요.",
+      ex: "예) details on <b>the schedule</b> (O) · details on <b>membership fees</b> (O)"
+    },
+    "I hate to say this, but ~": {
+      disp: "I hate to say this, but [주어+동사] ~",
+      hd: "등위접속사 but · 뒤에 [주어+동사]",
+      desc: "정중한 쿠션 멘트 뒤 접속사 <b>but</b> 다음에는 갑자기 생긴 사정을 설명하는 <b>주어 + 동사</b> 문장이 옵니다.",
+      ex: "예) I hate to say this, but <b>something urgent came up</b>."
+    },
+    "Would it be possible to ~?": {
+      disp: "Would it be possible to [동사원형] ~?",
+      hd: "to부정사 · 뒤에 [동사원형]",
+      desc: "가주어 `it`을 받는 진주어 <b>to부정사</b> 구문이에요. 방향 전치사 `to`가 아니므로 뒤에 반드시 <b>동사원형</b>이 와야 합니다.",
+      ex: "예) Would it be possible to <b>reschedule</b>? (O) · to rescheduling (X)"
+    },
+    "If that doesn't work, could I ~?": {
+      disp: "If that doesn't work, could I [동사원형] ~?",
+      hd: "조동사 의문문 could I · 뒤에 [동사원형]",
+      desc: "조동사 <b>could I</b> 뒤에는 시제나 수 일치 변화 없이 항상 <b>동사원형</b>이 바로 이어집니다.",
+      ex: "예) could I <b>get</b> a full refund? (O)"
+    },
+    "Speaking of that, ~": {
+      disp: "Speaking of that, [주어+동사] ~",
+      hd: "화제 전환 도입구 · 뒤에 [주어+동사]",
+      desc: "콤마(,) 뒤에 떠오른 내 실제 경험을 완전한 <b>주어 + 동사</b> 문장으로 이어 주세요. (13번에서는 과거동사 사용!)",
+      ex: "예) Speaking of that, <b>something similar happened to me</b>."
+    },
+    "It actually reminds me of ~": {
+      disp: "It actually reminds me of [명사/-ing] ~",
+      hd: "전치사 of · 뒤에 [명사] 또는 [동명사 -ing]",
+      desc: "`remind A of B`의 <b>of</b>는 전치사이므로 뒤에 과거 사건을 가리키는 <b>명사</b>(`a trip`)나 <b>동명사(-ing)</b>가 와야 해요. (문장을 이을 땐 `reminds me of when + 주어+과거동사`)",
+      ex: "예) reminds me of <b>a trip last summer</b> (O)"
+    },
+    "At first I panicked, but ~": {
+      disp: "At first I panicked, but [주어+과거동사] ~",
+      hd: "반전 접속사 but · 뒤에 [주어+과거동사]",
+      desc: "과거 당황했던 감정을 먼저 말한 뒤, 접속사 <b>but</b> 다음에 어떻게 해결했는지 <b>주어 + 과거동사</b> 문장으로 연결하세요.",
+      ex: "예) At first I panicked, but thankfully <b>it worked out</b>."
+    },
+    "Back in the day, people used to ~": {
+      disp: "Back in the day, people used to [동사원형] ~",
+      hd: "to부정사(used to) · 뒤에 [동사원형]",
+      desc: "'예전엔 ~하곤 했다'는 조동사구 <b>used to</b>의 <b>to</b>는 <b>to부정사</b>이므로 반드시 <b>동사원형</b>이 와요. (`be used to + 명사/-ing` '~에 익숙하다'와 구별!)",
+      ex: "예) people used to <b>visit</b> stores in person (O)"
+    },
+    "Compared to the past, ~": {
+      disp: "Compared to the past, [주어+동사] ~",
+      hd: "비교 부사구 뒤 주절 · [주어+동사]",
+      desc: "`Compared to`의 `to`는 비교 대상을 받는 <b>전치사 to</b>라 명사(`the past`)가 이미 결합되어 있고, 콤마 뒤에는 현재 달라진 모습을 <b>주어 + 동사</b>로 말해요.",
+      ex: "예) Compared to the past, <b>things have changed a lot</b>."
+    },
+    "I'm no expert, but it seems ~": {
+      disp: "I'm no expert, but it seems [(like) 주어+동사] ~",
+      hd: "추측 구문 seems · 뒤에 [like 명사 / 주어+동사]",
+      desc: "<b>it seems</b> 뒤에는 <b>like + 명사</b>, <b>(that/like) + 주어 + 동사</b>, 또는 <b>형용사</b>를 붙여 부담 없이 내 인상을 말할 수 있어요.",
+      ex: "예) it seems <b>like a big issue</b> · it seems <b>people prefer apps</b>"
+    },
+    "What I'm trying to say is ~": {
+      disp: "What I'm trying to say is [(that) 주어+동사] ~",
+      hd: "핵심 요약 보어 · 뒤에 [(that) 주어+동사]",
+      desc: "말이 꼬였을 때 핵심을 다시 정리하는 구문이에요. <b>is</b> 뒤에 <b>(that) 주어 + 동사</b>로 내가 하고 싶었던 요지를 바로 말하세요.",
+      ex: "예) What I'm trying to say is <b>that it saves time</b>."
+    },
+    "On top of that, ~": {
+      disp: "On top of that, [주어+동사] ~",
+      hd: "첨가 연결부사 · 뒤에 [주어+동사]",
+      desc: "'게다가' 뜻의 연결어구이므로 콤마(,) 뒤에 덧붙일 장점이나 사실을 <b>주어 + 동사</b> 완전한 문장으로 이어 주세요.",
+      ex: "예) On top of that, <b>the atmosphere is super friendly</b>."
+    },
+    "Oh, I mean, back then I ~": {
+      disp: "Oh, I mean, back then I [과거동사] ~",
+      hd: "과거 시제 자가 교정 · 뒤에 [과거동사]",
+      desc: "`back then`(그 당시에는)과 주어 `I`가 이미 나왔으므로, 실수했던 현재동사를 고쳐 <b>과거동사</b>를 바로 뱉으면 시제 가산점이 켜져요.",
+      ex: "예) Oh, I mean, back then I <b>went</b> there with friends."
+    },
+    "To be more specific, ~": {
+      disp: "To be more specific, [주어+동사] ~",
+      hd: "구체화 연결구 · 뒤에 [주어+동사]",
+      desc: "콤마(,) 뒤에 날짜·장소·이유 등 구체적인 디테일을 <b>주어 + 동사</b> 문장으로 덧붙여 답변 분량을 늘려 주세요.",
+      ex: "예) To be more specific, <b>it happened last Friday night</b>."
+    },
+    "For instance, just recently ~": {
+      disp: "For instance, just recently [주어+과거동사] ~",
+      hd: "최근 사례 도입 · 뒤에 [주어+과거동사]",
+      desc: "`just recently`(바로 최근에)로 과거 시점을 열었으므로 뒤에 실제 겪은 사례를 <b>주어 + 과거동사</b>로 이어 주세요.",
+      ex: "예) For instance, just recently <b>I tried it again</b>."
+    },
+    "Do people in your country ~?": {
+      disp: "Do people in your country [동사원형] ~?",
+      hd: "일반동사 의문문 Do + 주어 · 뒤에 [동사원형]",
+      desc: "`Do` + 주어(`people in your country`) 다음 자리이므로, 동사에 `-s`나 `-ed`를 붙이지 않은 <b>동사원형</b>이 와야 해요.",
+      ex: "예) Do people in your country <b>enjoy</b> this trend too?"
+    },
+    "How do you usually deal with ~?": {
+      disp: "How do you usually deal with [명사] ~?",
+      hd: "전치사 with · 뒤에 [명사]",
+      desc: "`deal with`('~을 다루다·해결하다')의 <b>with</b>는 전치사이므로 뒤에 동사원형이 아닌 <b>명사(또는 동명사 -ing)</b>가 와야 해요.",
+      ex: "예) deal with <b>this kind of issue</b> (O)"
+    },
+    "To tell you a bit about myself, ~": {
+      disp: "To tell you a bit about myself, [주어+동사] ~",
+      hd: "자기소개 도입구 · 뒤에 [주어+동사]",
+      desc: "콤마(,) 뒤에 내 직업·성격·취미를 소개하는 <b>주어 + 동사</b>(`I'm ~`, `I work ~`, `I love ~`) 문장을 자연스럽게 이어 주세요.",
+      ex: "예) To tell you a bit about myself, <b>I'm pretty active</b>."
+    },
+    /* 교재 내 다중 슬롯 · 특수 to 구문 정밀 오버라이드 */
+    "On my way to ~, I ~": {
+      disp: "On my way to [명사], I [동사원형] ~",
+      hd: "방향 전치사 to [명사] + 주어 I [동사원형]",
+      desc: "`On my way to`의 <b>to</b>는 목적지를 가리키는 <b>방향 전치사 to</b>라서 반드시 <b>장소 명사</b>가 와야 해요! (`home`은 부사라 `to` 없이 `On my way home`)",
+      ex: "예) On my way to <b>work</b>, I <b>listen</b> to music."
+    },
+    "I stop at ~ to ~": {
+      disp: "I stop at [명사] to [동사원형] ~",
+      hd: "전치사 at [명사] + 목적 to부정사 [동사원형]",
+      desc: "앞의 <b>at</b>은 장소 전치사라 <b>장소 명사</b>가 오고, 뒤의 <b>to</b>는 '~하기 위해' 뜻의 <b>to부정사</b>라 <b>동사원형</b>이 옵니다.",
+      ex: "예) I stop at <b>a cafe</b> to <b>grab</b> a coffee."
+    },
+    "I go to ~, where I usually ~": {
+      disp: "I go to [명사], where I usually [동사원형] ~",
+      hd: "방향 전치사 to [명사] + 관계부사절 [동사원형]",
+      desc: "`go to`의 <b>to</b>는 <b>방향 전치사 to</b>이므로 뒤에 <b>장소 명사</b>가 오고, `where I usually` 뒤에는 거기서 하는 행동인 <b>동사원형</b>이 옵니다.",
+      ex: "예) I go to <b>a quiet park</b>, where I usually <b>jog</b>."
+    },
+    "I used to ~, but now I ~": {
+      disp: "I used to [동사원형] ~, but now I [현재동사] ~",
+      hd: "to부정사(used to) [동사원형] + 현재 대조",
+      desc: "과거 습관 <b>used to</b>의 <b>to</b>는 <b>to부정사</b>라 <b>동사원형</b>이 오고, `but now I` 뒤에는 지금 달라진 <b>현재동사</b>를 써서 시제를 대조해요.",
+      ex: "예) I used to <b>eat out</b>, but now I <b>cook</b> at home."
+    },
+    "From there, I walk past ~ and go to ~.": {
+      disp: "From there, I walk past [명사] and go to [명사].",
+      hd: "경로 전치사 past [명사] + 방향 전치사 to [명사]",
+      desc: "`past`('~을 지나')와 `go to`('~로 가다')의 <b>to</b> 모두 <b>전치사</b>이므로 두 자리 모두 동사원형이 아닌 <b>장소 명사</b>가 와야 해요.",
+      ex: "예) walk past <b>the fountain</b> and go to <b>the bench</b>."
+    },
+    "I started listening to ~ when ~": {
+      disp: "I started listening to [명사] when [주어+과거동사] ~",
+      hd: "전치사 to [명사] + 시간절 when [주어+과거동사]",
+      desc: "`listening to`의 <b>to</b>는 대상을 받는 <b>전치사 to</b>라 <b>명사</b>(가수·장르)가 오고, `when` 뒤에는 입문 당시 <b>주어 + 과거동사</b>가 옵니다.",
+      ex: "예) started listening to <b>pop music</b> when <b>I was in college</b>."
+    },
+    "The last time I went to ~ was ~": {
+      disp: "The last time I went to [명사] was [과거시점] ~",
+      hd: "방향 전치사 to [명사] + 과거 시점 보어",
+      desc: "`went to`의 <b>to</b>는 목적지를 가리키는 <b>방향 전치사 to</b>라 <b>장소 명사</b>가 오고, `was` 뒤에는 <b>last weekend</b> 같은 과거 시점이 옵니다.",
+      ex: "예) The last time I went to <b>that cafe</b> was <b>last Sunday</b>."
+    },
+    "~ is likely to become more common.": {
+      disp: "[명사/-ing] ~ is likely to become more common.",
+      hd: "주어 자리 · [명사] 또는 [동명사 -ing]",
+      desc: "앞으로 더 흔해질 트렌드나 현상을 가리키는 <b>명사</b> 또는 <b>동명사(-ing)</b>를 맨 앞 주어로 놓고 문장을 시작하세요.",
+      ex: "예) <b>Working from home</b> is likely to become more common."
+    }
+  };
+
+  /* 2. 'to ~' 전수 판별: 방향·대상 전치사 to (+ [명사]) vs to부정사 to (+ [동사원형]) */
+  var PREP_TO_RE = /\b(?:thanks|compared|next|close|similar|according|due|prior|up|new|married|related|addicted|accustomed|dedicated|committed|exposed|limited|opposed|sensitive|allergic|relevant|essential|key|answer|solution|alternative|access|approach|visit|trip|damage|threat|change|reaction|response|backlash|attitude|attention|eye|eyes|ear|perspective|introduction|pros and cons)\s+to$|\b(?:listen|listening|listened|go|goes|went|gone|going|head|heads|headed|heading|head straight|walk|walks|walked|walking|walk over|drive|drives|drove|driving|move on|moved on|moving on|make my way|made my way|get|gets|got|getting|return|returned|lead|leads|led|leading|contribute|contributes|adapt|adjust|refer|relate|belong|respond|react|reply|apologize|object|look forward|looking forward|looked forward|be used|get used|got used|getting used|am used|is used|are used|was used|were used|take a bus|take a train|take the subway|took a bus|took a train|introduce\s+\w+|introduced\s+\w+|introducing\s+\w+|(?:was|were|got|am|is|are|been)\s+introduced|open(?:ed)?\s+(?:my|our|their)\s+eyes|drawn)\s+to$/i;
+
+  function analyze(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return null;
+    if (EXACT[s]) return EXACT[s];
+    /* ~ 가 없고 [+ 주어 + 동사] 도 없는 완결 문장은 건드리지 않는다 */
+    if (s.indexOf('~') < 0) return null;
+
+    /* ~ing 형태 (spend ~ ~ing, start by ~ing, difficulty ~ing, How about ~ing, Instead of ~ing 등) */
+    if (/~ing\b/i.test(s)) {
+      return {
+        disp: s.replace(/~ing\b/g, '[동사원형]-ing'),
+        hd: "동명사 구문 · 반드시 [동사원형 + -ing]",
+        desc: "전치사(`by`, `about`, `of`)나 `spend + 시간`, `have difficulty`, `be good at` 뒤라서 동사원형 그대로 쓰면 틀리고 반드시 <b>-ing(동명사)</b> 형태로 바꿔 말해야 해요.",
+        ex: "예) spend my weekends <b>resting</b> · start by <b>stretching</b>"
+      };
+    }
+
+    /* 첫 번째 ~ 앞 조각 추출 */
+    var idx = s.indexOf('~');
+    var pre = s.slice(0, idx).replace(/\s+$/, '');
+    var post = s.slice(idx + 1);
+    if (!pre) {
+      return {
+        disp: '[명사] ~' + post,
+        hd: "주어 자리 · [명사] 또는 [동명사 -ing]",
+        desc: "문장 맨 앞 주어 자리이므로 핵심 주제인 <b>명사</b>나 <b>동명사(-ing)</b>를 넣어 시작해 주세요.",
+        ex: "예) <b>Online shopping</b>" + post
+      };
+    }
+
+    /* (A) 'to ~' 판별: 전치사 to vs to부정사 to */
+    if (/\bto$/i.test(pre)) {
+      if (PREP_TO_RE.test(pre)) {
+        return {
+          disp: pre + ' [명사] ~' + post,
+          hd: "방향 · 대상 전치사 to · 뒤에 [명사]",
+          desc: "이 표현의 <b>to</b>는 방향이나 대상을 가리키는 <b>전치사 to</b>예요. `to부정사`가 아니므로 동사원형을 쓰면 안 되고 <b>명사(장소·대상)</b>나 <b>동명사(-ing)</b>가 와야 합니다.",
+          ex: "예) " + pre + " <b>the park / music</b> (O) · + 동사원형 (X)"
+        };
+      }
+      var isUsedTo = /\bused\s+to$/i.test(pre);
+      return {
+        disp: pre + ' [동사원형] ~' + post,
+        hd: "to부정사 · 뒤에 [동사원형]",
+        desc: isUsedTo
+          ? "과거 습관을 뜻하는 <b>used to</b>의 <b>to</b>는 <b>to부정사</b>이므로 뒤에 반드시 <b>동사원형</b>이 와요. (`be used to + 명사/-ing` '~에 익숙하다'와 혼동 주의!)"
+          : "이 표현의 <b>to</b>는 동작을 연결하는 <b>to부정사</b>예요. 방향 전치사 `to`가 아니므로 명사가 아니라 반드시 <b>동사원형</b>이 바로 와야 합니다.",
+        ex: "예) " + pre + " <b>go / check / relax</b> (O)"
+      };
+    }
+
+    /* (B) 간접의문문 if / whether ~ */
+    if (/\b(?:if|whether)$/i.test(pre)) {
+      return {
+        disp: pre + ' [주어+동사] ~' + post,
+        hd: "간접의문문 접속사 · 뒤에 [주어+동사]",
+        desc: "'혹시 ~인지'를 묻거나 조건을 거는 접속사 <b>if / whether</b> 뒤에는 의문문 어순(`do I ~`)이 아니라 반드시 <b>주어 + 동사</b> 평서문 어순이 와야 해요.",
+        ex: "예) " + pre + " <b>there is a discount</b> (O)"
+      };
+    }
+
+    /* (C) know / wondering / asking 뒤 간접절 */
+    if (/\b(?:know|wondering|asking)$/i.test(pre) || /\bknow is$/i.test(pre)) {
+      return {
+        disp: pre + ' [(that/의문사) 주어+동사] ~' + post,
+        hd: "간접 목적절 · 뒤에 [(that/의문사) 주어+동사]",
+        desc: "뒤에 <b>(that) 주어 + 동사</b> 또는 <b>의문사(if / how / what 등) + 주어 + 동사</b>를 도치 없는 평서문 어순으로 이어 주세요.",
+        ex: "예) know <b>how much it costs</b> (O) · how much does it cost (X)"
+      };
+    }
+
+    /* (D) 전치사로 끝나는 경우 -> [명사] 또는 [명사/-ing] */
+    var pm = pre.match(/\b(on|of|about|in|into|with|for|at|by|from|toward|towards|past|along|through|behind|between|during|without|unlike|than|involving)$/i);
+    if (pm) {
+      var prep = pm[1];
+      var placeOnly = /^(?:toward|towards|past|along|behind)$/i.test(prep) || /\b(?:arrive|finish my visit|turn left|turn right)\s+at$/i.test(pre) || /\b(?:distance|end)\s+of$/i.test(pre);
+      var tag = placeOnly ? '[장소 명사]' : (/^(?:of|about|in|into|with|for|at|by|without)$/i.test(prep) ? '[명사/-ing]' : '[명사]');
+      return {
+        disp: pre + ' ' + tag + ' ~' + post,
+        hd: "전치사 " + prep.toLowerCase() + " · 뒤에 " + tag,
+        desc: "<b>" + esc(prep) + "</b>은 전치사이므로 뒤에 `주어+동사` 문장이나 동사원형이 바로 올 수 없어요. 반드시 <b>명사</b>" + (placeOnly ? "(장소·위치)" : " 또는 <b>동명사(-ing)</b>") + "를 붙여 주세요.",
+        ex: "예) " + pre + (placeOnly ? " <b>the entrance</b>" : " <b>the schedule / exercising</b>")
+      };
+    }
+
+    /* (E) 접속사 that / because / even though / until / when / while */
+    if (/\b(?:that|because|even though|although|though|until)$/i.test(pre)) {
+      var isPastThat = /\b(?:turned out|explained|mentioned|was|realized)\s+that$/i.test(pre);
+      var cTag = isPastThat ? '[주어+과거동사]' : '[주어+동사]';
+      return {
+        disp: pre + ' ' + cTag + ' ~' + post,
+        hd: "접속사절 · 뒤에 " + cTag,
+        desc: "접속사(<b>that / because / even though</b> 등) 뒤에는 단어만 두지 말고 반드시 <b>" + (isPastThat ? "주어 + 과거동사" : "주어 + 동사") + "</b>가 갖춰진 절을 이어 주세요.",
+        ex: "예) " + pre + (isPastThat ? " <b>everything worked out</b>" : " <b>it saves a lot of time</b>")
+      };
+    }
+    if (/\b(?:when|while)$/i.test(pre)) {
+      var isPastWhen = /\b(?:was|started|changed|moment)\s+when$/i.test(pre);
+      var wTag = isPastWhen ? '[주어+과거동사]' : '[주어+동사]';
+      return {
+        disp: pre + ' ' + wTag + ' ~' + post,
+        hd: "시간 접속사 · 뒤에 " + wTag,
+        desc: "시간 접속사 <b>when / while</b> 뒤에는 당시 상황이나 조건을 나타내는 <b>" + (isPastWhen ? "주어 + 과거동사" : "주어 + 동사") + "</b> 문장이 이어집니다.",
+        ex: "예) " + pre + (isPastWhen ? " <b>we finally arrived</b>" : " <b>I have some free time</b>")
+      };
+    }
+
+    /* (F) 관계대명사 주격 who / that ~ */
+    if (/\b(?:person|someone|people)\s+who(?:\s+always)?$/i.test(pre) || /\bmovie\s+that$/i.test(pre)) {
+      return {
+        disp: pre + ' [동사] ~' + post,
+        hd: "주격 관계대명사 · 뒤에 바로 [동사]",
+        desc: "앞의 명사(`person`, `movie`)를 꾸며 주는 주격 관계대명사(`who / that`) 뒤이므로 주어를 또 쓰지 말고 바로 <b>동사</b>(3인칭 단수면 `-s` 또는 과거형)를 이어 주세요.",
+        ex: "예) person who <b>listens</b> well · movie that <b>moved</b> me"
+      };
+    }
+
+    /* (G) 조동사 / Do 의문문 / 주어 + 빈도부사 -> [동사원형] 또는 [과거동사] */
+    if (/\b(?:can|could|may|might|will|would|should|didn't(?:\s+really)?|don't(?:\s+we)?|can\s+now)$/i.test(pre) ||
+        /\b(?:Do|How do)\s+[A-Za-z ]+\b(?:country|you)(?:\s+usually)?$/i.test(pre)) {
+      return {
+        disp: pre + ' [동사원형] ~' + post,
+        hd: "조동사 · 의문문 · 뒤에 [동사원형]",
+        desc: "조동사(`can / could / may / should`)나 `Do / didn't / Why don't we` 뒤 자리이므로 시제·인칭 변화 없는 <b>동사원형</b>이 바로 와야 해요.",
+        ex: "예) " + pre + " <b>reschedule / check / relax</b>"
+      };
+    }
+    if (/\b(?:I|we|people|adults)\s+(?:usually|always|also|just)$/i.test(pre) ||
+        /^(?:Depending on [^,]+|If necessary|Once I[^,]*|From there|These days),\s*I$/i.test(pre)) {
+      return {
+        disp: pre + ' [동사원형] ~' + post,
+        hd: "현재 습관 주어 뒤 · [현재형 동사원형]",
+        desc: "평소 루틴·습관을 말하는 주어(`I / we / people`) 바로 뒤 자리이므로 <b>현재시제 동사원형</b>으로 행동을 바로 말해 주세요.",
+        ex: "예) " + pre + " <b>take a walk / stretch</b>"
+      };
+    }
+    if (/\b(?:First,\s*I|first time\s+I|back then\s+I)$/i.test(pre)) {
+      return {
+        disp: pre + ' [과거동사] ~' + post,
+        hd: "과거 경험 주어 뒤 · [과거동사]",
+        desc: "과거 에피소드를 말하는 주어 `I` 뒤 자리이므로 현재형이 섞이지 않게 반드시 <b>과거동사</b>를 바로 이어 주세요.",
+        ex: "예) " + pre + " <b>checked / visited / went</b>"
+      };
+    }
+
+    /* (H) 콤마(,) 또는 부사절 도입 뒤 ~ -> [주어+동사] 또는 [주어+과거동사] */
+    if (/,$/.test(pre) || /^(?:I'd say|That's why|Personally,?\s*I think|I think|As far as I know)$/i.test(pre)) {
+      var pastLead = /\b(?:Last\s+\w+|ago|vacation|arrived|got there|walked in|cleaned it|Back then|In the past|Back in the day|Years ago|decades ago|sudden|nowhere|surprise|minutes later|were there|was using|was getting|was walking|was about to|reached into|panicked)\b/i.test(pre);
+      var sTag = pastLead ? '[주어+과거동사]' : '[주어+동사]';
+      return {
+        disp: pre + ' ' + sTag + ' ~' + post,
+        hd: (pastLead ? "과거 도입구 뒤 · " : "연결 도입구 뒤 · ") + sTag,
+        desc: pastLead
+          ? "과거 시점을 여는 도입구 뒤이므로 흔들림 없이 <b>주어 + 과거동사</b> 문장으로 사건을 이어 주세요."
+          : "연결어·부사구 뒤 본문장 자리이므로 <b>주어 + 동사</b>가 갖춰진 완전한 문장을 자연스럽게 이어 주세요.",
+        ex: "예) " + pre + (pastLead ? " <b>it started pouring</b>" : " <b>I take some time to relax</b>")
+      };
+    }
+
+    /* (I) be동사(is / are / was) 및 감각동사(feel) 보어 */
+    if (/\b(?:first thing I do|last thing I do)\s+is$/i.test(pre)) {
+      return {
+        disp: pre + ' [(to) 동사원형] ~' + post,
+        hd: "행동 강조 보어 · 뒤에 [(to) 동사원형]",
+        desc: "`The first/last thing I do is` 뒤에는 `to`를 생략하고 바로 <b>동사원형</b>(또는 `to + 동사원형`)으로 행동을 깔끔하게 말할 수 있어요.",
+        ex: "예) " + pre + " <b>open the window</b>"
+      };
+    }
+    if (/\b(?:was|is|are|be|feel|feels)$/i.test(pre)) {
+      var adjOnly = /\b(?:interior is|Both A and B are|performances always feel)$/i.test(pre);
+      var timeWas = /\b(?:last time [^~]+|first time [^~]+)\s+was$/i.test(pre);
+      if (timeWas) {
+        return {
+          disp: pre + ' [과거시점/when절] ~' + post,
+          hd: "시점 보어 · 뒤에 [과거시점] 또는 [when 주어+과거동사]",
+          desc: "`The last/first time ~ was` 뒤에는 <b>last weekend / two years ago</b> 같은 과거 시점이나 <b>when + 주어 + 과거동사</b>를 붙여 주세요.",
+          ex: "예) " + pre + " <b>about two weeks ago</b>"
+        };
+      }
+      if (adjOnly) {
+        return {
+          disp: pre + ' [형용사] ~' + post,
+          hd: "상태 · 감각 보어 · 뒤에 [형용사]",
+          desc: "상태를 묘사하는 `be동사 / feel` 뒤이므로 부사(`-ly`)가 아니라 분위기·성질을 나타내는 <b>형용사</b>가 와야 해요.",
+          ex: "예) " + pre + " <b>cozy and modern</b>"
+        };
+      }
+      return {
+        disp: pre + ' [명사/that 주어+동사] ~' + post,
+        hd: "be동사 보어 · 뒤에 [명사] 또는 [that 주어+동사]",
+        desc: "<b>be동사</b> 뒤에 핵심 대상인 <b>명사(또는 동명사 -ing)</b>를 놓거나, <b>that + 주어 + 동사</b>로 문장을 길게 풀어 말할 수 있어요.",
+        ex: "예) " + pre + " <b>its convenience / that it saves time</b>"
+      };
+    }
+
+    /* (J) 동명사(-ing)나 명사를 목적어로 취하는 타동사 (enjoy, skip, finish, consider, prefer 등) */
+    if (/\b(?:enjoy|enjoyed|skip|finish|consider|prefer|preferred)$/i.test(pre)) {
+      return {
+        disp: pre + ' [명사/-ing] ~' + post,
+        hd: "목적어 자리 · 뒤에 [명사] 또는 [동명사 -ing]",
+        desc: "이 동사 뒤에는 대상 <b>명사</b>나 <b>동명사(-ing)</b>를 목적어로 바로 붙여 주세요. (`enjoy / finish / consider / skip` 뒤에는 `to부정사` 불가!)",
+        ex: "예) " + pre + " <b>quiet cafes / working out</b>"
+      };
+    }
+
+    /* (K) 소유격 / 관사 / 형용사 뒤 명사 자리 (my ~, a very ~, the most ~) */
+    if (/\b(?:my|our|your|his|her|their|this|a|an|the|more|most|impressive|memorable|best)$/i.test(pre)) {
+      var needAdj = /\b(?:very|more|way more|by far the most)$/i.test(pre);
+      return {
+        disp: pre + (needAdj ? ' [형용사]' : ' [명사]') + ' ~' + post,
+        hd: needAdj ? "수식어 뒤 · [형용사]" : "한정사 · 수식어 뒤 · [명사]",
+        desc: needAdj
+          ? "`very / more / most` 뒤이므로 성질이나 상태를 나타내는 <b>형용사</b>를 넣어 문장을 완성해 주세요."
+          : "관사·소유격·형용사 바로 뒤 자리이므로 중심이 되는 <b>명사</b>를 넣어 주세요.",
+        ex: "예) " + pre + (needAdj ? " <b>convenient</b>" : " <b>friend / favorite spot</b>")
+      };
+    }
+
+    /* (L) 일반 타동사 목적어 기본값 (check ~, prepare ~, have ~, visited ~, attended ~ 등) */
+    return {
+      disp: pre + ' [명사] ~' + post,
+      hd: "타동사 목적어 · 뒤에 [명사]",
+      desc: "앞의 동사가 가리키는 대상(목적어) 자리이므로 전치사 없이 바로 <b>명사(또는 명사구)</b>를 붙여 주세요.",
+      ex: "예) " + pre + " <b>the schedule / my equipment</b>"
+    };
+  }
+
+  /* 3. 스타일 및 미니박스 싱글턴 DOM + 클릭 토글 핸들러 */
+  var REG = [], seq = 0, activeIdx = -1, activeBtn = null, boxEl = null;
+
+  function ensureStyle() {
+    if (document.getElementById('ocGramSlotCss')) return;
+    var st = document.createElement('style');
+    st.id = 'ocGramSlotCss';
+    st.textContent = ''
+      + '.oc-qtip-wrap{display:inline;font-weight:inherit}'
+      + '.oc-qtip-slot{font-weight:800;color:inherit;white-space:nowrap}'
+      + '.oc-qtip-tail{white-space:nowrap}'
+      + '.oc-qtip-btn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;border:1px solid #C8D0E0;border-radius:4px;background:#F3F5FA;color:#3B4359;font:800 10.5px/1 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;vertical-align:1px;cursor:pointer;transition:background-color .14s ease,color .14s ease,border-color .14s ease;-webkit-tap-highlight-color:transparent}'
+      + '.oc-qtip-btn:hover,.oc-qtip-btn.is-open{background:#20213B;border-color:#20213B;color:#FFFFFF}'
+      + '#ocGramMiniBox{position:fixed;z-index:100050;width:min(292px,calc(100vw - 24px));background:#FFFFFF;border:1px solid #D6DDEC;border-radius:10px;box-shadow:0 12px 30px rgba(17,21,36,.16),0 2px 8px rgba(17,21,36,.06);padding:11px 12.5px;color:#181C29;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-0.025em;animation:ocQtipFade .14s ease-out}'
+      + '#ocGramMiniBox[hidden]{display:none!important}'
+      + '@keyframes ocQtipFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}'
+      + '#ocGramMiniBox .oc-qt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}'
+      + '#ocGramMiniBox .oc-qt-hd b{font-size:12.2px;font-weight:800;color:#161925;line-height:1.35}'
+      + '#ocGramMiniBox .oc-qt-x{border:0;background:none;padding:0 2px;font:700 15px/1 sans-serif;color:#7B8194;cursor:pointer}'
+      + '#ocGramMiniBox .oc-qt-desc{margin:5px 0 0;font-size:11.8px;line-height:1.52;color:#3E4558;word-break:keep-all}'
+      + '#ocGramMiniBox .oc-qt-desc b{font-weight:800;color:#161925}'
+      + '#ocGramMiniBox .oc-qt-ex{margin:7px 0 0;padding:6px 8px;background:#F4F6FB;border-radius:6px;font-size:11.2px;line-height:1.45;color:#272E40;word-break:keep-all}'
+      + '#ocGramMiniBox .oc-qt-ex b{font-weight:800;color:#1B57A6}';
+    document.head.appendChild(st);
+  }
+
+  function closeMiniBox() {
+    if (boxEl) boxEl.hidden = true;
+    if (activeBtn) { activeBtn.classList.remove('is-open'); activeBtn.setAttribute('aria-expanded', 'false'); }
+    activeBtn = null;
+    activeIdx = -1;
+  }
+
+  function placeMiniBox(btn) {
+    if (!boxEl || !btn) return;
+    var r = btn.getBoundingClientRect();
+    var bw = boxEl.offsetWidth || 284;
+    var bh = boxEl.offsetHeight || 110;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var left = Math.round(r.left - 18);
+    if (left + bw > vw - 12) left = vw - bw - 12;
+    if (left < 12) left = 12;
+    var top = Math.round(r.bottom + 7);
+    if (top + bh > vh - 14 && r.top - bh - 7 > 12) top = Math.round(r.top - bh - 7);
+    boxEl.style.left = left + 'px';
+    boxEl.style.top = top + 'px';
+  }
+
+  function openMiniBox(btn, id) {
+    ensureStyle();
+    var info = REG[id];
+    if (!info) return;
+    if (activeBtn === btn && boxEl && !boxEl.hidden) { closeMiniBox(); return; }
+    closeMiniBox();
+    if (!boxEl) {
+      boxEl = document.createElement('div');
+      boxEl.id = 'ocGramMiniBox';
+      boxEl.setAttribute('role', 'dialog');
+      boxEl.addEventListener('click', function (ev) {
+        if (ev.target.closest('.oc-qt-x')) closeMiniBox();
+        ev.stopPropagation();
+      });
+      document.body.appendChild(boxEl);
+    }
+    boxEl.innerHTML = '<div class="oc-qt-hd"><b>' + esc(info.hd) + '</b><button type="button" class="oc-qt-x" aria-label="닫기">&times;</button></div>'
+      + '<p class="oc-qt-desc">' + info.desc + '</p>'
+      + (info.ex ? '<div class="oc-qt-ex">' + info.ex + '</div>' : '');
+    boxEl.hidden = false;
+    activeBtn = btn;
+    activeIdx = id;
+    btn.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    placeMiniBox(btn);
+  }
+
+  /* 캡처 단계에서 ? 클릭을 가로채 부모의 TTS(data-ldsay / data-say)가 발화되지 않게 차단 */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.oc-qtip-btn') : null;
+    if (b) {
+      e.preventDefault();
+      e.stopPropagation();
+      openMiniBox(b, +b.dataset.ocqtip);
+      return;
+    }
+    if (boxEl && !boxEl.hidden && (!e.target.closest || !e.target.closest('#ocGramMiniBox'))) {
+      closeMiniBox();
+    }
+  }, true);
+
+  window.addEventListener('scroll', function () {
+    if (!boxEl || boxEl.hidden || !activeBtn) return;
+    if (!activeBtn.isConnected) { closeMiniBox(); return; }
+    var r = activeBtn.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    if (r.bottom < 16 || r.top > vh - 16) { closeMiniBox(); return; }
+    placeMiniBox(activeBtn);
+  }, { passive: true, capture: true });
+  window.addEventListener('resize', function () { if (boxEl && !boxEl.hidden) closeMiniBox(); }, { passive: true });
+
+  function formatDispWithBtnHTML(disp, id) {
+    var btnHtml = '<button type="button" class="oc-qtip-btn" data-ocqtip="' + id + '" aria-expanded="false" aria-label="뒤에 오는 문법 형태 설명 보기">?</button>';
+    var html = esc(disp).replace(/\[([^\]]+)\]/g, '<b class="oc-qtip-slot">[$1]</b>');
+    /* 마지막 [문법성분] + ~(?/.) + ? 버튼을 한 덩어리(nowrap)로 묶어 '~' 나 '?' 만 다음 줄로 외톨이 줄바꿈되지 않게 방지 */
+    var m = html.match(/^(.*?)(\s*)(<b class="oc-qtip-slot">\[[^\]]+\]<\/b>\s*~[?.!]?)$/);
+    if (m) {
+      return '<span class="oc-qtip-wrap">' + m[1] + m[2] + '<span class="oc-qtip-tail">' + m[3] + btnHtml + '</span></span>';
+    }
+    var m2 = html.match(/^(.*?)(\S+)$/);
+    if (m2) {
+      return '<span class="oc-qtip-wrap">' + m2[1] + '<span class="oc-qtip-tail">' + m2[2] + btnHtml + '</span></span>';
+    }
+    return '<span class="oc-qtip-wrap">' + html + '</span>' + btnHtml;
+  }
+
+  function renderHTML(rawPat, customMeta) {
+    ensureStyle();
+    var info = (customMeta && customMeta.gramHd)
+      ? { disp: customMeta.gramDisp || rawPat, hd: customMeta.gramHd, desc: customMeta.gramDesc || '', ex: customMeta.gramEx || '' }
+      : analyze(rawPat);
+    if (!info) return esc(rawPat);
+    var id = seq++;
+    if (REG.length > 2500) { REG = []; seq = 0; id = seq++; }
+    REG[id] = info;
+    return formatDispWithBtnHTML(info.disp, id);
+  }
+
+  window.ocanGramSlot = {
+    analyze: analyze,
+    render: renderHTML,
+    renderTextbook: renderHTML,
+    close: closeMiniBox
+  };
+})();
+
 /* ===== 65c_gichul.js ===== */
 /* ===== 65c_gichul.js : 기출 보강 (2026-11-13) =====
    기출 교재의 빈출 문제에서 주제 · 유형 · 서베이 · 3단 콤보 순서만 가져왔고, 영어 질문과 한국어 뜻은 오캔이 새로 썼다 (교재 문장 복제 아님).
@@ -24678,7 +25377,8 @@ window.koOf = function (en) {
         + '<div class="mg-step-name">' + esc(st.name) + '</div>'
         + '<p class="mg-step-desc">' + esc(st.desc) + '</p>'
         + st.exs.map(function (ex) {
-            return '<div class="mg-step-ex"><div class="mg-step-ex-row"><div class="en">' + esc(ex.en) + '</div>' + say(ex.en) + '</div><div class="ko">' + esc(ex.ko) + '</div></div>';
+            var exHtml = (window.ocanGramSlot && window.ocanGramSlot.renderTextbook) ? window.ocanGramSlot.renderTextbook(ex.en) : esc(ex.en);
+            return '<div class="mg-step-ex"><div class="mg-step-ex-row"><div class="en">' + exHtml + '</div>' + say(ex.en) + '</div><div class="ko">' + esc(ex.ko) + '</div></div>';
           }).join('')
         + '</div>';
     }).join('');
@@ -24694,8 +25394,9 @@ window.koOf = function (en) {
 
     var keysHtml = c.keys.map(function (kr) {
       var inlineItems = kr.items.map(function (it) {
+        var kiHtml = (window.ocanGramSlot && window.ocanGramSlot.renderTextbook) ? window.ocanGramSlot.renderTextbook(it.en) : esc(it.en);
         return '<span class="ih-key-hit" data-say="' + esc(it.en) + '" title="클릭하여 발음 듣기">'
-          + '<span class="ih-key-en">' + esc(it.en) + '</span> <span class="ih-key-ko">' + esc(it.ko) + '</span>'
+          + '<span class="ih-key-en">' + kiHtml + '</span> <span class="ih-key-ko">' + esc(it.ko) + '</span>'
           + '</span>';
       }).join(' · ');
       return '<div class="ih-key-row"><span class="ih-key-label">' + esc(kr.label) + '</span><span>' + inlineItems + '</span></div>';
@@ -33998,7 +34699,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     { id: 'exp3', t: '원어민 추임새 3문장 말해 보기', p: '필수표현 마스터의 첫 소단원. 마이크를 누르고 따라 말하면 바로 통과 소리가 납니다.' },
     { id: 'guide', t: '오캔오픽 2주스퍼트 핵심 공식 훑어보기', p: '5분. 통째로 외우면 왜 망하는지, 콤보와 시제 공식만 눈으로 보고 오세요.' },
     { id: 'pre', t: '내 오픽 배경 서베이 골라 보기', p: '실제 시험 첫 화면과 같은 설문. 여기서 고른 항목이 내 문제 은행이 됩니다.' },
-    { id: 'intro', t: '1번 문제, 30초 자기소개 조립하기', p: '1번은 항상 자기소개. 세 가지만 고르면 내 대본이 바로 완성되고 «내 대본 말하기»에 저장됩니다.' },
+    { id: 'intro', t: '1번 문제, 20초 AI 자기소개 만들기', p: '1번은 항상 자기소개. 내 이야기를 편하게 적으면 20초 분량 영어 대본이 바로 완성되고 내 대본 말하기에 저장됩니다.' },
     { id: 'exam7', t: '진단: 3문항 첫 진단 모의고사', p: '현재 위치를 알아야 처방이 정확해집니다. 제한시간 8분.' }
   ];
   /* 2026-11-01: 상담실에서 “토익스피킹 먼저”를 고르면 첫날 시스템 안내도 토스 버전 */
@@ -34329,84 +35030,261 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     $('qsGo').onclick = function () { closeModal(); go(); };
   }
 
-  /* ---- 1번 자기소개: 앱 안 30초 조립기 (2026-11-14 · 외부 AI 프롬프트 복붙 대체) ----
-     일상 선택지 세 가지(성격 · 쉬는 날 · 요즘 일상) × 2 = 8가지 대본. 6문장 · 약 70단어(말하면 30초 안팎).
-     영어 이름 닉네임이면 첫 문장에 넣고, 한글 닉네임은 음성(TTS)이 못 읽어서 대본에는 넣지 않는다. */
+  /* ---- 1번 자기소개: 내 이야기 한글 입력 -> 20초 분량(4문장 · 약 42~50단어) AI 맞춤 생성기 (2026-12-23 ocan-v135) ----
+     기존 3그룹 객관식 자동 조립을 폐지하고, 학습자가 본인의 실제 이야기를 한글로 적으면
+     시험장에서 입 풀기 가장 좋은 20초 분량(4문장 · 약 42~50단어) 영어 자기소개를 AI로 즉시 생성해 준다. */
   var IA = [
     { k: 'mood', t: '내 평소 성격', o: [
-      ['차분하고 여유로운 편', "Well, I'm a pretty calm and easygoing person, so I rarely get stressed out.", '음, 저는 꽤 차분하고 느긋한 편이라 스트레스를 거의 안 받아요.'],
-      ['밝고 활발한 편', "Well, I'm a pretty bright and outgoing person, so I love meeting people.", '음, 저는 꽤 밝고 활발한 편이라 사람들 만나는 걸 정말 좋아해요.']] },
+      ['차분하고 여유로운 편', "Well, I'm a pretty calm and easygoing person.", '음, 저는 꽤 차분하고 여유로운 편이에요.'],
+      ['밝고 활발한 편', "Well, I'm a pretty bright and outgoing person.", '음, 저는 꽤 밝고 활발한 편이에요.']] },
     { k: 'off', t: '쉬는 날 주로 하는 일', o: [
-      ['집에서 영화 · 음악 감상', 'On my days off, I usually stay home and watch movies or listen to music.', '쉬는 날에는 보통 집에 있으면서 영화를 보거나 음악을 들어요.'],
-      ['동네 카페 · 공원 산책', 'On my days off, I usually hang out at a cafe nearby or walk in the park.', '쉬는 날에는 보통 근처 카페에서 시간을 보내거나 공원을 걸어요.']] },
+      ['집에서 영화 · 음악 감상', 'In my free time, I love staying home and listening to music.', '여가 시간에는 집에서 음악을 듣는 걸 좋아해요.'],
+      ['동네 카페 · 공원 산책', 'In my free time, I love relaxing at a cozy cafe or walking outside.', '여가 시간에는 아늑한 카페에서 쉬거나 산책하는 걸 좋아해요.']] },
     { k: 'now', t: '요즘 즐기는 소소한 일상', o: [
-      ['저녁 산책 · 가벼운 운동', "These days, I'm really into taking evening walks and doing some light exercise.", '요즘은 저녁 산책이랑 가벼운 운동에 푹 빠져 있어요.'],
-      ['집에서 맛있는 요리하기', "These days, I'm really into cooking at home and trying out simple recipes.", '요즘은 집에서 요리하면서 간단한 레시피를 이것저것 해 보는 데 푹 빠져 있어요.']] }
+      ['저녁 산책 · 가벼운 운동', "Right now, I live in a cozy apartment and try to stay active every day.", '지금은 아늑한 아파트에서 지내며 매일 활기차게 지내려고 해요.'],
+      ['집에서 맛있는 요리하기', "Right now, I live in a cozy apartment and enjoy cooking simple meals at home.", '지금은 아늑한 아파트에서 지내며 집에서 간단한 요리 하는 걸 즐겨요.']] }
   ];
-  var IA_END = [["I mean, these little things help me unwind after a long day.", '그러니까, 이런 소소한 일들이 긴 하루 끝에 마음을 풀어 줘요.'],
-    ["I mean, these little things keep me in a good mood all week.", '그러니까, 이런 소소한 일들 덕분에 일주일 내내 기분이 좋아요.']];
   function introRows(pick) {
+    var p = pick || { mood: 0, off: 0, now: 0 };
     var n = userName(), en = /^[A-Za-z][A-Za-z .'-]{0,19}$/.test(n) ? n.trim() : '';
-    var rows = [en ? ["Hi Eva, I'm " + en + ", nice to meet you.", '안녕 에바, 저는 ' + en + '예요. 만나서 반가워요.'] : ["Hi Eva, it's really nice to meet you.", '안녕 에바, 만나서 정말 반가워요.']];
-    IA.forEach(function (g) { rows.push(g.o[pick[g.k] || 0].slice(1)); });
-    rows.push(IA_END[pick.mood || 0]);
-    rows.push(["So yeah, that's pretty much it about me.", '그래서, 제 소개는 대충 이 정도예요.']);
-    return rows.map(function (r) { return { en: r[0], ko: r[1] }; });
+    var s1 = en
+      ? ["Hi Eva! I'm " + en + ", and it's great to meet you today.", '안녕 에바! 저는 ' + en + '이고 오늘 만나서 정말 반가워요.']
+      : ["Hi Eva! It's really nice to meet you today.", '안녕 에바! 오늘 만나서 정말 반가워요.'];
+    var s2 = IA[2].o[p.now || 0].slice(1);
+    var s3 = [IA[0].o[p.mood || 0][1].replace(/\.$/, '') + ', and ' + IA[1].o[p.off || 0][1].charAt(0).toLowerCase() + IA[1].o[p.off || 0][1].slice(1),
+      IA[0].o[p.mood || 0][2].replace(/요\.$/, '고, ') + IA[1].o[p.off || 0][2]];
+    var s4 = ["So yeah, that's pretty much me in a nutshell!", '한마디로 제 소개는 이 정도예요!'];
+    return [s1, s2, s3, s4].map(function (r) { return { en: r[0], ko: r[1] }; });
   }
-  /* 2026-11-26 TASK #011: 오달이 Day 0 이 불러 쓰는 온보딩 자기소개 (저장된 것이 없을 때 기본 조합 1번 · 1번 · 1번) */
-  window.quest.introText = function (pick) { var rows = introRows(pick || { mood: 0, off: 0, now: 0 }); return { en: rows.map(function (r) { return r.en; }).join(' '), ko: rows.map(function (r) { return r.ko; }).join(' ') }; };
-  function openIntro() {
-    var pick = { mood: 0, off: null, now: null }, nk = userName();   /* 2026-11-26 처음엔 1번 그룹 첫 항목만 선택 · 2 · 3번은 비워 둔다 */
-    var groups = IA.map(function (g) {
-      return '<div class="ia-g"><b>' + g.t + '</b>' + g.o.map(function (o, i) {
-        return '<button type="button" class="ia-r' + (pick[g.k] === i ? ' on' : '') + '" data-g="' + g.k + '" data-v="' + i + '"><span>' + esc(o[0]) + '</span><i aria-hidden="true"></i></button>';
-      }).join('') + '</div>';
-    }).join('');
-    modal('<div class="ia"><p class="ia-k">1번 문제 · 자기소개</p><h3>' + (nk ? esc(nk) + '님의 ' : '') + '30초 자기소개</h3>'
-      + '<p class="ia-sub">세 가지만 고르면 대본이 바로 완성돼요.</p>' + groups
-      + '<div class="ia-pv ia-wait"><div class="ia-ph"><b>내 대본</b><span id="iaMeta"></span></div><ol id="iaPv"></ol></div>'
-      + '<div class="ia-ft ia-wait"><button type="button" class="btn ghost" id="iaPlay">원어민 듣기</button><button type="button" class="btn" id="iaSave">저장하고 1번 문제 확정</button></div></div>');
-    /* 2026-11-26 「내 대본」 · 아래 버튼은 세 그룹을 다 고른 뒤에만: 부드럽게 나타나며 「내 대본」으로 스크롤 */
-    var full = function () { return pick.mood != null && pick.off != null && pick.now != null; };
-    var paint = function () {
-      if (!full()) return;
+  window.quest.introText = function (pick) {
+    var d = load();
+    if (d && d.intro && d.intro.en) return { en: d.intro.en, ko: d.intro.ko || '' };
+    var rows = introRows(pick || { mood: 0, off: 0, now: 0 });
+    return { en: rows.map(function (r) { return r.en; }).join(' '), ko: rows.map(function (r) { return r.ko; }).join(' ') };
+  };
+
+  function localBuildIntro20sFallback(story) {
+    var s = String(story || '').trim();
+    var n = userName(), enName = /^[A-Za-z][A-Za-z .'-]{0,19}$/.test(n) ? n.trim() : '';
+    var r1 = enName
+      ? { en: "Hi Eva! I'm " + enName + ", nice to meet you today.", ko: '안녕 에바! 저는 ' + enName + '이고 오늘 만나서 반가워요.' }
+      : { en: "Hi Eva! It's really nice to meet you today.", ko: '안녕 에바! 오늘 만나서 정말 반가워요.' };
+
+    /* 2문장: 현재 신분 · 전공 · 거주 형태 파악 */
+    var roleEn = 'I lead a pretty busy everyday life', roleKo = '평소 꽤 바쁜 일상을 보내고 있고';
+    if (/대학생|학교|전공|학과|복학|휴학|학부|대학원/.test(s)) {
+      if (/경영|경제/.test(s)) { roleEn = "I'm a college student majoring in business"; roleKo = '저는 경영학을 전공하는 대학생이고'; }
+      else if (/컴퓨터|개발|코딩|소프트웨어|공대|공학/.test(s)) { roleEn = "I'm a college student studying engineering"; roleKo = '저는 공학을 전공하는 대학생이고'; }
+      else if (/디자인|미대|예술/.test(s)) { roleEn = "I'm a college student studying design"; roleKo = '저는 디자인을 전공하는 대학생이고'; }
+      else { roleEn = "I'm a university student focusing on my studies"; roleKo = '저는 학업에 집중하고 있는 대학생이고'; }
+    } else if (/취준|취업|이직|구직|면접|준비/.test(s)) {
+      roleEn = "I'm preparing for my next career step"; roleKo = '저는 새로운 커리어를 열심히 준비하고 있고';
+    } else if (/직장|회사|출근|근무|마케터|개발자|엔지니어|디자이너|선생|강사|공무원|은행|간호/.test(s)) {
+      if (/마케터|마케팅/.test(s)) { roleEn = 'I work as a marketer at a company'; roleKo = '저는 회사에서 마케터로 일하고 있고'; }
+      else if (/개발자|엔지니어|IT/.test(s)) { roleEn = 'I work in the tech industry'; roleKo = '저는 IT 업계에서 일하고 있고'; }
+      else { roleEn = 'I work full-time as an office worker'; roleKo = '저는 직장인으로 일하고 있고'; }
+    } else if (/프리랜서|자영업|사업|운영/.test(s)) {
+      roleEn = 'I work independently on my own schedule'; roleKo = '저는 자유로운 일정으로 제 일을 하고 있고';
+    }
+
+    var liveEn = '', liveKo = '';
+    if (/기숙사/.test(s)) { liveEn = ', and I live in a dorm near campus'; liveKo = ' 학교 근처 기숙사에 살고 있어요.'; }
+    else if (/자취|혼자|원룸|오피스텔/.test(s)) { liveEn = ', and I live alone in a cozy place'; liveKo = ' 아늑한 집에서 혼자 자취하고 있어요.'; }
+    else if (/가족|부모님|엄마|아빠|동생|형|언니|누나|오빠|남편|아내|결혼/.test(s)) { liveEn = ', and I live with my family'; liveKo = ' 가족들과 함께 지내고 있어요.'; }
+    else if (/강아지|고양이|반려/.test(s)) { liveEn = ', and I live with my adorable pet'; liveKo = ' 귀여운 반려동물과 함께 지내고 있어요.'; }
+    else { liveEn = ' right here in Korea'; liveKo = ' 하루하루 알차게 지내고 있어요.'; }
+
+    var r2 = { en: 'Right now, ' + roleEn + liveEn + '.', ko: '지금 ' + roleKo + liveKo };
+
+    /* 3문장: 성격 · 여가 취미 파악 */
+    var moodEn = '', moodKo = '';
+    if (/차분|조용|집순|집돌|내향|느긋|여유/.test(s)) { moodEn = "I'm a calm and easygoing person, so "; moodKo = '차분하고 여유로운 성격이라 '; }
+    else if (/활발|외향|밝|긍정|사람|사교|활동적/.test(s)) { moodEn = "I'm a bright and outgoing person, so "; moodKo = '밝고 활발한 성격이라 '; }
+    else { moodEn = 'In my free time, '; moodKo = '여가 시간에는 '; }
+
+    var hobEn = 'I love relaxing at home and listening to music', hobKo = '집에서 편하게 쉬며 음악 듣는 걸 좋아해요.';
+    if (/카페|커피|디저트/.test(s) && /산책|공원|걷/.test(s)) { hobEn = 'I love grabbing coffee at cafes or taking walks'; hobKo = '카페에서 커피를 마시거나 산책하며 쉬는 걸 좋아해요.'; }
+    else if (/카페|커피|디저트/.test(s)) { hobEn = 'I love hanging out at cozy cafes with good coffee'; hobKo = '아늑한 카페에서 맛있는 커피 마시는 걸 좋아해요.'; }
+    else if (/러닝|조깅|헬스|운동|필라테스|요가|수영|등산/.test(s)) { hobEn = 'I really enjoy working out to clear my head'; hobKo = '머리를 식히려고 운동하는 시간을 정말 즐겨요.'; }
+    else if (/산책|공원|걷/.test(s)) { hobEn = 'I love taking peaceful walks in the park'; hobKo = '공원을 여유롭게 산책하는 걸 좋아해요.'; }
+    else if (/넷플릭스|유튜브|영화|드라마|영상/.test(s)) { hobEn = 'I love watching movies and shows at home'; hobKo = '집에서 영화나 재밌는 영상을 보는 걸 좋아해요.'; }
+    else if (/요리|베이킹|맛집/.test(s)) { hobEn = 'I really enjoy cooking and exploring good food'; hobKo = '맛있는 음식을 만들거나 맛집 찾는 걸 즐겨요.'; }
+    else if (/여행|드라이브/.test(s)) { hobEn = 'I love going on short trips whenever I can'; hobKo = '시간 날 때마다 가볍게 여행 떠나는 걸 좋아해요.'; }
+    else if (/게임/.test(s)) { hobEn = 'I enjoy playing games to unwind after work'; hobKo = '일과 후에 게임하며 스트레스 푸는 걸 즐겨요.'; }
+    else if (/독서|책/.test(s)) { hobEn = 'I love reading books in a quiet spot'; hobKo = '조용한 곳에서 책 읽는 시간을 좋아해요.'; }
+
+    var r3 = { en: moodEn + hobEn + '.', ko: moodKo + hobKo };
+    var r4 = { en: "So yeah, that's pretty much me!", ko: '제 소개는 대략 이 정도예요, 잘 부탁해요!' };
+    return [r1, r2, r3, r4];
+  }
+
+  function parseAiIntro4Rows(txt) {
+    var lines = String(txt || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var map = {};
+    lines.forEach(function (l) {
+      var m = l.match(/^(?:[-*\d.)\s]*)?(S[1-4]_(?:EN|KO))\s*[:：]\s*(.+)$/i);
+      if (m) map[m[1].toUpperCase()] = m[2].replace(/<\/?[a-z][^>]*>/gi, '').replace(/\*\*([^*]+)\*\*/g, '$1').trim();
+    });
+    if (!map.S1_EN || !map.S2_EN || !map.S3_EN || !map.S4_EN) return null;
+    return [1, 2, 3, 4].map(function (k) {
+      return { en: map['S' + k + '_EN'], ko: map['S' + k + '_KO'] || '' };
+    });
+  }
+
+  function buildAiIntro20s(korStory) {
+    var story = String(korStory || '').trim().slice(0, 260);
+    if (!story) return Promise.reject(new Error('내 이야기를 한글로 한 줄 이상 적어 주세요.'));
+    var sb = window.cloud && window.cloud.sb ? window.cloud.sb : null;
+    if (!sb || !sb.functions || !sb.functions.invoke) {
+      return Promise.resolve(localBuildIntro20sFallback(story));
+    }
+    var n = userName(), enName = /^[A-Za-z][A-Za-z .'-]{0,19}$/.test(n) ? n.trim() : '';
+    var prompt = [
+      '너는 오픽(OPIc) 전문 코치 오달이야.',
+      '학습자가 한글로 적은 자기 이야기를 바탕으로, 오픽 1번 자기소개(Let\'s start the interview now. Tell me something about yourself.)에 딱 맞는 20초 분량 영어 자기소개를 만들어줘.',
+      '핵심 분량 규칙: 전체 영어 단어 수가 반드시 40~50단어 사이(말했을 때 약 20초)인 자연스러운 구어체 4문장으로 작성해.',
+      enName ? ('학습자 영어 이름: ' + enName + ' (1번 인사 문장에 자연스럽게 포함 가능)') : '한글 이름은 영어 문장에 넣지 말고 자연스럽게 인사만 해.',
+      '4문장 흐름: 1) 에바에게 밝은 첫인사 / 2) 현재 하는 일·전공·거주 등 신분 한 줄 / 3) 평소 성격과 여가 취미 한 줄 / 4) 깔끔하고 친근한 한 줄 마무리(예: So yeah, that\'s pretty much me!)',
+      '학습자 한글 이야기: ' + story,
+      '이모지, 화살표, 마크다운 별표(**) 없이 순수 텍스트로 아래 8줄 형식으로만 출력해:',
+      'S1_EN: 1문장 영어',
+      'S1_KO: 1문장 한국어 해석',
+      'S2_EN: 2문장 영어',
+      'S2_KO: 2문장 한국어 해석',
+      'S3_EN: 3문장 영어',
+      'S3_KO: 3문장 한국어 해석',
+      'S4_EN: 4문장 영어',
+      'S4_KO: 4문장 한국어 해석'
+    ].join('\n');
+
+    var timeoutP = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 11000); });
+    return Promise.race([
+      sb.functions.invoke('odal-chat', {
+        body: {
+          kind: 'chat',
+          count: false,
+          messages: [{ role: 'user', content: prompt }],
+          state: { nick: n || '학습자', mode: 'opic' }
+        }
+      }),
+      timeoutP
+    ]).then(function (res) {
+      var reply = res && res.data && (res.data.reply || res.data.text || res.data.content) ? String(res.data.reply || res.data.text || res.data.content) : '';
+      var rows = parseAiIntro4Rows(reply);
+      if (!rows || !rows.length) return localBuildIntro20sFallback(story);
+      return rows;
+    }).catch(function () {
+      return localBuildIntro20sFallback(story);
+    });
+  }
+  window.buildAiIntro20s = buildAiIntro20s;
+
+  function openIntro(onSavedCb) {
+    var nk = userName(), dd0 = load(), prevIntro = dd0 && dd0.intro ? dd0.intro : null;
+    var initStory = (prevIntro && prevIntro.myStory) ? String(prevIntro.myStory) : '';
+    var curRows = (prevIntro && Array.isArray(prevIntro.rows) && prevIntro.rows.length) ? prevIntro.rows.slice() : null;
+    if (!curRows && prevIntro && prevIntro.en && prevIntro.from === 'ai20') {
+      var es = (prevIntro.en.match(/[^.!?]+[.!?]+/g) || [prevIntro.en]).map(function (x) { return x.trim(); });
+      var ks = (String(prevIntro.ko || '').match(/[^.!?]+[.!?]+/g) || [prevIntro.ko || '']).map(function (x) { return x.trim(); });
+      curRows = es.map(function (e, i) { return { en: e, ko: ks[i] || '' }; });
+    }
+
+    modal('<div class="ia"><p class="ia-k">1번 문제 · 자기소개</p><h3>' + (nk ? esc(nk) + '님의 ' : '') + '20초 AI 자기소개</h3>'
+      + '<p class="ia-sub">내 이야기를 편하게 적으면 시험장 목 풀기에 딱 좋은 20초 영어 대본으로 만들어 드려요.</p>'
+      + '<div class="ia-box">'
+      + '<p class="ia-hint">*하시는 일(학생 · 직장인 · 취준 등)과 평소 성격이나 좋아하는 취미를 한두 줄로 적어 보세요!</p>'
+      + '<textarea id="iaStory" class="ia-ta" maxlength="260" placeholder="예) 경영학과 대학생이고 학교 근처 자취방에 혼자 살아요. 성격은 차분한 편이고 주말엔 카페에서 커피 마시거나 산책하며 쉬어요.">' + esc(initStory) + '</textarea>'
+      + '<p class="ia-err" id="iaErr"></p>'
+      + '<div class="ia-gen-row"><button type="button" class="btn ia-gen-btn" id="iaGenBtn">' + (curRows ? '내 이야기로 20초 자기소개 다시 만들기' : 'AI로 20초 자기소개 만들기') + '</button></div>'
+      + '</div>'
+      + '<div class="ia-pv' + (curRows ? ' ia-in' : ' ia-wait') + '"><div class="ia-ph"><b>내 20초 대본</b><span id="iaMeta"></span></div><ol id="iaPv"></ol></div>'
+      + '<div class="ia-ft' + (curRows ? ' ia-in' : ' ia-wait') + '"><button type="button" class="btn ghost" id="iaPlay">원어민 듣기</button><button type="button" class="btn" id="iaSave">저장하고 1번 문제 확정</button></div></div>');
+
+    var paintRows = function (rows, scrollNow) {
+      if (!rows || !rows.length) return;
+      curRows = rows;
       var box = $('qsMask').querySelector('.ia-pv');
-      if (box.classList.contains('ia-wait')) {
+      if (box && box.classList.contains('ia-wait')) {
         [].forEach.call($('qsMask').querySelectorAll('.ia-wait'), function (x) { x.classList.remove('ia-wait'); x.classList.add('ia-in'); });
+      }
+      var words = rows.map(function (r) { return r.en; }).join(' ').trim().split(/\s+/).filter(Boolean).length;
+      var sec = Math.max(15, Math.min(25, Math.round(words / 2.25)));
+      var hlFn = window.highlightOpicKeyPhrases || function (s) { return esc(s); };
+      $('iaPv').innerHTML = rows.map(function (r) { return '<li><p class="en">' + hlFn(r.en) + '</p><p class="ko">' + esc(r.ko) + '</p></li>'; }).join('');
+      $('iaMeta').textContent = rows.length + '문장 · ' + words + '단어 · 말하면 약 ' + sec + '초';
+      var gb = $('iaGenBtn');
+      if (gb) gb.textContent = '내 이야기로 20초 자기소개 다시 만들기';
+      if (scrollNow && box) {
         setTimeout(function () { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { box.scrollIntoView(); } }, 60);
       }
-      var rows = introRows(pick), words = rows.map(function (r) { return r.en; }).join(' ').split(/\s+/).length;
-      $('iaPv').innerHTML = rows.map(function (r) { return '<li><p class="en">' + esc(r.en) + '</p><p class="ko">' + esc(r.ko) + '</p></li>'; }).join('');
-      $('iaMeta').textContent = rows.length + '문장 · ' + words + '단어 · 말하면 약 ' + Math.round(words / 2.3) + '초';
     };
-    paint();
-    $('qsMask').querySelector('.ia').addEventListener('click', function (e) {
-      var r = e.target.closest('.ia-r'); if (!r) return;
-      pick[r.dataset.g] = +r.dataset.v;
-      [].forEach.call(this.querySelectorAll('.ia-r[data-g="' + r.dataset.g + '"]'), function (x) { x.classList.toggle('on', x === r); });
-      if (full()) { var dd = load(); dd.introPick = pick; save(dd); }
-      paint();
-    });
-    $('iaPlay').onclick = function () { if (window.ttsSpeakSeq) window.ttsSpeakSeq(introRows(pick).map(function (r) { return r.en; })); };
+    if (curRows) paintRows(curRows, false);
+
+    $('iaGenBtn').onclick = function () {
+      var ta = $('iaStory'), err = $('iaErr'), btn = $('iaGenBtn');
+      var story = ta ? String(ta.value || '').trim() : '';
+      if (story.length < 4) {
+        if (err) err.textContent = '하시는 일이나 평소 좋아하는 취미를 한 줄만 적어 주세요!';
+        if (ta) ta.focus();
+        return;
+      }
+      if (err) err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '20초 맞춤 자기소개 만드는 중...';
+      buildAiIntro20s(story).then(function (rows) {
+        if (!$('iaPv')) return;
+        btn.disabled = false;
+        initStory = story;
+        paintRows(rows, true);
+      }).catch(function (e) {
+        if (!$('iaGenBtn')) return;
+        btn.disabled = false;
+        btn.textContent = curRows ? '내 이야기로 20초 자기소개 다시 만들기' : 'AI로 20초 자기소개 만들기';
+        if (err) err.textContent = (e && e.message) || '잠시 후 다시 시도해 주세요.';
+      });
+    };
+
+    $('iaPlay').onclick = function () {
+      if (curRows && curRows.length && window.ttsSpeakSeq) {
+        window.ttsSpeakSeq(curRows.map(function (r) { return r.en; }));
+      }
+    };
     $('iaSave').onclick = function () {
+      if (!curRows || !curRows.length) return;
       try { if (window.__ttsSeqStop) window.__ttsSeqStop(); } catch (e) {}
-      var rows = introRows(pick), en = rows.map(function (r) { return r.en; }).join(' '), ko = rows.map(function (r) { return r.ko; }).join(' ');
-      /* 자율학습 “1번 자기소개”: 첫 줄 = 전문, 그 뒤 한 문장 = 한 문제 (예전 저장 방식과 같다). 이전 것은 되돌릴 수 있게 보관 */
+      var ta = $('iaStory');
+      var savedStory = (ta && String(ta.value || '').trim()) || initStory || '';
+      var rows = curRows;
+      var en = rows.map(function (r) { return r.en; }).join(' ');
+      var ko = rows.map(function (r) { return r.ko; }).join(' ');
       var prev = window.introReplace([{ en: en, ko: ko }].concat(window.introMergeLead(rows)));
-      var dd = load(); dd.intro = { en: en, ko: ko, at: Date.now(), pick: pick }; if (prev && prev.length) dd.introPrev = { rows: prev, at: Date.now() }; save(dd);
+      var dd = load();
+      dd.intro = { en: en, ko: ko, rows: rows, myStory: savedStory, at: Date.now(), from: 'ai20' };
+      if (prev && prev.length) dd.introPrev = { rows: prev, at: Date.now() };
+      save(dd);
       markDone('intro');
       if (window.cloud && window.cloud.saveIntro) window.cloud.saveIntro(dd.intro);
-      /* 오달이 일일 코칭 Day 0 의 “Q1 나만의 자기소개” 템플릿에도 같은 대본을 넣어 두 번 만들지 않게 (pick 이 없으니 레벨 바꿔도 덮어쓰지 않음) */
-      try { var P = window.odalPlan; if (P && !P.bag('intro')) P.saveBag('intro', { title: 'Q1 나만의 자기소개', en: en, ko: ko, lv: P.lv(), from: 'onboarding' }); } catch (e) {}
-      var words = en.split(/\s+/).length;
+      try {
+        var P = window.odalPlan;
+        if (P) P.saveBag('intro', { title: 'Q1 나만의 자기소개', en: en, ko: ko, myStory: savedStory, lv: P.lv(), from: 'ai20' });
+      } catch (e) {}
+      if (typeof onSavedCb === 'function') {
+        closeModal();
+        onSavedCb(dd.intro);
+        if (window.toast) window.toast('나만의 20초 자기소개가 저장되었어요!');
+        return;
+      }
+      var words = en.trim().split(/\s+/).filter(Boolean).length;
+      var sec = Math.max(15, Math.min(25, Math.round(words / 2.25)));
       modal('<div class="ia"><p class="ia-k">1번 문제 · 자기소개</p><h3>' + (userName() ? esc(userName()) + ',<br>' : '') + '이제 15문제 중 한 문제는 확정이야</h3>'
-        + '<ul class="ia-done"><li><b>내 대본</b><span>' + rows.length + '문장 · ' + words + '단어 · 약 ' + Math.round(words / 2.3) + '초</span></li>'
-        + '<li><b>저장된 곳</b><span>OCTC › 내 대본 말하기 › 1번 자기소개</span></li><li><b>오달이 템플릿</b><span>Q1 자기소개로 함께 저장</span></li></ul>'
+        + '<ul class="ia-done"><li><b>내 대본</b><span>' + rows.length + '문장 · ' + words + '단어 · 약 ' + sec + '초</span></li>'
+        + '<li><b>저장된 곳</b><span>OCTC · 내 대본 말하기 · 1번 자기소개</span></li><li><b>오달이 공부방</b><span>Day 0 자기소개에 자동 연동</span></li></ul>'
         + '<div class="ia-ft"><button type="button" class="btn ghost" id="qsSee">대본 확인하기</button><button type="button" class="btn" id="qsDone">' + (obDone() ? '닫기' : '마지막 퀘스트로') + '</button></div></div>');
       $('qsDone').onclick = function () { closeModal(); rerender(); };
       $('qsSee').onclick = function () { closeModal(); var x = load(); x.customTip = true; save(x); window.renderCustom(); nav('sc-custom'); };
     };
   }
+  window.quest.openIntro = openIntro;
 
   /* ================= 온보딩 완료 → Day 1 ================= */
   function celebrate(sessOpt) {
@@ -34570,7 +35448,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         pre: (function () { var has = false; try { has = !!window.store.get().survey; } catch (e) {} return has   /* 2026-12-03 이미 고른 설문이 있으면 새로 고르라고 하지 않는다 */
           ? { body: '<p>공식 봤지? <b>배경 설문</b>은 이미 골라 둔 게 있어. 한 번 확인만 하고 넘어가자.</p>', hint: '배경 서베이: 확인하기' }
           : { body: '<p>공식 봤지? 이번엔 실제 시험 첫 화면이랑 똑같은 <b>배경 설문</b>이야. 일단 실제 시험 보듯이 골라 봐.</p>', hint: '배경 서베이: 바로 가기' }; })(),
-        intro: { body: '<p>15문항 중 1번은 언제나 <b>자기소개</b>야. 세 가지만 고르면 30초짜리 내 대본이 바로 완성돼.</p>', hint: '30초 자기소개 조립: 바로 가기' },
+        intro: { body: '<p>15문항 중 1번은 언제나 <b>자기소개</b>야. 네 이야기를 한두 줄 편하게 적으면 20초짜리 맞춤 대본을 내가 바로 만들어 줄게.</p>', hint: '20초 AI 자기소개 만들기: 바로 가기' },
         exam7: { body: '<p>드디어 마지막 퀘스트야. 이걸 해야 내가 너한테 딱 맞춰서 챙겨 줄 수 있어.</p><p>3문항, 제한시간 8분이면 충분해. 지금 바로 눌러 줘!</p>', hint: '3문항 첫 진단 모의고사: 바로 가기' }
       };
       var cp = COPY[nx];
@@ -42803,9 +43681,9 @@ window.DEFAV = [
         ask: "말 하다보니까 긴장되면 입에서 자꾸 옛날에 하던 쉬운 표현들이 튀어나올거얌ㅠ 그 중에 하나가, `'I like ~'` 일텐데, 우린 더 원어민스럽게 고득점으로 가는 표현으로 새롭게 써보자규!",
         praise: "우와아 3가지 표현 5번씩 입에 착 붙었엉!! 이제 긴장해도 `'I like ~'` 대신 고득점 원어민 표현이 먼저 툭 튀어나올 거얌 최고당 헤헿★",
         items: [
-          { pat: "I'm really into ~", mean: "요즘 ~에 푹 빠져 있어요", en: "I'm really into visiting cozy cafes.", ko: "요즘 아늑한 카페 다니는 데 푹 빠져 있어요." },
-          { pat: "I'm a big fan of ~", mean: "~을 정말 좋아해요 (찐팬이에요)", en: "I'm a big fan of quiet parks.", ko: "저는 조용한 공원을 정말 좋아해요." },
-          { pat: "What I love most is ~", mean: "제가 가장 좋아하는 점은 ~예요", en: "What I love most is the relaxing vibe.", ko: "제가 가장 좋아하는 건 편안한 분위기예요." }
+          { pat: "I'm really into ~", bold: "I'm really into", mean: "요즘 ~에 푹 빠져 있어요", en: "I'm really into visiting cozy cafes.", ko: "요즘 아늑한 카페 다니는 데 푹 빠져 있어요." },
+          { pat: "I'm a big fan of ~", bold: "I'm a big fan of", mean: "~을 정말 좋아해요 (찐팬이에요)", en: "I'm a big fan of quiet parks.", ko: "저는 조용한 공원을 정말 좋아해요." },
+          { pat: "What I love most is ~", bold: "What I love most is", mean: "제가 가장 좋아하는 점은 ~예요", en: "What I love most is the relaxing vibe.", ko: "제가 가장 좋아하는 건 편안한 분위기예요." }
         ]
       },
       open: "오늘 **2콤보(5·6·7번)**는 새 대본 외우는 날이 아니얌! 기존 무기를 **갈아끼우는 날**이지★|||**카페(실내)**든 **공원(야외)**이든 스위치 하나로 꺾는 비법 알려줄겡! 뭐가 제일 걱정돼?",
@@ -43680,7 +44558,8 @@ window.DEFAV = [
     "At first, I wasn" + AP + "t (?:really |particularly )?interested in", "Back in the day,", "Back then,", "At the time,", "About (?:two|three|a few) years ago,", "Over time, I naturally fell in love with", "Over time,", "Ever since then, I" + AP + "ve been a (?:big|huge) fan, and (?:these days|nowadays)", "Ever since then,", "However, everything changed", "It all started when", "Out of nowhere,", "Out of curiosity,", "Then all of a sudden,", "All of a sudden,", "(?:But|Then) right when I", "Suddenly, I (?:found out|realized)", "Everything was going (?:great|well) (?:at first|until suddenly)", "However, when I checked", "My heart (?:sank|dropped)",
     "Back (?:then|in the day), people (?:once )?used to", "these days, thanks to", "Nowadays, (?:thanks to|as)", "On the other hand, these days", "On the other hand,", "In the past,", "Years ago, it used to be", "Unlike before,", "On top of that,", "In fact,", "Plus,", "Overall,",
     "I" + AP + "m (?:not an expert|no expert)(?: on (?:this|that)(?: (?:topic|matter|issue))?)?(?:, you know)?,(?: but)?", "In my opinion, (?:one (?:of the main causes|possible solution) is(?: that| to)?)?", "From my point of view,", "one possible solution is to",
-    "I" + AP + "m calling (?:because I" + AP + "d like to|because I|to (?:ask|report))", "First of all, I want to check", "To begin with, I" + AP + "d like to check", "What are your (?:opening|operating) hours(?: on| this)?", "(?:are there|is there) any (?:spots|slots|discounts)(?: available)?", "do you (?:still )?have any (?:slots|spots) available", "Second, I" + AP + "m curious about", "(?:Second|Next|Lastly|Additionally|Besides the schedule),", "How much does it cost", "do you offer any special discounts if", "Also, (?:is it possible to(?: book online in advance)?|do I (?:need|have) to|how much does it)", "I was also wondering if", "Oh no, I" + AP + "m so sorry, but",
+    "Whenever (?:this topic|a question like this) comes up, I (?:always |naturally )?think of (?:her|him) first because", "On (?:a typical )?weekends?,", "Right after that,", "First, I open", "and then I make",
+    "I" + AP + "m calling because I" + AP + "d like to get some (?:detailed )?information", "I" + AP + "m calling because I" + AP + "m planning to [^,.!?]+, and I" + AP + "d love to get some (?:detailed )?information(?: beforehand)?", "I" + AP + "m calling (?:because I" + AP + "d like to|to (?:ask|report)|about an issue[^,.!?]*)", "First of all, I want to check", "To begin with, I" + AP + "d like to check", "What are your (?:opening|operating) hours(?: on| this)?", "(?:are there|is there) any (?:spots|slots|discounts|promotions)(?: available| going on(?: right now)?)?", "do you (?:still )?have any (?:slots|spots) available", "Second, I" + AP + "m curious about", "(?:Second, )?what kinds of (?:options or programs|options|programs) do you have", "could you tell me (?:how much [^,.!?]+|the price[^,.!?]*)", "could you recommend the best option", "what" + AP + "s (?:the exact price range|your cancellation or refund policy|the rate for two people)", "how long (?:does|should) (?:the whole thing|we expect the whole visit to) (?:usually )?take", "(?:Second|Next|Lastly|Additionally|Besides the schedule),", "How much (?:does it cost|is the (?:total fee|most popular one))", "do you offer any special discounts if", "Also, (?:is it possible to(?: book online in advance| complete the reservation online)?|do (?:I|we) (?:need|have) to (?:make a reservation|book|arrive early)|can I (?:sign up|easily manage)|how much does it)", "Do we need to arrive early to check in\\?", "Just in case (?:my plan changes|something comes up),", "is there a fee if I cancel", "do you have a parking lot", "is free parking available", "I was also wondering if", "Before I visit, is there anything special that I should bring", "(?:Oh, )?[Jj]ust to make sure(?: I don" + AP + "t miss anything)?, (?:can|could) you (?:send|text) me", "Oh no, I" + AP + "m so sorry, but",
     "One option (?:is|would be) to", "Alternatively, if that" + AP + "s not", "Could (?:we|you) (?:please )?(?:reschedule|look)", "(?:could|can) I get a refund", "Sure thing, Eva!", "What" + AP + "s the general trend like in your country", "How do people in [a-z ]{2,20} usually"
   ];
   var CACHE = null;
@@ -43777,7 +44656,7 @@ window.DEFAV = [
       praise: "최고야! 이제 'because' 남발 없이도 이유와 결과를 매끄럽게 연결할 수 있어!",
       items: [
         { pat: "That's mainly because ~", bold: "That's mainly because", mean: '그건 주로 ~ 때문이에요', en: "That's mainly because I'm swamped on weekdays.", ko: '그건 주로 제가 평일에 정신없이 바쁘기 때문이에요.' },
-        { pat: 'Since + [ 주어 + 동사 ], ~', bold: 'Since', mean: '~하기 때문에 자연스럽게 ~해요', en: 'Since I sit all week, I stretch on weekends.', ko: '일주일 내내 앉아 있기 때문에 주말엔 스트레칭을 해요.' },
+        { pat: 'Since [주어+동사], [주어+동사] ~', bold: 'Since', mean: '~하기 때문에 자연스럽게 ~해요', en: 'Since I sit all week, I stretch on weekends.', ko: '일주일 내내 앉아 있기 때문에 주말엔 스트레칭을 해요.' },
         { pat: 'Thanks to ~, I can ...', bold: 'Thanks to', mean: '~ 덕분에 ...할 수 있어요', en: 'Thanks to that routine, I can recharge myself.', ko: '그 루틴 덕분에 에너지를 재충전할 수 있어요.' }
       ]
     },
@@ -43917,7 +44796,7 @@ window.DEFAV = [
 
   /* ---------- 2. 전 일차 2교시 핵심 함정 빌드업 보강 데이터 ---------- */
   var BUILDUP = [
-    { title: 'Q1 자기소개는 길게 말할수록 손해예요', body: '<b>[밝은 첫인사 + 현재 신분 한 줄 + 평소 성격 · 취미 + 잘 부탁한다는 마무리]</b> 4문장으로 35~45초 안에 기분 좋게 끊어주세요.' },
+    { title: 'Q1 자기소개는 길게 말할수록 손해예요', body: '<b>[밝은 첫인사 + 현재 신분 한 줄 + 평소 성격 · 취미 + 깔끔한 마무리]</b> 4문장으로 20~25초 안에 기분 좋게 끊어주세요.' },
     { title: '방 안에 있는 가구만 나열하면 IM2에서 멈춰요', body: '<b>[전체 분위기 1줄 + 내 애착 구역 1곳 + 거기서 하는 힐링 행동 + 감성 마무리]</b> 4단 흐름만 지키면 어떤 방이든 IH가 나와요.' },
     { title: '루틴 문항(Q3)의 핵심은 평일 대 주말 2단 대조예요', body: '<b>[평일 바쁨 배경(On weekdays) + 주말 아침 시작 + 메인 힐링 루틴 + 재충전 엔딩]</b> 대조 구조로 분량과 논리를 동시에 잡으세요.' },
     { title: '과거 에피소드(Q4)는 과거동사 스위치와 감정 대조가 생명이에요', body: '<b>[순조로운 시작 + 갑작스러운 돌발 발생 + 당황한 감정 + 다행히 해결]</b> 과거시제를 끝까지 지키면 Day 5 · 6 · 9까지 4번 재사용돼요.' },
@@ -51601,7 +52480,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         ["<strong>Well, let me tell you about</strong> my place. I live alone in an apartment near the subway station. It's only a five-minute walk, so the location is really convenient, you know.", '제가 사는 집을 소개할게요. 저는 지하철역 근처 아파트에서 혼자 살아요. 역까지 걸어서 5분밖에 안 걸려서 정말 편리해요.'],
         ["My apartment isn't that big. It just has one bedroom, a living room, and a small kitchen. <strong>Still, when you first walk in,</strong> the whole place looks super clean and bright.", '제 아파트는 그리 크지 않아요. 침실 하나에 거실과 작은 주방이 있어요. 그래도 처음 들어서면 집 전체가 무척 깨끗하고 환해 보여요.'],
         ['My favorite room is definitely my bedroom because my desk and bed are right there. <strong>The best thing is that</strong> the warm colors inside make me feel calm right away. Plus, a nice scent always fills the air, so my mood gets much better there.', '가장 좋아하는 방은 단연 침실이에요. 제 책상과 침대가 거기 있거든요. 무엇보다 방 안의 따뜻한 색감 덕분에 금세 마음이 편안해져요. 게다가 늘 좋은 향기가 가득해서 그곳에 있으면 기분이 한결 나아져요.'],
-        ["<strong>I mean,</strong> when I rest there after a long day, <strong>all my stress just goes away.</strong> To be honest, that's why I love spending my free time in my room!", '그러니까 긴 하루를 보내고 거기서 쉬면 스트레스가 싹 사라져요. 솔직히 말해서, 그래서 여가 시간을 제 방에서 보내는 걸 정말 좋아해요!']
+        ["<strong>I mean,</strong> when I rest there after a long day, <strong>all my stress just goes away.</strong> <strong>To be honest, that's why</strong> I love spending my free time in my room!", '그러니까 긴 하루를 보내고 거기서 쉬면 스트레스가 싹 사라져요. 솔직히 말해서, 그래서 여가 시간을 제 방에서 보내는 걸 정말 좋아해요!']
       ]
     },
     routine: {
@@ -51695,8 +52574,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   };
 
   function autoStrongStep(rawEn) {
-    var s = esc(String(rawEn || '').trim());
-    if (!s) return '';
+    var raw = String(rawEn || '').trim();
+    if (!raw) return '';
+    if (window.highlightOpicKeyPhrases) {
+      var hl = window.highlightOpicKeyPhrases(raw);
+      if (hl && hl.indexOf('<b>') >= 0) {
+        return hl.replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>');
+      }
+    }
+    var s = esc(raw);
     var done = false;
     s = s.replace(/^(Well,\s*[^,.!?]+,?|Honestly,|To tell you the truth,|Actually,|First(?: of all)?,|After that,|The best thing is that|What I love most is(?: that)?|What stands out most is(?: that)?|At first,\s*I panicked|Thankfully,|Back in the day,[^,]+,|On the other hand,\s*these days|I&#39;m no(?:t an)? expert[^,]*,|Hi,[^.!?]+[.!?]|One option would be|I mean,)/i, function (m) {
       done = true;
@@ -51950,7 +52836,19 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var t = (window.quest && window.quest.introText && !(window.store && window.store.get().survey)) ? window.quest.introText() : window.odalIntroText({}), v = { title: T, en: t.en, ko: t.ko, from: 'onboarding' };
     P.saveBag('intro', v); return v;
   }
-  function introCardHTML() { var v = introData(); return '<div class="occard"><h4>내 만능 템플릿</h4><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0!important">' + esc(v.title) + '</h3><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(v.en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>전체 듣기</span></button></div><p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '') + '</div>'; }
+  function introCardHTML() {
+    var v = introData();
+    var wc = String(v.en || '').trim() ? String(v.en || '').trim().split(/\s+/).length : 0;
+    var sec = wc ? Math.max(15, Math.round(wc / 2.3)) : 20;
+    return '<div class="occard" data-ocintrocard="1"><h4>내 만능 템플릿</h4>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0!important">' + esc(v.title) + '</h3><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(v.en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>전체 듣기</span></button></div>'
+      + '<p class="en">' + hk(v.en) + '</p>'
+      + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '')
+      + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #EEF0F5">'
+      + '<span style="font-size:11.6px;font-weight:700;color:#6A7082">약 ' + sec + '초 분량 · ' + wc + '단어</span>'
+      + '<button type="button" class="oc3p-ulbtn" data-oceditintro="1">내 이야기로 20초 자기소개 다시 만들기</button>'
+      + '</div></div>';
+  }
   function typing(ms, cb) {
     var t = tok, el = add('<div class="obask">' + avatar(false) + '<div class="obbub octyping"><i></i><i></i><i></i></div></div>');
     setTimeout(function () { try { el.remove(); } catch (e) {} if (t === tok) { lastWho = null; cb(); } }, ms);
@@ -51959,7 +52857,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var C = D.introConfirm, st = P.st(n), pk = st.introConfirmPick;
     var boxes = function (instant) {
       surveyCard(n, instant);
-      block(introCardHTML(), instant);
+      var icEl = block(introCardHTML(), instant);
+      icEl.addEventListener('click', function (ev) {
+        if (ev.target.closest('[data-oceditintro]') && window.quest && window.quest.openIntro) {
+          window.quest.openIntro(function () {
+            icEl.innerHTML = introCardHTML().replace(/^<div class="occard"[^>]*>|<\/div>$/g, '');
+          });
+        }
+      });
       P.set(n, { bagOk: P.st(n).bagOk || Date.now() });
       cb();
     };
@@ -52813,7 +53718,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   /* ---------- 2026-12-13 Day 4: 'I like ~' 대신 쓰는 고득점 표현 3선 · N번말하기 알약 드릴 ---------- */
   var ldTok = 0, ldRaf = 0;
   var LD_DOTS = '<span class="ocld-dots" aria-label="녹음 중"><i></i><i></i><i></i></span>';
-  function ldKey(it) { return it.bold ? String(it.bold).trim() : it.pat.replace(/\s*~\s*$/, '').trim(); }
+  function ldKey(it) { return it.bold ? String(it.bold).trim() : String(it.pat || '').replace(/\s*\[[^\]]+\]/g, '').replace(/\s*~\s*$/, '').trim(); }
   function ldEnHTML(it) { var k = ldKey(it), e = esc(it.en), x = e.indexOf(esc(k)); return x === 0 ? '<b>' + esc(k) + '</b>' + e.slice(esc(k).length) : e; }
   function ldLabel(c) { return c > 0 ? c + '번말하기' : '완료'; }
   function stopLd() { ldTok++; if (ldRaf) { cancelAnimationFrame(ldRaf); ldRaf = 0; } }
@@ -52845,7 +53750,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         + '<div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(T.title || "'I like ~' 대신 쓰는 원어민 선호 표현 3선") + '</h3><span class="oc3p-stat" data-ldcnt>' + doneCnt0 + ' / ' + items.length + ' 완료</span></div>'
         + '<p class="oc3p-sub">각 표현을 소리 내어 3번씩 입에 붙이면 아래 교재 관문이 열려요.</p>'
         + items.map(function (it, i) {
-          return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '" style="cursor:pointer"><div class="ocld-top"><span class="ocld-pat">' + esc(it.pat) + '</span><span class="ocld-mean" style="display:inline-flex;align-items:center;gap:5px">' + esc(it.mean) + '<i class="ocld-spk" style="display:inline-flex;color:#5B46EC" aria-hidden="true">' + IC.spk + '</i></span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
+          var patHtml = (window.ocanGramSlot && window.ocanGramSlot.render) ? window.ocanGramSlot.render(it.pat, it) : esc(it.pat);
+          return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '" style="cursor:pointer"><div class="ocld-top"><span class="ocld-pat">' + patHtml + '</span><span class="ocld-mean" style="display:inline-flex;align-items:center;gap:5px">' + esc(it.mean) + '<i class="ocld-spk" style="display:inline-flex;color:#5B46EC" aria-hidden="true">' + IC.spk + '</i></span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
             + '<button type="button" class="' + pillCls(i, false) + '" data-ldp="' + i + '"' + (counts[i] <= 0 ? ' disabled' : '') + '>' + pillInner(i, false) + '</button></div>';
         }).join('') + '</div>', inst);
       var pills = card.querySelectorAll('.ocld-pill'), cur0 = -1, techErrs = items.map(function () { return 0; });
