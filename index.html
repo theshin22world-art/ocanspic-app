@@ -10426,8 +10426,15 @@ if (!window.lottie) {
 /* ===== 08_version.js ===== */
 /* ===== 버전 · 변경 내역 ===== */
 window.APP_NAME = '오캔스픽';
-window.APP_VERSION = '1.8.5';
+window.APP_VERSION = '1.9.0';
 window.CHANGELOG = [
+  { v: '1.9.0', d: '2026-12-23', items: [
+    'OCTC 통합 훈련소 및 글로벌 내비게이션 전면 개편: 진입 즉시 OCTC 로 직행하도록 동선을 일원화하고 모바일 통합 캡슐 탭과 PC 좌측 사이드바(다짐 · OCTC · 맞춤 컨설팅 · 실전 모의고사 · 단어장)를 통일했습니다',
+    '오달이 14일 일일 코칭 3교시 체제 도입: 매일 수업을 1교시(입풀기 · 핵심 원리), 2교시(내 대본 조립 · 인출 훈련), 3교시(자율 라운지 · 실전 AI 평가)로 재구성하고 PASS 도장 쿠폰과 연속 학습 기념 혜택을 추가했습니다',
+    '오픽 전용 단어장(820항목) 신설 및 미니박스 사전 대폭 확장: 고빈도 오픽 단어 200개와 숙어 표현 300개를 추가해 8개 주제별 스피드 퀴즈(공식 실크 파형)와 타이핑 시험을 지원합니다',
+    '모바일 PDF 핀치 줌 전자교재 및 보안 강화: 모바일에서도 2단 교재를 한눈에 확대해 볼 수 있도록 개편하고 전자교재 화면 캡처 및 녹화 보호를 적용했습니다',
+    '맞춤 컨설팅(진단 리포트 · 학습 추적 · 최근 시험 결과 · 시험 결과 모아보기) 차오르는 그래프 모션 적용 및 첫날 20초 AI 자기소개 · 3문항 7분 진단 모의고사로 온보딩을 최적화했습니다'
+  ] },
   { v: '1.8.5', d: '2026-12-16', items: [
     '결과 화면 저장 녹음 사후 음성 복원: 시험 도중 네트워크 흔들림 · 서버 혼잡 · 엔진 일시 오류로 글자가 비어 0점 NM 으로 남은 문항도 결과 화면에서 AI 채점 시작을 누르면 보관된 녹음 음성을 다시 읽어 영문 답변과 발화 지표를 복원한 뒤 정밀 채점을 이어갑니다',
     '데스크톱 오프라인 음성 엔진 안전망 보강: 말소리 구간 자르기(VAD)가 미세 소음 조각만 남기고 글자가 한 줄도 나오지 않은 경우에도 전체 녹음 파형을 다시 분석해 답변 유실을 방지합니다',
@@ -26225,6 +26232,9 @@ window.koOf = function (en) {
       var cap = window.Capacitor;
       if (cap && cap.Plugins && cap.Plugins.OcanAndroid && typeof cap.Plugins.OcanAndroid.setSecure === 'function') {
         cap.Plugins.OcanAndroid.setSecure({ on: on }).catch(function () {});
+      }
+      if (cap && cap.Plugins && cap.Plugins.OcanNative && typeof cap.Plugins.OcanNative.setSecure === 'function') {
+        cap.Plugins.OcanNative.setSecure({ on: on }).catch(function () {});
       }
     } catch (e) {}
     try {
