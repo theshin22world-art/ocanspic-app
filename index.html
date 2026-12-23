@@ -8726,7 +8726,7 @@ html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.thv-dock{background:rgba(255,255,255,0.88)}}
 #ocvDock{display:none}
 @media (max-width:899px){
-  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:55}
+  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:44}
   html.shell:not(.fr5-on) body #tabbar{opacity:0!important;pointer-events:none!important}
   html.shell:not(.fr5-on) body{padding-bottom:calc(96px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
   html.shell:not(.fr5-on) body:has(#sc-learn.on.ocv-on) :is(.fab,#goalFab,#misFab){margin-bottom:calc(82px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
@@ -8835,7 +8835,7 @@ html body #odalFab#odalFab#odalFab.odfab .odx i{
   height:46px!important;
 }
 @media (max-width:899.98px){
-  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:55}
+  html.shell:not(.fr5-on) body #ocvDock{display:grid;position:fixed;left:16px;right:16px;max-width:520px;margin:0 auto;bottom:calc(12px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:44}
   html.shell:not(.fr5-on) body #tabbar{opacity:0!important;pointer-events:none!important}
   /* 하단 캡슐 독(top=76px) 위로 사진4와 동일한 약 14px 여백만 남김 */
   html.shell:not(.fr5-on) body{padding-bottom:calc(90px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))!important}
@@ -8887,6 +8887,19 @@ html body #odalFab#odalFab#odalFab.odfab .odx i{
     transform:none!important;
   }
 }
+/* 온보딩 스포트라이트(#qsSpot.on) 활성 시 모바일 오달이 FAB 가 스포트라이트/코치 말풍선을 덮지 않도록 막 아래 레이어로 정렬 */
+body:has(#qsSpot.on) #odalFab#odalFab#odalFab.odfab{z-index:43!important;pointer-events:none!important}
+/* 전자교재(#sc-guide) 인쇄/PDF 저장 차단 및 캡처 차단 암막(#ocGuideDrmShield) */
+@media print{
+  #sc-guide,body:has(#sc-guide.on){display:none!important;visibility:hidden!important}
+}
+#ocGuideDrmShield.oc-gdrm-shield{display:none;position:fixed;inset:0;z-index:2147483600;background:rgba(15,17,28,0.985);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFFFFF}
+#ocGuideDrmShield.oc-gdrm-shield.on{display:flex}
+#ocGuideDrmShield .oc-gdrm-box{max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#ocGuideDrmShield .oc-gdrm-box svg{color:#A89BF2;margin-bottom:2px}
+#ocGuideDrmShield .oc-gdrm-box strong{font-size:18px;font-weight:800;letter-spacing:-0.4px;color:#FFFFFF}
+#ocGuideDrmShield .oc-gdrm-box p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,0.78)}
+#ocGuideDrmShield .oc-gdrm-box button{margin-top:10px;height:42px;padding:0 28px;border-radius:999px;border:0;background:#6E62B4;color:#FFFFFF;font-size:14px;font-weight:750;cursor:pointer}
 </style>
 
 <style id="ocFonts">
@@ -11518,6 +11531,30 @@ window.MWE=[{"p":"i'd like to","ko":"~하고 싶다 (정중)"},{"p":"would like 
   window.MWE = window.MWE.concat([{"p":"be swamped with","ko":"~로 정신없이 바쁘다"},{"p":"be hooked on","ko":"~에 푹 빠지다"},{"p":"be packed with","ko":"~로 꽉 차다, 붐비다"},{"p":"be fed up with","ko":"~에 진절머리가 나다"},{"p":"be stressed out about","ko":"~때문에 스트레스를 받다"},{"p":"be stressed about","ko":"~때문에 스트레스를 받다"},{"p":"be familiar with","ko":"~을 잘 알다, ~에 익숙하다"},{"p":"be short on","ko":"~이 부족하다"},{"p":"be short of","ko":"~이 부족하다"},{"p":"be good at","ko":"~을 잘하다"},{"p":"be bad at","ko":"~을 못하다"},{"p":"be terrible at","ko":"~을 정말 못하다"},{"p":"be great at","ko":"~을 아주 잘하다"},{"p":"be interested in","ko":"~에 관심이 있다"},{"p":"be excited about","ko":"~에 들뜨다, 기대하다"},{"p":"be worried about","ko":"~을 걱정하다"},{"p":"be nervous about","ko":"~때문에 긴장하다"},{"p":"be anxious about","ko":"~때문에 불안해하다"},{"p":"be concerned about","ko":"~을 걱정하다"},{"p":"be curious about","ko":"~이 궁금하다"},{"p":"be serious about","ko":"~에 진지하다"},{"p":"be picky about","ko":"~에 까다롭다"},{"p":"be passionate about","ko":"~에 열정이 있다"},{"p":"be upset about","ko":"~때문에 속상하다"},{"p":"be confused about","ko":"~이 헷갈리다"},{"p":"be embarrassed about","ko":"~때문에 창피하다"},{"p":"be tired of","ko":"~에 질리다"},{"p":"be sick of","ko":"~에 질리다"},{"p":"be scared of","ko":"~을 무서워하다"},{"p":"be afraid of","ko":"~을 두려워하다"},{"p":"be terrified of","ko":"~을 몹시 무서워하다"},{"p":"be proud of","ko":"~을 자랑스러워하다"},{"p":"be ashamed of","ko":"~을 부끄러워하다"},{"p":"be aware of","ko":"~을 알고 있다"},{"p":"be full of","ko":"~로 가득하다"},{"p":"be capable of","ko":"~을 할 수 있다"},{"p":"be jealous of","ko":"~을 부러워하다, 질투하다"},{"p":"be bored with","ko":"~에 싫증이 나다"},{"p":"be satisfied with","ko":"~에 만족하다"},{"p":"be happy with","ko":"~에 만족하다"},{"p":"be pleased with","ko":"~에 만족하다"},{"p":"be disappointed with","ko":"~에 실망하다"},{"p":"be impressed with","ko":"~에 감명받다"},{"p":"be impressed by","ko":"~에 감명받다"},{"p":"be filled with","ko":"~로 가득 차다"},{"p":"be crowded with","ko":"~로 붐비다"},{"p":"be covered with","ko":"~로 덮여 있다"},{"p":"be equipped with","ko":"~을 갖추고 있다"},{"p":"be overwhelmed with","ko":"~로 벅차다"},{"p":"be overwhelmed by","ko":"~에 압도되다"},{"p":"be stuck in","ko":"~에 갇히다, 꼼짝 못 하다"},{"p":"be stuck with","ko":"~을 떠안다"},{"p":"be stuck at","ko":"~에 발이 묶이다"},{"p":"be involved in","ko":"~에 참여하다, 관련되다"},{"p":"be engaged in","ko":"~에 몰두하다"},{"p":"be absorbed in","ko":"~에 몰두하다"},{"p":"be immersed in","ko":"~에 푹 빠지다"},{"p":"be devoted to","ko":"~에 전념하다"},{"p":"be dedicated to","ko":"~에 전념하다"},{"p":"be committed to","ko":"~에 전념하다"},{"p":"be attached to","ko":"~에 애착이 있다"},{"p":"be related to","ko":"~와 관련이 있다"},{"p":"be similar to","ko":"~와 비슷하다"},{"p":"be married to","ko":"~와 결혼한 사이다"},{"p":"be exposed to","ko":"~에 노출되다"},{"p":"be glued to","ko":"~에서 눈을 떼지 못하다"},{"p":"be allergic to","ko":"~에 알레르기가 있다"},{"p":"be tempted to","ko":"~하고 싶어지다"},{"p":"be determined to","ko":"~하기로 굳게 마음먹다"},{"p":"be eager to","ko":"몹시 ~하고 싶어 하다"},{"p":"be ready to","ko":"~할 준비가 되다"},{"p":"be ready for","ko":"~할 준비가 되다"},{"p":"be bound to","ko":"반드시 ~하게 되어 있다"},{"p":"be thrilled to","ko":"~해서 몹시 기쁘다"},{"p":"be relieved to","ko":"~해서 안도하다"},{"p":"be surprised at","ko":"~에 놀라다"},{"p":"be surprised by","ko":"~에 놀라다"},{"p":"be amazed at","ko":"~에 감탄하다"},{"p":"be amazed by","ko":"~에 감탄하다"},{"p":"be shocked at","ko":"~에 충격받다"},{"p":"be annoyed with","ko":"~에 짜증이 나다"},{"p":"be annoyed by","ko":"~때문에 짜증이 나다"},{"p":"be frustrated with","ko":"~때문에 답답하다"},{"p":"be mad at","ko":"~에게 화가 나다"},{"p":"be angry at","ko":"~에 화가 나다"},{"p":"be angry with","ko":"~에게 화가 나다"},{"p":"be known for","ko":"~로 유명하다"},{"p":"be famous for","ko":"~로 유명하다"},{"p":"be responsible for","ko":"~을 책임지다"},{"p":"be grateful for","ko":"~에 감사하다"},{"p":"be thankful for","ko":"~에 감사하다"},{"p":"be sorry for","ko":"~해서 미안하다"},{"p":"be late for","ko":"~에 늦다"},{"p":"be perfect for","ko":"~에 딱 좋다"},{"p":"be suitable for","ko":"~에 알맞다"},{"p":"be eligible for","ko":"~의 자격이 되다"},{"p":"be qualified for","ko":"~의 자격을 갖추다"},{"p":"be different from","ko":"~와 다르다"},{"p":"be drained from","ko":"~때문에 진이 빠지다"},{"p":"be worn out","ko":"녹초가 되다"},{"p":"be burnt out","ko":"번아웃되다"},{"p":"be freaked out","ko":"기겁하다"},{"p":"be tied up","ko":"(일에 매여) 바쁘다"},{"p":"be tied up with","ko":"~로 바쁘다"},{"p":"be caught up in","ko":"~에 휘말리다, 정신이 팔리다"},{"p":"be blown away","ko":"감탄하다, 깜짝 놀라다"},{"p":"be blown away by","ko":"~에 감탄하다"},{"p":"be wiped out","ko":"녹초가 되다"},{"p":"be sold out","ko":"매진되다"},{"p":"be fully booked","ko":"예약이 꽉 차다"},{"p":"be booked up","ko":"예약이 꽉 차다"},{"p":"be torn between","ko":"~ 사이에서 갈등하다"},{"p":"be surrounded by","ko":"~에 둘러싸이다"},{"p":"be situated in","ko":"~에 위치하다"},{"p":"be based on","ko":"~에 바탕을 두다"},{"p":"be based in","ko":"~에 기반을 두다"},{"p":"be made up of","ko":"~로 이루어지다"},{"p":"be in the middle of","ko":"한창 ~하는 중이다"},{"p":"be on the same page","ko":"생각이 같다"},{"p":"be on a tight budget","ko":"예산이 빠듯하다"},{"p":"be in a hurry","ko":"급하다, 서두르다"},{"p":"be in a rush","ko":"급하다, 서두르다"},{"p":"be in shape","ko":"몸 상태가 좋다"},{"p":"be out of shape","ko":"몸이 예전 같지 않다"},{"p":"be out of stock","ko":"재고가 없다"},{"p":"be out of order","ko":"고장 나다"},{"p":"be under pressure","ko":"압박을 받다"},{"p":"be under the weather","ko":"몸이 좋지 않다"},{"p":"be a big fan of","ko":"~을 아주 좋아하다"},{"p":"be a huge fan of","ko":"~을 아주 좋아하다"},{"p":"be not a big fan of","ko":"~을 그다지 좋아하지 않다"},{"p":"be big on","ko":"~을 아주 좋아하다, 중시하다"},{"p":"be keen on","ko":"~에 관심이 많다"},{"p":"be dying to","ko":"~하고 싶어 죽겠다"},{"p":"be down for","ko":"~할 마음이 있다"},{"p":"be better off","ko":"~하는 편이 낫다"},{"p":"be accustomed to","ko":"~에 익숙하다"},{"p":"be meant to","ko":"~하기로 되어 있다"},{"p":"be scheduled to","ko":"~할 예정이다"},{"p":"be expected to","ko":"~할 것으로 예상되다"},{"p":"be required to","ko":"~해야 하다"},{"p":"be forced to","ko":"어쩔 수 없이 ~하다"},{"p":"feel overwhelmed","ko":"벅차다, 감당하기 힘들다"},{"p":"feel relieved","ko":"안도하다"},{"p":"feel refreshed","ko":"개운하다"},{"p":"feel recharged","ko":"재충전된 기분이다"},{"p":"feel drained","ko":"진이 빠지다"},{"p":"feel stuck","ko":"막막하다"},{"p":"feel stressed out","ko":"스트레스를 받다"},{"p":"feel at home","ko":"편안하다"},{"p":"get tired of","ko":"~에 질리다"},{"p":"get sick of","ko":"~에 질리다"},{"p":"get together with","ko":"~와 모이다"},{"p":"get stuck in traffic","ko":"차가 막혀 꼼짝 못 하다"},{"p":"get ready for","ko":"~을 준비하다"},{"p":"get my money's worth","ko":"돈값을 하다"},{"p":"grab a bite","ko":"간단히 먹다"},{"p":"grab a quick bite","ko":"간단히 먹다"},{"p":"take my breath away","ko":"숨이 멎을 만큼 멋지다"},{"p":"take a stroll","ko":"산책하다"},{"p":"take my mind off","ko":"~을 잊게 해 주다"},{"p":"lift my spirits","ko":"기운을 북돋우다"},{"p":"brighten my day","ko":"하루를 기분 좋게 해 주다"},{"p":"burst out laughing","ko":"웃음을 터뜨리다"},{"p":"bump into","ko":"~와 부딪히다 / 우연히 마주치다"},{"p":"tune out","ko":"신경을 끄다"},{"p":"tune * out","ko":"~에 신경을 끄다"},{"p":"zip up","ko":"지퍼를 잠그다"},{"p":"shut off","ko":"(물 · 전기를) 끊다, 잠그다"},{"p":"swap out","ko":"바꿔 끼우다, 교체하다"},{"p":"swap * out","ko":"~을 교체하다"},{"p":"freak out","ko":"기겁하다"},{"p":"stay hydrated","ko":"물을 충분히 마시다"},{"p":"stay tuned","ko":"채널 고정"},{"p":"drop a pin","ko":"지도에 위치를 찍다"},{"p":"in mint condition","ko":"새것 같은 상태인"},{"p":"in contrast","ko":"반면에"},{"p":"when it comes to","ko":"~에 관해서라면"},{"p":"a breath of fresh air","ko":"신선한 변화, 활력소"},{"p":"fond memories","ko":"좋은 추억"},{"p":"down to earth","ko":"소탈한"},{"p":"crystal clear","ko":"수정처럼 맑은 / 아주 분명한"},{"p":"hide and seek","ko":"숨바꼭질"},{"p":"brick and mortar","ko":"오프라인 매장의"},{"p":"hip hop","ko":"힙합"},{"p":"proof of address","ko":"주소 증빙 서류"},{"p":"roadside assistance","ko":"긴급 출동 서비스"},{"p":"operating hours","ko":"영업시간"},{"p":"hours of operation","ko":"영업시간"},{"p":"labor costs","ko":"인건비"},{"p":"residential area","ko":"주택가, 주거 지역"},{"p":"vocal range","ko":"음역"},{"p":"game console","ko":"게임기"},{"p":"senior center","ko":"경로당"},{"p":"native speaker","ko":"원어민"},{"p":"opening remarks","ko":"개회사"},{"p":"keynote speech","ko":"기조연설"},{"p":"panel discussion","ko":"패널 토론"},{"p":"baggage claim","ko":"수하물 찾는 곳"},{"p":"customer loyalty","ko":"고객 충성도"},{"p":"internet access","ko":"인터넷 접속"},{"p":"thank god","ko":"정말 다행이다"},{"p":"my absolute favorite","ko":"내가 가장 좋아하는"},{"p":"exceed my expectations","ko":"기대 이상이다"},{"p":"retrace my steps","ko":"왔던 길을 되짚어 가다"},{"p":"resonate with","ko":"~의 마음에 와닿다"},{"p":"relate to","ko":"~에 공감하다"},{"p":"apologize for","ko":"~에 대해 사과하다"},{"p":"participate in","ko":"~에 참여하다"},{"p":"depart from","ko":"~에서 출발하다"},{"p":"adapt to","ko":"~에 적응하다"},{"p":"log in","ko":"로그인하다"},{"p":"binge watch","ko":"몰아 보다"},{"p":"on top of that","ko":"게다가, 그뿐 아니라"},{"p":"at the end of the day","ko":"결국에는, 따지고 보면"},{"p":"out of nowhere","ko":"난데없이, 갑자기"},{"p":"to tell you the truth","ko":"사실대로 말하면"},{"p":"pretty much","ko":"거의, 대체로"},{"p":"since then","ko":"그때부터, 그 이후로"},{"p":"ever since","ko":"그 이후로 줄곧"},{"p":"ever since then","ko":"그때부터 지금까지 줄곧"},{"p":"so that","ko":"~하도록, ~할 수 있게"},{"p":"in order to","ko":"~하기 위해"},{"p":"a little bit","ko":"아주 조금, 약간"},{"p":"of course","ko":"물론"},{"p":"after all","ko":"결국, 어쨌든"},{"p":"not really","ko":"별로 그렇지 않다"},{"p":"or so","ko":"~쯤, ~정도"},{"p":"or something like that","ko":"뭐 그런 것"},{"p":"kind of thing","ko":"그런 종류의 것"},{"p":"come to mind","ko":"생각이 떠오르다"},{"p":"it depends on","ko":"~에 따라 다르다"},{"p":"pros and cons","ko":"장단점"},{"p":"the good thing is","ko":"좋은 점은 ~라는 것이다"},{"p":"the best part","ko":"가장 좋은 부분"},{"p":"the worst part","ko":"가장 나쁜 부분, 제일 힘든 점"},{"p":"the funny thing is","ko":"웃긴 건 ~라는 것이다"},{"p":"the problem is","ko":"문제는 ~라는 것이다"},{"p":"turn out to be","ko":"알고 보니 ~이다"},{"p":"make me feel","ko":"나를 ~한 기분이 들게 하다"},{"p":"make me laugh","ko":"나를 웃게 하다"},{"p":"stress me out","ko":"나를 스트레스 받게 하다"},{"p":"calm me down","ko":"나를 진정시키다"},{"p":"it seems like","ko":"~인 것 같다"},{"p":"it looks like","ko":"~처럼 보이다, ~인 것 같다"},{"p":"in the first place","ko":"애초에, 처음부터"},{"p":"last minute","ko":"막판의, 마지막 순간"},{"p":"at that point","ko":"그 시점에, 그때"},{"p":"at this point","ko":"지금으로서는, 이 시점에"},{"p":"later on","ko":"나중에"},{"p":"all the way","ko":"내내, 끝까지"},{"p":"on my own","ko":"혼자서, 스스로"},{"p":"face to face","ko":"얼굴을 맞대고, 직접"},{"p":"in public","ko":"사람들 앞에서, 공공장소에서"},{"p":"on foot","ko":"걸어서"},{"p":"by heart","ko":"외워서"},{"p":"over time","ko":"시간이 지나면서"},{"p":"for hours","ko":"몇 시간 동안"},{"p":"all day long","ko":"하루 종일"},{"p":"year after year","ko":"해마다"},{"p":"over and over","ko":"계속 되풀이해서"},{"p":"again and again","ko":"몇 번이고"},{"p":"more and more","ko":"점점 더"},{"p":"than ever","ko":"그 어느 때보다"},{"p":"than usual","ko":"평소보다"},{"p":"no way","ko":"절대 안 돼, 말도 안 돼"},{"p":"you know what","ko":"있잖아 (말을 꺼낼 때)"},{"p":"up to you","ko":"너에게 달렸다, 네가 정해"},{"p":"it's up to you","ko":"네가 정하기 나름이야"},{"p":"either way","ko":"어느 쪽이든"},{"p":"no matter what","ko":"무슨 일이 있어도"},{"p":"other than that","ko":"그것 말고는"},{"p":"that said","ko":"그렇긴 하지만"},{"p":"come to think of it","ko":"생각해 보니"},{"p":"from my point of view","ko":"내 관점에서는"},{"p":"in a way","ko":"어떤 면에서는"},{"p":"change my mind","ko":"마음을 바꾸다"},{"p":"for good","ko":"영원히, 아주"},{"p":"by accident","ko":"우연히, 실수로"},{"p":"most of all","ko":"무엇보다도"},{"p":"rather than","ko":"~보다는, ~대신에"},{"p":"now that","ko":"이제 ~이니까"},{"p":"first thing in the morning","ko":"아침에 일어나자마자"},{"p":"a waste of money","ko":"돈 낭비"},{"p":"a waste of time","ko":"시간 낭비"},{"p":"worth the money","ko":"돈값을 하다"},{"p":"split the bill","ko":"비용을 나눠 내다"},{"p":"in stock","ko":"재고가 있는"},{"p":"in a good mood","ko":"기분이 좋은"},{"p":"on business","ko":"업무로, 출장으로"},{"p":"on vacation","ko":"휴가 중에"},{"p":"on duty","ko":"근무 중인"},{"p":"day off","ko":"쉬는 날"},{"p":"time off","ko":"휴가, 쉬는 시간"},{"p":"free time","ko":"여가 시간"},{"p":"me time","ko":"나만의 시간"},{"p":"rush hour","ko":"출퇴근 혼잡 시간"},{"p":"traffic jam","ko":"교통 체증"},{"p":"on the road","ko":"이동 중에, 길 위에서"},{"p":"across from","ko":"~의 맞은편에"},{"p":"close by","ko":"가까이에"},{"p":"all at once","ko":"한꺼번에, 갑자기"},{"p":"make plans","ko":"계획을 세우다"},{"p":"make time for","ko":"~할 시간을 내다"},{"p":"have time to","ko":"~할 시간이 있다"},{"p":"take pictures","ko":"사진을 찍다"},{"p":"wait in line","ko":"줄 서서 기다리다"},{"p":"stand in line","ko":"줄을 서다"},{"p":"grab a seat","ko":"자리를 잡다, 앉다"},{"p":"grab a coffee","ko":"커피 한잔하다"},{"p":"catch my eye","ko":"눈길을 끌다"},{"p":"stay calm","ko":"침착함을 유지하다"},{"p":"stay in shape","ko":"몸매를 유지하다, 건강을 유지하다"},{"p":"stick to","ko":"~을 고수하다, 꾸준히 하다"},{"p":"stand out","ko":"눈에 띄다, 두드러지다"},{"p":"stand up","ko":"일어서다"},{"p":"sleep in","ko":"늦잠 자다"},{"p":"open up","ko":"마음을 열다 / 문을 열다, 개업하다"},{"p":"clean up","ko":"청소하다, 치우다"},{"p":"clean * up","ko":"~을 청소하다, 치우다"},{"p":"tidy up","ko":"정리하다"},{"p":"pile up","ko":"쌓이다"},{"p":"chill out","ko":"느긋하게 쉬다"},{"p":"wind down","ko":"긴장을 풀고 쉬다"},{"p":"get around","ko":"돌아다니다"},{"p":"run around","ko":"뛰어다니다, 바쁘게 돌아다니다"},{"p":"head back","ko":"돌아가다"},{"p":"head out","ko":"나가다, 출발하다"},{"p":"head to","ko":"~로 향하다"},{"p":"close down","ko":"문을 닫다, 폐업하다"},{"p":"shut down","ko":"문을 닫다 / 전원을 끄다"},{"p":"fit in","ko":"어울리다, 적응하다"},{"p":"line up","ko":"줄을 서다"},{"p":"look back on","ko":"~을 돌이켜 보다"},{"p":"save up","ko":"돈을 모으다"},{"p":"speak up","ko":"크게 말하다, 의견을 말하다"},{"p":"hear from","ko":"~에게서 소식을 듣다"},{"p":"build up","ko":"쌓다, 쌓이다"},{"p":"back up","ko":"백업하다 / 뒷받침하다"},{"p":"run through","ko":"훑어보다, 연습 삼아 해 보다"},{"p":"step in","ko":"끼어들다, 나서다"},{"p":"step out","ko":"잠깐 나가다"},{"p":"take on","ko":"맡다, 떠맡다"},{"p":"look down on","ko":"~을 얕보다"},{"p":"pop up","ko":"갑자기 나타나다"},{"p":"sit back","ko":"편히 앉다, 느긋하게 있다"},{"p":"switch on","ko":"(전원을) 켜다"},{"p":"wear out","ko":"닳다, 지치게 하다"},{"p":"burn out","ko":"완전히 지치다"},{"p":"run over","ko":"(차가) ~을 치다 / 넘치다"},{"p":"scroll through","ko":"스크롤하며 훑어보다"},{"p":"come through","ko":"해내다, 약속을 지키다"},{"p":"make my way","ko":"가다, 나아가다"},{"p":"ask for","ko":"~을 요청하다"},{"p":"be sorry about","ko":"~에 대해 미안하다"},{"p":"be fine with","ko":"~해도 괜찮다"},{"p":"be good for","ko":"~에 좋다"},{"p":"be bad for","ko":"~에 나쁘다"},{"p":"be popular among","ko":"~사이에서 인기 있다"},{"p":"be popular with","ko":"~에게 인기 있다"},{"p":"be open to","ko":"~을 기꺼이 받아들이다"},{"p":"be connected to","ko":"~와 연결되어 있다"},{"p":"stress out","ko":"스트레스를 받다"},{"p":"stress * out","ko":"~을 스트레스 받게 하다"},{"p":"freak * out","ko":"~을 기겁하게 하다"},{"p":"calm * down","ko":"~을 진정시키다"},{"p":"cheer * up","ko":"~의 기운을 북돋우다"},{"p":"wear * out","ko":"~을 지치게 하다, 닳게 하다"},{"p":"put * off","ko":"~을 미루다"},{"p":"figure * out","ko":"~을 알아내다, 해결하다"},{"p":"work * out","ko":"~을 해결하다"},{"p":"look * up","ko":"~을 찾아보다"},{"p":"check * out","ko":"~을 확인하다, 구경하다"},{"p":"bring * up","ko":"(이야기를) 꺼내다"},{"p":"try * on","ko":"~을 입어 보다"},{"p":"take * off","ko":"~을 벗다"},{"p":"turn * off","ko":"~을 끄다"},{"p":"turn * on","ko":"~을 켜다"},{"p":"drop * off","ko":"~을 내려 주다"},{"p":"throw * away","ko":"~을 버리다"},{"p":"think * over","ko":"~을 곰곰이 생각하다"},{"p":"talk * into","ko":"~을 설득해 ~하게 하다"},{"p":"fill * out","ko":"~을 작성하다"},{"p":"set * up","ko":"~을 설치하다, 마련하다"},{"p":"call * back","ko":"~에게 다시 전화하다"}]);
   /* 기본형 → "과거 과거분사" (둘 중 하나가 a/b 면 두 형태 모두 쓴다) */
   window.VERB3 = {"be":"was/were been","have":"had had","do":"did done","go":"went gone","come":"came come","get":"got gotten","take":"took taken","make":"made made","say":"said said","see":"saw seen","know":"knew known","think":"thought thought","tell":"told told","give":"gave given","find":"found found","feel":"felt felt","leave":"left left","keep":"kept kept","begin":"began begun","bring":"brought brought","buy":"bought bought","build":"built built","catch":"caught caught","choose":"chose chosen","eat":"ate eaten","fall":"fell fallen","forget":"forgot forgotten","grow":"grew grown","hear":"heard heard","hold":"held held","hide":"hid hidden","hit":"hit hit","hurt":"hurt hurt","lead":"led led","lend":"lent lent","lie":"lay lain","lose":"lost lost","meet":"met met","pay":"paid paid","put":"put put","run":"ran run","ring":"rang rung","rise":"rose risen","sit":"sat sat","sleep":"slept slept","sell":"sold sold","send":"sent sent","shake":"shook shaken","shut":"shut shut","sing":"sang sung","sink":"sank sunk","speak":"spoke spoken","spend":"spent spent","stand":"stood stood","steal":"stole stolen","stick":"stuck stuck","swim":"swam swum","teach":"taught taught","tear":"tore torn","throw":"threw thrown","understand":"understood understood","wake":"woke woken","wear":"wore worn","win":"won won","write":"wrote written","drive":"drove driven","drink":"drank drunk","fly":"flew flown","freeze":"froze frozen","light":"lit lit","mean":"meant meant","read":"read read","ride":"rode ridden","seek":"sought sought","shine":"shone shone","shoot":"shot shot","spread":"spread spread","strike":"struck struck","sweep":"swept swept","swing":"swung swung","deal":"dealt dealt","dig":"dug dug","feed":"fed fed","fight":"fought fought","bite":"bit bitten","blow":"blew blown","break":"broke broken","bend":"bent bent","burn":"burned/burnt burned/burnt","cost":"cost cost","cut":"cut cut","draw":"drew drawn","dream":"dreamed/dreamt dreamed/dreamt","fit":"fit fit","forgive":"forgave forgiven","hang":"hung hung","lay":"laid laid","let":"let let","quit":"quit quit","set":"set set","slide":"slid slid","split":"split split","spin":"spun spun","swear":"swore sworn","wind":"wound wound","withdraw":"withdrew withdrawn","become":"became become","overcome":"overcame overcome","learn":"learned/learnt learned/learnt","smell":"smelled/smelt smelled/smelt","spill":"spilled/spilt spilled/spilt","show":"showed shown","prove":"proved proven","upset":"upset upset","beat":"beat beaten","bet":"bet bet","bleed":"bled bled","creep":"crept crept","flee":"fled fled","kneel":"knelt knelt","leap":"leaped/leapt leaped/leapt","mistake":"mistook mistaken","overdo":"overdid overdone","oversleep":"overslept overslept","overhear":"overheard overheard","redo":"redid redone","rebuild":"rebuilt rebuilt","sew":"sewed sewn","stink":"stank stunk","sting":"stung stung","undo":"undid undone","weep":"wept wept","misunderstand":"misunderstood misunderstood","work":"worked worked","walk":"walked walked","talk":"talked talked","watch":"watched watched","want":"wanted wanted","need":"needed needed","like":"liked liked","love":"loved loved","enjoy":"enjoyed enjoyed","play":"played played","listen":"listened listened","look":"looked looked","use":"used used","try":"tried tried","start":"started started","stop":"stopped stopped","plan":"planned planned","visit":"visited visited","travel":"traveled traveled","stay":"stayed stayed","live":"lived lived","move":"moved moved","call":"called called","ask":"asked asked","answer":"answered answered","help":"helped helped","cook":"cooked cooked","clean":"cleaned cleaned","wash":"washed washed","order":"ordered ordered","book":"booked booked","reserve":"reserved reserved","cancel":"canceled canceled","change":"changed changed","check":"checked checked","open":"opened opened","close":"closed closed","turn":"turned turned","wait":"waited waited","arrive":"arrived arrived","return":"returned returned","happen":"happened happened","decide":"decided decided","remember":"remembered remembered","prefer":"preferred preferred","hope":"hoped hoped","wish":"wished wished","miss":"missed missed","finish":"finished finished","end":"ended ended","study":"studied studied","practice":"practiced practiced","exercise":"exercised exercised","relax":"relaxed relaxed","rest":"rested rested","chat":"chatted chatted","laugh":"laughed laughed","smile":"smiled smiled","cry":"cried cried","worry":"worried worried","care":"cared cared","share":"shared shared","join":"joined joined","invite":"invited invited","celebrate":"celebrated celebrated","prepare":"prepared prepared","pack":"packed packed","carry":"carried carried","pick":"picked picked","drop":"dropped dropped","grab":"grabbed grabbed","pull":"pulled pulled","push":"pushed pushed","jog":"jogged jogged","climb":"climbed climbed","hike":"hiked hiked","explore":"explored explored","discover":"discovered discovered","notice":"noticed noticed","realize":"realized realized","recognize":"recognized recognized","believe":"believed believed","agree":"agreed agreed","disagree":"disagreed disagreed","suggest":"suggested suggested","recommend":"recommended recommended","explain":"explained explained","describe":"described described","mention":"mentioned mentioned","discuss":"discussed discussed","complain":"complained complained","apologize":"apologized apologized","promise":"promised promised","thank":"thanked thanked","appreciate":"appreciated appreciated","offer":"offered offered","accept":"accepted accepted","refuse":"refused refused","allow":"allowed allowed","avoid":"avoided avoided","manage":"managed managed","handle":"handled handled","solve":"solved solved","fix":"fixed fixed","repair":"repaired repaired","replace":"replaced replaced","refund":"refunded refunded","exchange":"exchanged exchanged","deliver":"delivered delivered","receive":"received received","save":"saved saved","waste":"wasted wasted","borrow":"borrowed borrowed","rent":"rented rented","own":"owned owned","belong":"belonged belonged","fill":"filled filled","cover":"covered covered","add":"added added","remove":"removed removed","mix":"mixed mixed","pour":"poured poured","boil":"boiled boiled","fry":"fried fried","bake":"baked baked","taste":"tasted tasted","serve":"served served","treat":"treated treated","rush":"rushed rushed","hurry":"hurried hurried","skip":"skipped skipped","follow":"followed followed","improve":"improved improved","develop":"developed developed","create":"created created","design":"designed designed","organize":"organized organized","arrange":"arranged arranged","attend":"attended attended","participate":"participated participated","support":"supported supported","encourage":"encouraged encouraged","motivate":"motivated motivated","inspire":"inspired inspired","impress":"impressed impressed","surprise":"surprised surprised","shock":"shocked shocked","scare":"scared scared","bore":"bored bored","excite":"excited excited","interest":"interested interested","relate":"related related","compare":"compared compared","consider":"considered considered","imagine":"imagined imagined","expect":"expected expected","guess":"guessed guessed","wonder":"wondered wondered","doubt":"doubted doubted","trust":"trusted trusted","depend":"depended depended","rely":"relied relied","focus":"focused focused","concentrate":"concentrated concentrated","struggle":"struggled struggled","suffer":"suffered suffered","survive":"survived survived","recover":"recovered recovered","heal":"healed healed","injure":"injured injured","exhaust":"exhausted exhausted","stress":"stressed stressed","relieve":"relieved relieved","calm":"calmed calmed","panic":"panicked panicked","freak":"freaked freaked","swamp":"swamped swamped","overwhelm":"overwhelmed overwhelmed","obsess":"obsessed obsessed","hook":"hooked hooked","stream":"streamed streamed","download":"downloaded downloaded","upload":"uploaded uploaded","post":"posted posted","search":"searched searched","browse":"browsed browsed","scroll":"scrolled scrolled","text":"texted texted","email":"emailed emailed","type":"typed typed","print":"printed printed","record":"recorded recorded","film":"filmed filmed"};
+})();
+
+/* ===== 14c_opic_add.js ===== */
+/* ===== 오픽 고빈도 단어 200개 · 숙어 표현 300개 확장 사전 (2026-12-23 ocan-v139) =====
+   · window.DICT +200 단어 / window.MWE +300 다단어 숙어 표현 (16_dictui.js 미니박스 실시간 조회 연동) */
+(function () {
+  'use strict';
+  var W = {"renovate":"집을 리모델링하다","remodel":"내부 구조를 개조하다","landlord":"집주인, 임대인","tenant":"세입자, 임차인","lease":"임대차 계약","utility":"공과금, 수도·전기 시설","insulation":"단열재, 방음·단열","ventilation":"환기, 통풍","skylight":"천장 채광창","blinds":"창문 블라인드","drapes":"두꺼운 긴 커튼","bookshelves":"여러 칸의 책장들","dresser":"서랍장, 화장대","nightstand":"침대 옆 협탁","countertop":"주방 조리대 상판","pantry":"식료품 저장 공간","microwave":"전자레인지","blender":"믹서기, 블렌더","toaster":"토스터기","kettle":"전기 주전자","humidifier":"가습기","dehumidifier":"제습기","thermostat":"실내 온도 조절기","doormat":"현관 발매트","intercom":"현관 인터폰","snooze":"알람을 잠시 미루고 더 자다","groggy":"잠이 덜 깨 멍한","toothpaste":"치약","toothbrush":"칫솔","skincare":"피부 관리","moisturizer":"보습 로션, 수분 크림","oatmeal":"오트밀 아침 식사","smoothie":"과일 스무디","commuter":"출퇴근 통근자","carpooling":"동료와 승용차 함께 타기","rushhour":"출퇴근 혼잡 시간대","cubicle":"사무실 파티션 자리","inbox":"이메일 받은편지함","multitask":"여러 일을 동시에 처리하다","procrastinate":"할 일을 자꾸 미루다","declutter":"잡동사니를 비우고 정리하다","mop":"대걸레로 바닥을 닦다","detergent":"세탁 세제","softener":"섬유 유연제","dishwashing":"설거지하기","marinate":"양념에 재워 두다","simmer":"약불로 은근히 끓이다","stirfry":"센 불에 빠르게 볶다","seasoning":"음식 양념, 조미료","insomnia":"잠이 안 오는 불면증","barista":"커피를 내리는 바리스타","espresso":"진한 에스프레소","decaf":"디카페인 음료","croissant":"크루아상 빵","pastry":"구운 페이스트리 빵","scone":"담백한 스콘","waffle":"바삭한 와플","ambiance":"가게 특유의 분위기","minimalist":"단정하고 미니멀한","vintage":"고풍스러운 빈티지 감성의","photogenic":"사진이 예쁘게 잘 나오는","blockbuster":"대형 흥행 영화","thriller":"손에 땀을 쥐는 스릴러","romcom":"로맨틱 코미디 영화","sequel":"전작에 이은 후속편","subtitles":"영상 하단 자막","cinematography":"영화의 영상미와 촬영 기법","cliffhanger":"다음 화가 궁금한 절정 엔딩","spoiler":"결말을 미리 알려주는 스포일러","tempo":"곡의 빠르기, 템포","turntable":"LP 레코드 턴테이블","earplugs":"소음 차단 귀마개","sketchbook":"그림 스케치북","calligraphy":"손글씨 캘리그라피","knitting":"실로 뜨개질하기","plank":"코어 버티기 플랭크","lunge":"하체 런지 동작","pushup":"팔굽혀펴기","situp":"윗몸일으키기","barbell":"양손으로 드는 바벨","kettlebell":"손잡이 달린 케틀벨","elliptical":"일립티컬 유산소 기구","pedometer":"걸음 수 측정 만보기","stepcount":"하루 누적 걸음 수","heartbeat":"심장 박동","metabolism":"신진대사","carbohydrate":"에너지를 내는 탄수화물","electrolyte":"수분 전해질","perspire":"운동하며 땀을 흘리다","soreness":"운동 다음 날 근육 뻐근함","physique":"다부진 체격과 체형","agility":"몸의 민첩성","vitality":"생활의 활력과 생기","wellbeing":"신체적·정신적 안녕","mindfulness":"마음챙김 집중","footpath":"공원 보행 산책길","promenade":"강변이나 해변 산책로","gazebo":"공원 쉼터 정자","greenery":"푸른 나무와 녹지","foliage":"우거진 나뭇잎과 단풍","backpacking":"배낭 하나 메고 가는 여행","wanderlust":"어디론가 떠나고 싶은 여행 욕구","airfare":"비행기 항공 요금","layover":"경유지 잠시 체류","stopover":"경유지 단기 숙박 체류","boardingpass":"비행기 탑승권","carryon":"기내 반입용 작은 가방","immigration":"출입국 심사대","concierge":"호텔 안내 컨시어지","hostel":"여행자용 도미토리 호스텔","souvenir":"여행지 기념품","postcard":"여행 엽서","brochure":"관광 안내 팜플렛","excursion":"당일치기 근교 소풍 여행","cruise":"유람선 크루즈 여행","horizon":"멀리 보이는 수평선·지평선","cliff":"바닷가 깎아지른 절벽","hotspring":"따뜻한 천연 온천","nightmarket":"먹거리 가득한 야시장","specialty":"그 지역 대표 특산물 요리","delicacy":"현지에서 꼭 맛봐야 할 별미","hospitality":"현지인들의 따뜻한 환대","keepsake":"추억이 담긴 소중한 기념물","jetlag":"해외여행 시차 피로","homesick":"집이 그리워 향수병이 난","malfunction":"기기가 오작동하다","glitch":"일시적인 시스템 오류","overheat":"기기가 지나치게 과열되다","shatter":"액정이나 유리가 산산조각 나다","clog":"배수구 등이 꽉 막히다","shortcircuit":"전기가 합선되다","faulty":"작동에 이상이 있는","unresponsive":"눌러도 먹통이고 반응 없는","flicker":"화면이나 불빛이 깜빡거리다","reboot":"전원을 껐다 다시 켜다","troubleshoot":"고장 원인을 찾아 해결하다","locksmith":"잠긴 문을 여는 열쇠 수리공","plumber":"수도·배관 수리 기사","electrician":"전기 수리 기술자","towtruck":"고장 차량 견인차","puncture":"타이어 등에 난 구멍 펑크","detour":"막힌 길을 피해 가는 우회로","gridlock":"도로가 꽉 막힌 극심한 정체","downpour":"갑자기 쏟아지는 폭우","blizzard":"앞이 안 보이는 눈보라","heatwave":"연일 계속되는 폭염","miscommunication":"서로 잘못 전달된 의사소통 착오","mixup":"일정이나 주문이 뒤바뀐 혼선","oversight":"미처 챙기지 못한 깜빡 실수","predicament":"빠져나가기 난처한 곤경","inquire":"전화로 자세히 문의하다","inquiry":"문의 사항, 질문","vacancy":"남아 있는 빈방이나 빈자리","timeslot":"예약 가능한 시간대 칸","waitlist":"예약 대기자 명단","overbooked":"정원보다 초과 예약이 잡힌","surcharge":"기본 외에 붙는 추가 요금","voucher":"교환권, 할인 바우처","promo":"프로모션 할인 혜택","complimentary":"무료로 제공되는 서비스의","nonrefundable":"취소해도 환불되지 않는","invoice":"청구 내역서","quotation":"예상 비용 견적서","estimate":"예상 수리비·견적 금액","extension":"이용 기간 연장, 내선 번호","renew":"만료 전에 계약을 갱신하다","renewal":"이용권·계약 갱신","upgrade":"더 나은 등급으로 업그레이드하다","downgrade":"낮은 요금제로 낮추다","accommodate":"요청 사항을 맞춰 주다","compensate":"불편에 대해 보상해 주다","compensation":"피해·불편에 대한 보상","reimburse":"지출한 비용을 환급해 주다","frontdesk":"호텔·시설 프런트 안내 데스크","hotline":"고객 직통 상담 전화","transformation":"눈에 띄는 큰 변화와 탈바꿈","evolution":"점진적인 발전과 진화","innovation":"새로운 기술 혁신","breakthrough":"획기적인 기술 도약","contactless":"비대면·비접촉 방식의","selfcheckout":"마트 무인 셀프 계산대","algorithm":"맞춤 추천 알고리즘","wearable":"몸에 착용하는 스마트 기기의","smartwatch":"손목에 차는 스마트워치","ecofriendly":"환경을 생각하는 친환경의","sustainable":"환경적으로 지속 가능한","sustainability":"환경의 지속 가능성","biodegradable":"자연에서 생분해되는","emissions":"탄소·매연 배출량","urbanization":"도시화 현상","demographics":"인구 연령층 구성","worklife":"일과 개인 삶의 조화","telecommute":"원격으로 재택근무하다","freelancer":"자유 계약 프리랜서","influencers":"온라인 트렌드를 이끄는 인플루언서","viral":"입소문을 타고 순식간에 퍼지는","mainstream":"대중적인 주류 흐름","obsolete":"구식이 되어 더는 안 쓰는","outdated":"시대에 뒤떨어진 구식의","cuttingedge":"가장 앞선 최첨단의"};
+  if (!window.DICT) window.DICT = {};
+  for (var k in W) {
+    if (!window.DICT[k]) window.DICT[k] = W[k];
+  }
+  var M = [{"p":"within walking distance","ko":"걸어서 갈 수 있는 거리에"},{"p":"just around the corner","ko":"집 바로 모퉁이 근처에"},{"p":"a stone throw away","ko":"엎어지면 코 닿을 아주 가까운 거리에"},{"p":"in the heart of","ko":"도시나 동네의 한복판 중심에"},{"p":"tucked away in","ko":"아늑하고 한적한 곳에 자리 잡은"},{"p":"let natural light in","ko":"자연 채광이 환하게 들어오게 하다"},{"p":"floor to ceiling window","ko":"바닥부터 천장까지 트인 통유리창"},{"p":"open concept kitchen","ko":"거실과 시원하게 트인 대면형 주방"},{"p":"plenty of storage space","ko":"넉넉한 수납공간"},{"p":"spruce up my room","ko":"내 방을 산뜻하게 단장하다"},{"p":"rearrange the furniture","ko":"집 안 가구 배치를 새로 바꾸다"},{"p":"do a deep clean","ko":"집 안 구석구석 대청소를 하다"},{"p":"air out the room","ko":"창문을 열어 방 안 공기를 환기하다"},{"p":"stock up the fridge","ko":"냉장고에 식재료를 든든히 채워 두다"},{"p":"take out the trash","ko":"집 안 쓰레기를 밖에 내다 버리다"},{"p":"sort the recyclables","ko":"재활용 쓰레기를 종류별로 분리배출하다"},{"p":"live on my own","ko":"독립해서 혼자 자취하며 살다"},{"p":"under the same roof","ko":"한 지붕 아래 가족과 함께"},{"p":"settle into a new home","ko":"새로 이사한 집에 안정적으로 적응하다"},{"p":"blend in with the room","ko":"방 전체 분위기와 자연스럽게 어울리다"},{"p":"give off a cozy vibe","ko":"따뜻하고 아늑한 분위기를 풍기다"},{"p":"keep everything neat and tidy","ko":"모든 물건을 깔끔하고 정돈되게 유지하다"},{"p":"clutter up the desk","ko":"책상 위를 어수선하게 어지럽히다"},{"p":"wipe down the counter","ko":"조리대나 식탁 위를 깨끗이 닦아 내다"},{"p":"fold the clean laundry","ko":"다 마른 깨끗한 빨래를 개다"},{"p":"hang up my clothes","ko":"옷을 옷걸이에 가지런히 걸어 두다"},{"p":"make my bed first","ko":"일어나자마자 이불 자리부터 정돈하다"},{"p":"right across the hall","ko":"복도 바로 맞은편에"},{"p":"two stops away from","ko":"지하철이나 버스로 딱 두 정거장 거리에"},{"p":"easy access to transit","ko":"대중교통을 이용하기 매우 편리한 여건"},{"p":"tree lined street","ko":"가로수가 양옆으로 시원하게 늘어선 거리"},{"p":"peace and quiet","ko":"소음 없이 평화롭고 고요한 환경"},{"p":"hustle and bustle","ko":"도심 특유의 북적이고 활기찬 분위기"},{"p":"friendly next door neighbor","ko":"옆집에 사는 친절한 이웃"},{"p":"gated apartment complex","ko":"보안이 잘 갖춰진 아파트 단지"},{"p":"cozy little reading nook","ko":"책 읽기 좋은 아늑한 구석 공간"},{"p":"warm indirect lighting","ko":"눈이 편안한 따뜻한 간접 조명"},{"p":"feel right at home","ko":"내 집처럼 마음이 무척 편안해지다"},{"p":"hit the snooze button","ko":"모닝 알람 미루기 버튼을 누르다"},{"p":"roll out of bed","ko":"침대에서 겨우 몸을 일으켜 나오다"},{"p":"freshen up in the morning","ko":"아침에 세수하고 깔끔하게 단장하다"},{"p":"throw on some clothes","ko":"옷을 가볍게 얼른 걸쳐 입다"},{"p":"brew a fresh cup","ko":"아침에 신선한 커피 한 잔을 내리다"},{"p":"beat the morning traffic","ko":"아침 출근길 차 막히는 시간을 피하다"},{"p":"clock in at work","ko":"회사에 출근해 업무를 시작하다"},{"p":"clock out on time","ko":"야근 없이 정시에 딱 맞춰 퇴근하다"},{"p":"power through the morning","ko":"오전 업무를 집중해서 힘차게 해치우다"},{"p":"check off my to do list","ko":"오늘 할 일 목록을 하나씩 지워 나가다"},{"p":"back to back meetings","ko":"쉴 틈 없이 연달아 이어지는 회의"},{"p":"grab a quick lunch","ko":"점심 식사를 간단하고 빠르게 해결하다"},{"p":"hit an afternoon slump","ko":"오후에 나른하고 졸린 슬럼프가 오다"},{"p":"head straight back home","ko":"끝나자마자 곧장 집으로 향하다"},{"p":"change into comfy clothes","ko":"집에 오자마자 편한 실내복으로 갈아입다"},{"p":"whip up a simple meal","ko":"간단한 식사를 손빠르게 뚝딱 만들다"},{"p":"order food delivery in","ko":"집으로 배달 음식을 시켜 먹다"},{"p":"scroll through my phone","ko":"휴대폰 화면을 슥슥 내리며 구경하다"},{"p":"catch up on lost sleep","ko":"평일에 부족했던 잠을 주말에 보충하다"},{"p":"lounge around all day","ko":"하루 종일 집에서 뒹굴거리며 편히 쉬다"},{"p":"do a load of laundry","ko":"밀린 빨래를 세탁기에 한 판 돌리다"},{"p":"run a few errands","ko":"은행이나 마트 등 자잘한 볼일을 보다"},{"p":"stock up on groceries","ko":"일주일 치 장을 넉넉하게 봐 두다"},{"p":"meal prep for the week","ko":"일주일 먹을 식사를 미리 손질해 두다"},{"p":"recharge my batteries","ko":"지친 몸과 마음의 에너지를 재충전하다"},{"p":"clear my busy head","ko":"복잡하고 바빴던 머릿속을 비워 내다"},{"p":"wind down before bed","ko":"잠들기 전에 차분하게 하루 긴장을 풀다"},{"p":"burn the midnight oil","ko":"밤늦은 시간까지 일하거나 공부하다"},{"p":"stick to a daily routine","ko":"규칙적인 하루 루틴을 꾸준히 지키다"},{"p":"fall into a routine","ko":"자연스럽게 일정한 생활 패턴이 잡히다"},{"p":"switch off from work","ko":"퇴근 후 회사 일에 대한 생각을 끄다"},{"p":"treat myself on friday","ko":"금요일 저녁에 나 자신에게 작은 보상을 주다"},{"p":"sleep like a log","ko":"깨지 않고 세상모르게 푹 숙면하다"},{"p":"toss and turn all night","ko":"잠이 안 와 밤새 이리저리 뒤척이다"},{"p":"early bird by nature","ko":"원래 아침 일찍 일어나는 아침형 인간"},{"p":"total night owl","ko":"밤늦게 더 정신이 맑아지는 올빼미형 인간"},{"p":"get a head start","ko":"남들보다 조금 일찍 하루를 시작하다"},{"p":"wrap up the week","ko":"한 주 일정을 깔끔하게 마무리하다"},{"p":"my go to cafe","ko":"고민 없이 가장 먼저 찾는 단골 카페"},{"p":"grab a window seat","ko":"전망 좋은 창가 자리를 잡다"},{"p":"sip on iced coffee","ko":"시원한 아이스커피를 조금씩 홀짝이다"},{"p":"pair well with coffee","ko":"커피와 맛 궁합이 아주 잘 어울리다"},{"p":"freshly baked every morning","ko":"매일 아침 매장에서 갓 구워 낸"},{"p":"hidden gem in town","ko":"나만 알고 싶은 동네 숨은 명소"},{"p":"word of mouth","ko":"사람들 사이의 자연스러운 입소문"},{"p":"live up to the hype","ko":"소문으로 듣던 기대만큼 실제로 훌륭하다"},{"p":"worth the long wait","ko":"오래 줄 서서 기다릴 만한 가치가 충분하다"},{"p":"soak in the atmosphere","ko":"공간의 기분 좋은 분위기를 한껏 만끽하다"},{"p":"kill a couple of hours","ko":"두어 시간 정도 여유롭게 시간을 보내다"},{"p":"put on my headphones","ko":"헤드폰이나 이어폰을 귀에 착용하다"},{"p":"on heavy repeat","ko":"한 곡이나 앨범을 무한 반복 재생으로"},{"p":"sing along to songs","ko":"노래를 들으며 신나게 흥얼거리며 따라 부르다"},{"p":"boost my mood instantly","ko":"내 기분을 단숨에 기분 좋게 끌어올리다"},{"p":"calm my racing mind","ko":"복잡하게 요동치는 마음을 차분히 가라앉히다"},{"p":"on the big screen","ko":"영화관의 압도적인 대형 스크린으로"},{"p":"edge of my seat","ko":"손에 땀을 쥐고 긴장하며 몰입하는 상태"},{"p":"plot twist at the end","ko":"마지막에 예상치 못한 짜릿한 반전 전개"},{"p":"star studded cast","ko":"유명 배우들이 대거 출연하는 화려한 출연진"},{"p":"tearjerker movie","ko":"눈물샘을 자극하는 감동적인 영화"},{"p":"feel good comedy","ko":"보고 나면 기분이 유쾌해지는 코미디"},{"p":"watch back to back episodes","ko":"드라마 여러 편을 쉬지 않고 연달아 보다"},{"p":"browse through a bookstore","ko":"서점을 천천히 둘러보며 책을 구경하다"},{"p":"flip through the pages","ko":"책장을 가볍게 한 장씩 넘겨 보다"},{"p":"pick up a new hobby","ko":"새로운 취미 활동을 하나 배우기 시작하다"},{"p":"get the hang of it","ko":"연습하다 보니 슬슬 요령과 감을 잡다"},{"p":"from scratch at home","ko":"집에서 재료 손질부터 처음부터 직접"},{"p":"share common interests","ko":"서로 통하는 공통 관심사를 나누다"},{"p":"catch up with old friends","ko":"오랜 친구들을 만나 그동안의 근황을 나누다"},{"p":"split the bill evenly","ko":"식사나 카페 비용을 각자 똑같이 나누어 내다"},{"p":"my treat this time","ko":"이번에는 내가 기분 좋게 한턱내다"},{"p":"snap a few photos","ko":"기념으로 사진 몇 장을 가볍게 찍다"},{"p":"aesthetic cafe interior","ko":"감각적이고 세련된 카페 실내 인테리어"},{"p":"background white noise","ko":"집중이 잘되게 도와주는 적당한 백색 소음"},{"p":"escape from daily stress","ko":"일상의 스트레스에서 잠시 벗어나다"},{"p":"right up my alley","ko":"내 평소 취향에 딱 들어맞는 스타일인"},{"p":"broaden my horizons","ko":"새로운 경험으로 시야와 안목을 넓히다"},{"p":"break a good sweat","ko":"운동하며 기분 좋게 땀을 흠뻑 흘리다"},{"p":"get my heart pumping","ko":"심장이 활발히 뛰도록 유산소 운동을 하다"},{"p":"stretch out tight muscles","ko":"뭉치고 뻣뻣해진 근육을 시원하게 늘리다"},{"p":"build core strength","ko":"몸의 중심인 코어 근력을 탄탄히 기르다"},{"p":"burn off extra calories","ko":"섭취한 여분의 칼로리를 운동으로 태우다"},{"p":"clear my head outdoors","ko":"야외 바람을 쐬며 복잡한 머리를 식히다"},{"p":"go for a brisk walk","ko":"조금 빠른 걸음으로 활기차게 산책하다"},{"p":"stroll along the river","ko":"강변 산책로를 따라 여유롭게 거닐다"},{"p":"breathe in fresh air","ko":"상쾌한 바깥 공기를 깊게 들이마시다"},{"p":"bask in the warm sun","ko":"따뜻한 햇살을 기분 좋게 쬐다"},{"p":"sit in the cool shade","ko":"시원한 나무 그늘 아래 앉아 쉬다"},{"p":"keep a steady pace","ko":"무리하지 않고 일정한 속도를 유지하다"},{"p":"push myself a little harder","ko":"평소보다 조금 더 한계를 끌어올려 힘내다"},{"p":"hit a personal best","ko":"운동에서 내 개인 최고 기록을 경신하다"},{"p":"track my daily steps","ko":"스마트워치나 앱으로 하루 걸음 수를 기록하다"},{"p":"sign up for gym membership","ko":"동네 헬스장 회원권을 새로 끊다"},{"p":"stick to a workout plan","ko":"세워 둔 운동 계획을 빼먹지 않고 지키다"},{"p":"skip a workout session","ko":"운동을 하루 거르고 빼먹다"},{"p":"pull a muscle accidentally","ko":"무리하다가 실수로 근육이 살짝 놀라다"},{"p":"listen to my body","ko":"내 몸 컨디션 신호에 귀 기울이며 조절하다"},{"p":"build a healthy habit","ko":"건강한 생활 습관을 차근차근 만들다"},{"p":"eat a balanced diet","ko":"영양소가 고루 갖춰진 균형 잡힌 식단을 먹다"},{"p":"cut back on late snacks","ko":"밤늦게 먹는 야식을 의식적으로 줄이다"},{"p":"cut out sugary drinks","ko":"설탕이 많이 든 단 음료를 끊다"},{"p":"drink plenty of water","ko":"하루 동안 물을 충분히 자주 마시다"},{"p":"get a full night sleep","ko":"밤에 깨지 않고 충분한 수면 시간을 채우다"},{"p":"boost my immune system","ko":"몸의 기초 면역력을 튼튼하게 높이다"},{"p":"improve my bad posture","ko":"구부정했던 나쁜 자세를 바르게 교정하다"},{"p":"relieve stiff shoulders","ko":"컴퓨터 작업으로 뭉친 어깨를 풀어 주다"},{"p":"feel lighter on my feet","ko":"몸이 한결 가벼워지고 발걸음이 상쾌해지다"},{"p":"blow off some steam","ko":"운동으로 쌓였던 스트레스와 답답함을 날리다"},{"p":"endorphin rush after exercise","ko":"운동 직후 찾아오는 상쾌한 활력과 성취감"},{"p":"work out three times weekly","ko":"일주일에 세 번씩 규칙적으로 운동하다"},{"p":"do bodyweight exercises","ko":"기구 없이 맨몸 근력 운동을 하다"},{"p":"roll out a yoga mat","ko":"바닥에 요가 매트를 펴고 준비하다"},{"p":"take deep slow breaths","ko":"천천히 깊게 심호흡을 가다듬다"},{"p":"stay active all year","ko":"일 년 내내 활동적인 생활을 유지하다"},{"p":"notice a huge difference","ko":"체력에서 눈에 띄게 큰 변화를 느끼다"},{"p":"pack light for a trip","ko":"여행 가방 짐을 가볍고 단출하게 싸다"},{"p":"plan an itinerary ahead","ko":"여행 동선과 일정을 미리 꼼꼼히 짜다"},{"p":"go with the flow","ko":"빡빡한 계획 없이 발길 닿는 대로 여행하다"},{"p":"off the beaten path","ko":"관광객이 덜 붐비는 한적하고 숨은 명소"},{"p":"soak up the local culture","ko":"현지 특유의 문화와 생활 모습을 만끽하다"},{"p":"try authentic local food","ko":"현지 본고장의 제대로 된 음식을 맛보다"},{"p":"stroll through a night market","ko":"활기찬 야시장 골목을 구경하며 거닐다"},{"p":"watch the sun go down","ko":"해가 수평선 너머로 지는 노을을 바라보다"},{"p":"panoramic ocean view","ko":"탁 트여 한눈에 펼쳐지는 바다 전망"},{"p":"picture perfect scenery","ko":"마치 그림엽서처럼 완벽하고 아름다운 풍경"},{"p":"make lifelong memories","ko":"평생 잊지 못할 소중한 추억을 남기다"},{"p":"snap a panoramic photo","ko":"넓은 풍경을 파노라마 사진으로 담다"},{"p":"buy a small souvenir","ko":"여행을 기념할 작은 기념품을 사다"},{"p":"catch an early flight","ko":"이른 아침에 출발하는 비행기를 타다"},{"p":"go through airport security","ko":"공항 보안 검색대를 통과하다"},{"p":"pick up a rental car","ko":"예약해 둔 렌터카를 현장에서 인수하다"},{"p":"take a scenic coastal drive","ko":"경치 좋은 해안 도로를 따라 드라이브하다"},{"p":"wander around narrow alleys","ko":"아기자기한 좁은 골목길을 정처 없이 거닐다"},{"p":"strike up a conversation","ko":"현지인이나 여행객에게 자연스럽게 말을 걸다"},{"p":"ask a local for tips","ko":"현지 주민에게 진짜 맛집이나 명소를 물어보다"},{"p":"weekend getaway trip","ko":"주말을 이용해 훌쩍 다녀오는 짧은 여행"},{"p":"recharge away from work","ko":"일터를 떠나 새로운 곳에서 재충전하다"},{"p":"step out of comfort zone","ko":"익숙한 일상을 벗어나 새로운 도전을 해 보다"},{"p":"feast on fresh seafood","ko":"신선한 해산물 요리를 배불리 마음껏 먹다"},{"p":"worth every single penny","ko":"여행에 쓴 돈이 한 푼도 아깝지 않을 만큼 좋다"},{"p":"etched in my memory","ko":"내 기억 속에 지금까지도 선명하게 각인된"},{"p":"look back on that trip","ko":"그때 다녀왔던 여행을 기분 좋게 회상하다"},{"p":"bring back good memories","ko":"그 시절의 좋았던 추억을 다시 떠올리게 하다"},{"p":"book flights months ahead","ko":"비행기 표를 몇 달 전부터 미리 예매하다"},{"p":"drop off my luggage","ko":"숙소에 먼저 무거운 짐 가방을 맡기다"},{"p":"check out local landmarks","ko":"그 도시의 대표적인 랜드마크 명소를 둘러보다"},{"p":"get a change of scenery","ko":"기분 전환 삼아 평소와 다른 새로운 풍경을 보다"},{"p":"spontaneous road trip","ko":"즉흥적으로 떠나게 된 자동차 여행"},{"p":"crystal blue ocean water","ko":"바닥이 비칠 만큼 투명하고 푸른 바닷물"},{"p":"peaceful mountain retreat","ko":"조용하고 공기 맑은 산속 휴양지"},{"p":"cherish the moment forever","ko":"그 소중했던 순간을 오래도록 간직하다"},{"p":"leave a lasting impression","ko":"마음속에 오랫동안 남는 깊은 인상을 주다"},{"p":"at the worst possible time","ko":"하필이면 가장 곤란하고 안 좋은 타이밍에"},{"p":"go completely blank","ko":"당황해서 머릿속이 새하얗게 백지가 되다"},{"p":"screen froze completely","ko":"화면이 완전히 멈춰 먹통이 되다"},{"p":"battery died on me","ko":"중요한 순간에 배터리가 방전되어 꺼지다"},{"p":"drop my phone on concrete","ko":"실수로 딱딱한 바닥에 휴대폰을 떨어뜨리다"},{"p":"spill coffee all over","ko":"실수로 커피를 쏟아서 사방에 묻히다"},{"p":"leave my wallet behind","ko":"지갑을 깜빡하고 두고 그냥 나오다"},{"p":"lock myself out","ko":"열쇠나 도어락 문제로 문밖에 갇히다"},{"p":"catch a flat tire","ko":"운전 중 타이어에 바람이 빠져 펑크 나다"},{"p":"caught in a sudden downpour","ko":"우산 없이 갑작스러운 폭우를 만나다"},{"p":"soaked to the skin","ko":"비에 맞아 옷 속까지 흠뻑 다 젖다"},{"p":"miss the last train","ko":"밤늦게 지하철이나 기차 막차를 놓치다"},{"p":"take the wrong exit","ko":"길을 헷갈려 엉뚱한 출구로 잘못 나가다"},{"p":"under heavy warranty","ko":"아직 무상 보증 수리 기간이 남아 있는"},{"p":"still under warranty","ko":"아직 무상 보증 기간 안에 해당되는"},{"p":"back up important files","ko":"중요한 파일들을 미리 백업해 두다"},{"p":"call customer support right away","ko":"즉시 고객 지원 센터에 전화를 걸다"},{"p":"walk me through the fix","ko":"수리나 해결 절차를 단계별로 차근히 알려 주다"},{"p":"get it fixed on site","ko":"현장에서 바로 수리를 받아 해결하다"},{"p":"lend me a helping hand","ko":"곤란한 상황에서 흔쾌히 도움의 손길을 주다"},{"p":"come to the rescue","ko":"위기의 순간에 나타나 나를 구해 주다"},{"p":"breathe a sigh of relief","ko":"문제가 해결되어 안도의 한숨을 내쉬다"},{"p":"learn a lesson the hard way","ko":"직접 고생하며 뼈저린 교훈을 하나 얻다"},{"p":"double check before leaving","ko":"출발하기 전에 빠진 게 없는지 두 번 확인하다"},{"p":"keep a spare charger","ko":"가방에 여분의 예비 충전기를 챙겨 다니다"},{"p":"turn a crisis into humor","ko":"당황스러운 위기 상황을 웃음으로 넘기다"},{"p":"laugh about it now","ko":"지나고 나니 이제는 웃으며 이야기할 수 있다"},{"p":"blessing in disguise","ko":"처음엔 악재 같았지만 결과적으로 전화위복인 일"},{"p":"go according to plan","ko":"원래 세웠던 계획대로 순조롭게 진행되다"},{"p":"throw off my schedule","ko":"예상치 못한 변수로 하루 일정이 꼬이다"},{"p":"make up for lost time","ko":"지연되어 까먹은 시간을 부지런히 만회하다"},{"p":"take a detour route","ko":"막힌 구간을 피해 우회 도로로 돌아가다"},{"p":"power went right out","ko":"갑자기 집 안 전기가 뚝 끊겨 정전되다"},{"p":"file a lost item report","ko":"분실물 센터에 정식으로 분실 신고를 접수하다"},{"p":"track down my lost bag","ko":"잃어버린 가방의 위치를 끝내 추적해 찾다"},{"p":"keep my cool under stress","ko":"당황스러운 상황에서도 침착함을 잃지 않다"},{"p":"sort out the mix up","ko":"착오로 뒤엉킨 문제를 깔끔하게 바로잡다"},{"p":"call to inquire about","ko":"자세한 내용을 문의하려고 전화를 걸다"},{"p":"check open availability","ko":"예약 가능한 빈 시간대나 자리가 있는지 확인하다"},{"p":"book a table for four","ko":"식당에 네 명 앉을 자리를 예약하다"},{"p":"move my appointment back","ko":"잡아 둔 예약 시간을 뒤로 조금 미루다"},{"p":"push back the meeting","ko":"예정된 미팅 일정을 다음으로 연기하다"},{"p":"squeeze me in today","ko":"바쁜 일정 사이에 오늘 잠깐 자리를 내어 주다"},{"p":"put my name on waitlist","ko":"대기자 명단에 내 이름을 올려 두다"},{"p":"cancel without a penalty","ko":"별도의 위약금 없이 예약을 취소하다"},{"p":"waive the cancellation fee","ko":"사정을 감안해 취소 수수료를 면제해 주다"},{"p":"issue a full refund","ko":"결제한 금액 전액을 환불 처리해 주다"},{"p":"exchange for store credit","ko":"환불 대신 매장에서 쓸 적립금으로 교환하다"},{"p":"match a lower price","ko":"더 저렴한 최저가 조건에 가격을 맞춰 주다"},{"p":"apply a promo code","ko":"결제할 때 프로모션 할인 코드를 적용하다"},{"p":"throw in a freebie","ko":"서비스로 무료 사은품이나 혜택을 얹어 주다"},{"p":"extend the return period","ko":"반품이나 대여 기한을 조금 더 연장해 주다"},{"p":"speak with the person in charge","ko":"담당 책임자와 직접 통화하여 상의하다"},{"p":"something urgent came up","ko":"피치 못할 급한 용무가 갑자기 생기다"},{"p":"tied up at the office","ko":"회사 급한 업무에 발이 묶여 빠져나가기 어렵다"},{"p":"come down with a cold","ko":"갑자기 감기 몸살 기운이 올라와 아프다"},{"p":"work out an alternative","ko":"서로 만족할 만한 다른 대안을 찾아 조율하다"},{"p":"meet me halfway on this","ko":"서로 조금씩 양보해서 절충안을 맞추다"},{"p":"send a confirmation text","ko":"예약 확정 안내 문자를 보내 주다"},{"p":"keep the original receipt","ko":"구매할 때 받은 원본 영수증을 보관하다"},{"p":"bring valid photo identification","ko":"사진이 부착된 유효한 신분증을 지참하다"},{"p":"fill me in on details","ko":"구체적인 세부 안내 사항을 나에게 알려 주다"},{"p":"get back to me soon","ko":"확인하는 대로 나에게 곧 회신 연락을 주다"},{"p":"leave a quick voicemail","ko":"통화가 안 되어 짧은 음성 메시지를 남기다"},{"p":"hold the line please","ko":"전화를 끊지 말고 잠시만 대기해 주다"},{"p":"transfer my call to","ko":"내 전화를 해당 부서 담당자에게 연결해 주다"},{"p":"free of extra charge","ko":"추가 비용 부담 없이 완전히 무료로"},{"p":"included in the package","ko":"기본 이용 패키지 요금 안에 이미 포함된"},{"p":"subject to change later","ko":"추후 사정에 따라 변경될 가능성이 있는"},{"p":"first come first served","ko":"예약 없이 선착순으로 배정되는 방식"},{"p":"make an exception this once","ko":"이번 한 번만 특별히 예외로 배려해 주다"},{"p":"reschedule for next week","ko":"일정을 다음 주로 다시 조정해 잡다"},{"p":"confirm twenty four hours prior","ko":"방문 하루 전까지 최종 예약 확정을 주다"},{"p":"apologize for short notice","ko":"임박해서 급하게 연락드린 점 정중히 사과하다"},{"p":"compared to ten years ago","ko":"약 십 년 전의 모습과 비교해 보면"},{"p":"back in the old days","ko":"예전 과거 시절을 돌이켜 생각해 보면"},{"p":"come a very long way","ko":"예전에 비해 몰라보게 많이 발전하다"},{"p":"night and day difference","ko":"과거와 현재가 낮과 밤처럼 확연히 다른 차이"},{"p":"shift from offline to online","ko":"오프라인 중심에서 온라인 중심으로 이동하다"},{"p":"at the tap of a finger","ko":"스마트폰 화면을 손가락으로 한 번 누르는 것만으로"},{"p":"right at our fingertips","ko":"언제든 손끝에서 바로 찾아 쓸 수 있는"},{"p":"save a ton of time","ko":"시간을 엄청나게 많이 절약해 주다"},{"p":"double edged sword","ko":"장점과 단점을 동시에 가진 양날의 검"},{"p":"do more harm than good","ko":"이득보다 오히려 해로운 부작용이 더 크다"},{"p":"bridge the generation gap","ko":"세대 간의 생각과 문화 격차를 좁히다"},{"p":"keep up with fast trends","ko":"빠르게 바뀌는 최신 트렌드를 따라가다"},{"p":"spread like wildfire online","ko":"온라인상에서 들불처럼 순식간에 퍼져 나가다"},{"p":"go completely cashless now","ko":"이제는 현금 없이 디지털 결제만 사용하다"},{"p":"doorstep overnight delivery","ko":"밤사이 집 문 앞까지 도착하는 새벽 배송"},{"p":"work remotely from anywhere","ko":"장소에 구애받지 않고 어디서나 원격 근무하다"},{"p":"strike a work life balance","ko":"일과 개인 생활 사이의 건강한 균형을 맞추다"},{"p":"raise public awareness of","ko":"사회 문제에 대한 대중의 경각심과 인식을 높이다"},{"p":"cut down carbon footprint","ko":"일상 속 탄소 배출 발자국을 줄여 나가다"},{"p":"bring my own tumbler","ko":"일회용 컵 대신 개인 텀블러를 챙겨 다니다"},{"p":"phase out single use plastics","ko":"일회용 플라스틱 사용을 단계적으로 줄여 없애다"},{"p":"take technology for granted","ko":"편리한 첨단 기술을 너무 당연한 것으로 여기다"},{"p":"face to face interaction","ko":"직접 얼굴을 마주 보고 나누는 대면 소통"},{"p":"grow more isolated socially","ko":"사회적으로 점점 더 고립되고 단절되다"},{"p":"information overload every day","ko":"매일 쏟아지는 과도한 정보의 홍수"},{"p":"tailored to personal taste","ko":"개개인의 취향에 딱 맞춰 정교하게 추천되는"},{"p":"reshape the way we live","ko":"우리가 일상에서 살아가는 방식을 완전히 바꾸다"},{"p":"become the new normal","ko":"이제는 누구나 당연하게 받아들이는 새 일상이 되다"},{"p":"from my own perspective","ko":"내 개인적인 시각과 경험에 비추어 보자면"},{"p":"weigh the pros and cons","ko":"장점과 단점을 양쪽 모두 신중하게 따져 보다"},{"p":"first and foremost reason","ko":"무엇보다 가장 중요하고 핵심적인 첫 번째 이유"},{"p":"to sum everything up","ko":"지금까지 말한 내용을 한마디로 요약하자면"},{"p":"here to stay permanently","ko":"일시적 유행이 아니라 앞으로도 계속 자리 잡을"},{"p":"rapidly aging population","ko":"빠른 속도로 고령화가 진행되는 인구 구조"},{"p":"one person household trend","ko":"일인 가구가 꾸준히 늘어나는 주거 트렌드"},{"p":"value experiences over things","ko":"물건 소유보다 특별한 경험의 가치를 더 중시하다"},{"p":"blurred line between work","ko":"일과 휴식의 경계가 모호해지는 현상"}];
+  if (!Array.isArray(window.MWE)) window.MWE = [];
+  var seen = {};
+  for (var i = 0; i < window.MWE.length; i++) {
+    if (window.MWE[i] && window.MWE[i].p) seen[window.MWE[i].p] = 1;
+  }
+  for (var j = 0; j < M.length; j++) {
+    if (!seen[M[j].p]) {
+      window.MWE.push(M[j]);
+      seen[M[j].p] = 1;
+    }
+  }
 })();
 
 /* ===== 15_expmeta.js ===== */
@@ -21275,7 +21312,7 @@ window.koOf = function (en) {
     var mn = $('lvModeNote');
     if (mn) {
       var m = window.__modeOnce || S.s().mode;
-      var mTxt = m === 'onboard' ? '3문항 첫 진단 · 8분' : (m === 'short' ? '7문항 축약 · 약 10분' : '15문항 풀세트 · 약 40분');
+      var mTxt = m === 'onboard' ? '3문항 첫 진단 · 7분' : (m === 'short' ? '7문항 축약 · 약 10분' : '15문항 풀세트 · 약 40분');
       mn.innerHTML = '이번 응시: <b>' + mTxt + '</b>'
         + (window.__modeOnce && m !== 'onboard' ? ' <span style="color:var(--dim)">(컨설팅 바로가기: 설정은 그대로)</span>' : '');
     }
@@ -21530,7 +21567,7 @@ window.koOf = function (en) {
     EX = {
       id: 'S' + Date.now(), items: items, i: 0, mode: focus ? 'focus' : (single && items.length === 1 ? 'single' : mode), focus: focus, single: !!single, difficulty: st.difficulty,   /* 2026-11-13 단문항은 mode 'single' */
       startedAt: new Date().toISOString(),
-      totalLimit: single ? 150 * items.length : (focus ? items.length * 150 : (mode === 'full' ? 40 : (mode === 'onboard' ? 8 : 25)) * 60),   // 15문항 40분 · 7문항 축약 25분 · 3문항 첫 진단 8분 · 집중 공략은 문항당 2분 30초
+      totalLimit: single ? 150 * items.length : (focus ? items.length * 150 : (mode === 'full' ? 40 : (mode === 'onboard' ? 7 : 25)) * 60),   // 15문항 40분 · 7문항 축약 25분 · 3문항 첫 진단 7분 · 집중 공략은 문항당 2분 30초
       onboard: obEx, packReady: packReady, free7: f7, fromCoach: fromCoach0, originScreen: originSc0,
       t0: Date.now(), replayUsed: false, running: true
     };
@@ -26165,7 +26202,121 @@ window.koOf = function (en) {
     sanitizeGuideText(gBody);
 
     wireBody(gBody);
+    syncGuideCaptureProtection();
   };
+
+  /* ===== 전자교재(#sc-guide) 스크린샷 · 화면녹화 · 캡처 시스템 다중 차단 (2026-12-23 ocan-v139) =====
+     1) Android 네이티브: WindowManager.LayoutParams.FLAG_SECURE (OcanAndroid.setSecure)
+     2) Desktop Electron: BrowserWindow.setContentProtection(true) (window.ocan.setContentProtection)
+     3) Web / PWA: PrintScreen · OS 캡처/인쇄/저장 단축키 · 우클릭 즉시 암막(#ocGuideDrmShield) + 클립보드 초기화 + @media print 차단 */
+  var lastGuideSecureState = null;
+  var drmShieldTimer = null;
+
+  function isGuideActive() {
+    var sc = $('sc-guide');
+    return !!(sc && sc.classList.contains('on'));
+  }
+
+  function syncGuideCaptureProtection() {
+    var on = isGuideActive();
+    if (on === lastGuideSecureState) return;
+    lastGuideSecureState = on;
+    try {
+      var cap = window.Capacitor;
+      if (cap && cap.Plugins && cap.Plugins.OcanAndroid && typeof cap.Plugins.OcanAndroid.setSecure === 'function') {
+        cap.Plugins.OcanAndroid.setSecure({ on: on }).catch(function () {});
+      }
+    } catch (e) {}
+    try {
+      if (window.ocan && typeof window.ocan.setContentProtection === 'function') {
+        window.ocan.setContentProtection(on).catch(function () {});
+      }
+    } catch (e2) {}
+    if (!on) hideGuideDrmShield();
+  }
+
+  function ensureGuideDrmShield() {
+    var el = $('ocGuideDrmShield');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'ocGuideDrmShield';
+    el.className = 'oc-gdrm-shield';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="oc-gdrm-box">'
+      + '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+      + '<strong>교재 화면 캡처가 제한되어 있습니다</strong>'
+      + '<p>저작권 보호를 위해 전자교재 페이지의 스크린샷, 화면 녹화 및 인쇄가 차단됩니다.</p>'
+      + '<button type="button" id="ocGuideDrmOk">확인</button>'
+      + '</div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function () { hideGuideDrmShield(); });
+    return el;
+  }
+
+  function showGuideDrmShield() {
+    if (!isGuideActive()) return;
+    var el = ensureGuideDrmShield();
+    el.classList.add('on');
+    el.setAttribute('aria-hidden', 'false');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('').catch(function () {});
+      }
+    } catch (e) {}
+    if (drmShieldTimer) clearTimeout(drmShieldTimer);
+    drmShieldTimer = setTimeout(hideGuideDrmShield, 2600);
+  }
+
+  function hideGuideDrmShield() {
+    if (drmShieldTimer) { clearTimeout(drmShieldTimer); drmShieldTimer = null; }
+    var el = $('ocGuideDrmShield');
+    if (el) {
+      el.classList.remove('on');
+      el.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  window.__triggerGuideDrmShield = showGuideDrmShield;
+
+  function onGuideCaptureKey(e) {
+    if (!isGuideActive()) return;
+    var k = String(e.key || '');
+    var kl = k.toLowerCase();
+    var code = String(e.code || '');
+    var kc = e.keyCode || e.which || 0;
+    var isPrtSc = (k === 'PrintScreen' || code === 'PrintScreen' || kc === 44);
+    var isMacShot = !!(e.metaKey && e.shiftKey && (kl === '3' || kl === '4' || kl === '5' || kl === 's'));
+    var isWinShot = !!((e.ctrlKey || e.metaKey) && e.shiftKey && kl === 's');
+    var isPrintOrSave = !!((e.ctrlKey || e.metaKey) && (kl === 'p' || kl === 's'));
+    if (isPrtSc || isMacShot || isWinShot || isPrintOrSave) {
+      e.preventDefault();
+      e.stopPropagation();
+      showGuideDrmShield();
+    }
+  }
+
+  window.addEventListener('keydown', onGuideCaptureKey, true);
+  window.addEventListener('keyup', onGuideCaptureKey, true);
+  window.addEventListener('beforeprint', function () {
+    if (isGuideActive()) showGuideDrmShield();
+  });
+  document.addEventListener('contextmenu', function (e) {
+    if (!isGuideActive()) return;
+    var sc = $('sc-guide');
+    if (sc && sc.contains(e.target)) {
+      e.preventDefault();
+    }
+  }, true);
+  document.addEventListener('copy', function (e) {
+    if (!isGuideActive()) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('opic:nav', function () {
+    syncGuideCaptureProtection();
+  });
+  document.addEventListener('visibilitychange', function () {
+    syncGuideCaptureProtection();
+  });
 })();
 
 /* ===== 95b_inline_drill.js ===== */
@@ -30869,7 +31020,7 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
    · 컬러 규칙: #2766D6 계열 -> #7762BC / '30단어 빠른 테스트' 박스만 라벤더(#EFEBF9, 외곽 테두리 0) / 그 외 사진4 컬러 유지
    · 서브타이틀('전체 단어 · 랜덤 30문항', 'Part 4 / 표 유형' 등) 전면 배제
    · 스피드 퀴즈 파장: 앱 공식 실크 파형(#ovWvc · 69_quiz.js __silk 엔진 연동)
-   · 타이핑 시험: 가상 키보드 하단 '내 답안' 숨김 처리 */
+   · 타이핑 시험: 인페이지 가상 키보드 제거 + 하단 '내 답안' 박스 유지 및 타이핑 중 가림 처리 */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -30928,60 +31079,60 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   var TABS = ['전체', '일상·묘사', '경험·돌발', '롤플레이'];
   var DECKS = [
     {
-      title: '집 · 주거 · 동네 묘사',
-      shortDesc: '방 구조, 가구 배치와 동네 시설',
-      leadDesc: '집과 방 묘사, 동네 환경을 설명할 때 바로 쓰는 표현이에요.',
+      title: "집 · 주거 · 동네 묘사",
+      shortDesc: "방 구조, 가구 배치와 동네 시설",
+      leadDesc: "집과 방 묘사, 동네 환경을 설명할 때 바로 쓰는 표현이에요.",
       cat: 1,
-      raw: 'neighborhood:동네|apartment:아파트|spacious:널찍한|cozy:아늑한|comfortable:편안한|furniture:가구|couch:소파|balcony:발코니|entrance:현관, 입구|kitchen:부엌, 주방|bedroom:침실|bathroom:욕실, 화장실|hallway:복도|window:창문|sunlight:햇빛|decorate:꾸미다, 장식하다|appliance:가전제품|refrigerator:냉장고|laundry:빨래, 세탁물|grocery:식료품|convenience:편리함|facility:편의 시설|peaceful:평화로운|quiet:조용한|lively:활기 넘치는|crowded:사람들로 붐비는|suburb:교외 주거지|downtown:도심, 시내|elevator:엘리베이터|closet:옷장|next to:바로 옆에|across from:맞은편에|in front of:바로 앞에|close to:가까운 곳에|move in:새집에 이사 오다|move out:집에서 이사 나가다|lie down:자리에 눕다|sit down:자리에 앉다|put away:제자리에 치우다|throw away:내다 버리다'
+      raw: "neighborhood:동네|apartment:아파트|spacious:널찍한|cozy:아늑한|comfortable:편안한|furniture:가구|couch:소파|balcony:발코니|entrance:현관, 입구|kitchen:부엌, 주방|bedroom:침실|bathroom:욕실, 화장실|hallway:복도|window:창문|sunlight:햇빛|decorate:꾸미다, 장식하다|appliance:가전제품|refrigerator:냉장고|laundry:빨래, 세탁물|grocery:식료품|convenience:편리함|facility:편의 시설|peaceful:평화로운|quiet:조용한|lively:활기 넘치는|crowded:사람들로 붐비는|suburb:교외 주거지|downtown:도심, 시내|elevator:엘리베이터|closet:옷장|next to:바로 옆에|across from:맞은편에|in front of:바로 앞에|close to:가까운 곳에|move in:새집에 이사 오다|move out:집에서 이사 나가다|lie down:자리에 눕다|sit down:자리에 앉다|put away:제자리에 치우다|throw away:내다 버리다|renovate:집을 리모델링하다|remodel:내부 구조를 개조하다|landlord:집주인, 임대인|tenant:세입자, 임차인|lease:임대차 계약|utility:공과금, 수도·전기 시설|insulation:단열재, 방음·단열|ventilation:환기, 통풍|skylight:천장 채광창|blinds:창문 블라인드|drapes:두꺼운 긴 커튼|bookshelves:여러 칸의 책장들|dresser:서랍장, 화장대|nightstand:침대 옆 협탁|countertop:주방 조리대 상판|pantry:식료품 저장 공간|microwave:전자레인지|blender:믹서기, 블렌더|toaster:토스터기|kettle:전기 주전자|humidifier:가습기|dehumidifier:제습기|thermostat:실내 온도 조절기|doormat:현관 발매트|intercom:현관 인터폰|within walking distance:걸어서 갈 수 있는 거리에|just around the corner:집 바로 모퉁이 근처에|a stone throw away:엎어지면 코 닿을 아주 가까운 거리에|in the heart of:도시나 동네의 한복판 중심에|tucked away in:아늑하고 한적한 곳에 자리 잡은|let natural light in:자연 채광이 환하게 들어오게 하다|floor to ceiling window:바닥부터 천장까지 트인 통유리창|open concept kitchen:거실과 시원하게 트인 대면형 주방|plenty of storage space:넉넉한 수납공간|spruce up my room:내 방을 산뜻하게 단장하다|rearrange the furniture:집 안 가구 배치를 새로 바꾸다|do a deep clean:집 안 구석구석 대청소를 하다|air out the room:창문을 열어 방 안 공기를 환기하다|stock up the fridge:냉장고에 식재료를 든든히 채워 두다|take out the trash:집 안 쓰레기를 밖에 내다 버리다|sort the recyclables:재활용 쓰레기를 종류별로 분리배출하다|live on my own:독립해서 혼자 자취하며 살다|under the same roof:한 지붕 아래 가족과 함께|settle into a new home:새로 이사한 집에 안정적으로 적응하다|blend in with the room:방 전체 분위기와 자연스럽게 어울리다|give off a cozy vibe:따뜻하고 아늑한 분위기를 풍기다|keep everything neat and tidy:모든 물건을 깔끔하고 정돈되게 유지하다|clutter up the desk:책상 위를 어수선하게 어지럽히다|wipe down the counter:조리대나 식탁 위를 깨끗이 닦아 내다|fold the clean laundry:다 마른 깨끗한 빨래를 개다|hang up my clothes:옷을 옷걸이에 가지런히 걸어 두다|make my bed first:일어나자마자 이불 자리부터 정돈하다|right across the hall:복도 바로 맞은편에|two stops away from:지하철이나 버스로 딱 두 정거장 거리에|easy access to transit:대중교통을 이용하기 매우 편리한 여건|tree lined street:가로수가 양옆으로 시원하게 늘어선 거리|peace and quiet:소음 없이 평화롭고 고요한 환경|hustle and bustle:도심 특유의 북적이고 활기찬 분위기|friendly next door neighbor:옆집에 사는 친절한 이웃|gated apartment complex:보안이 잘 갖춰진 아파트 단지|cozy little reading nook:책 읽기 좋은 아늑한 구석 공간|warm indirect lighting:눈이 편안한 따뜻한 간접 조명|feel right at home:내 집처럼 마음이 무척 편안해지다"
     },
     {
-      title: '평일 · 주말 일상 루틴',
-      shortDesc: '출퇴근, 집콕 휴식과 하루 동선',
-      leadDesc: '평일 일과와 주말 집콕 루틴을 자연스럽게 이어 주는 표현이에요.',
+      title: "평일 · 주말 일상 루틴",
+      shortDesc: "출퇴근, 집콕 휴식과 하루 동선",
+      leadDesc: "평일 일과와 주말 집콕 루틴을 자연스럽게 이어 주는 표현이에요.",
       cat: 1,
-      raw: 'routine:일과, 루틴|weekday:평일|weekend:주말|schedule:하루 일정|commute:통근하다|exhausted:완전히 지친, 녹초가 된|relaxing:마음이 편안해지는|recharge:에너지를 재충전하다|errand:자잘한 볼일, 심부름|chore:집안일|breakfast:아침 식사|leftover:남은 음식|pillow:베개|blanket:담요, 이불|pajamas:잠옷|midnight:자정, 한밤중|habit:평소 습관|usually:보통, 대개|productive:알차고 생산적인|lazy:느긋한, 게으른|hectic:정신없이 바쁜|stressful:스트레스가 많은|nap:낮잠|alarm:모닝 알람|shower:샤워|wake up:잠에서 깨다|get up:자리에서 일어나다|get ready:외출 준비를 하다|sleep in:주말에 늦잠 자다|stay up:늦게까지 안 자고 깨어 있다|stay in:외출 안 하고 집에 있다|come home:집으로 귀가하다|take off:옷이나 신발을 벗다|put on:옷이나 신발을 착용하다|turn on:전원을 켜다|turn off:전원을 끄다|catch up on:밀린 잠이나 일을 몰아서 하다|work from home:재택근무하다|take it easy:무리하지 않고 쉬엄쉬엄 하다|get off:퇴근하다, 차에서 내리다'
+      raw: "routine:일과, 루틴|weekday:평일|weekend:주말|schedule:하루 일정|commute:통근하다|exhausted:완전히 지친, 녹초가 된|relaxing:마음이 편안해지는|recharge:에너지를 재충전하다|errand:자잘한 볼일, 심부름|chore:집안일|breakfast:아침 식사|leftover:남은 음식|pillow:베개|blanket:담요, 이불|pajamas:잠옷|midnight:자정, 한밤중|habit:평소 습관|usually:보통, 대개|productive:알차고 생산적인|lazy:느긋한, 게으른|hectic:정신없이 바쁜|stressful:스트레스가 많은|nap:낮잠|alarm:모닝 알람|shower:샤워|wake up:잠에서 깨다|get up:자리에서 일어나다|get ready:외출 준비를 하다|sleep in:주말에 늦잠 자다|stay up:늦게까지 안 자고 깨어 있다|stay in:외출 안 하고 집에 있다|come home:집으로 귀가하다|take off:옷이나 신발을 벗다|put on:옷이나 신발을 착용하다|turn on:전원을 켜다|turn off:전원을 끄다|catch up on:밀린 잠이나 일을 몰아서 하다|work from home:재택근무하다|take it easy:무리하지 않고 쉬엄쉬엄 하다|get off:퇴근하다, 차에서 내리다|snooze:알람을 잠시 미루고 더 자다|groggy:잠이 덜 깨 멍한|toothpaste:치약|toothbrush:칫솔|skincare:피부 관리|moisturizer:보습 로션, 수분 크림|oatmeal:오트밀 아침 식사|smoothie:과일 스무디|commuter:출퇴근 통근자|carpooling:동료와 승용차 함께 타기|rushhour:출퇴근 혼잡 시간대|cubicle:사무실 파티션 자리|inbox:이메일 받은편지함|multitask:여러 일을 동시에 처리하다|procrastinate:할 일을 자꾸 미루다|declutter:잡동사니를 비우고 정리하다|mop:대걸레로 바닥을 닦다|detergent:세탁 세제|softener:섬유 유연제|dishwashing:설거지하기|marinate:양념에 재워 두다|simmer:약불로 은근히 끓이다|stirfry:센 불에 빠르게 볶다|seasoning:음식 양념, 조미료|insomnia:잠이 안 오는 불면증|hit the snooze button:모닝 알람 미루기 버튼을 누르다|roll out of bed:침대에서 겨우 몸을 일으켜 나오다|freshen up in the morning:아침에 세수하고 깔끔하게 단장하다|throw on some clothes:옷을 가볍게 얼른 걸쳐 입다|brew a fresh cup:아침에 신선한 커피 한 잔을 내리다|beat the morning traffic:아침 출근길 차 막히는 시간을 피하다|clock in at work:회사에 출근해 업무를 시작하다|clock out on time:야근 없이 정시에 딱 맞춰 퇴근하다|power through the morning:오전 업무를 집중해서 힘차게 해치우다|check off my to do list:오늘 할 일 목록을 하나씩 지워 나가다|back to back meetings:쉴 틈 없이 연달아 이어지는 회의|grab a quick lunch:점심 식사를 간단하고 빠르게 해결하다|hit an afternoon slump:오후에 나른하고 졸린 슬럼프가 오다|head straight back home:끝나자마자 곧장 집으로 향하다|change into comfy clothes:집에 오자마자 편한 실내복으로 갈아입다|whip up a simple meal:간단한 식사를 손빠르게 뚝딱 만들다|order food delivery in:집으로 배달 음식을 시켜 먹다|scroll through my phone:휴대폰 화면을 슥슥 내리며 구경하다|catch up on lost sleep:평일에 부족했던 잠을 주말에 보충하다|lounge around all day:하루 종일 집에서 뒹굴거리며 편히 쉬다|do a load of laundry:밀린 빨래를 세탁기에 한 판 돌리다|run a few errands:은행이나 마트 등 자잘한 볼일을 보다|stock up on groceries:일주일 치 장을 넉넉하게 봐 두다|meal prep for the week:일주일 먹을 식사를 미리 손질해 두다|recharge my batteries:지친 몸과 마음의 에너지를 재충전하다|clear my busy head:복잡하고 바빴던 머릿속을 비워 내다|wind down before bed:잠들기 전에 차분하게 하루 긴장을 풀다|burn the midnight oil:밤늦은 시간까지 일하거나 공부하다|stick to a daily routine:규칙적인 하루 루틴을 꾸준히 지키다|fall into a routine:자연스럽게 일정한 생활 패턴이 잡히다|switch off from work:퇴근 후 회사 일에 대한 생각을 끄다|treat myself on friday:금요일 저녁에 나 자신에게 작은 보상을 주다|sleep like a log:깨지 않고 세상모르게 푹 숙면하다|toss and turn all night:잠이 안 와 밤새 이리저리 뒤척이다|early bird by nature:원래 아침 일찍 일어나는 아침형 인간|total night owl:밤늦게 더 정신이 맑아지는 올빼미형 인간|get a head start:남들보다 조금 일찍 하루를 시작하다|wrap up the week:한 주 일정을 깔끔하게 마무리하다"
     },
     {
-      title: '카페 · 여가 · 취미 생활',
-      shortDesc: '단골 장소, 영화, 음악과 취향',
-      leadDesc: '좋아하는 카페와 음악, 영화 취향을 풍부하게 풀어내는 표현이에요.',
+      title: "카페 · 여가 · 취미 생활",
+      shortDesc: "단골 장소, 영화, 음악과 취향",
+      leadDesc: "좋아하는 카페와 음악, 영화 취향을 풍부하게 풀어내는 표현이에요.",
       cat: 1,
-      raw: 'favorite:가장 좋아하는|atmosphere:공간 분위기|dessert:디저트|bakery:빵집, 베이커리|rooftop:루프탑, 옥상|terrace:야외 테라스|interior:실내 인테리어|playlist:음악 재생 목록|genre:음악·영화 장르|melody:멜로디, 선율|lyrics:노래 가사|episode:시리즈 에피소드|actor:영화배우|popular:인기 있는|trendy:유행하는, 요즘 뜨는|hobby:취미 활동|unwind:긴장을 풀고 쉬다|fascinating:매우 흥미로운|affordable:가격이 부담 없는|regular:단골, 규칙적인|coffee:커피|menu:메뉴판|taste:맛, 개인 취향|seat:앉을 좌석|concert:라이브 콘서트|take up:새로운 취미를 시작하다|get into:관심을 갖고 푹 빠지다|hang out:편하게 시간을 보내다|hang out with:친구들과 어울려 놀다|drop by:잠깐 들르다|order:음식이나 음료를 주문하다|eat out:밖에서 외식하다|listen to:귀 기울여 듣다|look around:여기저기 둘러보다|try on:옷이나 신발을 입어 보다|interested in:관심을 가지고 있는|good at:능숙하게 잘하는|full of:가득 차 있는|at night:밤 시간에|on weekends:주말마다'
+      raw: "favorite:가장 좋아하는|atmosphere:공간 분위기|dessert:디저트|bakery:빵집, 베이커리|rooftop:루프탑, 옥상|terrace:야외 테라스|interior:실내 인테리어|playlist:음악 재생 목록|genre:음악·영화 장르|melody:멜로디, 선율|lyrics:노래 가사|episode:시리즈 에피소드|actor:영화배우|popular:인기 있는|trendy:유행하는, 요즘 뜨는|hobby:취미 활동|unwind:긴장을 풀고 쉬다|fascinating:매우 흥미로운|affordable:가격이 부담 없는|regular:단골, 규칙적인|coffee:커피|menu:메뉴판|taste:맛, 개인 취향|seat:앉을 좌석|concert:라이브 콘서트|take up:새로운 취미를 시작하다|get into:관심을 갖고 푹 빠지다|hang out:편하게 시간을 보내다|hang out with:친구들과 어울려 놀다|drop by:잠깐 들르다|order:음식이나 음료를 주문하다|eat out:밖에서 외식하다|listen to:귀 기울여 듣다|look around:여기저기 둘러보다|try on:옷이나 신발을 입어 보다|interested in:관심을 가지고 있는|good at:능숙하게 잘하는|full of:가득 차 있는|at night:밤 시간에|on weekends:주말마다|barista:커피를 내리는 바리스타|espresso:진한 에스프레소|decaf:디카페인 음료|croissant:크루아상 빵|pastry:구운 페이스트리 빵|scone:담백한 스콘|waffle:바삭한 와플|ambiance:가게 특유의 분위기|minimalist:단정하고 미니멀한|vintage:고풍스러운 빈티지 감성의|photogenic:사진이 예쁘게 잘 나오는|blockbuster:대형 흥행 영화|thriller:손에 땀을 쥐는 스릴러|romcom:로맨틱 코미디 영화|sequel:전작에 이은 후속편|subtitles:영상 하단 자막|cinematography:영화의 영상미와 촬영 기법|cliffhanger:다음 화가 궁금한 절정 엔딩|spoiler:결말을 미리 알려주는 스포일러|tempo:곡의 빠르기, 템포|turntable:LP 레코드 턴테이블|earplugs:소음 차단 귀마개|sketchbook:그림 스케치북|calligraphy:손글씨 캘리그라피|knitting:실로 뜨개질하기|my go to cafe:고민 없이 가장 먼저 찾는 단골 카페|grab a window seat:전망 좋은 창가 자리를 잡다|sip on iced coffee:시원한 아이스커피를 조금씩 홀짝이다|pair well with coffee:커피와 맛 궁합이 아주 잘 어울리다|freshly baked every morning:매일 아침 매장에서 갓 구워 낸|hidden gem in town:나만 알고 싶은 동네 숨은 명소|word of mouth:사람들 사이의 자연스러운 입소문|live up to the hype:소문으로 듣던 기대만큼 실제로 훌륭하다|worth the long wait:오래 줄 서서 기다릴 만한 가치가 충분하다|soak in the atmosphere:공간의 기분 좋은 분위기를 한껏 만끽하다|kill a couple of hours:두어 시간 정도 여유롭게 시간을 보내다|put on my headphones:헤드폰이나 이어폰을 귀에 착용하다|on heavy repeat:한 곡이나 앨범을 무한 반복 재생으로|sing along to songs:노래를 들으며 신나게 흥얼거리며 따라 부르다|boost my mood instantly:내 기분을 단숨에 기분 좋게 끌어올리다|calm my racing mind:복잡하게 요동치는 마음을 차분히 가라앉히다|on the big screen:영화관의 압도적인 대형 스크린으로|edge of my seat:손에 땀을 쥐고 긴장하며 몰입하는 상태|plot twist at the end:마지막에 예상치 못한 짜릿한 반전 전개|star studded cast:유명 배우들이 대거 출연하는 화려한 출연진|tearjerker movie:눈물샘을 자극하는 감동적인 영화|feel good comedy:보고 나면 기분이 유쾌해지는 코미디|watch back to back episodes:드라마 여러 편을 쉬지 않고 연달아 보다|browse through a bookstore:서점을 천천히 둘러보며 책을 구경하다|flip through the pages:책장을 가볍게 한 장씩 넘겨 보다|pick up a new hobby:새로운 취미 활동을 하나 배우기 시작하다|get the hang of it:연습하다 보니 슬슬 요령과 감을 잡다|from scratch at home:집에서 재료 손질부터 처음부터 직접|share common interests:서로 통하는 공통 관심사를 나누다|catch up with old friends:오랜 친구들을 만나 그동안의 근황을 나누다|split the bill evenly:식사나 카페 비용을 각자 똑같이 나누어 내다|my treat this time:이번에는 내가 기분 좋게 한턱내다|snap a few photos:기념으로 사진 몇 장을 가볍게 찍다|aesthetic cafe interior:감각적이고 세련된 카페 실내 인테리어|background white noise:집중이 잘되게 도와주는 적당한 백색 소음|escape from daily stress:일상의 스트레스에서 잠시 벗어나다|right up my alley:내 평소 취향에 딱 들어맞는 스타일인|broaden my horizons:새로운 경험으로 시야와 안목을 넓히다"
     },
     {
-      title: '운동 · 산책 · 건강 관리',
-      shortDesc: '공원 산책, 운동 습관과 체력 변화',
-      leadDesc: '공원 걷기와 헬스 루틴, 운동 후 상쾌한 변화를 말하는 표현이에요.',
+      title: "운동 · 산책 · 건강 관리",
+      shortDesc: "공원 산책, 운동 습관과 체력 변화",
+      leadDesc: "공원 걷기와 헬스 루틴, 운동 후 상쾌한 변화를 말하는 표현이에요.",
       cat: 2,
-      raw: 'workout:운동 세션, 트레이닝|exercise:신체 운동|jogging:가벼운 조깅|stretching:몸풀기 스트레칭|stamina:기초 체력, 지구력|muscle:근육|posture:몸의 자세|healthy:건강한|energetic:에너지가 넘치는|refreshing:상쾌하고 개운한|sweat:흘리는 땀|sneakers:운동화|treadmill:러닝머신|dumbbell:아령, 덤벨|trail:산책로, 등산 코스|breeze:선선한 산들바람|bench:공원 벤치|fountain:분수대|shade:시원한 그늘|relieve:스트레스를 덜어 주다|stress:정신적 스트레스|consistent:꾸준한, 한결같은|motivate:동기를 부여하다|outdoor:야외의|indoor:실내의|work out:규칙적으로 운동하다|warm up:준비 운동을 하다|cool down:정리 운동으로 몸을 식히다|take a walk:가볍게 산책하다|in shape:건강한 몸 상태인|cut down on:섭취나 횟수를 줄이다|focus on:한곳에 집중하다|keep on:멈추지 않고 계속하다|give up:중간에 포기하다|pay off:노력이 결실을 맺다|get tired:몸이 피곤해지다|slow down:속도를 천천히 늦추다|ready for:시작할 준비가 된|proud of:스스로 자랑스러워하는|give it a shot:일단 한번 시도해 보다'
+      raw: "workout:운동 세션, 트레이닝|exercise:신체 운동|jogging:가벼운 조깅|stretching:몸풀기 스트레칭|stamina:기초 체력, 지구력|muscle:근육|posture:몸의 자세|healthy:건강한|energetic:에너지가 넘치는|refreshing:상쾌하고 개운한|sweat:흘리는 땀|sneakers:운동화|treadmill:러닝머신|dumbbell:아령, 덤벨|trail:산책로, 등산 코스|breeze:선선한 산들바람|bench:공원 벤치|fountain:분수대|shade:시원한 그늘|relieve:스트레스를 덜어 주다|stress:정신적 스트레스|consistent:꾸준한, 한결같은|motivate:동기를 부여하다|outdoor:야외의|indoor:실내의|work out:규칙적으로 운동하다|warm up:준비 운동을 하다|cool down:정리 운동으로 몸을 식히다|take a walk:가볍게 산책하다|in shape:건강한 몸 상태인|cut down on:섭취나 횟수를 줄이다|focus on:한곳에 집중하다|keep on:멈추지 않고 계속하다|give up:중간에 포기하다|pay off:노력이 결실을 맺다|get tired:몸이 피곤해지다|slow down:속도를 천천히 늦추다|ready for:시작할 준비가 된|proud of:스스로 자랑스러워하는|give it a shot:일단 한번 시도해 보다|plank:코어 버티기 플랭크|lunge:하체 런지 동작|pushup:팔굽혀펴기|situp:윗몸일으키기|barbell:양손으로 드는 바벨|kettlebell:손잡이 달린 케틀벨|elliptical:일립티컬 유산소 기구|pedometer:걸음 수 측정 만보기|stepcount:하루 누적 걸음 수|heartbeat:심장 박동|metabolism:신진대사|carbohydrate:에너지를 내는 탄수화물|electrolyte:수분 전해질|perspire:운동하며 땀을 흘리다|soreness:운동 다음 날 근육 뻐근함|physique:다부진 체격과 체형|agility:몸의 민첩성|vitality:생활의 활력과 생기|wellbeing:신체적·정신적 안녕|mindfulness:마음챙김 집중|footpath:공원 보행 산책길|promenade:강변이나 해변 산책로|gazebo:공원 쉼터 정자|greenery:푸른 나무와 녹지|foliage:우거진 나뭇잎과 단풍|break a good sweat:운동하며 기분 좋게 땀을 흠뻑 흘리다|get my heart pumping:심장이 활발히 뛰도록 유산소 운동을 하다|stretch out tight muscles:뭉치고 뻣뻣해진 근육을 시원하게 늘리다|build core strength:몸의 중심인 코어 근력을 탄탄히 기르다|burn off extra calories:섭취한 여분의 칼로리를 운동으로 태우다|clear my head outdoors:야외 바람을 쐬며 복잡한 머리를 식히다|go for a brisk walk:조금 빠른 걸음으로 활기차게 산책하다|stroll along the river:강변 산책로를 따라 여유롭게 거닐다|breathe in fresh air:상쾌한 바깥 공기를 깊게 들이마시다|bask in the warm sun:따뜻한 햇살을 기분 좋게 쬐다|sit in the cool shade:시원한 나무 그늘 아래 앉아 쉬다|keep a steady pace:무리하지 않고 일정한 속도를 유지하다|push myself a little harder:평소보다 조금 더 한계를 끌어올려 힘내다|hit a personal best:운동에서 내 개인 최고 기록을 경신하다|track my daily steps:스마트워치나 앱으로 하루 걸음 수를 기록하다|sign up for gym membership:동네 헬스장 회원권을 새로 끊다|stick to a workout plan:세워 둔 운동 계획을 빼먹지 않고 지키다|skip a workout session:운동을 하루 거르고 빼먹다|pull a muscle accidentally:무리하다가 실수로 근육이 살짝 놀라다|listen to my body:내 몸 컨디션 신호에 귀 기울이며 조절하다|build a healthy habit:건강한 생활 습관을 차근차근 만들다|eat a balanced diet:영양소가 고루 갖춰진 균형 잡힌 식단을 먹다|cut back on late snacks:밤늦게 먹는 야식을 의식적으로 줄이다|cut out sugary drinks:설탕이 많이 든 단 음료를 끊다|drink plenty of water:하루 동안 물을 충분히 자주 마시다|get a full night sleep:밤에 깨지 않고 충분한 수면 시간을 채우다|boost my immune system:몸의 기초 면역력을 튼튼하게 높이다|improve my bad posture:구부정했던 나쁜 자세를 바르게 교정하다|relieve stiff shoulders:컴퓨터 작업으로 뭉친 어깨를 풀어 주다|feel lighter on my feet:몸이 한결 가벼워지고 발걸음이 상쾌해지다|blow off some steam:운동으로 쌓였던 스트레스와 답답함을 날리다|endorphin rush after exercise:운동 직후 찾아오는 상쾌한 활력과 성취감|work out three times weekly:일주일에 세 번씩 규칙적으로 운동하다|do bodyweight exercises:기구 없이 맨몸 근력 운동을 하다|roll out a yoga mat:바닥에 요가 매트를 펴고 준비하다|take deep slow breaths:천천히 깊게 심호흡을 가다듬다|stay active all year:일 년 내내 활동적인 생활을 유지하다|notice a huge difference:체력에서 눈에 띄게 큰 변화를 느끼다"
     },
     {
-      title: '여행 · 휴가 · 추억 에피소드',
-      shortDesc: '국내외 여행, 풍경과 감정 표현',
-      leadDesc: '기억에 남는 여행지와 당시의 생생한 감정을 묘사하는 표현이에요.',
+      title: "여행 · 휴가 · 추억 에피소드",
+      shortDesc: "국내외 여행, 풍경과 감정 표현",
+      leadDesc: "기억에 남는 여행지와 당시의 생생한 감정을 묘사하는 표현이에요.",
       cat: 2,
-      raw: 'vacation:휴가, 방학|destination:여행 목적지|itinerary:여행 일정표|accommodation:머무는 숙소|passport:여권|landmark:대표 명소, 랜드마크|scenery:자연 경치, 풍경|breathtaking:숨이 멎을 듯 아름다운|memorable:오래 기억에 남는|unforgettable:잊을 수 없는|impression:깊은 인상|local:현지의, 지역 고유의|seafood:신선한 해산물|sunset:저녁노을, 일몰|beach:바닷가 해변|island:섬|mountain:산|excited:설레고 들뜬|thrilled:몹시 짜릿하고 기쁜|amazed:감탄하며 깜짝 놀란|grateful:진심으로 감사하는|nostalgic:추억에 젖게 하는|flight:비행기 항공편|hotel:호텔|view:내려다보이는 전망|check in:숙소에 체크인하다|check out:숙소에서 체크아웃하다|get away:일상에서 벗어나 떠나다|look forward to:손꼽아 기대하다|excited about:기대감에 신이 난|happy with:결과에 만족하는|take time:시간이 꽤 걸리다|take a taxi:택시를 잡아 타다|in the morning:아침 시간에|in the evening:저녁 시간에|at first:맨 처음에는|at last:마침내, 드디어|in the end:결국 마지막에는|go back:예전 장소로 되돌아가다|come back:무사히 다시 돌아오다'
+      raw: "vacation:휴가, 방학|destination:여행 목적지|itinerary:여행 일정표|accommodation:머무는 숙소|passport:여권|landmark:대표 명소, 랜드마크|scenery:자연 경치, 풍경|breathtaking:숨이 멎을 듯 아름다운|memorable:오래 기억에 남는|unforgettable:잊을 수 없는|impression:깊은 인상|local:현지의, 지역 고유의|seafood:신선한 해산물|sunset:저녁노을, 일몰|beach:바닷가 해변|island:섬|mountain:산|excited:설레고 들뜬|thrilled:몹시 짜릿하고 기쁜|amazed:감탄하며 깜짝 놀란|grateful:진심으로 감사하는|nostalgic:추억에 젖게 하는|flight:비행기 항공편|hotel:호텔|view:내려다보이는 전망|check in:숙소에 체크인하다|check out:숙소에서 체크아웃하다|get away:일상에서 벗어나 떠나다|look forward to:손꼽아 기대하다|excited about:기대감에 신이 난|happy with:결과에 만족하는|take time:시간이 꽤 걸리다|take a taxi:택시를 잡아 타다|in the morning:아침 시간에|in the evening:저녁 시간에|at first:맨 처음에는|at last:마침내, 드디어|in the end:결국 마지막에는|go back:예전 장소로 되돌아가다|come back:무사히 다시 돌아오다|backpacking:배낭 하나 메고 가는 여행|wanderlust:어디론가 떠나고 싶은 여행 욕구|airfare:비행기 항공 요금|layover:경유지 잠시 체류|stopover:경유지 단기 숙박 체류|boardingpass:비행기 탑승권|carryon:기내 반입용 작은 가방|immigration:출입국 심사대|concierge:호텔 안내 컨시어지|hostel:여행자용 도미토리 호스텔|souvenir:여행지 기념품|postcard:여행 엽서|brochure:관광 안내 팜플렛|excursion:당일치기 근교 소풍 여행|cruise:유람선 크루즈 여행|horizon:멀리 보이는 수평선·지평선|cliff:바닷가 깎아지른 절벽|hotspring:따뜻한 천연 온천|nightmarket:먹거리 가득한 야시장|specialty:그 지역 대표 특산물 요리|delicacy:현지에서 꼭 맛봐야 할 별미|hospitality:현지인들의 따뜻한 환대|keepsake:추억이 담긴 소중한 기념물|jetlag:해외여행 시차 피로|homesick:집이 그리워 향수병이 난|pack light for a trip:여행 가방 짐을 가볍고 단출하게 싸다|plan an itinerary ahead:여행 동선과 일정을 미리 꼼꼼히 짜다|go with the flow:빡빡한 계획 없이 발길 닿는 대로 여행하다|off the beaten path:관광객이 덜 붐비는 한적하고 숨은 명소|soak up the local culture:현지 특유의 문화와 생활 모습을 만끽하다|try authentic local food:현지 본고장의 제대로 된 음식을 맛보다|stroll through a night market:활기찬 야시장 골목을 구경하며 거닐다|watch the sun go down:해가 수평선 너머로 지는 노을을 바라보다|panoramic ocean view:탁 트여 한눈에 펼쳐지는 바다 전망|picture perfect scenery:마치 그림엽서처럼 완벽하고 아름다운 풍경|make lifelong memories:평생 잊지 못할 소중한 추억을 남기다|snap a panoramic photo:넓은 풍경을 파노라마 사진으로 담다|buy a small souvenir:여행을 기념할 작은 기념품을 사다|catch an early flight:이른 아침에 출발하는 비행기를 타다|go through airport security:공항 보안 검색대를 통과하다|pick up a rental car:예약해 둔 렌터카를 현장에서 인수하다|take a scenic coastal drive:경치 좋은 해안 도로를 따라 드라이브하다|wander around narrow alleys:아기자기한 좁은 골목길을 정처 없이 거닐다|strike up a conversation:현지인이나 여행객에게 자연스럽게 말을 걸다|ask a local for tips:현지 주민에게 진짜 맛집이나 명소를 물어보다|weekend getaway trip:주말을 이용해 훌쩍 다녀오는 짧은 여행|recharge away from work:일터를 떠나 새로운 곳에서 재충전하다|step out of comfort zone:익숙한 일상을 벗어나 새로운 도전을 해 보다|feast on fresh seafood:신선한 해산물 요리를 배불리 마음껏 먹다|worth every single penny:여행에 쓴 돈이 한 푼도 아깝지 않을 만큼 좋다|etched in my memory:내 기억 속에 지금까지도 선명하게 각인된|look back on that trip:그때 다녀왔던 여행을 기분 좋게 회상하다|bring back good memories:그 시절의 좋았던 추억을 다시 떠올리게 하다|book flights months ahead:비행기 표를 몇 달 전부터 미리 예매하다|drop off my luggage:숙소에 먼저 무거운 짐 가방을 맡기다|check out local landmarks:그 도시의 대표적인 랜드마크 명소를 둘러보다|get a change of scenery:기분 전환 삼아 평소와 다른 새로운 풍경을 보다|spontaneous road trip:즉흥적으로 떠나게 된 자동차 여행|crystal blue ocean water:바닥이 비칠 만큼 투명하고 푸른 바닷물|peaceful mountain retreat:조용하고 공기 맑은 산속 휴양지|cherish the moment forever:그 소중했던 순간을 오래도록 간직하다|leave a lasting impression:마음속에 오랫동안 남는 깊은 인상을 주다"
     },
     {
-      title: '돌발 상황 · 고장 · 위기 대처',
-      shortDesc: '분실, 고장, 날씨와 교통 변수',
-      leadDesc: '갑작스러운 고장이나 실수, 돌발 문제를 수습할 때 쓰는 표현이에요.',
+      title: "돌발 상황 · 고장 · 위기 대처",
+      shortDesc: "분실, 고장, 날씨와 교통 변수",
+      leadDesc: "갑작스러운 고장이나 실수, 돌발 문제를 수습할 때 쓰는 표현이에요.",
       cat: 2,
-      raw: 'unexpected:예상치 못한|suddenly:갑자기|accident:돌발 사고|emergency:비상 긴급 상황|problem:골치 아픈 문제|issue:해결할 쟁점, 사안|broken:고장 난, 부서진|damage:파손, 손상|battery:배터리|charger:충전기|receipt:구매 영수증|warranty:무상 보증 기간|repair:고장 난 것을 수리하다|replace:새것으로 교체하다|missing:분실되어 사라진|wallet:지갑|umbrella:우산|traffic:교통 체증|delayed:일정이 지연된|canceled:예약이 취소된|frustrated:답답하고 막막한|panicked:몹시 당황해 허둥대는|relieved:안도하며 한시름 놓은|embarrassed:창피하고 민망한|mistake:실수|break down:기계나 차가 고장 나다|run out of:남은 것이 다 떨어지다|figure out:해결 방법을 알아내다|deal with:문제를 처리하고 대처하다|end up:결국 어떤 상황에 이르다|turn out:결과가 그렇게 드러나다|calm down:마음을 진정시키다|get lost:낯선 곳에서 길을 잃다|get hurt:몸을 다치다|make a mistake:본의 아니게 실수하다|worried about:마음 졸이며 걱정하는|late for:약속 시간에 늦은|on my way:이동하여 가는 길에|in a hurry:급하게 서둘러서|get through:어려운 상황을 견뎌 내다'
+      raw: "unexpected:예상치 못한|suddenly:갑자기|accident:돌발 사고|emergency:비상 긴급 상황|problem:골치 아픈 문제|issue:해결할 쟁점, 사안|broken:고장 난, 부서진|damage:파손, 손상|battery:배터리|charger:충전기|receipt:구매 영수증|warranty:무상 보증 기간|repair:고장 난 것을 수리하다|replace:새것으로 교체하다|missing:분실되어 사라진|wallet:지갑|umbrella:우산|traffic:교통 체증|delayed:일정이 지연된|canceled:예약이 취소된|frustrated:답답하고 막막한|panicked:몹시 당황해 허둥대는|relieved:안도하며 한시름 놓은|embarrassed:창피하고 민망한|mistake:실수|break down:기계나 차가 고장 나다|run out of:남은 것이 다 떨어지다|figure out:해결 방법을 알아내다|deal with:문제를 처리하고 대처하다|end up:결국 어떤 상황에 이르다|turn out:결과가 그렇게 드러나다|calm down:마음을 진정시키다|get lost:낯선 곳에서 길을 잃다|get hurt:몸을 다치다|make a mistake:본의 아니게 실수하다|worried about:마음 졸이며 걱정하는|late for:약속 시간에 늦은|on my way:이동하여 가는 길에|in a hurry:급하게 서둘러서|get through:어려운 상황을 견뎌 내다|malfunction:기기가 오작동하다|glitch:일시적인 시스템 오류|overheat:기기가 지나치게 과열되다|shatter:액정이나 유리가 산산조각 나다|clog:배수구 등이 꽉 막히다|shortcircuit:전기가 합선되다|faulty:작동에 이상이 있는|unresponsive:눌러도 먹통이고 반응 없는|flicker:화면이나 불빛이 깜빡거리다|reboot:전원을 껐다 다시 켜다|troubleshoot:고장 원인을 찾아 해결하다|locksmith:잠긴 문을 여는 열쇠 수리공|plumber:수도·배관 수리 기사|electrician:전기 수리 기술자|towtruck:고장 차량 견인차|puncture:타이어 등에 난 구멍 펑크|detour:막힌 길을 피해 가는 우회로|gridlock:도로가 꽉 막힌 극심한 정체|downpour:갑자기 쏟아지는 폭우|blizzard:앞이 안 보이는 눈보라|heatwave:연일 계속되는 폭염|miscommunication:서로 잘못 전달된 의사소통 착오|mixup:일정이나 주문이 뒤바뀐 혼선|oversight:미처 챙기지 못한 깜빡 실수|predicament:빠져나가기 난처한 곤경|at the worst possible time:하필이면 가장 곤란하고 안 좋은 타이밍에|go completely blank:당황해서 머릿속이 새하얗게 백지가 되다|screen froze completely:화면이 완전히 멈춰 먹통이 되다|battery died on me:중요한 순간에 배터리가 방전되어 꺼지다|drop my phone on concrete:실수로 딱딱한 바닥에 휴대폰을 떨어뜨리다|spill coffee all over:실수로 커피를 쏟아서 사방에 묻히다|leave my wallet behind:지갑을 깜빡하고 두고 그냥 나오다|lock myself out:열쇠나 도어락 문제로 문밖에 갇히다|catch a flat tire:운전 중 타이어에 바람이 빠져 펑크 나다|caught in a sudden downpour:우산 없이 갑작스러운 폭우를 만나다|soaked to the skin:비에 맞아 옷 속까지 흠뻑 다 젖다|miss the last train:밤늦게 지하철이나 기차 막차를 놓치다|take the wrong exit:길을 헷갈려 엉뚱한 출구로 잘못 나가다|under heavy warranty:아직 무상 보증 수리 기간이 남아 있는|still under warranty:아직 무상 보증 기간 안에 해당되는|back up important files:중요한 파일들을 미리 백업해 두다|call customer support right away:즉시 고객 지원 센터에 전화를 걸다|walk me through the fix:수리나 해결 절차를 단계별로 차근히 알려 주다|get it fixed on site:현장에서 바로 수리를 받아 해결하다|lend me a helping hand:곤란한 상황에서 흔쾌히 도움의 손길을 주다|come to the rescue:위기의 순간에 나타나 나를 구해 주다|breathe a sigh of relief:문제가 해결되어 안도의 한숨을 내쉬다|learn a lesson the hard way:직접 고생하며 뼈저린 교훈을 하나 얻다|double check before leaving:출발하기 전에 빠진 게 없는지 두 번 확인하다|keep a spare charger:가방에 여분의 예비 충전기를 챙겨 다니다|turn a crisis into humor:당황스러운 위기 상황을 웃음으로 넘기다|laugh about it now:지나고 나니 이제는 웃으며 이야기할 수 있다|blessing in disguise:처음엔 악재 같았지만 결과적으로 전화위복인 일|go according to plan:원래 세웠던 계획대로 순조롭게 진행되다|throw off my schedule:예상치 못한 변수로 하루 일정이 꼬이다|make up for lost time:지연되어 까먹은 시간을 부지런히 만회하다|take a detour route:막힌 구간을 피해 우회 도로로 돌아가다|power went right out:갑자기 집 안 전기가 뚝 끊겨 정전되다|file a lost item report:분실물 센터에 정식으로 분실 신고를 접수하다|track down my lost bag:잃어버린 가방의 위치를 끝내 추적해 찾다|keep my cool under stress:당황스러운 상황에서도 침착함을 잃지 않다|sort out the mix up:착오로 뒤엉킨 문제를 깔끔하게 바로잡다"
     },
     {
-      title: '전화 문의 · 예약 · 일정 조정',
-      shortDesc: '정보 질문, 취소 변경과 대안 제시',
-      leadDesc: '롤플레이 11번 질문하기와 12번 대안 제시에 바로 쓰는 표현이에요.',
+      title: "전화 문의 · 예약 · 일정 조정",
+      shortDesc: "정보 질문, 취소 변경과 대안 제시",
+      leadDesc: "롤플레이 11번 질문하기와 12번 대안 제시에 바로 쓰는 표현이에요.",
       cat: 3,
-      raw: 'available:이용 가능한, 시간 되는|reservation:식당·숙소 예약|appointment:병원·개인 약속 예약|booking:티켓·일정 예매|cancel:예약을 취소하다|reschedule:일정을 다시 잡다|postpone:날짜를 뒤로 연기하다|confirm:최종 확인하다|refund:환불금|discount:요금 할인|deposit:예약 보증금|fee:이용 수수료, 요금|policy:운영 규정, 정책|requirement:필수 조건, 요건|option:선택 가능한 방안|alternative:대신할 대안|urgent:급박한, 시급한|apologize:정중히 사과하다|appreciate:진심으로 고마워하다|suggestion:좋은 제안|recommend:적극 추천하다|detail:구체적인 세부 사항|location:정확한 위치|manager:담당 매니저|customer:방문 고객|sign up:새로 회원 가입하다|sign up for:프로그램에 신청하다|fill out:신청 양식을 작성하다|pick up:직접 찾아가다, 데리러 가다|make a reservation:사전에 예약하다|get a refund:결제 금액을 환불받다|come up:급한 일이 갑자기 생기다|make it:제시간에 맞춰 참석하다|make sure:반드시 확실히 해 두다|look into:자세히 조사해 알아보다|wait for:답변이나 순서를 기다리다|pay for:비용을 지불하다|in advance:사전에 미리|in person:직접 방문하여 대면으로|on time:정각 제시간에'
+      raw: "available:이용 가능한, 시간 되는|reservation:식당·숙소 예약|appointment:병원·개인 약속 예약|booking:티켓·일정 예매|cancel:예약을 취소하다|reschedule:일정을 다시 잡다|postpone:날짜를 뒤로 연기하다|confirm:최종 확인하다|refund:환불금|discount:요금 할인|deposit:예약 보증금|fee:이용 수수료, 요금|policy:운영 규정, 정책|requirement:필수 조건, 요건|option:선택 가능한 방안|alternative:대신할 대안|urgent:급박한, 시급한|apologize:정중히 사과하다|appreciate:진심으로 고마워하다|suggestion:좋은 제안|recommend:적극 추천하다|detail:구체적인 세부 사항|location:정확한 위치|manager:담당 매니저|customer:방문 고객|sign up:새로 회원 가입하다|sign up for:프로그램에 신청하다|fill out:신청 양식을 작성하다|pick up:직접 찾아가다, 데리러 가다|make a reservation:사전에 예약하다|get a refund:결제 금액을 환불받다|come up:급한 일이 갑자기 생기다|make it:제시간에 맞춰 참석하다|make sure:반드시 확실히 해 두다|look into:자세히 조사해 알아보다|wait for:답변이나 순서를 기다리다|pay for:비용을 지불하다|in advance:사전에 미리|in person:직접 방문하여 대면으로|on time:정각 제시간에|inquire:전화로 자세히 문의하다|inquiry:문의 사항, 질문|vacancy:남아 있는 빈방이나 빈자리|timeslot:예약 가능한 시간대 칸|waitlist:예약 대기자 명단|overbooked:정원보다 초과 예약이 잡힌|surcharge:기본 외에 붙는 추가 요금|voucher:교환권, 할인 바우처|promo:프로모션 할인 혜택|complimentary:무료로 제공되는 서비스의|nonrefundable:취소해도 환불되지 않는|invoice:청구 내역서|quotation:예상 비용 견적서|estimate:예상 수리비·견적 금액|extension:이용 기간 연장, 내선 번호|renew:만료 전에 계약을 갱신하다|renewal:이용권·계약 갱신|upgrade:더 나은 등급으로 업그레이드하다|downgrade:낮은 요금제로 낮추다|accommodate:요청 사항을 맞춰 주다|compensate:불편에 대해 보상해 주다|compensation:피해·불편에 대한 보상|reimburse:지출한 비용을 환급해 주다|frontdesk:호텔·시설 프런트 안내 데스크|hotline:고객 직통 상담 전화|call to inquire about:자세한 내용을 문의하려고 전화를 걸다|check open availability:예약 가능한 빈 시간대나 자리가 있는지 확인하다|book a table for four:식당에 네 명 앉을 자리를 예약하다|move my appointment back:잡아 둔 예약 시간을 뒤로 조금 미루다|push back the meeting:예정된 미팅 일정을 다음으로 연기하다|squeeze me in today:바쁜 일정 사이에 오늘 잠깐 자리를 내어 주다|put my name on waitlist:대기자 명단에 내 이름을 올려 두다|cancel without a penalty:별도의 위약금 없이 예약을 취소하다|waive the cancellation fee:사정을 감안해 취소 수수료를 면제해 주다|issue a full refund:결제한 금액 전액을 환불 처리해 주다|exchange for store credit:환불 대신 매장에서 쓸 적립금으로 교환하다|match a lower price:더 저렴한 최저가 조건에 가격을 맞춰 주다|apply a promo code:결제할 때 프로모션 할인 코드를 적용하다|throw in a freebie:서비스로 무료 사은품이나 혜택을 얹어 주다|extend the return period:반품이나 대여 기한을 조금 더 연장해 주다|speak with the person in charge:담당 책임자와 직접 통화하여 상의하다|something urgent came up:피치 못할 급한 용무가 갑자기 생기다|tied up at the office:회사 급한 업무에 발이 묶여 빠져나가기 어렵다|come down with a cold:갑자기 감기 몸살 기운이 올라와 아프다|work out an alternative:서로 만족할 만한 다른 대안을 찾아 조율하다|meet me halfway on this:서로 조금씩 양보해서 절충안을 맞추다|send a confirmation text:예약 확정 안내 문자를 보내 주다|keep the original receipt:구매할 때 받은 원본 영수증을 보관하다|bring valid photo identification:사진이 부착된 유효한 신분증을 지참하다|fill me in on details:구체적인 세부 안내 사항을 나에게 알려 주다|get back to me soon:확인하는 대로 나에게 곧 회신 연락을 주다|leave a quick voicemail:통화가 안 되어 짧은 음성 메시지를 남기다|hold the line please:전화를 끊지 말고 잠시만 대기해 주다|transfer my call to:내 전화를 해당 부서 담당자에게 연결해 주다|free of extra charge:추가 비용 부담 없이 완전히 무료로|included in the package:기본 이용 패키지 요금 안에 이미 포함된|subject to change later:추후 사정에 따라 변경될 가능성이 있는|first come first served:예약 없이 선착순으로 배정되는 방식|make an exception this once:이번 한 번만 특별히 예외로 배려해 주다|reschedule for next week:일정을 다음 주로 다시 조정해 잡다|confirm twenty four hours prior:방문 하루 전까지 최종 예약 확정을 주다|apologize for short notice:임박해서 급하게 연락드린 점 정중히 사과하다"
     },
     {
-      title: '과거·현재 비교 · 사회 트렌드',
-      shortDesc: '기술 변화, 세대 차이와 의견 전개',
-      leadDesc: '14·15번 과거와 현재 비교, 기술 트렌드 답변을 정리하는 표현이에요.',
+      title: "과거·현재 비교 · 사회 트렌드",
+      shortDesc: "기술 변화, 세대 차이와 의견 전개",
+      leadDesc: "14·15번 과거와 현재 비교, 기술 트렌드 답변을 정리하는 표현이에요.",
       cat: 3,
-      raw: 'nowadays:오늘날, 요즘에는|recently:최근 들어|rapidly:매우 빠른 속도로|technology:첨단 기술|smartphone:스마트폰|feature:주요 기능, 특징|portable:들고 다니기 편한, 휴대용의|wireless:선이 없는, 무선의|convenient:생활에 편리한|accessible:누구나 접근하기 쉬운|environment:자연환경|plastic:플라스틱 용기|recycle:분리해 재활용하다|delivery:문 앞 배달 서비스|streaming:실시간 스트리밍|generation:연령 세대|lifestyle:생활 방식|trend:최신 유행, 추세|advantage:분명한 장점|drawback:아쉬운 단점|overall:전반적으로 보아|personally:개인적인 생각으로는|honestly:솔직히 말해서|difference:뚜렷한 차이점|change:시대적 변화|used to:예전에는 학원이나 일을 하곤 했다|get used to:새로운 환경에 익숙해지다|compared to:예전이나 다른 것과 비교하면|different from:이전과는 다른|similar to:서로 비슷한|depend on:상황에 따라 달려 있다|rely on:크게 의존하다|based on:실제 경험에 근거하여|agree with:의견에 동의하다|on the other hand:다른 한편으로 반면에|in general:일반적으로 대체로|in fact:사실을 말하자면|in terms of:어떤 측면에서 보자면|in the long run:장기적인 관점에서 결국|at the same time:그와 동시에'
+      raw: "nowadays:오늘날, 요즘에는|recently:최근 들어|rapidly:매우 빠른 속도로|technology:첨단 기술|smartphone:스마트폰|feature:주요 기능, 특징|portable:들고 다니기 편한, 휴대용의|wireless:선이 없는, 무선의|convenient:생활에 편리한|accessible:누구나 접근하기 쉬운|environment:자연환경|plastic:플라스틱 용기|recycle:분리해 재활용하다|delivery:문 앞 배달 서비스|streaming:실시간 스트리밍|generation:연령 세대|lifestyle:생활 방식|trend:최신 유행, 추세|advantage:분명한 장점|drawback:아쉬운 단점|overall:전반적으로 보아|personally:개인적인 생각으로는|honestly:솔직히 말해서|difference:뚜렷한 차이점|change:시대적 변화|used to:예전에는 종종 하곤 했다|get used to:새로운 환경에 익숙해지다|compared to:예전이나 다른 것과 비교하면|different from:이전과는 다른|similar to:서로 비슷한|depend on:상황에 따라 달려 있다|rely on:크게 의존하다|based on:실제 경험에 근거하여|agree with:의견에 동의하다|on the other hand:다른 한편으로 반면에|in general:일반적으로 대체로|in fact:사실을 말하자면|in terms of:어떤 측면에서 보자면|in the long run:장기적인 관점에서 결국|at the same time:그와 동시에|transformation:눈에 띄는 큰 변화와 탈바꿈|evolution:점진적인 발전과 진화|innovation:새로운 기술 혁신|breakthrough:획기적인 기술 도약|contactless:비대면·비접촉 방식의|selfcheckout:마트 무인 셀프 계산대|algorithm:맞춤 추천 알고리즘|wearable:몸에 착용하는 스마트 기기의|smartwatch:손목에 차는 스마트워치|ecofriendly:환경을 생각하는 친환경의|sustainable:환경적으로 지속 가능한|sustainability:환경의 지속 가능성|biodegradable:자연에서 생분해되는|emissions:탄소·매연 배출량|urbanization:도시화 현상|demographics:인구 연령층 구성|worklife:일과 개인 삶의 조화|telecommute:원격으로 재택근무하다|freelancer:자유 계약 프리랜서|influencers:온라인 트렌드를 이끄는 인플루언서|viral:입소문을 타고 순식간에 퍼지는|mainstream:대중적인 주류 흐름|obsolete:구식이 되어 더는 안 쓰는|outdated:시대에 뒤떨어진 구식의|cuttingedge:가장 앞선 최첨단의|compared to ten years ago:약 십 년 전의 모습과 비교해 보면|back in the old days:예전 과거 시절을 돌이켜 생각해 보면|come a very long way:예전에 비해 몰라보게 많이 발전하다|night and day difference:과거와 현재가 낮과 밤처럼 확연히 다른 차이|shift from offline to online:오프라인 중심에서 온라인 중심으로 이동하다|at the tap of a finger:스마트폰 화면을 손가락으로 한 번 누르는 것만으로|right at our fingertips:언제든 손끝에서 바로 찾아 쓸 수 있는|save a ton of time:시간을 엄청나게 많이 절약해 주다|double edged sword:장점과 단점을 동시에 가진 양날의 검|do more harm than good:이득보다 오히려 해로운 부작용이 더 크다|bridge the generation gap:세대 간의 생각과 문화 격차를 좁히다|keep up with fast trends:빠르게 바뀌는 최신 트렌드를 따라가다|spread like wildfire online:온라인상에서 들불처럼 순식간에 퍼져 나가다|go completely cashless now:이제는 현금 없이 디지털 결제만 사용하다|doorstep overnight delivery:밤사이 집 문 앞까지 도착하는 새벽 배송|work remotely from anywhere:장소에 구애받지 않고 어디서나 원격 근무하다|strike a work life balance:일과 개인 생활 사이의 건강한 균형을 맞추다|raise public awareness of:사회 문제에 대한 대중의 경각심과 인식을 높이다|cut down carbon footprint:일상 속 탄소 배출 발자국을 줄여 나가다|bring my own tumbler:일회용 컵 대신 개인 텀블러를 챙겨 다니다|phase out single use plastics:일회용 플라스틱 사용을 단계적으로 줄여 없애다|take technology for granted:편리한 첨단 기술을 너무 당연한 것으로 여기다|face to face interaction:직접 얼굴을 마주 보고 나누는 대면 소통|grow more isolated socially:사회적으로 점점 더 고립되고 단절되다|information overload every day:매일 쏟아지는 과도한 정보의 홍수|tailored to personal taste:개개인의 취향에 딱 맞춰 정교하게 추천되는|reshape the way we live:우리가 일상에서 살아가는 방식을 완전히 바꾸다|become the new normal:이제는 누구나 당연하게 받아들이는 새 일상이 되다|from my own perspective:내 개인적인 시각과 경험에 비추어 보자면|weigh the pros and cons:장점과 단점을 양쪽 모두 신중하게 따져 보다|first and foremost reason:무엇보다 가장 중요하고 핵심적인 첫 번째 이유|to sum everything up:지금까지 말한 내용을 한마디로 요약하자면|here to stay permanently:일시적 유행이 아니라 앞으로도 계속 자리 잡을|rapidly aging population:빠른 속도로 고령화가 진행되는 인구 구조|one person household trend:일인 가구가 꾸준히 늘어나는 주거 트렌드|value experiences over things:물건 소유보다 특별한 경험의 가치를 더 중시하다|blurred line between work:일과 휴식의 경계가 모호해지는 현상"
     }
   ];
 
@@ -31121,27 +31272,22 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '#ovocRoot .ov-listen{width:66px;height:66px;border-radius:50%;background:#7762BC;color:#ffffff;box-shadow:0 0 0 8px rgba(119,98,188,.14);margin:4px auto 14px;display:inline-flex}'
       + '#ovocRoot .ov-listen.on{background:#634EA8;box-shadow:0 0 0 10px rgba(119,98,188,.22)}'
       + '#ovocRoot .ov-skip{font-size:13px;color:#586980;height:34px;margin-top:2px}'
-      + '#ovocRoot .ov-answers{background:#f6f8fb;margin:0 -21px;padding:21px 21px 40px;min-height:320px}'
+      + '#ovocRoot .ov-answers{background:#f6f8fb;margin:6px -21px 0;padding:21px 21px 40px;min-height:320px;transition:opacity .15s ease,visibility .15s ease}'
+      + '#ovocRoot .ov-quiz.is-typing .ov-answers{opacity:0;visibility:hidden;pointer-events:none}'
       + '#ovocRoot .ov-answers h2{font-size:15px;margin-bottom:6px}'
       + '#ovocRoot .ov-answer{gap:12px;min-height:49px;padding:8px 0;border-bottom:1px solid #e6eaf0;font-size:14px;color:#151e32}'
       + '#ovocRoot .ov-answer-ko{min-width:0;flex:1;word-break:keep-all}'
       + '#ovocRoot .ov-answer-en{margin-left:auto;font:500 14px Arial,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;gap:6px;max-width:54%;overflow-wrap:anywhere;text-align:right}'
       + '#ovocRoot .ov-ok{color:#167a65}'
       + '#ovocRoot .ov-bad{color:#b85938}'
-      + '#ovocRoot .ov-entry{display:flex;align-items:center;border:1.6px solid #7762BC;box-shadow:0 0 0 4px rgba(119,98,188,.12);border-radius:14px;padding:7px 8px 7px 14px;gap:4px;margin:25px 1px 12px;background:#ffffff}'
+      + '#ovocRoot .ov-entry{display:flex;align-items:center;border:1.6px solid #7762BC;box-shadow:0 0 0 4px rgba(119,98,188,.12);border-radius:14px;padding:7px 8px 7px 14px;gap:4px;margin:25px 1px 14px;background:#ffffff}'
       + '#ovocRoot .ov-entry input{width:0;flex:1;outline:none;font:500 18px Arial,sans-serif;letter-spacing:0;color:#151e32}'
       + '#ovocRoot .ov-entry input::placeholder{color:#9aa5b8}'
       + '#ovocRoot .ov-entry button{background:#7762BC;color:#ffffff;width:39px;height:39px;border-radius:10px;flex:none}'
-      + '#ovocRoot .ov-keys{background:#e3e7ee;margin:10px -21px 0;padding:12px 4px calc(24px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))}'
-      + '#ovocRoot .ov-keys-row{display:flex;gap:5px;justify-content:center;margin:0 0 9px}'
-      + '#ovocRoot .ov-keys-row:last-child{margin-bottom:0}'
-      + '#ovocRoot .ov-keys button{background:#ffffff;box-shadow:0 1px 1px rgba(0,0,0,.22);border-radius:6px;width:8.75%;height:42px;font:500 20px Arial,sans-serif;color:#151e32}'
-      + '#ovocRoot .ov-keys button.ov-wide{width:54%;font-size:14px}'
-      + '#ovocRoot .ov-keys button.ov-enter{background:#7762BC;color:#ffffff;width:24%;font:700 15px "Noto Sans KR","Pretendard Variable",sans-serif}'
       + '#ovocRoot .ov-pause{position:fixed;z-index:80;inset:0;background:rgba(249,251,255,.97);display:grid;place-content:center;text-align:center;gap:16px;padding:24px}'
       + '#ovocRoot .ov-pause .ov-mainbtn{flex:none;padding:0 34px;min-width:180px;margin:0 auto}'
       + '#ovocRoot .ov-toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#17223a;color:#ffffff;white-space:nowrap;padding:11px 18px;border-radius:12px;z-index:90;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(15,20,38,.22)}'
-      + '@media(max-width:360px){#ovocRoot .ov-sec{padding-inline:16px}#ovocRoot .ov-hero h1{font-size:19px}#ovocRoot .ov-topic strong{font-size:15px}#ovocRoot .ov-action button{font-size:13px}#ovocRoot .ov-tabs{gap:13px}#ovocRoot .ov-answers,#ovocRoot .ov-keys,#ovocRoot .ov-band{margin-inline:-16px}}';
+      + '@media(max-width:360px){#ovocRoot .ov-sec{padding-inline:16px}#ovocRoot .ov-hero h1{font-size:19px}#ovocRoot .ov-topic strong{font-size:15px}#ovocRoot .ov-action button{font-size:13px}#ovocRoot .ov-tabs{gap:13px}#ovocRoot .ov-answers,#ovocRoot .ov-band{margin-inline:-16px}}';
     document.head.appendChild(st);
   }
 
@@ -31155,7 +31301,13 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       sc.appendChild(root);
       root.addEventListener('click', onClick);
       root.addEventListener('keydown', onKeydown);
+      root.addEventListener('input', syncTypingCover);
+      root.addEventListener('focusin', syncTypingCover);
+      root.addEventListener('focusout', function () { setTimeout(syncTypingCover, 40); });
       root.addEventListener('change', onChange);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncTypingCover);
+      }
     }
     return root;
   }
@@ -31396,31 +31548,10 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
         + '</div>';
     }).reverse().join('');
 
-    var keysHTML = '<div class="ov-keys">'
-      + ['qwertyuiop', 'asdfghjkl'].map(function (row) {
-          return '<div class="ov-keys-row">' + row.split('').map(function (ch) {
-            return '<button type="button" data-ov="key" data-k="' + ch + '">' + ch + '</button>';
-          }).join('') + '</div>';
-        }).join('')
-      + '<div class="ov-keys-row">'
-      +   'zxcvbnm'.split('').map(function (ch) {
-            return '<button type="button" data-ov="key" data-k="' + ch + '">' + ch + '</button>';
-          }).join('')
-      +   '<button type="button" aria-label="지우기" data-ov="key" data-k="bs">' + ic('bs', 19) + '</button>'
-      + '</div>'
-      + '<div class="ov-keys-row">'
-      +   '<button type="button" class="ov-wide" data-ov="key" data-k=" ">space</button>'
-      +   '<button type="button" class="ov-enter" data-ov="submit">입력</button>'
-      + '</div>'
-      + '</div>';
-
-    /* 타이핑 시험(S.mode === 1): 가상 키보드 아래 어색한 '내 답안' 숨김 (스피드 퀴즈에서만 사진4처럼 표시) */
-    var answersSection = S.mode ? '' : (
-      '<div class="ov-answers">'
+    var answersSection = '<div class="ov-answers">'
       + '<div class="ov-between"><h2>내 답안</h2><small>정답 ' + okCnt2 + '개</small></div>'
       + (archiveHTML || '<p style="margin-top:20px">답을 제출하면 여기에 표시돼요.</p>')
-      + '</div>'
-    );
+      + '</div>';
 
     root.innerHTML =
       '<header class="ov-hd">'
@@ -31428,18 +31559,17 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
       + '<div class="ov-row ov-timer">' + ic('clock', 17) + '<span id="ovTime">' + fmtTime(S.secs) + '</span><button type="button" aria-label="일시 정지" data-ov="pause">' + ic('pause', 17) + '</button></div>'
       + '</header>'
       + '<section class="ov-sec ov-quiz">'
-      +   '<div class="ov-between"><span>' + esc(scopeLabel) + ' · 1회차</span><span><b>' + S.qIdx + '</b> / ' + S.set.length + ' 완료' + (S.mode ? ' · 정답 ' + okCnt2 + '개' : '') + '</span></div>'
+      +   '<div class="ov-between"><span>' + esc(scopeLabel) + ' · 1회차</span><span><b>' + S.qIdx + '</b> / ' + S.set.length + ' 완료</span></div>'
       +   '<div class="ov-track"><div style="width:' + (S.qIdx / S.set.length * 100).toFixed(2) + '%"></div></div>'
       +   '<div class="ov-current">'
       +     '<b class="ov-ac">Q. ' + pad(S.qIdx + 1) + '</b>'
       +     '<h1>' + esc(cur.ko) + '</h1>'
       +     '<p>' + (S.mode ? '영어 단어를 입력하세요' : '영어로 말해 보세요') + '</p>'
       +     (S.mode
-              ? '<div class="ov-entry"><input id="ovInput" type="text" aria-label="영어 답안" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 단어 입력"><button type="button" aria-label="제출" data-ov="submit">' + ic('send', 19) + '</button></div>'
+              ? '<div class="ov-entry"><input id="ovInput" type="text" aria-label="영어 답안" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" aria-label="제출" data-ov="submit">' + ic('send', 19) + '</button></div>'
               : '<div class="ov-silk"><canvas id="ovWvc"></canvas></div><button type="button" aria-label="녹음 시작" class="ov-listen' + (S.listening ? ' on' : '') + '" id="ovListenBtn" data-ov="listen">' + ic('mic', 30) + '</button><p id="ovStatus">' + (S.listening ? '듣고 있어요…' : '마이크를 눌러 시작하세요') + '</p>')
       +     '<button type="button" class="ov-skip" data-ov="skip">건너뛰기 ' + ic('next', 14) + '</button>'
       +   '</div>'
-      +   (S.mode ? keysHTML : '')
       +   answersSection
       + '</section>';
   }
@@ -31559,6 +31689,19 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (window.navScreen) window.navScreen('sc-learn');
   }
 
+  function syncTypingCover() {
+    if (!root || S.view !== 'quiz' || !S.mode) return;
+    var qz = root.querySelector('.ov-quiz');
+    var inp = $('ovInput');
+    if (!qz || !inp) return;
+    var focused = (document.activeElement === inp);
+    var hasText = inp.value.length > 0;
+    var kbOpen = !!(window.visualViewport && (window.innerHeight - window.visualViewport.height > 110));
+    var coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+    var hiding = hasText || kbOpen || (focused && (coarse || !inp.dataset.autoFocus));
+    qz.classList.toggle('is-typing', hiding);
+  }
+
   function submitTyping() {
     var inp = $('ovInput');
     if (!inp) return;
@@ -31566,7 +31709,11 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     if (!v) return;
     recordAnswer(v, false);
     var nextInp = $('ovInput');
-    if (nextInp && window.matchMedia && matchMedia('(pointer:fine)').matches) nextInp.focus();
+    if (nextInp && window.matchMedia && matchMedia('(pointer:fine)').matches) {
+      nextInp.dataset.autoFocus = '1';
+      nextInp.focus();
+    }
+    syncTypingCover();
   }
 
   function onClick(e) {
@@ -31657,20 +31804,20 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
     }
     if (act === 'listen') { startListening(); return; }
     if (act === 'skip') { recordAnswer('건너뜀', false); return; }
-    if (act === 'key') {
-      var inp = $('ovInput');
-      if (!inp) return;
-      var k = b.dataset.k || '';
-      inp.value = (k === 'bs') ? inp.value.slice(0, -1) : (inp.value + k);
-      return;
-    }
     if (act === 'submit') { submitTyping(); return; }
   }
 
   function onKeydown(e) {
-    if (e.target && e.target.id === 'ovInput' && e.key === 'Enter') {
-      e.preventDefault();
-      submitTyping();
+    if (e.target && e.target.id === 'ovInput') {
+      if (e.target.dataset.autoFocus && e.key !== 'Enter' && e.key !== 'Tab') {
+        delete e.target.dataset.autoFocus;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitTyping();
+        return;
+      }
+      setTimeout(syncTypingCover, 0);
     }
   }
 
@@ -34734,7 +34881,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         t: '첫 모의고사를 보고 나만의 맞춤 처방을 받아보세요.',
         d: '모의고사 1회만 완료해도 6대 채점 지표와 취약 문항 유형을 분석해 나에게 꼭 필요한 코칭 · 교재 · 필수표현 훈련을 연결해 드려요.',
         items: [
-          { no: '01', b: '3문항 진단 모의고사로 현재 내 등급 확인하기', m: '실전 진단 · 8분', act: 'exam' },
+          { no: '01', b: '3문항 진단 모의고사로 현재 내 등급 확인하기', m: '실전 진단 · 7분', act: 'exam' },
           svItem,
           { no: '03', b: startCoachTitle, m: 'Day ' + todayDay + ' 코칭 · 10분', act: 'coach:' + todayDay }
         ]
@@ -35912,9 +36059,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   var BAIT = [
     { id: 'exp3', t: '원어민 추임새 3문장 말해 보기', p: '필수표현 마스터의 첫 소단원. 마이크를 누르고 따라 말하면 바로 통과 소리가 납니다.' },
     { id: 'guide', t: '오캔오픽 2주스퍼트 핵심 공식 훑어보기', p: '5분. 통째로 외우면 왜 망하는지, 콤보와 시제 공식만 눈으로 보고 오세요.' },
-    { id: 'pre', t: '내 오픽 배경 서베이 골라 보기', p: '실제 시험 첫 화면과 같은 설문. 여기서 고른 항목이 내 문제 은행이 됩니다.' },
+    { id: 'pre', t: '내 배경 서베이 골라 보기', p: '실제 시험 첫 화면과 같은 설문. 여기서 고른 항목이 내 문제 은행이 됩니다.' },
     { id: 'intro', t: '1번 문제, 20초 AI 자기소개 만들기', p: '1번은 항상 자기소개. 내 이야기를 편하게 적으면 20초 분량 영어 대본이 바로 완성되고 내 대본 말하기에 저장됩니다.' },
-    { id: 'exam7', t: '진단: 3문항 첫 진단 모의고사', p: '현재 위치를 알아야 처방이 정확해집니다. 제한시간 8분.' }
+    { id: 'exam7', t: '진단: 3문항 첫 진단 모의고사', p: '현재 위치를 알아야 처방이 정확해집니다. 제한시간 7분.' }
   ];
   /* 2026-11-01: 상담실에서 “토익스피킹 먼저”를 고르면 첫날 시스템 안내도 토스 버전 */
   var BAIT_TOSS = [
@@ -36239,7 +36386,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   /* 3문항 첫 진단 전 설득 (별도 재응시 공간 없음 안내 정합화) */
   function gateModal(go) {
     modal('<h3 style="margin:0 0 8px">3문항 첫 진단 테스트를 시작할게!</h3>'
-      + '<p style="font-size:14.5px;line-height:1.7;margin:0">갑자기 시험이라 부담되지? 그래도 문제라도 끝까지 들어 본다는 생각으로 편하게 해 줘. 지금 딱 한 번 보는 첫 진단(제한시간 8분)이라 솔직하게 말해 줘야 내가 제대로 챙겨 줄 수 있거든!</p>'
+      + '<p style="font-size:14.5px;line-height:1.7;margin:0">갑자기 시험이라 부담되지? 그래도 문제라도 끝까지 들어 본다는 생각으로 편하게 해 줘. 지금 딱 한 번 보는 첫 진단(제한시간 7분)이라 솔직하게 말해 줘야 내가 제대로 챙겨 줄 수 있거든!</p>'
       + '<div class="dctl" style="margin-top:18px"><button class="btn" id="qsGo">체험 시작, 끝까지 가 볼게</button></div>');
     $('qsGo').onclick = function () { closeModal(); go(); };
   }
@@ -36597,14 +36744,14 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       var it = d.intro && d.intro.en ? d.intro.en.split(/\s+/).length : 0;
       if (it) rows.push(['1번 자기소개 대본', (d.intro.en.match(/[.!?](\s|$)/g) || []).length + '문장 · ' + it + '단어 · 약 ' + Math.round(it / 2.3) + '초 · 내 대본 말하기에 저장됨']);
       var sv = window.getSurveySummary && window.getSurveySummary();
-      if (sv) rows.push(['내 오픽 배경 서베이', (sv.isEasy ? '국룰 서베이' : '맞춤 서베이') + ' · 선택 주제 ' + sv.count + '개']);
+      if (sv) rows.push(['내 배경 서베이', (sv.isEasy ? '국룰 서베이' : '맞춤 서베이') + ' · 선택 주제 ' + sv.count + '개']);
       if (d.done.exp3) rows.push(['원어민 추임새', '3문장 말하기 통과']);
     }
     var face = $('odSmileTpl') ? $('odSmileTpl').innerHTML : '';
     modal('<div class="ia fan"><div class="fan-face">' + face + '</div><h3>여기까지 정말 잘 따라왔어</h3>'
       + '<p class="ia-sub">' + (ts ? '답변 틀도 입에 붙였고, 네 목소리로 지문도 녹음해 봤어.' : '오늘 만든 것들은 전부 네 계정에 저장돼 있어.') + '</p>'
       + (rows.length ? '<ul class="ia-done">' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></li>'; }).join('') + '</ul>' : '')
-      + '<p class="ia-sub" style="margin-top:14px">본격적인 수업은 <b>' + (ts ? '토스 모의고사(11문항)' : '진단 모의고사(3문항, 8분)') + '</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>'
+      + '<p class="ia-sub" style="margin-top:14px">본격적인 수업은 <b>' + (ts ? '토스 모의고사(11문항)' : '진단 모의고사(3문항, 7분)') + '</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>'
       + '<div class="ia-ft"><button type="button" class="btn ghost" id="qsPayLater">나중에</button><button type="button" class="btn" id="qsPayGo">이용권 구매하기</button></div></div>');
     $('qsPayGo').onclick = function () { closeModal(); if (window.requirePro) window.requirePro(ts ? '토스 모의고사(11문항)' : '첫 모의고사(3문항)', { momentum: true }); };
     $('qsPayLater').onclick = function () { var x = load(); x.payLater = Date.now(); save(x); closeModal(); };   /* 2026-11-27 TASK #014 @1 «나중에»: 스포트라이트 막을 완전히 끈다 (5단계 행을 누르면 이용권 창) */
@@ -36620,7 +36767,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (d.customTip && sc === 'sc-custom') {
       var ic = window.customStore && window.customStore.cats().find(function (c) { return c.name === '1번 자기소개'; });   /* 방금 만든 카드 자체를 가리킨다 */
       return { target: ic ? '#xmvC .xv-card[aria-label="' + ic.name + ' 시작"], #xmvC .xv-card[aria-label="' + ic.name + '"], #cuCats .ncat[data-cid="' + ic.id + '"]' : '#xmvC .xv-card, #sc-custom .xm-sh'   /* 2026-12-05 내 대본 새 화면(#xmvC) 카드 */, pos: 'below', k: '내 대본 말하기',
-        body: '<p>여기가 <b>내 대본 말하기</b>야. 방금 만든 \'1번 자기소개\'가 문제로 들어가 있어. 앞으로 네 스크립트는 전부 여기서 문제로 풀 수 있어.</p><p>길은 <b>OCTC > 내 대본 말하기</b>. 꼭 기억해 둬!</p>',
+        body: '<p>여기가 <b>내 대본 말하기</b>야. 방금 만든 \'1번 자기소개\'가 문제로 들어가 있어. 앞으로 네 스크립트는 전부 여기서 문제로 풀 수 있어.</p><p>길은 <b>OCTC · 내 대본 말하기</b>. 꼭 기억해 둬!</p>',
         hint: '', btn: { t: '퀘스트로 돌아가기', f: function () { var x = load(); x.customTip = false; save(x); qHome(); } } };
     }
     if (d.obDone) return null;
@@ -36652,7 +36799,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
           ? { body: '<p>공식 봤지? <b>배경 설문</b>은 이미 골라 둔 게 있어. 한 번 확인만 하고 넘어가자.</p>', hint: '배경 서베이: 확인하기' }
           : { body: '<p>공식 봤지? 이번엔 실제 시험 첫 화면이랑 똑같은 <b>배경 설문</b>이야. 일단 실제 시험 보듯이 골라 봐.</p>', hint: '배경 서베이: 바로 가기' }; })(),
         intro: { body: '<p>15문항 중 1번은 언제나 <b>자기소개</b>야. 네 이야기를 한두 줄 편하게 적으면 20초짜리 맞춤 대본을 내가 바로 만들어 줄게.</p>', hint: '20초 AI 자기소개 만들기: 바로 가기' },
-        exam7: { body: '<p>드디어 마지막 퀘스트야. 이걸 해야 내가 너한테 딱 맞춰서 챙겨 줄 수 있어.</p><p>3문항, 제한시간 8분이면 충분해. 지금 바로 눌러 줘!</p>', hint: '3문항 첫 진단 모의고사: 바로 가기' }
+        exam7: { body: '<p>드디어 마지막 퀘스트야. 이걸 해야 내가 너한테 딱 맞춰서 챙겨 줄 수 있어.</p><p>3문항, 제한시간 7분이면 충분해. 지금 바로 눌러 줘!</p>', hint: '3문항 첫 진단 모의고사: 바로 가기' }
       };
       var cp = COPY[nx];
       /* 1/6 내 노트 탭 안: 적기 전엔 종이, 적은 뒤엔 “오늘의 퀘스트” 탭으로 */
@@ -36673,13 +36820,13 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       if (nx === 'intro' && !d.preNote) {
         var k4 = (BAIT.findIndex(function (b) { return b.id === 'intro'; }) + 1) + ' / ' + BAIT.length;
         return { target: qBox + ' [data-go="q:intro"]', pos: 'above', k: k4,
-          body: '<p>잠깐! 방금 고른 그대로 시험 보면 위험할 수 있어. 주제가 서로 흩어져 있으면 준비 못 한 <b>돌발 질문</b>이 그만큼 많이 터지거든.</p><p>서로 이어지는 <b>황금 조합</b>이 따로 있어. 홈의 <b>내 오픽 배경 서베이</b>에서 국룰 12개 조합으로 언제든 한 번에 바꿀 수 있으니 기억해 둬!</p>',
+          body: '<p>잠깐! 방금 고른 그대로 시험 보면 위험할 수 있어. 주제가 서로 흩어져 있으면 준비 못 한 <b>돌발 질문</b>이 그만큼 많이 터지거든.</p><p>서로 이어지는 <b>황금 조합</b>이 따로 있어. OCTC의 <b>내 배경 서베이</b>에서 국룰 12개 조합으로 언제든 한 번에 바꿀 수 있으니 기억해 둬!</p>',
           hint: '', btn: { t: '다음', f: function () { var x = load(); x.preNote = Date.now(); save(x); refresh(); } } };
       }
       if ((nx === 'exam7' || nx === 'texam') && window.isPro && !window.isPro() && !(nx === 'exam7' && window.free7 && window.free7.eligible())) {   /* 2026-12-03 무료 7문항이 남아 있으면 결제 안내 없이 평소 안내 */
         if (!d.payNote) { setTimeout(payFanfare, 0); return null; }
         cp = nx === 'texam' ? { body: '<p>본격적인 수업은 <b>토스 모의고사(11문항, 약 20분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '토스 모의고사: 이용권으로 시작' }
-          : { body: '<p>본격적인 수업은 <b>첫 모의고사(3문항, 8분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '첫 모의고사: 이용권으로 시작' };
+          : { body: '<p>본격적인 수업은 <b>첫 모의고사(3문항, 7분)</b>부터야. 이용권을 준비하고 다음 진도를 같이 따라와 줘!</p>', hint: '첫 모의고사: 이용권으로 시작' };
       }
       return { target: qBox + ' [data-go="q:' + nx + '"]', pos: 'above', k: k, body: (ocvQ && !any ? '<p>' + esc(nmB()) + '여기 <b>오늘의 퀘스트</b>에 오늘 할 일이 순서대로 있어. 반짝이는 줄을 누르면 바로 시작돼.</p>' : '') + cp.body, hint: cp.hint };
     }
@@ -36715,7 +36862,38 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       return Math.min(left, 1500);
     } catch (e) { return 0; }
   }
+  function syncGuideObReturnBar() {
+    var bar = $('ocObGuideReturn');
+    var d = load();
+    var show = !d.obDone && !d.obPaused && !isTossOb() && screenId() === 'sc-guide' && !!d.done.guide;
+    if (!show) {
+      if (bar) { bar.hidden = true; bar.style.display = 'none'; }
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ocObGuideReturn';
+      bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));z-index:48;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(24,26,44,0.94);color:#FFFFFF;box-shadow:0 12px 28px rgba(15,17,34,0.28);white-space:nowrap;font-size:13px;font-weight:650';
+      bar.innerHTML = '<span>교재 핵심 공식을 훑어봤다면</span><button type="button" id="ocObGuideReturnBtn" style="height:32px;padding:0 14px;border-radius:999px;border:0;background:#6E62B4;color:#FFFFFF;font:700 12.5px inherit;cursor:pointer">다음 퀘스트로</button>';
+      document.body.appendChild(bar);
+      $('ocObGuideReturnBtn').onclick = function () { bar.hidden = true; bar.style.display = 'none'; qHome(); };
+    }
+    bar.style.bottom = (window.innerWidth >= 900) ? '22px' : 'calc(88px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))';
+    bar.hidden = false;
+    bar.style.display = 'flex';
+  }
+
+  function mobileDockReserve() {
+    var dk = $('ocvDock');
+    if (!dk) return 8;
+    var cs = getComputedStyle(dk);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return 8;
+    var rect = dk.getBoundingClientRect();
+    return rect.height > 0 ? Math.max(16, Math.round(window.innerHeight - rect.top + 10)) : 8;
+  }
+
   function refresh() {
+    syncGuideObReturnBar();
     var spot = $('qsSpot'), coach = $('qsCoach'); if (!spot) return;
     if (window.cloudBooting) {   // 계정 데이터를 받기 전: 온보딩 여부를 모르니 아무것도 띄우지 않는다
       spot.classList.remove('on'); coach.classList.remove('on'); coach.__key = null; var eb0 = $('qsEnd'); if (eb0) eb0.classList.remove('on'); return;
@@ -36777,8 +36955,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var above = r.top - ch - 18;
     /* 2026-11-17 링 윗면이 화면 위와 가까워 «오달이(말풍선 위 58px) + 말풍선 + 간격 18px» 이 들어갈 자리가 없으면:
        먼저 대상 바로 아래 자리가 충분한지 확인하고(데스크톱 OCTC 우측 퀘스트 줄 등), 위·아래 모두 자리가 없을 때만 화면 정중앙에 둔다 */
+    var botRes = mobileDockReserve();
     var need = safeTop() + 8 + HANG_H + ch + 18;
-    var fitsBelow = r.bottom + 18 + ch <= window.innerHeight - 8;
+    var fitsBelow = r.bottom + 18 + ch <= window.innerHeight - botRes;
     if (y < need) {
       if (fitsBelow) {
         coach.style.top = (r.bottom + 18) + 'px'; coach.classList.add('below');
@@ -36787,15 +36966,15 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       }
       coach.classList.add('center');
       coach.style.left = Math.round((window.innerWidth - coach.offsetWidth) / 2) + 'px';
-      coach.style.top = Math.round(Math.max(safeTop() + 8 + HANG_H, (window.innerHeight - (ch + HANG_H)) / 2 + HANG_H)) + 'px';
+      coach.style.top = Math.round(Math.max(safeTop() + 8 + HANG_H, (window.innerHeight - botRes - (ch + HANG_H)) / 2 + HANG_H)) + 'px';
       return;
     }
     if (st.pos === 'above' && above >= 8) { coach.style.top = above + 'px'; coach.classList.add('above'); }
     else if (fitsBelow) { coach.style.top = (r.bottom + 18) + 'px'; coach.classList.add('below'); }
     else { coach.style.top = Math.max(8, above) + 'px'; coach.classList.add('above'); }
     coach.querySelector('.arrow').style.left = Math.max(16, Math.min(coach.offsetWidth - 30, r.left + Math.min(r.width / 2, 60) - left)) + 'px';
-    /* 대상이 화면 밖이면 보이게 */
-    if ((r.top < 0 || r.bottom > window.innerHeight) && coach.__scrolled !== key) { coach.__scrolled = key; if (st.top) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 110), behavior: 'smooth' }); else el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    /* 대상이 화면 밖(또는 모바일 하단 캡슐 독 뒤)이면 화면 중앙으로 보이게 */
+    if ((r.top < 12 || r.bottom > window.innerHeight - botRes) && coach.__scrolled !== key) { coach.__scrolled = key; if (st.top) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 110), behavior: 'smooth' }); else el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   }
   window.quest.refresh = refresh;
   /* 온보딩 종료: 코치가 떠 있는 동안 우측 하단 텍스트 버튼 */
@@ -36819,7 +36998,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
      미결제자: 원래 동작(결제창 포함)을 막고 매번 묻는다 · 결제자: 처음 한 번만 묻고, «나중에»면 안내를 끝내고 원래 동작을 이어 간다 */
   /* 2026-12-03 사용자 확정: 온보딩을 중간에 그만둔 미결제 사용자는 무료 범위(홈 · 탭 · 디데이 · 목표 · 배경 서베이 · 퀘스트 · 7문항 진단 시험)를 자유롭게 쓴다.
      «이어서 갈까요?» 는 유료 잠금 영역을 누를 때만. 무료 7문항을 이미 마치고 결과가 잠긴 사람은 온보딩 대신 오달이 예고창 */
-  var RESUME_SEL = '#btn-recent,#btn-history,#lcOdal,#lc-guide,#lc-exp,#lc-focus,#lc-train,#lc-listen,#lc-wrong,#lc-custom,#cTabs button[data-t="diag"],#cTabs button[data-t="recent"],#cTabs button[data-t="history"],.odfab';
+  var RESUME_SEL = '#btn-recent,#btn-history,#lcOdal,#lc-guide,#lc-exp,#lc-focus,#lc-train,#lc-listen,#lc-wrong,#lc-custom,[data-oc="lcOdal"],.card[data-oc],#cTabs button[data-t="diag"],#cTabs button[data-t="recent"],#cTabs button[data-t="history"],.odfab,#odalFab';
   var RESUME_SKIP = '#dlgMask,#qsMask,#mask,#lsMask,#cgGate,.sv-mask,#btn-settings,.tb-set,#ocanQaHost';
   function resumeOb() {
     var x = load(); x.obPaused = false; x.obResumeAsked = false; x.payLater = null; save(x);
@@ -50259,6 +50438,10 @@ window.DEFAV = [
     if (!it) return '실전 문항';
     if (it.topicKo) return String(it.topicKo);
     try {
+      if (window.topicKo && it.topic) {
+        var tk = window.topicKo(it.topic);
+        if (tk && tk !== it.topic) return String(tk);
+      }
       if (window.TOPICS && it.topic && window.TOPICS[it.topic] && window.TOPICS[it.topic].ko) {
         return String(window.TOPICS[it.topic].ko);
       }
@@ -50429,7 +50612,7 @@ window.DEFAV = [
       criteria: criteria,
       qs: qs,
       sample: {
-        qLabel: 'Q' + (smpIt ? smpIt.no : 2) + ' · ' + resolveTopicLabel(smpIt),
+        qLabel: 'Q' + ((smpIt && (smpIt.no || smpIt.qNum)) || 2) + ' · ' + resolveTopicLabel(smpIt),
         mineMeta: mineWords + '단어' + (smpDur > 0 ? ' · ' + smpDur + '초' : '') + ' · ' + smpSc + '점',
         mine: mineDisplay,
         betterTitle: betterTitle,
@@ -52326,6 +52509,23 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   var uidSeq = 1;
   function smilingSvg() { return SMILING_SVG_TPL.replace(/__UID__/g, 's' + (uidSeq++)); }
+  function sweatSmilingSvg() {
+    var uid = 'sw' + (uidSeq++);
+    var drop = '<linearGradient id="swg_' + uid + '" x1="0" y1="0" x2="0.3" y2="1">'
+      + '<stop offset="0" stop-color="#A8F5FF"/>'
+      + '<stop offset="0.55" stop-color="#69E3F5"/>'
+      + '<stop offset="1" stop-color="#45C7DF"/>'
+      + '</linearGradient>';
+    var dropShape = '<g transform="translate(256 176) rotate(7)">'
+      + '<path d="M 0 -30 C 9 -13, 19 1, 19 13 A 19 19 0 1 1 -19 13 C -19 1, -9 -13, 0 -30 Z" fill="url(#swg_' + uid + ')" stroke="#3B3D4B" stroke-width="3.2" stroke-linejoin="round"/>'
+      + '<ellipse cx="-6.2" cy="11.5" rx="4.2" ry="7.6" transform="rotate(-14 -6.2 11.5)" fill="#FFFFFF" opacity="0.88"/>'
+      + '<circle cx="-3.5" cy="22.5" r="2.1" fill="#FFFFFF" opacity="0.78"/>'
+      + '</g>';
+    return SMILING_SVG_TPL
+      .replace(/__UID__/g, uid)
+      .replace('</defs>', drop + '</defs>')
+      .replace('<ellipse cx="288" cy="276" rx="28" ry="15" fill="#FF8DA1" opacity="0.34"/><ellipse cx="534" cy="276" rx="28" ry="15" fill="#FF8DA1" opacity="0.34"/>', dropShape);
+  }
   function tearySvg() { return TEARY_SVG_TPL.replace(/__UID__/g, 't' + (uidSeq++)); }
 
   function esc(s) {
@@ -52614,6 +52814,13 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
     closeRewardPopup();
     var nick = getNickNoHonorific();
+    /* 실제 촬영('사진찍기' 셔터 또는 사진 불러오기 완료) 이력이 1회 이상인지 판별.
+       이전 미션 팝업이 1회 이상 열렸더라도 실제 사진 촬영을 안 했으면(priorShots === 0) 첫 멘트 유지 */
+    var priorShots = Object.keys((st && st.shotClear) || {}).length + ((st && st.totalShots) ? 0 : 0);
+    var hasShotBefore = (typeof opts.forceHasShot === 'boolean')
+      ? opts.forceHasShot
+      : (((st && st.totalShots) || 0) >= 1 || priorShots >= 1);
+
     var mask = document.createElement('div');
     mask.className = 'ocs-pop-mask';
     mask.id = 'ocSecretPopMask';
@@ -52621,11 +52828,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     mask.setAttribute('aria-modal', 'true');
 
     function renderHappy() {
+      var happySpeech = hasShotBefore
+        ? ('"헤헤 ' + esc(nick) + '~ 지난번에 같이 사진찍은거 넘 재밌었어 또 같이 사진찍고시퍼서 기다렷잔아 이번엔 새로운 포즈로 같이찍쟈~"')
+        : ('"축하해!! 진짜 ' + esc(nick) + ' 너무 대단한 거 같아! 나중에 오픽시험 통과하더라도 우리가 함께했던 시간 기억해줫으면 좋겠서... 그런 의미로 우리 같이 사진 찍쟈아 헤헤"');
       mask.innerHTML = '<div class="ocs-pop-wrap">'
         + '<div class="ocs-od-stage" data-od-kind="happy">' + smilingSvg() + '</div>'
         + '<div class="ocs-pop-card"><div class="ocs-pop-in">'
         +   '<span class="ocs-pop-pill">' + esc(meta.pill) + '</span>'
-        +   '<p class="ocs-pop-speech">"축하해!! 진짜 ' + esc(nick) + ' 너무 대단한 거 같아! 나중에 오픽시험 통과하더라도 우리가 함께했던 시간 기억해줫으면 좋겠서... 그런 의미로 우리 같이 사진 찍쟈아 헤헤"</p>'
+        +   '<p class="ocs-pop-speech">' + happySpeech + '</p>'
         +   '<button type="button" class="ocs-pop-cta" data-ocs-act="shoot">좋아 기념사진 찍자!</button>'
         +   '<button type="button" class="ocs-pop-later" data-ocs-act="later">다음에 찍자</button>'
         + '</div></div></div>';
@@ -52634,11 +52844,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     function renderTeary() {
       var sum = getMissionSummary();
       var cnt = Math.max(1, sum.unlockedCount);
+      var declineAvatar = hasShotBefore ? sweatSmilingSvg() : tearySvg();
+      var declineKind = hasShotBefore ? 'sweat' : 'teary';
+      var declineSpeech = hasShotBefore
+        ? '"우웅? 오늘 바빠? 흐엉 또 같이 놀고싶엇는데... 기다리구 잇을께 오늘 공부끝나구 꼭 같이 찍쟈"'
+        : '"에엥 지금 안 찍어...? 나 오늘 머리털도 예쁘게 빗고 기다렸는데 쪼끔 서운하당ㅠ 그래두 기분 좋은 날 꼭 나랑 찍어줘야 해 약속!!"';
       mask.innerHTML = '<div class="ocs-pop-wrap">'
-        + '<div class="ocs-od-stage" data-od-kind="teary">' + tearySvg() + '</div>'
+        + '<div class="ocs-od-stage" data-od-kind="' + declineKind + '">' + declineAvatar + '</div>'
         + '<div class="ocs-pop-card"><div class="ocs-pop-in">'
         +   '<span class="ocs-pop-pill">오달이 쪼끔 서운함 · 프레임 보관 완료</span>'
-        +   '<p class="ocs-pop-speech">"에엥 지금 안 찍어...? 나 오늘 머리털도 예쁘게 빗고 기다렸는데 쪼끔 서운하당ㅠ 그래두 기분 좋은 날 꼭 나랑 찍어줘야 해 약속!!"</p>'
+        +   '<p class="ocs-pop-speech">' + declineSpeech + '</p>'
         +   '<button type="button" class="ocs-pop-cta" data-ocs-act="shoot-now">마음바꿨어 지금 바로 찍자!</button>'
         +   '<button type="button" class="ocs-pop-later" data-ocs-act="promise-later">약속할게! 이따 꼭 찍자</button>'
         + '</div></div></div>';
@@ -52865,6 +53080,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       doneCtrls.hidden = false;
       var st = loadState();
       st.shotClear[curMission] = Date.now();
+      st.totalShots = ((st.totalShots || 0) + 1);
       saveState(st);
     }
 
