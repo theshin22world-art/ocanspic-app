@@ -7455,7 +7455,14 @@ body:has(#sc-learn.on) .appbg i::before{inset:-14%;left:-14%;top:-14%;right:auto
 #ocv .survey b{font-weight:700}
 #ocv .survey .ocv-ic{display:block;font-style:normal}#ocv .survey .ocv-ic svg{width:4.1cqw;height:4.6cqw;display:block}
 #ocv .survey .arr{margin-left:auto}
-#ocv .survey em,#ocv .survey em.set{position:static;transform:none;margin:0 0 0 auto !important;gap:0px !important;height:22px;padding:0px 10px;display:inline-flex !important;align-items:center;justify-content:center;border:0px;border-radius:9999px;background:linear-gradient(90deg,#E44306 0%,#EF5E1E 52%,#FA7E35 100%);box-shadow:inset 0px 1px 0px rgba(255,255,255,0.26),inset 0px -1px 0px rgba(168,40,2,0.28),0px 2px 6px rgba(228,67,6,0.22);color:#FFFFFF;font-style:normal;font-size:11px;font-weight:700;line-height:1;letter-spacing:-0.3px;white-space:nowrap;pointer-events:none;flex:none}
+#ocv .survey em,#ocv .survey em.set{position:static;transform:none;margin:0 0 0 auto !important;gap:0px !important;height:22px;padding:0px 10px;display:inline-flex !important;align-items:center;justify-content:center;border:0px;border-radius:9999px;background:linear-gradient(135deg,#FBFECA 0%,#DDF5A0 52%,#B6E973 100%);box-shadow:inset 0px 1px 0px rgba(255,255,255,0.65),0px 1px 3px rgba(96,148,34,0.14);color:#1E2438;font-style:normal;font-size:11px;font-weight:750;line-height:1;letter-spacing:-0.3px;white-space:nowrap;pointer-events:none;flex:none}
+#ocv .ocv-sv-row{display:flex;align-items:stretch;gap:2.4cqw;margin:3cqw 3.4cqw 0;width:93.2cqw}
+#ocv .ocv-sv-row .surface.survey{flex:1;min-width:0;width:auto;margin:0;height:12cqw;padding:0 3.6cqw 0 4.2cqw;border-radius:3.4cqw;border:1px solid #E6E8EF;background:var(--ocv-card);box-shadow:var(--ocv-sh)}
+#ocv .ocv-sv-row .surface.survey>svg{margin-left:auto}
+#ocv .ocv-sv-row .surface.ocv-voc-btn{flex:0 0 12cqw;width:12cqw;height:12cqw;margin:0;padding:0;display:grid;place-items:center;border-radius:3.4cqw;border:1px solid #E6E8EF;background:var(--ocv-card);box-shadow:var(--ocv-sh);color:#111318}
+#ocv .ocv-voc-ic{width:5.8cqw;height:5.8cqw;max-width:25px;max-height:25px;display:block;color:#111318}
+html:not([data-theme="light"]) #ocv .ocv-sv-row .surface.survey,html:not([data-theme="light"]) #ocv .ocv-sv-row .surface.ocv-voc-btn{border-color:var(--line);color:var(--tx)}
+html:not([data-theme="light"]) #ocv .ocv-voc-ic{color:var(--tx)}
 #ocv .arr{display:inline-block;width:1.7cqw;height:1.7cqw;border:solid currentColor;border-width:0 .32cqw .32cqw 0;transform:rotate(-45deg)}
 #ocv .coaching{position:relative;height:32.9cqw;margin-top:3.65cqw;padding:0 3.8cqw 0 4.4cqw;justify-content:space-between}
 #ocv .coaching strong{display:block;font-size:calc(5.1cqw);letter-spacing:-.25cqw;font-weight:700;white-space:nowrap}
@@ -8057,7 +8064,7 @@ html:not([data-theme="light"]) #ocv .card .ocv-cstat{background:rgba(255,255,255
 /* 모바일 (< 900px) 레이아웃: 오달이 14일 일일 코칭 버튼은 직전 원형 다이얼 화이트 카드 디자인 100% 유지 */
 @media (max-width:899.98px){
   #sc-learn.ocv-on #ocv{padding-bottom:26px}
-  #ocv :is(.ocv-pc-sub,.ocv-pc-sv,.ocv-st-pc,.ocv-wk-hd,.ocv-hero-scenery,.ocv-hero-fg){display:none!important}
+  #ocv :is(.ocv-pc-sub,.ocv-pc-sv,.ocv-pc-voc,.ocv-st-pc,.ocv-wk-hd,.ocv-hero-scenery,.ocv-hero-fg){display:none!important}
   #ocv .ocv-hd-r,#ocv .ocv-wk-box,#ocv .octt-main{display:contents}
   #ocv .streak{height:36px;padding:0 13px 0 6px;font-size:12px}
   #ocv .streak .ocv-mascot{width:24px;height:23px}
@@ -8219,19 +8226,22 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   html:not([data-theme="light"]) #ocv h1.octt b{color:#A79CE0!important}
   #ocv .ocv-pc-sub{display:inline;font-size:13px;font-weight:500;color:#697288;letter-spacing:-0.25px}
   html:not([data-theme="light"]) #ocv .ocv-pc-sub{color:var(--mut)}
-  #ocv .ocv-hd-r{display:flex;align-items:center;gap:10px;flex:none}
-  #ocv .surface.survey{display:none!important}
-  #ocv .ocv-pc-sv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 13px 0 16px;border-radius:999px;background:var(--ocv-card);border:1px solid #E6E8EF;box-shadow:var(--ocv-sh);color:#1B2038;font-size:13px;font-weight:680;letter-spacing:-0.25px;white-space:nowrap;transition:border-color .15s,transform .14s}
-  #ocv .ocv-pc-sv:hover{border-color:#D2D6E2;transform:translateY(-1px)}
+  #ocv .ocv-hd-r{display:flex;align-items:center;gap:8px;flex:none}
+  #ocv .ocv-sv-row,#ocv .surface.survey,#ocv .surface.ocv-voc-btn{display:none!important}
+  #ocv .ocv-pc-sv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 12px 0 15px;border-radius:12px;background:var(--ocv-card);border:1px solid #E6E8EF;box-shadow:var(--ocv-sh);color:#1B2038;font-size:13px;font-weight:680;letter-spacing:-0.25px;white-space:nowrap;transition:border-color .15s,transform .14s}
+  #ocv .ocv-pc-sv:hover,#ocv .ocv-pc-voc:hover{border-color:#D2D6E2;transform:translateY(-1px)}
   #ocv .ocv-sv-ic{display:inline-flex;align-items:center;justify-content:center;color:#1B2038;font-style:normal}
   #ocv .ocv-sv-ic svg{width:15px;height:15px;display:block}
-  #ocv .ocv-sv-sep{display:inline-block;width:1px;height:13px;background:#E6E8EF;margin:0 2px}
-  #ocv .ocv-pc-sv em,#ocv .ocv-pc-sv em.set{display:inline;margin:0;padding:0;background:none;font-style:normal;font-size:11.5px;font-weight:500;color:#697288}
+  #ocv .ocv-sv-sep{display:none}
+  #ocv .ocv-pc-sv em,#ocv .ocv-pc-sv em.set{display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 2px;height:21px;padding:0 9px;border-radius:999px;background:linear-gradient(135deg,#FBFECA 0%,#DDF5A0 52%,#B6E973 100%);color:#1E2438;font-style:normal;font-size:11px;font-weight:750;letter-spacing:-0.25px}
   #ocv .ocv-pc-sv > svg{color:#9199AC;flex:none}
-  html:not([data-theme="light"]) #ocv .ocv-pc-sv{border-color:var(--line);color:var(--tx)}
+  #ocv .ocv-pc-voc{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:12px;background:var(--ocv-card);border:1px solid #E6E8EF;box-shadow:var(--ocv-sh);color:#111318;flex:none;transition:border-color .15s,transform .14s}
+  #ocv .ocv-pc-voc .ocv-voc-ic{width:22px;height:22px;max-width:22px;max-height:22px;color:#111318}
+  html:not([data-theme="light"]) #ocv .ocv-pc-sv,html:not([data-theme="light"]) #ocv .ocv-pc-voc{border-color:var(--line);color:var(--tx)}
+  html:not([data-theme="light"]) #ocv .ocv-pc-voc .ocv-voc-ic{color:var(--tx)}
   html:not([data-theme="light"]) #ocv .ocv-sv-ic{color:var(--mut)}
   html:not([data-theme="light"]) #ocv .ocv-sv-sep{background:var(--line)}
-  html:not([data-theme="light"]) #ocv .ocv-pc-sv em{color:var(--mut)}
+  html:not([data-theme="light"]) #ocv .ocv-pc-sv em{color:#1E2438}
   #ocv .streak{height:42px;padding:0 16px 0 8px;border-radius:999px;background:#1C2039;border:1px solid #1C2039;color:#FFFFFF;font-size:13px;font-weight:680;gap:5px}
   #ocv .streak .ocv-st-mb{display:none}
   #ocv .streak .ocv-st-pc{display:inline}
@@ -8349,7 +8359,7 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   #ocv .ocv-qtx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:750}
   #ocv .ocv-qchv{color:#9199AC;flex:none;margin-left:auto}
   #ocv .quest .glass{top:0;left:0;right:0;bottom:0;border-radius:11px}
-  #ocv .legal{grid-column:1;grid-row:7;margin:0;text-align:right}
+  #ocv .legal{grid-column:1/-1;grid-row:7;margin:6px 2px 0;text-align:right;opacity:.62}
 
   /* 3. 필수표현(#xmv) · 집중 공략(#xmvF) · 듣기(#xmvL) · 내 대본(#xmvC) · 틀린 문제(#xmvW): --xvp 호버/스크롤 아코디언 + 풀폭 하단 액션 바 */
   html[data-theme="light"] :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW){background:#FFFFFF}
@@ -8711,7 +8721,7 @@ html body:has(#sc-title.on.thv-on) .odfab{display:none!important}
 .thv-dock-it.on{color:#20213B;font-weight:800}
 .thv-dock-it svg{width:21px;height:21px}
 .thv-dock-cw{display:flex;align-items:center;justify-content:center}
-.thv-dock-c{appearance:none;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.42);background:linear-gradient(180deg,#6E57FA 0%,#543CE3 100%);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(24,26,42,0.13),inset 0 1px 0.5px rgba(255,255,255,0.38);padding:0}
+.thv-dock-c{appearance:none;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.42);background:#6E62B4;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(24,26,42,0.13),inset 0 1px 0.5px rgba(255,255,255,0.38);padding:0}
 .thv-dock-c svg{width:21px;height:21px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.thv-dock{background:rgba(255,255,255,0.88)}}
 #ocvDock{display:none}
@@ -8796,6 +8806,11 @@ html:not([data-theme="light"]) #dlgMask.micask .micask-cnt{background:rgba(139,1
 html body #goalFab,html body .fab.goalfab,html body #misFab{display:none!important}
 body:has(#cgGate.on,#sc-consent.on) #odalFab#odalFab#odalFab.odfab{display:none!important}
 #ocv .legal:has(.legal-links[hidden]){display:none!important}
+#ocv .legal{margin:16px 3.4cqw 2px;text-align:center}
+#ocv .legal .legal-links{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:10px;line-height:1.4;color:rgba(130,136,152,0.56)}
+#ocv .legal .legal-links a{color:inherit;text-decoration:none;font-size:10px;font-weight:450}
+#ocv .legal .legal-links a:hover{text-decoration:underline}
+.sv2-st.custom{display:inline-flex!important;align-items:center;height:23px;padding:0 10px;border-radius:999px;background:linear-gradient(135deg,#FBFECA 0%,#DDF5A0 52%,#B6E973 100%);color:#1E2438!important;font-size:12px!important;font-weight:750!important}
 html body #odalFab#odalFab#odalFab.odfab{
   width:54px!important;
   height:54px!important;
@@ -19586,6 +19601,7 @@ window.koOf = function (en) {
     if (!c || c.offsetParent === null) c = document.getElementById('wlWvc');   /* 2026-11-26 틀린 문제 카드 */
     if (!c || c.offsetParent === null) c = document.getElementById('d11WlWvc'); /* 오달이 Day 11 3문장 구명줄 틀린문제형 퀴즈 카드 */
     if (!c || c.offsetParent === null) c = document.getElementById('frWvc');   /* 무료 진단 결과 즉석 녹음 */
+    if (!c || c.offsetParent === null) c = document.getElementById('ovWvc');   /* 오픽단어장 스피드 퀴즈 공식 파형 */
     if (c && c.offsetParent !== null) {
       var r = c.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (c !== lastC || Math.abs(r.width - cw) > .5 || Math.abs(r.height - ch) > .5) { lastC = c; cw = r.width; ch = r.height; c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); }
@@ -21125,13 +21141,13 @@ window.koOf = function (en) {
   var SV_KEB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
   function svHomeHTML(keb) {
     var g = window.getSurveySummary();
-    if (!g) return '<div class="hsv-l"><div class="hsv-h"><span class="hsv-st none"><i></i>미설정</span><span class="hsv-dot">·</span><b>내 오픽 배경 서베이</b>'
+    if (!g) return '<div class="hsv-l"><div class="hsv-h"><span class="hsv-st none"><i></i>미설정</span><span class="hsv-dot">·</span><b>내 배경 서베이</b>'
       + (keb ? '<button type="button" class="hsv-keb" data-sv="menu" aria-label="서베이 설정 방법 고르기" aria-haspopup="menu">' + SV_KEB + '</button>' : '') + '</div>'
       + '<div class="hsv-s">출제 주제를 먼저 설정해야 내 서베이 맞춤 학습과 모의고사가 열려요</div></div>'
       + (keb ? '' : '<div class="hsv-act"><button type="button" class="hsv-btn" data-sv="edit">직접 선택</button><button type="button" class="hsv-btn acc" data-sv="easy">국룰 12개 원클릭 적용</button></div>');
     var tp = g.topics.map(svTiny);
     return '<div class="hsv-l"><div class="hsv-h">' + (g.isEasy ? '<span class="hsv-st easy"><i></i>국룰 서베이 적용 중</span>' : '<span class="hsv-st custom"><i></i>맞춤 서베이 저장됨</span>')
-      + '<span class="hsv-dot">·</span><b>내 오픽 배경 서베이</b><span class="hsv-n">선택 주제 총 ' + g.count + '개</span></div>'
+      + '<span class="hsv-dot">·</span><b>내 배경 서베이</b><span class="hsv-n">선택 주제 총 ' + g.count + '개</span></div>'
       + '<div class="hsv-s"><span class="hsv-id">' + g.identity.map(function (x) { return '<span class="nw">' + esc(x) + '</span>'; }).join(' · ') + '</span><span class="hsv-bar" aria-hidden="true"></span>'
       + '<span class="hsv-tp" data-all="' + esc(JSON.stringify(tp)) + '"></span></div></div>'
       + '<button type="button" class="hsv-btn" data-sv="peek">수정하기' + SV_CH + '</button>';
@@ -21214,10 +21230,10 @@ window.koOf = function (en) {
     /* 2026-11-14 시안 그대로: 상태 줄 · 제목(개수) · 닫기 원 · 4줄(신분·거주 / 여가 / 취미 / 운동·휴가) · 닫기 · 주제 직접 변경하기 */
     var row = function (t, a, id) { return '<div class="sv2-r' + (id ? ' id' : '') + '"><dt>' + t + '</dt><dd>' + (a.length ? a.map(esc).join(' · ') : '선택 없음') + '</dd></div>'; };
     var gp = g.groups, mv = gp.part6.concat(gp.part7);
-    m.innerHTML = '<div class="sv2" role="dialog" aria-modal="true" aria-label="내 오픽 배경 서베이">'
+    m.innerHTML = '<div class="sv2" role="dialog" aria-modal="true" aria-label="내 배경 서베이">'
       + '<button type="button" class="sv2-x" data-svs="x" aria-label="닫기">' + SV_X + '</button>'
       + '<span class="sv2-st ' + (g.isEasy ? 'easy' : 'custom') + '">' + (g.isEasy ? '국룰 서베이 적용 중' : '맞춤 서베이 저장됨') + '</span>'
-      + '<h3>내 오픽 배경 서베이 (' + g.count + '개)</h3>'
+      + '<h3>내 배경 서베이 (' + g.count + '개)</h3>'
       + '<dl class="sv2-rows">' + row('신분 · 거주', g.identity, true) + row('여가 활동 (' + gp.part4.length + ')', gp.part4) + row('취미 · 관심사 (' + gp.part5.length + ')', gp.part5) + row('운동 · 휴가 (' + mv.length + ')', mv) + '</dl>'
       + '<div class="sv2-ft"><button type="button" class="sv2-b line" data-svs="easy">국룰 서베이로 조합하기</button><button type="button" class="sv2-b dark" data-svs="edit">주제 직접 변경하기</button></div></div>';
     m.classList.add('on');
@@ -30663,6 +30679,875 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   var back = $('tvBack'); if (back) back.onclick = function () { window.renderLearnHub(); window.navScreen('sc-learn'); };
 })();
 
+/* ===== 93e_opic_voc.js ===== */
+/* ===== 오픽단어장 (2026-12-23 ocan-v137 · 사진4 디자인 100% 통일 + 기존 DICT/MWE 기반 주제별 단어장 + 공식 실크 파형) =====
+   · 진입 경로: OCTC '내 배경 서베이' 우측 정사각형 노트·연필 아이콘 박스 전용 ('필요한 훈련을 해보세요' 미추가)
+   · 컬러 규칙: #2766D6 계열 -> #7762BC / '30단어 빠른 테스트' 박스만 라벤더(#EFEBF9, 외곽 테두리 0) / 그 외 사진4 컬러 유지
+   · 서브타이틀('전체 단어 · 랜덤 30문항', 'Part 4 / 표 유형' 등) 전면 배제
+   · 스피드 퀴즈 파장: 앱 공식 실크 파형(#ovWvc · 69_quiz.js __silk 엔진 연동)
+   · 타이핑 시험: 가상 키보드 하단 '내 답안' 숨김 처리 */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+
+  /* ----- 벡터 아이콘 (이모지 · 텍스트 화살표 0건) ----- */
+  var PATHS = {
+    back: 'M15 5l-7 7 7 7',
+    next: 'M9 5l7 7-7 7',
+    cal: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+    mic: 'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6',
+    key: 'M2 5h20v14H2zM6 10h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M8 15h8',
+    sound: 'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+    save: 'M6 3h12v18l-6-4-6 4z',
+    pause: 'M8 6v12M16 6v12',
+    send: 'M4 12h16m-7-7 7 7-7 7',
+    eye: 'M2 12q10-15 20 0-10 15-20 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+    clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 6v6l4 2',
+    chk: 'M5 12.5l4.5 4.5L19 7.5',
+    x: 'M7 7l10 10M17 7L7 17',
+    bs: 'M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zM17 10l-4 4m0-4 4 4'
+  };
+  function ic(k, w, fill) {
+    w = w || 20;
+    fill = fill || 'none';
+    var sw = (k === 'pause') ? 3 : (k === 'chk' || k === 'x') ? 2.2 : 1.8;
+    return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" fill="' + fill + '" aria-hidden="true"><path d="' + PATHS[k] + '"/></svg>';
+  }
+
+  /* 상단 30단어 빠른 테스트 노트 일러스트 (#387af1/#204da8/#367af3 -> #7762BC 계열, 노란 뒷장 #f9b844/#ffce66 유지) */
+  var HERO_ART = '<svg class="ov-hero-art" viewBox="0 0 128 118" aria-hidden="true">'
+    + '<g transform="rotate(17 65 67)"><rect x="43" y="14" width="70" height="88" rx="10" fill="#f9b844"/><rect x="48" y="14" width="65" height="83" rx="9" fill="#ffce66"/></g>'
+    + '<g transform="rotate(-13 61 67)"><rect x="21" y="19" width="76" height="91" rx="10" fill="#59459B"/><rect x="21" y="15" width="76" height="89" rx="10" fill="#7762BC"/><rect x="28" y="22" width="62" height="75" rx="6" fill="#ffffff"/><text x="34" y="63" fill="#2A2050" font-family="Arial,sans-serif" font-size="32" font-weight="bold">Aa</text><path d="M37 74h42m-42 9h28" stroke="#CFC5EE" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="29" r="4" fill="#46377E"/><path d="M33 29C-1 26 8-2 24 8q11 6 10 10" fill="none" stroke="#968BB8" stroke-width="5" stroke-linecap="round"/></g>'
+    + '<path fill="#7762BC" d="M101 0q1 11 11 12-9 2-11 13-1-11-11-13 10-1 11-12"/></svg>';
+
+  /* 주제별 파스텔 타일 플랫 벡터 아이콘 8종 (이모지 0건, 사진4 파스텔 타일 톤 100% 유지) */
+  var TILE_SVGS = [
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.2Z" fill="#7762BC" opacity=".18"/><path d="M3 11.2 12 3.8l9 7.4" stroke="#7762BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.8V20h13V9.8" stroke="#2D3654" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.8" y="13.8" width="4.4" height="6.2" rx="1" fill="#7762BC"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12.5" r="7.5" fill="#2A9D8F" opacity=".2"/><circle cx="12" cy="12.5" r="7.5" stroke="#1F7A6E" stroke-width="1.9"/><path d="M12 8.5v4.2l2.8 1.8" stroke="#1F7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 3.8 5.2 5.6M16.5 3.8l2.3 1.8" stroke="#2A9D8F" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9h11v5.5a5.5 5.5 0 0 1-11 0V9Z" fill="#E59A38" opacity=".25"/><path d="M5 9h11v5a5.5 5.5 0 0 1-11 0V9Z" stroke="#B66D19" stroke-width="1.9" stroke-linejoin="round"/><path d="M16 10.5h1.8a2.4 2.4 0 0 1 0 4.8H16" stroke="#B66D19" stroke-width="1.9" stroke-linecap="round"/><path d="M4 20h13" stroke="#B66D19" stroke-width="1.9" stroke-linecap="round"/><path d="M8.5 5.2c0 1 .9 1.3.9 2.2M12.2 5.2c0 1 .9 1.3.9 2.2" stroke="#E59A38" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 9.5v5m11-5v5" stroke="#C95656" stroke-width="3.2" stroke-linecap="round"/><path d="M3.8 10.8v2.4m16.4-2.4v2.4" stroke="#E27D7D" stroke-width="2.6" stroke-linecap="round"/><path d="M7.5 12h9" stroke="#303852" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 5.2 9.4 13.1l-5.6-2 16.4-5.9Z" fill="#7762BC" opacity=".22"/><path d="m20.4 4.6-16.8 6 5.5 2.1 2.2 5.6 3-3.6 3.9 2.7 2.2-12.8Z" stroke="#5B499C" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.2 20.6 19H3.4L12 4.2Z" fill="#F2A93B" opacity=".24"/><path d="M12 4.4 20.4 19H3.6L12 4.4Z" stroke="#C87A19" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9.8v4.3" stroke="#C87A19" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="#C87A19"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="#4A8FE7" opacity=".18"/><rect x="4" y="5" width="16" height="15" rx="3" stroke="#3168B8" stroke-width="1.8"/><path d="M4 9.8h16M8.5 3.5v3M15.5 3.5v3" stroke="#3168B8" stroke-width="1.8" stroke-linecap="round"/><path d="m9.2 14.4 2 2 3.8-3.8" stroke="#3168B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="13" width="3.6" height="6.5" rx="1" fill="#5CA355" opacity=".35"/><rect x="10.2" y="10" width="3.6" height="9.5" rx="1" fill="#5CA355" opacity=".55"/><rect x="16.4" y="6.8" width="3.6" height="12.7" rx="1" fill="#43873D"/><path d="m4.5 9.8 5.2-3.6 3.6 2.1 5.8-4.5" stroke="#2F6B2A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  ];
+  var TILE_BGS = ['#eaf2ff', '#e6f6f3', '#fff2dc', '#f9eded', '#edf1fa', '#fff2dd', '#eaf4ff', '#eef6ec'];
+
+  /* ----- 기존 window.DICT(4,635단어) + window.MWE(1,153숙어) 100% 검증 오픽 전용 320항목 (8주제 x 40개) ----- */
+  var TABS = ['전체', '일상·묘사', '경험·돌발', '롤플레이'];
+  var DECKS = [
+    {
+      title: '집 · 주거 · 동네 묘사',
+      shortDesc: '방 구조, 가구 배치와 동네 시설',
+      leadDesc: '집과 방 묘사, 동네 환경을 설명할 때 바로 쓰는 표현이에요.',
+      cat: 1,
+      raw: 'neighborhood:동네|apartment:아파트|spacious:널찍한|cozy:아늑한|comfortable:편안한|furniture:가구|couch:소파|balcony:발코니|entrance:현관, 입구|kitchen:부엌, 주방|bedroom:침실|bathroom:욕실, 화장실|hallway:복도|window:창문|sunlight:햇빛|decorate:꾸미다, 장식하다|appliance:가전제품|refrigerator:냉장고|laundry:빨래, 세탁물|grocery:식료품|convenience:편리함|facility:편의 시설|peaceful:평화로운|quiet:조용한|lively:활기 넘치는|crowded:사람들로 붐비는|suburb:교외 주거지|downtown:도심, 시내|elevator:엘리베이터|closet:옷장|next to:바로 옆에|across from:맞은편에|in front of:바로 앞에|close to:가까운 곳에|move in:새집에 이사 오다|move out:집에서 이사 나가다|lie down:자리에 눕다|sit down:자리에 앉다|put away:제자리에 치우다|throw away:내다 버리다'
+    },
+    {
+      title: '평일 · 주말 일상 루틴',
+      shortDesc: '출퇴근, 집콕 휴식과 하루 동선',
+      leadDesc: '평일 일과와 주말 집콕 루틴을 자연스럽게 이어 주는 표현이에요.',
+      cat: 1,
+      raw: 'routine:일과, 루틴|weekday:평일|weekend:주말|schedule:하루 일정|commute:통근하다|exhausted:완전히 지친, 녹초가 된|relaxing:마음이 편안해지는|recharge:에너지를 재충전하다|errand:자잘한 볼일, 심부름|chore:집안일|breakfast:아침 식사|leftover:남은 음식|pillow:베개|blanket:담요, 이불|pajamas:잠옷|midnight:자정, 한밤중|habit:평소 습관|usually:보통, 대개|productive:알차고 생산적인|lazy:느긋한, 게으른|hectic:정신없이 바쁜|stressful:스트레스가 많은|nap:낮잠|alarm:모닝 알람|shower:샤워|wake up:잠에서 깨다|get up:자리에서 일어나다|get ready:외출 준비를 하다|sleep in:주말에 늦잠 자다|stay up:늦게까지 안 자고 깨어 있다|stay in:외출 안 하고 집에 있다|come home:집으로 귀가하다|take off:옷이나 신발을 벗다|put on:옷이나 신발을 착용하다|turn on:전원을 켜다|turn off:전원을 끄다|catch up on:밀린 잠이나 일을 몰아서 하다|work from home:재택근무하다|take it easy:무리하지 않고 쉬엄쉬엄 하다|get off:퇴근하다, 차에서 내리다'
+    },
+    {
+      title: '카페 · 여가 · 취미 생활',
+      shortDesc: '단골 장소, 영화, 음악과 취향',
+      leadDesc: '좋아하는 카페와 음악, 영화 취향을 풍부하게 풀어내는 표현이에요.',
+      cat: 1,
+      raw: 'favorite:가장 좋아하는|atmosphere:공간 분위기|dessert:디저트|bakery:빵집, 베이커리|rooftop:루프탑, 옥상|terrace:야외 테라스|interior:실내 인테리어|playlist:음악 재생 목록|genre:음악·영화 장르|melody:멜로디, 선율|lyrics:노래 가사|episode:시리즈 에피소드|actor:영화배우|popular:인기 있는|trendy:유행하는, 요즘 뜨는|hobby:취미 활동|unwind:긴장을 풀고 쉬다|fascinating:매우 흥미로운|affordable:가격이 부담 없는|regular:단골, 규칙적인|coffee:커피|menu:메뉴판|taste:맛, 개인 취향|seat:앉을 좌석|concert:라이브 콘서트|take up:새로운 취미를 시작하다|get into:관심을 갖고 푹 빠지다|hang out:편하게 시간을 보내다|hang out with:친구들과 어울려 놀다|drop by:잠깐 들르다|order:음식이나 음료를 주문하다|eat out:밖에서 외식하다|listen to:귀 기울여 듣다|look around:여기저기 둘러보다|try on:옷이나 신발을 입어 보다|interested in:관심을 가지고 있는|good at:능숙하게 잘하는|full of:가득 차 있는|at night:밤 시간에|on weekends:주말마다'
+    },
+    {
+      title: '운동 · 산책 · 건강 관리',
+      shortDesc: '공원 산책, 운동 습관과 체력 변화',
+      leadDesc: '공원 걷기와 헬스 루틴, 운동 후 상쾌한 변화를 말하는 표현이에요.',
+      cat: 2,
+      raw: 'workout:운동 세션, 트레이닝|exercise:신체 운동|jogging:가벼운 조깅|stretching:몸풀기 스트레칭|stamina:기초 체력, 지구력|muscle:근육|posture:몸의 자세|healthy:건강한|energetic:에너지가 넘치는|refreshing:상쾌하고 개운한|sweat:흘리는 땀|sneakers:운동화|treadmill:러닝머신|dumbbell:아령, 덤벨|trail:산책로, 등산 코스|breeze:선선한 산들바람|bench:공원 벤치|fountain:분수대|shade:시원한 그늘|relieve:스트레스를 덜어 주다|stress:정신적 스트레스|consistent:꾸준한, 한결같은|motivate:동기를 부여하다|outdoor:야외의|indoor:실내의|work out:규칙적으로 운동하다|warm up:준비 운동을 하다|cool down:정리 운동으로 몸을 식히다|take a walk:가볍게 산책하다|in shape:건강한 몸 상태인|cut down on:섭취나 횟수를 줄이다|focus on:한곳에 집중하다|keep on:멈추지 않고 계속하다|give up:중간에 포기하다|pay off:노력이 결실을 맺다|get tired:몸이 피곤해지다|slow down:속도를 천천히 늦추다|ready for:시작할 준비가 된|proud of:스스로 자랑스러워하는|give it a shot:일단 한번 시도해 보다'
+    },
+    {
+      title: '여행 · 휴가 · 추억 에피소드',
+      shortDesc: '국내외 여행, 풍경과 감정 표현',
+      leadDesc: '기억에 남는 여행지와 당시의 생생한 감정을 묘사하는 표현이에요.',
+      cat: 2,
+      raw: 'vacation:휴가, 방학|destination:여행 목적지|itinerary:여행 일정표|accommodation:머무는 숙소|passport:여권|landmark:대표 명소, 랜드마크|scenery:자연 경치, 풍경|breathtaking:숨이 멎을 듯 아름다운|memorable:오래 기억에 남는|unforgettable:잊을 수 없는|impression:깊은 인상|local:현지의, 지역 고유의|seafood:신선한 해산물|sunset:저녁노을, 일몰|beach:바닷가 해변|island:섬|mountain:산|excited:설레고 들뜬|thrilled:몹시 짜릿하고 기쁜|amazed:감탄하며 깜짝 놀란|grateful:진심으로 감사하는|nostalgic:추억에 젖게 하는|flight:비행기 항공편|hotel:호텔|view:내려다보이는 전망|check in:숙소에 체크인하다|check out:숙소에서 체크아웃하다|get away:일상에서 벗어나 떠나다|look forward to:손꼽아 기대하다|excited about:기대감에 신이 난|happy with:결과에 만족하는|take time:시간이 꽤 걸리다|take a taxi:택시를 잡아 타다|in the morning:아침 시간에|in the evening:저녁 시간에|at first:맨 처음에는|at last:마침내, 드디어|in the end:결국 마지막에는|go back:예전 장소로 되돌아가다|come back:무사히 다시 돌아오다'
+    },
+    {
+      title: '돌발 상황 · 고장 · 위기 대처',
+      shortDesc: '분실, 고장, 날씨와 교통 변수',
+      leadDesc: '갑작스러운 고장이나 실수, 돌발 문제를 수습할 때 쓰는 표현이에요.',
+      cat: 2,
+      raw: 'unexpected:예상치 못한|suddenly:갑자기|accident:돌발 사고|emergency:비상 긴급 상황|problem:골치 아픈 문제|issue:해결할 쟁점, 사안|broken:고장 난, 부서진|damage:파손, 손상|battery:배터리|charger:충전기|receipt:구매 영수증|warranty:무상 보증 기간|repair:고장 난 것을 수리하다|replace:새것으로 교체하다|missing:분실되어 사라진|wallet:지갑|umbrella:우산|traffic:교통 체증|delayed:일정이 지연된|canceled:예약이 취소된|frustrated:답답하고 막막한|panicked:몹시 당황해 허둥대는|relieved:안도하며 한시름 놓은|embarrassed:창피하고 민망한|mistake:실수|break down:기계나 차가 고장 나다|run out of:남은 것이 다 떨어지다|figure out:해결 방법을 알아내다|deal with:문제를 처리하고 대처하다|end up:결국 어떤 상황에 이르다|turn out:결과가 그렇게 드러나다|calm down:마음을 진정시키다|get lost:낯선 곳에서 길을 잃다|get hurt:몸을 다치다|make a mistake:본의 아니게 실수하다|worried about:마음 졸이며 걱정하는|late for:약속 시간에 늦은|on my way:이동하여 가는 길에|in a hurry:급하게 서둘러서|get through:어려운 상황을 견뎌 내다'
+    },
+    {
+      title: '전화 문의 · 예약 · 일정 조정',
+      shortDesc: '정보 질문, 취소 변경과 대안 제시',
+      leadDesc: '롤플레이 11번 질문하기와 12번 대안 제시에 바로 쓰는 표현이에요.',
+      cat: 3,
+      raw: 'available:이용 가능한, 시간 되는|reservation:식당·숙소 예약|appointment:병원·개인 약속 예약|booking:티켓·일정 예매|cancel:예약을 취소하다|reschedule:일정을 다시 잡다|postpone:날짜를 뒤로 연기하다|confirm:최종 확인하다|refund:환불금|discount:요금 할인|deposit:예약 보증금|fee:이용 수수료, 요금|policy:운영 규정, 정책|requirement:필수 조건, 요건|option:선택 가능한 방안|alternative:대신할 대안|urgent:급박한, 시급한|apologize:정중히 사과하다|appreciate:진심으로 고마워하다|suggestion:좋은 제안|recommend:적극 추천하다|detail:구체적인 세부 사항|location:정확한 위치|manager:담당 매니저|customer:방문 고객|sign up:새로 회원 가입하다|sign up for:프로그램에 신청하다|fill out:신청 양식을 작성하다|pick up:직접 찾아가다, 데리러 가다|make a reservation:사전에 예약하다|get a refund:결제 금액을 환불받다|come up:급한 일이 갑자기 생기다|make it:제시간에 맞춰 참석하다|make sure:반드시 확실히 해 두다|look into:자세히 조사해 알아보다|wait for:답변이나 순서를 기다리다|pay for:비용을 지불하다|in advance:사전에 미리|in person:직접 방문하여 대면으로|on time:정각 제시간에'
+    },
+    {
+      title: '과거·현재 비교 · 사회 트렌드',
+      shortDesc: '기술 변화, 세대 차이와 의견 전개',
+      leadDesc: '14·15번 과거와 현재 비교, 기술 트렌드 답변을 정리하는 표현이에요.',
+      cat: 3,
+      raw: 'nowadays:오늘날, 요즘에는|recently:최근 들어|rapidly:매우 빠른 속도로|technology:첨단 기술|smartphone:스마트폰|feature:주요 기능, 특징|portable:들고 다니기 편한, 휴대용의|wireless:선이 없는, 무선의|convenient:생활에 편리한|accessible:누구나 접근하기 쉬운|environment:자연환경|plastic:플라스틱 용기|recycle:분리해 재활용하다|delivery:문 앞 배달 서비스|streaming:실시간 스트리밍|generation:연령 세대|lifestyle:생활 방식|trend:최신 유행, 추세|advantage:분명한 장점|drawback:아쉬운 단점|overall:전반적으로 보아|personally:개인적인 생각으로는|honestly:솔직히 말해서|difference:뚜렷한 차이점|change:시대적 변화|used to:예전에는 학원이나 일을 하곤 했다|get used to:새로운 환경에 익숙해지다|compared to:예전이나 다른 것과 비교하면|different from:이전과는 다른|similar to:서로 비슷한|depend on:상황에 따라 달려 있다|rely on:크게 의존하다|based on:실제 경험에 근거하여|agree with:의견에 동의하다|on the other hand:다른 한편으로 반면에|in general:일반적으로 대체로|in fact:사실을 말하자면|in terms of:어떤 측면에서 보자면|in the long run:장기적인 관점에서 결국|at the same time:그와 동시에'
+    }
+  ];
+
+  /* 파싱 및 고유 ID 부여 */
+  var ALL_ITEMS = [];
+  DECKS.forEach(function (d, di) {
+    d.idx = di;
+    d.items = d.raw.split('|').map(function (pair, wi) {
+      var sp = pair.split(':');
+      var en = sp[0].trim();
+      var ko = sp.slice(1).join(':').trim();
+      if (en === 'used to') ko = '예전에는 종종 하곤 했다';
+      var item = { id: di + ':' + wi, en: en, ko: ko, deckIdx: di };
+      ALL_ITEMS.push(item);
+      return item;
+    });
+  });
+
+  /* 북마크 영구 저장 */
+  var SAVE_KEY = 'opic_voc_saved_v1';
+  var saved = new Set();
+  try {
+    var rawSaved = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
+    if (Array.isArray(rawSaved)) rawSaved.forEach(function (k) { saved.add(String(k)); });
+  } catch (e) {}
+  function persistSaved() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(Array.from(saved))); } catch (e) {}
+  }
+
+  /* 상태 */
+  var S = {
+    view: 'home',      /* 'home' | 'list' | 'quiz' */
+    tab: 0,            /* 0: 전체, 1: 일상·묘사, 2: 경험·돌발, 3: 롤플레이·이슈 */
+    deckIdx: 0,
+    onlySaved: false,
+    hideKo: false,
+    mode: 0,           /* 0: 스피드 퀴즈, 1: 타이핑 시험 */
+    rand: false,
+    set: [],
+    qIdx: 0,
+    answers: [],
+    secs: 0,
+    timer: null,
+    paused: false,
+    listening: false,
+    source: 'home',
+    rec: null,
+    waveTimer: null,
+    token: 0
+  };
+
+  var root = null;
+  function injectCSS() {
+    if ($('ovocCss')) return;
+    var st = document.createElement('style');
+    st.id = 'ovocCss';
+    st.textContent =
+      '#sc-tvoc.ovoc-on{padding:0!important;margin:0!important}'
+      + '#sc-tvoc.ovoc-on>.card.tv{display:none!important}'
+      + 'html[data-theme="light"] body:has(#sc-tvoc.on.ovoc-on),html[data-theme="light"] #sc-tvoc.on.ovoc-on{background:#ffffff!important;background-image:none!important}'
+      + 'html[data-theme="light"] body:has(#sc-tvoc.on.ovoc-on) .appbg{display:none!important}'
+      + 'html.ovoc-quiz body #ocvDock,html.ovoc-quiz body #odalFab{display:none!important}'
+      + 'html.ovoc-quiz.shell:not(.fr5-on) body{padding-bottom:0!important}'
+      + '#ovocRoot[hidden],#ovocRoot [hidden]{display:none!important}'
+      + '#ovocRoot{box-sizing:border-box;position:relative;width:100%;max-width:520px;min-height:calc(100dvh - 96px);margin:0 auto;background:#ffffff;color:#151e32;font:500 14px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.045em}'
+      + '@media(max-width:640px){#sc-tvoc.ovoc-on #ovocRoot{width:calc(100% + 28px);margin-left:-14px;margin-right:-14px;max-width:none}}'
+      + '@media(min-width:900px){body:has(#sc-tvoc.on.ovoc-on) .wrap{max-width:none!important;padding:0!important;margin:0!important}#ovocRoot{max-width:560px;min-height:100dvh;padding-bottom:36px}}'
+      + '#ovocRoot *,#ovocRoot *::before,#ovocRoot *::after{box-sizing:border-box}'
+      + '#ovocRoot button,#ovocRoot input{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;margin:0;box-shadow:none;min-height:0;border-radius:0}'
+      + '#ovocRoot button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}'
+      + '#ovocRoot button:active{opacity:.68}'
+      + '#ovocRoot svg{flex:none;display:block}'
+      + '#ovocRoot h1,#ovocRoot h2,#ovocRoot h3,#ovocRoot p{margin:0}'
+      + '#ovocRoot h1{font-size:25px;letter-spacing:-.065em;line-height:1.36;font-weight:750;color:#151e32}'
+      + '#ovocRoot h2{font-size:18px;letter-spacing:-.055em;font-weight:750;color:#151e32}'
+      + '#ovocRoot p{font-size:13px;color:#69768b;line-height:1.6}'
+      + '#ovocRoot small,#ovocRoot .ov-sub{font-size:12px;color:#718098}'
+      + '#ovocRoot b,#ovocRoot strong{font-weight:750}'
+      + '#ovocRoot .ov-hd,#ovocRoot .ov-row,#ovocRoot .ov-between,#ovocRoot .ov-action,#ovocRoot .ov-word,#ovocRoot .ov-answer{display:flex;align-items:center}'
+      + '#ovocRoot .ov-hd,#ovocRoot .ov-between{justify-content:space-between}'
+      + '#ovocRoot .ov-hd{padding:0 20px;height:65px;position:sticky;top:0;z-index:4;background:#ffffff}'
+      + '#ovocRoot .ov-hd strong{font-size:17px;display:flex;align-items:center;gap:10px;color:#151e32}'
+      + '#ovocRoot .ov-hd button{min-height:38px}'
+      + '#ovocRoot .ov-hd .ov-light{font-size:12px;font-weight:550;color:#58657b;position:relative}'
+      + '#ovocRoot .ov-date-in{position:absolute;right:0;bottom:0;opacity:0;width:1px;height:1px;pointer-events:none}'
+      + '#ovocRoot .ov-sec{padding:0 21px 28px}'
+      /* 30단어 빠른 테스트 박스만 라벤더(#EFEBF9), 임의 외곽 테두리 0, 서브타이틀 0 */
+      + '#ovocRoot .ov-hero{background:#EFEBF9;border:0!important;outline:0;box-shadow:none!important;border-radius:21px;padding:22px 19px 18px;position:relative;overflow:hidden}'
+      + '#ovocRoot .ov-hero h1{font-size:22px;margin:2px 0 5px;color:#151e32}'
+      + '#ovocRoot .ov-hero p{color:#656c82}'
+      + '#ovocRoot .ov-hero>.ov-hero-art{position:absolute;right:13px;top:9px;width:30.5%;max-width:122px;transform:rotate(4deg);pointer-events:none}'
+      + '#ovocRoot .ov-ac{color:#7762BC}'
+      + '#ovocRoot .ov-action{gap:9px;margin-top:20px;position:relative;z-index:1}'
+      + '#ovocRoot .ov-action button,#ovocRoot .ov-mainbtn{flex:1;border-radius:13px;background:#182640;color:#ffffff;font-weight:700;height:47px;font-size:14px}'
+      + '#ovocRoot .ov-action button+button{background:#ffffff;color:#20314d;box-shadow:inset 0 0 0 1px rgba(23,45,86,.10)}'
+      + '#ovocRoot .ov-tabs{display:flex;gap:14px;border-bottom:1px solid #e8ebf0;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}'
+      + '#ovocRoot .ov-tabs::-webkit-scrollbar{display:none}'
+      + '#ovocRoot .ov-tabs button{padding:14px 0;color:#7b8494;font-weight:600;border-bottom:2px solid transparent;font-size:14px;white-space:nowrap;flex:none;gap:4px}'
+      + '#ovocRoot .ov-tabs button.on{color:#182239;border-bottom-color:#1a2339;font-weight:750}'
+      + '#ovocRoot .ov-tabs span{font:600 12px Arial,sans-serif;color:#8893a4}'
+      + '#ovocRoot .ov-tabs button.on span{color:#7762BC}'
+      + '#ovocRoot .ov-topic{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border-bottom:1px solid #eff1f5;padding:17px 0;justify-content:flex-start}'
+      + '#ovocRoot .ov-tile{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;flex:none}'
+      + '#ovocRoot .ov-topic-tx{min-width:0;line-height:1.4}'
+      + '#ovocRoot .ov-topic strong{font-size:16px;display:block;margin-bottom:4px;color:#151e32}'
+      + '#ovocRoot .ov-topic p{font-size:12px;color:#69768b}'
+      + '#ovocRoot .ov-topic>svg{margin-left:auto;color:#919caf}'
+      /* 상세 단어 리스트 (서브타이틀 배제) */
+      + '#ovocRoot .ov-lead{padding-top:8px}'
+      + '#ovocRoot .ov-lead h1{margin:2px 0 6px}'
+      + '#ovocRoot .ov-lead .ov-action{margin:20px 0 24px}'
+      + '#ovocRoot .ov-lead .ov-action button+button{background:#f1f4f8;box-shadow:none}'
+      + '#ovocRoot .ov-band{height:8px;background:#f4f6fa;margin:0 -21px 17px}'
+      + '#ovocRoot .ov-tools{margin-bottom:6px}'
+      + '#ovocRoot .ov-tools button{font-size:12px;color:#5c687d}'
+      + '#ovocRoot .ov-word{min-height:71px;padding:10px 0;gap:11px;border-bottom:1px solid #edf0f4}'
+      + '#ovocRoot .ov-word small,#ovocRoot .ov-answer small{font:500 12px Arial,sans-serif;color:#96a0b3;min-width:18px}'
+      + '#ovocRoot .ov-word-main{margin-right:auto;min-width:0;overflow-wrap:anywhere}'
+      + '#ovocRoot .ov-word strong{font:700 17px Arial,sans-serif;letter-spacing:-.025em;color:#151e32;display:block}'
+      + '#ovocRoot .ov-word p{margin-top:3px;font-size:13px;color:#69768b}'
+      + '#ovocRoot .ov-word button{width:32px;height:40px;color:#496892;flex:none}'
+      + '#ovocRoot .ov-word .kept{color:#e4a222!important}'
+      /* 퀴즈 · 타이핑 시험 */
+      + '#ovocRoot .ov-timer{gap:9px;font:700 17px Arial,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#151e32}'
+      + '#ovocRoot .ov-timer button{width:35px;height:35px;min-height:35px;border-radius:50%;background:#f3f5f8;color:#151e32}'
+      + '#ovocRoot .ov-quiz{padding-top:9px;padding-bottom:0}'
+      + '#ovocRoot .ov-quiz>.ov-between{font-size:13px;color:#66748a}'
+      + '#ovocRoot .ov-quiz>.ov-between b{color:#7762BC}'
+      + '#ovocRoot .ov-track{height:5px;background:#e9eef4;border-radius:5px;margin-top:12px;overflow:hidden}'
+      + '#ovocRoot .ov-track div{height:100%;border-radius:5px;background:#7762BC;transition:width .22s ease}'
+      + '#ovocRoot .ov-current{text-align:center;padding:28px 0 22px}'
+      + '#ovocRoot .ov-current h1{font-size:clamp(26px,7.6vw,35px);letter-spacing:-.05em;margin:8px 0 6px;word-break:keep-all;line-height:1.28}'
+      + '#ovocRoot .ov-current p{font-size:14px}'
+      /* 우리 앱 공식 실크 파형 (#ovWvc) */
+      + '#ovocRoot .ov-silk{width:100%;max-width:300px;height:62px;margin:12px auto 10px;position:relative}'
+      + '#ovocRoot #ovWvc{width:100%;height:100%;display:block}'
+      + '#ovocRoot .ov-listen{width:66px;height:66px;border-radius:50%;background:#7762BC;color:#ffffff;box-shadow:0 0 0 8px rgba(119,98,188,.14);margin:4px auto 14px;display:inline-flex}'
+      + '#ovocRoot .ov-listen.on{background:#634EA8;box-shadow:0 0 0 10px rgba(119,98,188,.22)}'
+      + '#ovocRoot .ov-skip{font-size:13px;color:#586980;height:34px;margin-top:2px}'
+      + '#ovocRoot .ov-answers{background:#f6f8fb;margin:0 -21px;padding:21px 21px 40px;min-height:320px}'
+      + '#ovocRoot .ov-answers h2{font-size:15px;margin-bottom:6px}'
+      + '#ovocRoot .ov-answer{gap:12px;min-height:49px;padding:8px 0;border-bottom:1px solid #e6eaf0;font-size:14px;color:#151e32}'
+      + '#ovocRoot .ov-answer-ko{min-width:0;flex:1;word-break:keep-all}'
+      + '#ovocRoot .ov-answer-en{margin-left:auto;font:500 14px Arial,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;gap:6px;max-width:54%;overflow-wrap:anywhere;text-align:right}'
+      + '#ovocRoot .ov-ok{color:#167a65}'
+      + '#ovocRoot .ov-bad{color:#b85938}'
+      + '#ovocRoot .ov-entry{display:flex;align-items:center;border:1.6px solid #7762BC;box-shadow:0 0 0 4px rgba(119,98,188,.12);border-radius:14px;padding:7px 8px 7px 14px;gap:4px;margin:25px 1px 12px;background:#ffffff}'
+      + '#ovocRoot .ov-entry input{width:0;flex:1;outline:none;font:500 18px Arial,sans-serif;letter-spacing:0;color:#151e32}'
+      + '#ovocRoot .ov-entry input::placeholder{color:#9aa5b8}'
+      + '#ovocRoot .ov-entry button{background:#7762BC;color:#ffffff;width:39px;height:39px;border-radius:10px;flex:none}'
+      + '#ovocRoot .ov-keys{background:#e3e7ee;margin:10px -21px 0;padding:12px 4px calc(24px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)))}'
+      + '#ovocRoot .ov-keys-row{display:flex;gap:5px;justify-content:center;margin:0 0 9px}'
+      + '#ovocRoot .ov-keys-row:last-child{margin-bottom:0}'
+      + '#ovocRoot .ov-keys button{background:#ffffff;box-shadow:0 1px 1px rgba(0,0,0,.22);border-radius:6px;width:8.75%;height:42px;font:500 20px Arial,sans-serif;color:#151e32}'
+      + '#ovocRoot .ov-keys button.ov-wide{width:54%;font-size:14px}'
+      + '#ovocRoot .ov-keys button.ov-enter{background:#7762BC;color:#ffffff;width:24%;font:700 15px "Noto Sans KR","Pretendard Variable",sans-serif}'
+      + '#ovocRoot .ov-pause{position:fixed;z-index:80;inset:0;background:rgba(249,251,255,.97);display:grid;place-content:center;text-align:center;gap:16px;padding:24px}'
+      + '#ovocRoot .ov-pause .ov-mainbtn{flex:none;padding:0 34px;min-width:180px;margin:0 auto}'
+      + '#ovocRoot .ov-toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#17223a;color:#ffffff;white-space:nowrap;padding:11px 18px;border-radius:12px;z-index:90;font-size:13px;font-weight:600;box-shadow:0 8px 22px rgba(15,20,38,.22)}'
+      + '@media(max-width:360px){#ovocRoot .ov-sec{padding-inline:16px}#ovocRoot .ov-hero h1{font-size:19px}#ovocRoot .ov-topic strong{font-size:15px}#ovocRoot .ov-action button{font-size:13px}#ovocRoot .ov-tabs{gap:13px}#ovocRoot .ov-answers,#ovocRoot .ov-keys,#ovocRoot .ov-band{margin-inline:-16px}}';
+    document.head.appendChild(st);
+  }
+
+  function ensureRoot() {
+    injectCSS();
+    var sc = $('sc-tvoc');
+    if (!sc) return null;
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'ovocRoot';
+      sc.appendChild(root);
+      root.addEventListener('click', onClick);
+      root.addEventListener('keydown', onKeydown);
+      root.addEventListener('change', onChange);
+    }
+    return root;
+  }
+
+  function showToast(msg) {
+    if (!root) return;
+    var old = root.querySelector('.ov-toast');
+    if (old) old.remove();
+    var t = document.createElement('div');
+    t.className = 'ov-toast';
+    t.textContent = msg;
+    root.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 2200);
+  }
+
+  function stopQuizVoice() {
+    ++S.token;
+    S.listening = false;
+    window.__qzLvl = 0;
+    if (S.waveTimer) { clearInterval(S.waveTimer); S.waveTimer = null; }
+    if (S.rec) {
+      try { S.rec.onresult = null; S.rec.onerror = null; S.rec.onend = null; S.rec.abort(); } catch (e) {}
+      S.rec = null;
+    }
+    if (window.voice && window.voice.on) { try { window.voice.stop(false); } catch (e2) {} }
+    if (window.micMeter) { try { window.micMeter.stop(); } catch (e3) {} }
+  }
+
+  function clearQuizTimer() {
+    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+  }
+
+  function syncQuizShellClass() {
+    document.documentElement.classList.toggle('ovoc-quiz', S.view === 'quiz' && !!(root && !root.hidden));
+  }
+
+  function currentDdayLabel() {
+    try {
+      var v = window.dday && window.dday.get ? window.dday.get() : '';
+      if (v) return v;
+    } catch (e) {}
+    return '시험일 설정';
+  }
+
+  function actionsHTML(rand) {
+    var r = rand ? '1' : '0';
+    return '<div class="ov-action">'
+      + '<button type="button" data-ov="start" data-mode="0" data-rand="' + r + '">' + ic('mic', 18) + '스피드 퀴즈</button>'
+      + '<button type="button" data-ov="start" data-mode="1" data-rand="' + r + '">' + ic('key', 19) + '타이핑 시험</button>'
+      + '</div>';
+  }
+
+  function filteredDecks() {
+    if (!S.tab) return DECKS;
+    return DECKS.filter(function (d) { return d.cat === S.tab; });
+  }
+
+  function activeListItems() {
+    if (S.onlySaved) {
+      return ALL_ITEMS.filter(function (it) { return saved.has(it.id); });
+    }
+    var dk = DECKS[S.deckIdx] || DECKS[0];
+    return dk.items;
+  }
+
+  function renderHome() {
+    clearQuizTimer();
+    stopQuizVoice();
+    S.view = 'home';
+    S.source = 'home';
+    syncQuizShellClass();
+    var tabCounts = [
+      ALL_ITEMS.length,
+      DECKS.filter(function (d) { return d.cat === 1; }).reduce(function (a, b) { return a + b.items.length; }, 0),
+      DECKS.filter(function (d) { return d.cat === 2; }).reduce(function (a, b) { return a + b.items.length; }, 0),
+      DECKS.filter(function (d) { return d.cat === 3; }).reduce(function (a, b) { return a + b.items.length; }, 0)
+    ];
+    var ddVal = '';
+    try { ddVal = (window.dday && window.dday.get && window.dday.get()) || ''; } catch (e) {}
+    root.innerHTML =
+      '<header class="ov-hd">'
+      + '<strong><button type="button" aria-label="뒤로" data-ov="exit">' + ic('back', 22) + '</button>오픽단어장</strong>'
+      + '<button type="button" class="ov-light" data-ov="dday">' + ic('cal', 16) + '<span id="ovDday">' + esc(currentDdayLabel()) + '</span><input type="date" class="ov-date-in" id="ovDateIn" value="' + esc(ddVal) + '" aria-label="시험일 선택"></button>'
+      + '</header>'
+      + '<section class="ov-sec ov-topics">'
+      +   '<div class="ov-hero">'
+      +     HERO_ART
+      +     '<h1>30단어 빠른 테스트</h1>'
+      +     '<p>원하는 방식으로 시작하세요.</p>'
+      +     actionsHTML(true)
+      +   '</div>'
+      +   '<div class="ov-between" style="margin-top:27px">'
+      +     '<h2>주제별 단어장</h2>'
+      +     '<button type="button" class="ov-sub" data-ov="saved">' + ic('save', 15) + '저장한 단어 <span id="ovSavedCnt">' + saved.size + '</span></button>'
+      +   '</div>'
+      +   '<div class="ov-tabs">'
+      +     TABS.map(function (t, i) {
+              return '<button type="button" class="' + (i === S.tab ? 'on' : '') + '" data-ov="tab" data-tab="' + i + '">' + esc(t) + ' <span>' + tabCounts[i] + '</span></button>';
+            }).join('')
+      +   '</div>'
+      +   filteredDecks().map(function (d) {
+            return '<button type="button" class="ov-topic" data-ov="deck" data-idx="' + d.idx + '">'
+              + '<div class="ov-tile" style="background:' + TILE_BGS[d.idx % TILE_BGS.length] + '">' + TILE_SVGS[d.idx % TILE_SVGS.length] + '</div>'
+              + '<span class="ov-topic-tx"><strong>' + esc(d.title) + '</strong><p>' + esc(d.shortDesc) + ' · ' + d.items.length + '개</p></span>'
+              + ic('next', 17)
+              + '</button>';
+          }).join('')
+      + '</section>';
+    try { window.scrollTo(0, 0); } catch (e2) {}
+  }
+
+  function renderList(onlySaved) {
+    clearQuizTimer();
+    stopQuizVoice();
+    S.onlySaved = !!onlySaved;
+    S.view = 'list';
+    S.source = 'list';
+    syncQuizShellClass();
+    var items = activeListItems();
+    var dk = DECKS[S.deckIdx] || DECKS[0];
+    var title = S.onlySaved ? '저장한 단어' : dk.title;
+    var desc = S.onlySaved ? '다시 볼 단어와 숙어를 모았어요.' : dk.leadDesc;
+    root.innerHTML =
+      '<header class="ov-hd">'
+      + '<strong><button type="button" aria-label="뒤로" data-ov="home">' + ic('back', 22) + '</button>오픽단어장</strong>'
+      + '<button type="button" class="ov-light" data-ov="saved">' + ic('save', 17) + '저장한 단어</button>'
+      + '</header>'
+      + '<section class="ov-sec ov-lead">'
+      +   '<h1>' + esc(title) + '</h1>'
+      +   '<p>' + esc(desc) + '</p>'
+      +   (items.length ? actionsHTML(false) : '')
+      +   '<div class="ov-band"></div>'
+      +   '<div class="ov-between ov-tools">'
+      +     '<h2>단어 <span class="ov-ac">' + items.length + '</span></h2>'
+      +     '<button type="button" data-ov="hide">' + ic('eye', 17) + (S.hideKo ? '뜻 보기' : '뜻 가리기') + '</button>'
+      +   '</div>'
+      +   items.map(function (it, i) {
+            var isKept = saved.has(it.id);
+            return '<div class="ov-word">'
+              + '<small>' + pad(i + 1) + '</small>'
+              + '<div class="ov-word-main"><strong>' + esc(it.en) + '</strong><p>' + (S.hideKo ? '••••' : esc(it.ko)) + '</p></div>'
+              + '<button type="button" aria-label="발음 듣기" data-ov="say" data-en="' + esc(it.en) + '">' + ic('sound', 20) + '</button>'
+              + '<button type="button" aria-label="저장" class="' + (isKept ? 'kept' : '') + '" data-ov="keep" data-id="' + esc(it.id) + '">' + ic('save', 19, isKept ? 'currentColor' : 'none') + '</button>'
+              + '</div>';
+          }).join('')
+      + '</section>';
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function startQuiz(mode, rand) {
+    stopQuizVoice();
+    clearQuizTimer();
+    var pool;
+    if (rand) {
+      pool = (S.tab ? ALL_ITEMS.filter(function (it) { return DECKS[it.deckIdx].cat === S.tab; }) : ALL_ITEMS).slice();
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      pool = pool.slice(0, 30);
+    } else {
+      pool = activeListItems().slice();
+    }
+    if (!pool.length) { showToast('출제할 단어가 없어요'); return; }
+    S.mode = +mode ? 1 : 0;
+    S.rand = !!rand;
+    S.set = pool;
+    S.qIdx = 0;
+    S.answers = [];
+    S.secs = 0;
+    S.paused = false;
+    S.view = 'quiz';
+    syncQuizShellClass();
+    S.timer = setInterval(function () {
+      if (!S.paused && S.view === 'quiz') {
+        S.secs += 1;
+        var tEl = $('ovTime');
+        if (tEl) tEl.textContent = fmtTime(S.secs);
+      }
+    }, 1000);
+    renderQuiz();
+  }
+
+  function normText(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function checkMatch(targetEn, userText, isVoice) {
+    var t = normText(targetEn);
+    var u = normText(userText);
+    if (!u || u === normText('건너뜀')) return false;
+    if (u === t) return true;
+    if (isVoice) {
+      if ((' ' + u + ' ').indexOf(' ' + t + ' ') >= 0) return true;
+      if (window.matchTarget) {
+        try {
+          var m = window.matchTarget(targetEn, userText);
+          if (m && (m.acc >= 0.8 || m.recall >= 0.85)) return true;
+        } catch (e) {}
+      }
+    }
+    return false;
+  }
+
+  function recordAnswer(rawText, isVoice) {
+    stopQuizVoice();
+    if (S.qIdx >= S.set.length) return;
+    var cur = S.set[S.qIdx];
+    var skipped = (rawText === '건너뜀');
+    var ok = !skipped && checkMatch(cur.en, rawText, isVoice);
+    S.answers.push({ item: cur, text: rawText, ok: ok });
+    S.qIdx += 1;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (S.qIdx >= S.set.length) {
+      clearQuizTimer();
+      stopQuizVoice();
+      var okCnt = S.answers.filter(function (x) { return x.ok; }).length;
+      root.innerHTML =
+        '<div class="ov-pause">'
+        + '<h2>테스트 완료</h2>'
+        + '<p>' + S.set.length + '문항 중 ' + okCnt + '개 정답 · ' + fmtTime(S.secs) + '</p>'
+        + '<button type="button" class="ov-mainbtn" data-ov="leave">단어장으로</button>'
+        + '</div>';
+      return;
+    }
+    var cur = S.set[S.qIdx];
+    var dk = DECKS[S.deckIdx] || DECKS[0];
+    var scopeLabel = S.rand ? '30단어 빠른 테스트' : (S.onlySaved ? '저장한 단어' : dk.title);
+    var okCnt2 = S.answers.filter(function (x) { return x.ok; }).length;
+    var archiveHTML = S.answers.map(function (a, j) {
+      return '<div class="ov-answer">'
+        + '<small>' + pad(j + 1) + '</small>'
+        + '<span class="ov-answer-ko">' + esc(a.item.ko) + '</span>'
+        + '<span class="ov-answer-en ' + (a.ok ? 'ov-ok' : 'ov-bad') + '">' + esc(a.text) + (a.ok ? ic('chk', 15) : ic('x', 15)) + '</span>'
+        + '</div>';
+    }).reverse().join('');
+
+    var keysHTML = '<div class="ov-keys">'
+      + ['qwertyuiop', 'asdfghjkl'].map(function (row) {
+          return '<div class="ov-keys-row">' + row.split('').map(function (ch) {
+            return '<button type="button" data-ov="key" data-k="' + ch + '">' + ch + '</button>';
+          }).join('') + '</div>';
+        }).join('')
+      + '<div class="ov-keys-row">'
+      +   'zxcvbnm'.split('').map(function (ch) {
+            return '<button type="button" data-ov="key" data-k="' + ch + '">' + ch + '</button>';
+          }).join('')
+      +   '<button type="button" aria-label="지우기" data-ov="key" data-k="bs">' + ic('bs', 19) + '</button>'
+      + '</div>'
+      + '<div class="ov-keys-row">'
+      +   '<button type="button" class="ov-wide" data-ov="key" data-k=" ">space</button>'
+      +   '<button type="button" class="ov-enter" data-ov="submit">입력</button>'
+      + '</div>'
+      + '</div>';
+
+    /* 타이핑 시험(S.mode === 1): 가상 키보드 아래 어색한 '내 답안' 숨김 (스피드 퀴즈에서만 사진4처럼 표시) */
+    var answersSection = S.mode ? '' : (
+      '<div class="ov-answers">'
+      + '<div class="ov-between"><h2>내 답안</h2><small>정답 ' + okCnt2 + '개</small></div>'
+      + (archiveHTML || '<p style="margin-top:20px">답을 제출하면 여기에 표시돼요.</p>')
+      + '</div>'
+    );
+
+    root.innerHTML =
+      '<header class="ov-hd">'
+      + '<strong><button type="button" aria-label="뒤로" data-ov="leave">' + ic('back', 22) + '</button>' + (S.mode ? '타이핑 시험' : '스피드 퀴즈') + '</strong>'
+      + '<div class="ov-row ov-timer">' + ic('clock', 17) + '<span id="ovTime">' + fmtTime(S.secs) + '</span><button type="button" aria-label="일시 정지" data-ov="pause">' + ic('pause', 17) + '</button></div>'
+      + '</header>'
+      + '<section class="ov-sec ov-quiz">'
+      +   '<div class="ov-between"><span>' + esc(scopeLabel) + ' · 1회차</span><span><b>' + S.qIdx + '</b> / ' + S.set.length + ' 완료' + (S.mode ? ' · 정답 ' + okCnt2 + '개' : '') + '</span></div>'
+      +   '<div class="ov-track"><div style="width:' + (S.qIdx / S.set.length * 100).toFixed(2) + '%"></div></div>'
+      +   '<div class="ov-current">'
+      +     '<b class="ov-ac">Q. ' + pad(S.qIdx + 1) + '</b>'
+      +     '<h1>' + esc(cur.ko) + '</h1>'
+      +     '<p>' + (S.mode ? '영어 단어를 입력하세요' : '영어로 말해 보세요') + '</p>'
+      +     (S.mode
+              ? '<div class="ov-entry"><input id="ovInput" type="text" aria-label="영어 답안" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 단어 입력"><button type="button" aria-label="제출" data-ov="submit">' + ic('send', 19) + '</button></div>'
+              : '<div class="ov-silk"><canvas id="ovWvc"></canvas></div><button type="button" aria-label="녹음 시작" class="ov-listen' + (S.listening ? ' on' : '') + '" id="ovListenBtn" data-ov="listen">' + ic('mic', 30) + '</button><p id="ovStatus">' + (S.listening ? '듣고 있어요…' : '마이크를 눌러 시작하세요') + '</p>')
+      +     '<button type="button" class="ov-skip" data-ov="skip">건너뛰기 ' + ic('next', 14) + '</button>'
+      +   '</div>'
+      +   (S.mode ? keysHTML : '')
+      +   answersSection
+      + '</section>';
+  }
+
+  function startListening() {
+    if (S.listening) {
+      stopQuizVoice();
+      var b0 = $('ovListenBtn'), s0 = $('ovStatus');
+      if (b0) b0.classList.remove('on');
+      if (s0) s0.textContent = '마이크를 눌러 다시 시도하세요';
+      return;
+    }
+    var cur = S.set[S.qIdx];
+    if (!cur) return;
+    var tok = ++S.token;
+    S.listening = true;
+    var btn = $('ovListenBtn'), stEl = $('ovStatus');
+    if (btn) btn.classList.add('on');
+    if (stEl) stEl.textContent = '듣고 있어요…';
+
+    /* 공식 실크 파형(#ovWvc) 실시간 마이크 레벨 연결 */
+    if (window.micMeter && window.micMeter.usable && window.micMeter.usable()) {
+      window.micMeter.start(function (lv) {
+        if (S.token !== tok || !S.listening) return;
+        window.__qzLvl = Math.min(1, Math.max(0.16, lv * 5));
+      });
+    } else {
+      window.__qzLvl = 0.35;
+      S.waveTimer = setInterval(function () {
+        if (S.token !== tok || !S.listening) return;
+        window.__qzLvl = 0.25 + 0.35 * Math.abs(Math.sin(Date.now() / 190));
+      }, 60);
+    }
+
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (R && !(window.isWhisperOnly && window.isWhisperOnly())) {
+      try {
+        var rec = new R();
+        S.rec = rec;
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        rec.onresult = function (e) {
+          if (S.token !== tok) return;
+          var said = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim().replace(/[.!?]+$/, '');
+          if (said) recordAnswer(said, true);
+        };
+        rec.onerror = function () {
+          if (S.token !== tok) return;
+          stopQuizVoice();
+          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
+          if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
+        };
+        rec.onend = function () {
+          if (S.token !== tok) return;
+          stopQuizVoice();
+          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
+          if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
+        };
+        rec.start();
+        return;
+      } catch (e) {}
+    }
+
+    if (window.voice && window.voice.start) {
+      window.voice.start(8, { hint: [cur.en] }).then(function (r) {
+        if (S.token !== tok) return;
+        var said = (r && r.transcript || '').trim().replace(/[.!?]+$/, '');
+        try { window.voice.stop(true); } catch (e2) {}
+        if (said) recordAnswer(said, true);
+        else {
+          stopQuizVoice();
+          if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
+          if ($('ovStatus')) $('ovStatus').textContent = '다시 한 번 또렷하게 말해 보세요';
+        }
+      }).catch(function () {
+        if (S.token !== tok) return;
+        stopQuizVoice();
+        if ($('ovListenBtn')) $('ovListenBtn').classList.remove('on');
+        if ($('ovStatus')) $('ovStatus').textContent = '마이크를 눌러 다시 시도하세요';
+      });
+      return;
+    }
+
+    stopQuizVoice();
+    if (btn) btn.classList.remove('on');
+    showToast('음성인식을 사용할 수 없는 환경이에요');
+  }
+
+  function speakEn(text) {
+    if (!text) return;
+    if (window.ttsSpeak) {
+      try { window.ttsSpeak(text); return; } catch (e) {}
+    }
+    if (window.speechSynthesis) {
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        window.speechSynthesis.speak(u);
+      } catch (e2) {}
+    }
+  }
+
+  function leaveQuiz() {
+    clearQuizTimer();
+    stopQuizVoice();
+    if (S.source === 'list') renderList(S.onlySaved);
+    else renderHome();
+  }
+
+  function exitToOctc() {
+    clearQuizTimer();
+    stopQuizVoice();
+    S.view = 'home';
+    syncQuizShellClass();
+    if (window.renderLearnHub) { try { window.renderLearnHub(); } catch (e) {} }
+    if (window.navScreen) window.navScreen('sc-learn');
+  }
+
+  function submitTyping() {
+    var inp = $('ovInput');
+    if (!inp) return;
+    var v = inp.value.trim();
+    if (!v) return;
+    recordAnswer(v, false);
+    var nextInp = $('ovInput');
+    if (nextInp && window.matchMedia && matchMedia('(pointer:fine)').matches) nextInp.focus();
+  }
+
+  function onClick(e) {
+    var b = e.target.closest('button[data-ov]');
+    if (!b || !root.contains(b)) return;
+    var act = b.dataset.ov;
+    if (act === 'exit') { exitToOctc(); return; }
+    if (act === 'home') { renderHome(); return; }
+    if (act === 'dday') {
+      if (window.openDdayFlip) {
+        try {
+          window.openDdayFlip(function () {
+            var sp = $('ovDday');
+            if (sp) sp.textContent = currentDdayLabel();
+          });
+          return;
+        } catch (err) {}
+      }
+      var di = $('ovDateIn');
+      if (di) {
+        if (di.showPicker) { try { di.showPicker(); return; } catch (err2) {} }
+        di.click();
+      }
+      return;
+    }
+    if (act === 'tab') {
+      S.tab = +b.dataset.tab || 0;
+      renderHome();
+      return;
+    }
+    if (act === 'deck') {
+      S.deckIdx = +b.dataset.idx || 0;
+      renderList(false);
+      return;
+    }
+    if (act === 'saved') {
+      if (!saved.size) { showToast('저장한 단어가 없어요'); return; }
+      renderList(true);
+      return;
+    }
+    if (act === 'hide') {
+      S.hideKo = !S.hideKo;
+      renderList(S.onlySaved);
+      return;
+    }
+    if (act === 'say') {
+      speakEn(b.dataset.en || '');
+      return;
+    }
+    if (act === 'keep') {
+      var id = b.dataset.id;
+      if (!id) return;
+      if (saved.has(id)) saved.delete(id); else saved.add(id);
+      persistSaved();
+      if (S.view === 'list' && S.onlySaved) {
+        if (!saved.size) renderHome();
+        else renderList(true);
+        return;
+      }
+      var isKept = saved.has(id);
+      b.classList.toggle('kept', isKept);
+      b.innerHTML = ic('save', 19, isKept ? 'currentColor' : 'none');
+      return;
+    }
+    if (act === 'start') {
+      startQuiz(+b.dataset.mode || 0, b.dataset.rand === '1');
+      return;
+    }
+    if (act === 'leave') { leaveQuiz(); return; }
+    if (act === 'pause') {
+      stopQuizVoice();
+      S.paused = true;
+      if (!root.querySelector('.ov-pause')) {
+        root.insertAdjacentHTML('beforeend',
+          '<div class="ov-pause" id="ovPauseOverlay">'
+          + '<h2>잠시 멈췄어요</h2>'
+          + '<button type="button" class="ov-mainbtn" data-ov="resume">계속하기</button>'
+          + '<button type="button" data-ov="leave">시험 종료</button>'
+          + '</div>');
+      }
+      return;
+    }
+    if (act === 'resume') {
+      S.paused = false;
+      var ov = $('ovPauseOverlay');
+      if (ov) ov.remove();
+      return;
+    }
+    if (act === 'listen') { startListening(); return; }
+    if (act === 'skip') { recordAnswer('건너뜀', false); return; }
+    if (act === 'key') {
+      var inp = $('ovInput');
+      if (!inp) return;
+      var k = b.dataset.k || '';
+      inp.value = (k === 'bs') ? inp.value.slice(0, -1) : (inp.value + k);
+      return;
+    }
+    if (act === 'submit') { submitTyping(); return; }
+  }
+
+  function onKeydown(e) {
+    if (e.target && e.target.id === 'ovInput' && e.key === 'Enter') {
+      e.preventDefault();
+      submitTyping();
+    }
+  }
+
+  function onChange(e) {
+    if (e.target && e.target.id === 'ovDateIn' && e.target.value) {
+      var val = e.target.value;
+      try { if (window.dday && window.dday.set) window.dday.set(val); } catch (err) {}
+      var sp = $('ovDday');
+      if (sp) sp.textContent = val;
+    }
+  }
+
+  /* 토스 단어장 오픈 시에는 기존 토스 뷰 복원 */
+  var origTossVoc = window.renderTossVoc;
+  if (typeof origTossVoc === 'function') {
+    window.renderTossVoc = function () {
+      var sc = $('sc-tvoc');
+      if (sc) sc.classList.remove('ovoc-on');
+      if (root) root.hidden = true;
+      document.documentElement.classList.remove('ovoc-quiz');
+      return origTossVoc.apply(this, arguments);
+    };
+  }
+
+  /* 기기 뒤로가기(#tvBack 위임 연동) */
+  var tvBackBtn = $('tvBack');
+  if (tvBackBtn) {
+    tvBackBtn.addEventListener('click', function (e) {
+      var sc = $('sc-tvoc');
+      if (sc && sc.classList.contains('ovoc-on')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (S.view === 'quiz') { leaveQuiz(); return; }
+        if (S.view === 'list') { renderHome(); return; }
+        exitToOctc();
+      }
+    }, true);
+  }
+
+  document.addEventListener('opic:nav', function (e) {
+    var id = e && e.detail && e.detail.id;
+    if (id && id !== 'sc-tvoc') {
+      clearQuizTimer();
+      stopQuizVoice();
+      document.documentElement.classList.remove('ovoc-quiz');
+    }
+  });
+
+  window.openOpicVoc = function () {
+    var sc = $('sc-tvoc');
+    if (!sc) return;
+    ensureRoot();
+    sc.classList.add('ovoc-on');
+    root.hidden = false;
+    S.tab = 0;
+    renderHome();
+    if (window.navScreen) window.navScreen('sc-tvoc');
+  };
+  window.OPIC_VOC_DECKS = DECKS;
+})();
+
 /* ===== 93c_book.js ===== */
 /* ===== 3D 책 (교재 표지 · 2026-11-07) =====
    사용자가 만든 책 목업(ocan-books-final/opic-3d.html · tos-3d.html)의 책을 앱 부품으로 옮긴 것. 표지 디자인은 그대로(토스 정면은 오타 정정본). 2026-11-07: 앞표지 오달이 정수리만 살짝 넓고 납작하게(호빵) 눌렀다.
@@ -32310,6 +33195,19 @@ window.OCV_ART = {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + SH[id] + '</svg>';
   }
 
+  /* 사진9 공식 오픽단어장 진입 아이콘: 상단 3링 스프링 노트 + 가로 구분선 + 본문 3줄 + 우하단 대각선 연필 (블랙 라인아트) */
+  var VOC_NOTE_SVG = '<svg class="ocv-voc-ic" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
+    + '<rect x="16" y="16" width="60" height="72" rx="8" stroke="currentColor" stroke-width="4.8"/>'
+    + '<path d="M16 30.5H76" stroke="currentColor" stroke-width="4.8"/>'
+    + '<path d="M31 9.5V22M46 9.5V22M61 9.5V22" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"/>'
+    + '<path d="M31 45.5H61M31 59H61M31 72.5H54" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/>'
+    + '<g transform="translate(50.5 79.5) rotate(-43)">'
+    +   '<path d="M0 0L11.5 -5.6H48.5A2 2 0 0 1 50.5 -3.6V3.6A2 2 0 0 1 48.5 5.6H11.5Z" fill="var(--ocv-card,#FFFFFF)" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    +   '<path d="M0 0L5.2 -2.5V2.5Z" fill="currentColor"/>'
+    +   '<path d="M11.5 -5.2V5.2M42.2 -5.2V5.2" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>'
+    + '</g>'
+    + '</svg>';
+
   /* 사진1 시안(OCTC-streak.html) 우상단 연속 학습 배지의 라임 반짝 마스코트 원본 SVG (이모지 0건) */
   var STREAK_MASCOT_SVG = '<svg class="ocv-mascot" viewBox="0 0 42 40" width="28" height="27" style="fill:none;stroke:none" aria-hidden="true">'
     + '<defs><linearGradient id="ocvFlGrad" x2=".2" y2="1"><stop stop-color="#ffffbc"/><stop offset="1" stop-color="#aae76c"/></linearGradient></defs>'
@@ -32338,7 +33236,8 @@ window.OCV_ART = {
     '최종 점검과 졸업 세리머니'
   ];
 
-  var CARD_ILL = {"exp":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-44) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(43) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF9672\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#A6DFFF\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#72C6F7\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#FFBE43\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#FF982E\"/><g transform=\"translate(117 48) scale(1.04)\"><rect x=\"0\" y=\"0\" width=\"135\" height=\"82\" rx=\"24\" fill=\"#00366C\"/><path d=\"M22 75L15 105L51 77Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"39\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"68\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"97\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/></g><g transform=\"translate(261 80) scale(0.81)\"><rect x=\"0\" y=\"0\" width=\"135\" height=\"82\" rx=\"24\" fill=\"#FF5942\"/><path d=\"M88 75L118 104L113 74Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"39\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"68\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"97\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/></g><path d=\"M92 174Q168 153 240 185Q305 152 389 174V311Q308 295 240 322Q178 297 92 311Z\" fill=\"#002653\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"\"><path d=\"M100 160Q166 135 240 177V314Q171 284 100 300Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M100 160Q166 135 240 177V301Q174 266 100 284Z\" fill=\"#FFF0D0\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M119 180q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 196q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 212q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 228q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 244q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 260q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/></g><g transform=\"translate(480 0) scale(-1 1)\"><path d=\"M100 160Q166 135 240 177V314Q171 284 100 300Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M100 160Q166 135 240 177V301Q174 266 100 284Z\" fill=\"#FFF0D0\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M119 180q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 196q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 212q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 228q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 244q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 260q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/></g><path d=\"M146 220L175 220V305L161 293L146 305Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(342 348) rotate(29) scale(0.74)\"><rect x=\"-16\" y=\"-232\" width=\"32\" height=\"199\" rx=\"6\" fill=\"#FF5942\"/><path d=\"M-16 -33V-214H-4V-33Z\" fill=\"#DE3F28\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-4 -33V-212H8V-33Z\" fill=\"#FF982E\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-16 -33H16L0 7Z\" fill=\"#FFE4AB\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-5 -6H5L0 7Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"-16\" y=\"-216\" width=\"32\" height=\"15\" rx=\"0\" fill=\"#FFF0D0\"/><rect x=\"-16\" y=\"-202\" width=\"32\" height=\"5\" rx=\"0\" fill=\"#00366C\"/></g><g transform=\"translate(103 118) scale(0.85)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#FF982E\" stroke=\"none\" stroke-width=\"0\"/></g><g transform=\"translate(373 142) scale(0.74)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","focus":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-57) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(46) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FFF0D0\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF9672\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(65 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#A6DFFF\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#72C6F7\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#FFBE43\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#FF982E\"/><circle cx=\"223\" cy=\"192\" r=\"128\" fill=\"#002653\"/><circle cx=\"215\" cy=\"182\" r=\"127\" fill=\"#00366C\"/><circle cx=\"215\" cy=\"182\" r=\"113\" fill=\"#FFF0D0\"/><circle cx=\"215\" cy=\"182\" r=\"90\" fill=\"#FF5942\"/><circle cx=\"215\" cy=\"182\" r=\"65\" fill=\"#FFF0D0\"/><circle cx=\"215\" cy=\"182\" r=\"42\" fill=\"#FF5942\"/><circle cx=\"215\" cy=\"182\" r=\"19\" fill=\"#FFF0D0\"/><path d=\"M216 184L368 68\" fill=\"none\" stroke=\"#002653\" stroke-width=\"12\"/><path d=\"M216 181L368 65\" fill=\"none\" stroke=\"#FFBE43\" stroke-width=\"7\"/><path d=\"M320 98L328 57L379 18L372 60L414 63L363 103Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M320 98L372 60L414 63L363 103Z\" fill=\"#DE3F28\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(95 190) rotate(-12)\"><rect x=\"3\" y=\"7\" width=\"97\" height=\"127\" rx=\"10\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"97\" height=\"127\" rx=\"10\" fill=\"#A6DFFF\"/><path d=\"M63 0H87Q97 0 97 10V33Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M29 44C30 20 69 22 69 44C69 60 48 58 48 76\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"10\"/><circle cx=\"48\" cy=\"95\" r=\"6\" fill=\"#00366C\"/></g><g transform=\"translate(357 219) scale(1.2)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/></g><g transform=\"translate(320 300) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","wrong":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-39) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(49) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF9672\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#A6DFFF\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#72C6F7\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#FFBE43\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#FF982E\"/><g transform=\"translate(131 58) rotate(-6 99 122)\"><rect x=\"8\" y=\"8\" width=\"200\" height=\"248\" rx=\"17\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"200\" height=\"248\" rx=\"17\" fill=\"#00366C\"/><rect x=\"12\" y=\"14\" width=\"176\" height=\"220\" rx=\"10\" fill=\"#FFF0D0\"/><rect x=\"71\" y=\"-9\" width=\"58\" height=\"34\" rx=\"14\" fill=\"#FF982E\"/><rect x=\"49\" y=\"5\" width=\"102\" height=\"30\" rx=\"8\" fill=\"#FFBE43\"/><circle cx=\"100\" cy=\"4\" r=\"6\" fill=\"#00366C\"/><g transform=\"translate(32 60)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#A6DFFF\"/><path d=\"M6 14L12 20L23 8\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#72C6F7\"/></g><g transform=\"translate(32 114)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#FFD7C6\"/><path d=\"M8 8L21 21M21 8L8 21\" fill=\"none\" stroke=\"#DE3F28\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#72C6F7\"/></g><g transform=\"translate(32 168)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#A6DFFF\"/><path d=\"M6 14L12 20L23 8\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#72C6F7\"/></g></g><g transform=\"translate(305 341) rotate(26) scale(0.87)\"><rect x=\"-16\" y=\"-232\" width=\"32\" height=\"199\" rx=\"6\" fill=\"#FF5942\"/><path d=\"M-16 -33V-214H-4V-33Z\" fill=\"#DE3F28\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-4 -33V-212H8V-33Z\" fill=\"#FF982E\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-16 -33H16L0 7Z\" fill=\"#FFE4AB\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-5 -6H5L0 7Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"-16\" y=\"-216\" width=\"32\" height=\"15\" rx=\"0\" fill=\"#FFF0D0\"/><rect x=\"-16\" y=\"-202\" width=\"32\" height=\"5\" rx=\"0\" fill=\"#00366C\"/></g><circle cx=\"111\" cy=\"246\" r=\"54\" fill=\"#DE3F28\"/><circle cx=\"111\" cy=\"240\" r=\"54\" fill=\"#FF5942\"/><path d=\"M92 221L130 259M130 221L92 259\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"13\"/><g transform=\"translate(355 92) scale(1)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","custom":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-48) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(52) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FFF0D0\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF9672\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(65 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#A6DFFF\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#72C6F7\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#FFBE43\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#FF982E\"/><g transform=\"translate(120 86) rotate(-11)\"><rect x=\"4\" y=\"6\" width=\"145\" height=\"194\" rx=\"10\" fill=\"#00366C\"/><rect x=\"0\" y=\"0\" width=\"145\" height=\"194\" rx=\"9\" fill=\"#FFF0D0\"/><rect x=\"18\" y=\"19\" width=\"65\" height=\"9\" rx=\"4\" fill=\"#FF5942\"/><rect x=\"18\" y=\"44\" width=\"105\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"62\" width=\"95\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"80\" width=\"108\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"98\" width=\"74\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"116\" width=\"107\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"134\" width=\"88\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"152\" width=\"56\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/></g><g transform=\"translate(286 178) rotate(10)\"><path d=\"M0 49V127M-51 127H51\" fill=\"none\" stroke=\"#002653\" stroke-width=\"16\"/><path d=\"M-65 1V16A65 65 0 0 0 65 16V1\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"13\"/><rect x=\"-48\" y=\"-118\" width=\"96\" height=\"179\" rx=\"48\" fill=\"#002653\"/><rect x=\"-48\" y=\"-118\" width=\"96\" height=\"122\" rx=\"47\" fill=\"#FFBE43\"/><path d=\"M0 -118A48 48 0 0 1 48 -70V-44A48 48 0 0 1 0 4Z\" fill=\"#FF982E\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-45 -74h21 M45 -74h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -56h21 M45 -56h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -38h21 M45 -38h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -20h21 M45 -20h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><circle cx=\"0\" cy=\"27\" r=\"9\" fill=\"#FF5942\"/><circle cx=\"0\" cy=\"27\" r=\"4\" fill=\"#FFF0D0\"/></g><g transform=\"translate(71 247) rotate(-5)\"><rect x=\"0\" y=\"0\" width=\"132\" height=\"67\" rx=\"17\" fill=\"#FF5942\"/><g transform=\"translate(21 33) scale(0.8)\"><rect x=\"0\" y=\"-6\" width=\"7\" height=\"12\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"13\" y=\"-14\" width=\"7\" height=\"28\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"26\" y=\"-26.5\" width=\"7\" height=\"53\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"39\" y=\"-17\" width=\"7\" height=\"34\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"52\" y=\"-34\" width=\"7\" height=\"68\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"65\" y=\"-21\" width=\"7\" height=\"42\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"78\" y=\"-11.5\" width=\"7\" height=\"23\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"91\" y=\"-19\" width=\"7\" height=\"38\" rx=\"3.5\" fill=\"#FFFFFF\"/><rect x=\"104\" y=\"-7\" width=\"7\" height=\"14\" rx=\"3.5\" fill=\"#FFFFFF\"/></g></g><g transform=\"translate(367 63) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#FF982E\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","listen":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-53) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(55) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#72C6F7\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#A6DFFF\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF9672\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#FFBE43\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#FF982E\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#A6DFFF\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#A6DFFF\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#72C6F7\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#FFBE43\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#FF982E\"/><path d=\"M104 218V170A136 136 0 0 1 376 170V218\" fill=\"none\" stroke=\"#002653\" stroke-width=\"24\"/><path d=\"M104 174V166A136 136 0 0 1 376 166V174\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"19\"/><path d=\"M133 95Q239 -29 347 95\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"9\"/><g transform=\"\"><g transform=\"rotate(-12 120 222)\"><rect x=\"72\" y=\"166\" width=\"71\" height=\"113\" rx=\"34\" fill=\"#FF982E\"/><rect x=\"72\" y=\"177\" width=\"38\" height=\"91\" rx=\"19\" fill=\"#FFBE43\"/><rect x=\"109\" y=\"155\" width=\"51\" height=\"136\" rx=\"22\" fill=\"#002653\"/><rect x=\"129\" y=\"158\" width=\"31\" height=\"130\" rx=\"14\" fill=\"#00366C\"/><rect x=\"145\" y=\"173\" width=\"6\" height=\"94\" rx=\"3\" fill=\"#568FCC\"/></g></g><g transform=\"translate(480 0) scale(-1 1)\"><g transform=\"rotate(-12 120 222)\"><rect x=\"72\" y=\"166\" width=\"71\" height=\"113\" rx=\"34\" fill=\"#FF982E\"/><rect x=\"72\" y=\"177\" width=\"38\" height=\"91\" rx=\"19\" fill=\"#FFBE43\"/><rect x=\"109\" y=\"155\" width=\"51\" height=\"136\" rx=\"22\" fill=\"#002653\"/><rect x=\"129\" y=\"158\" width=\"31\" height=\"130\" rx=\"14\" fill=\"#00366C\"/><rect x=\"145\" y=\"173\" width=\"6\" height=\"94\" rx=\"3\" fill=\"#568FCC\"/></g></g><circle cx=\"240\" cy=\"189\" r=\"71\" fill=\"#FFF0D0\"/><g transform=\"translate(184 188) scale(1)\"><rect x=\"0\" y=\"-6\" width=\"7\" height=\"12\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"13\" y=\"-14\" width=\"7\" height=\"28\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"26\" y=\"-26.5\" width=\"7\" height=\"53\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"39\" y=\"-17\" width=\"7\" height=\"34\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"52\" y=\"-34\" width=\"7\" height=\"68\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"65\" y=\"-21\" width=\"7\" height=\"42\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"78\" y=\"-11.5\" width=\"7\" height=\"23\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"91\" y=\"-19\" width=\"7\" height=\"38\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"104\" y=\"-7\" width=\"7\" height=\"14\" rx=\"3.5\" fill=\"#00366C\"/></g><g transform=\"translate(143 274)\"><rect x=\"0\" y=\"5\" width=\"194\" height=\"52\" rx=\"26\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"194\" height=\"52\" rx=\"26\" fill=\"#00366C\"/><path d=\"M23 15L23 37L41 26Z\" fill=\"#FFFFFF\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"56\" y=\"23\" width=\"116\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"56\" y=\"23\" width=\"66\" height=\"6\" rx=\"3\" fill=\"#FFBE43\"/><circle cx=\"122\" cy=\"26\" r=\"8\" fill=\"#FFBE43\"/></g><g transform=\"translate(353 120) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#FF5942\" stroke=\"none\" stroke-width=\"0\"/></g></svg>"};
+  /* 사진8: '필요한 훈련을 해보세요' 5종 전체 그래픽 남색(#002653/#00366C) + 라임(#AAE76C/#C8F086/#85CE40/#F6FCE9) 계열 통일 */
+  var CARD_ILL = {"exp":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-44) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(43) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DDF7B2\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#DCEBFA\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#8BB4DC\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#AAE76C\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#85CE40\"/><g transform=\"translate(117 48) scale(1.04)\"><rect x=\"0\" y=\"0\" width=\"135\" height=\"82\" rx=\"24\" fill=\"#00366C\"/><path d=\"M22 75L15 105L51 77Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"39\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"68\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/><circle cx=\"97\" cy=\"42\" r=\"7.8\" fill=\"#FFFFFF\"/></g><g transform=\"translate(261 80) scale(0.81)\"><rect x=\"0\" y=\"0\" width=\"135\" height=\"82\" rx=\"24\" fill=\"#AAE76C\"/><path d=\"M88 75L118 104L113 74Z\" fill=\"#AAE76C\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"39\" cy=\"42\" r=\"7.8\" fill=\"#002653\"/><circle cx=\"68\" cy=\"42\" r=\"7.8\" fill=\"#002653\"/><circle cx=\"97\" cy=\"42\" r=\"7.8\" fill=\"#002653\"/></g><path d=\"M92 174Q168 153 240 185Q305 152 389 174V311Q308 295 240 322Q178 297 92 311Z\" fill=\"#002653\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"\"><path d=\"M100 160Q166 135 240 177V314Q171 284 100 300Z\" fill=\"#B8EC78\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M100 160Q166 135 240 177V301Q174 266 100 284Z\" fill=\"#F6FCE9\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M119 180q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 196q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 212q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 228q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 244q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 260q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/></g><g transform=\"translate(480 0) scale(-1 1)\"><path d=\"M100 160Q166 135 240 177V314Q171 284 100 300Z\" fill=\"#B8EC78\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M100 160Q166 135 240 177V301Q174 266 100 284Z\" fill=\"#F6FCE9\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M119 180q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 196q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 212q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 228q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 244q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/><path d=\"M119 260q49 -10 99 12\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"2.8\"/></g><path d=\"M146 220L175 220V305L161 293L146 305Z\" fill=\"#8FD94A\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(342 348) rotate(29) scale(0.74)\"><rect x=\"-16\" y=\"-232\" width=\"32\" height=\"199\" rx=\"6\" fill=\"#AAE76C\"/><path d=\"M-16 -33V-214H-4V-33Z\" fill=\"#7AC53B\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-4 -33V-212H8V-33Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-16 -33H16L0 7Z\" fill=\"#EAF7CB\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-5 -6H5L0 7Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"-16\" y=\"-216\" width=\"32\" height=\"15\" rx=\"0\" fill=\"#F6FCE9\"/><rect x=\"-16\" y=\"-202\" width=\"32\" height=\"5\" rx=\"0\" fill=\"#00366C\"/></g><g transform=\"translate(103 118) scale(0.85)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#85CE40\" stroke=\"none\" stroke-width=\"0\"/></g><g transform=\"translate(373 142) scale(0.74)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","focus":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-57) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(46) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#F6FCE9\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DDF7B2\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(65 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#DCEBFA\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#8BB4DC\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#AAE76C\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#85CE40\"/><circle cx=\"223\" cy=\"192\" r=\"128\" fill=\"#002653\"/><circle cx=\"215\" cy=\"182\" r=\"127\" fill=\"#00366C\"/><circle cx=\"215\" cy=\"182\" r=\"113\" fill=\"#F6FCE9\"/><circle cx=\"215\" cy=\"182\" r=\"90\" fill=\"#9DE35A\"/><circle cx=\"215\" cy=\"182\" r=\"65\" fill=\"#F6FCE9\"/><circle cx=\"215\" cy=\"182\" r=\"42\" fill=\"#9DE35A\"/><circle cx=\"215\" cy=\"182\" r=\"19\" fill=\"#F6FCE9\"/><path d=\"M216 184L368 68\" fill=\"none\" stroke=\"#002653\" stroke-width=\"12\"/><path d=\"M216 181L368 65\" fill=\"none\" stroke=\"#D4F49A\" stroke-width=\"7\"/><path d=\"M320 98L328 57L379 18L372 60L414 63L363 103Z\" fill=\"#AAE76C\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M320 98L372 60L414 63L363 103Z\" fill=\"#77C237\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(95 190) rotate(-12)\"><rect x=\"3\" y=\"7\" width=\"97\" height=\"127\" rx=\"10\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"97\" height=\"127\" rx=\"10\" fill=\"#DCEBFA\"/><path d=\"M63 0H87Q97 0 97 10V33Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M29 44C30 20 69 22 69 44C69 60 48 58 48 76\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"10\"/><circle cx=\"48\" cy=\"95\" r=\"6\" fill=\"#00366C\"/></g><g transform=\"translate(357 219) scale(1.2)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/></g><g transform=\"translate(320 300) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","wrong":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-39) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(49) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DDF7B2\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#DCEBFA\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#8BB4DC\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#AAE76C\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#85CE40\"/><g transform=\"translate(131 58) rotate(-6 99 122)\"><rect x=\"8\" y=\"8\" width=\"200\" height=\"248\" rx=\"17\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"200\" height=\"248\" rx=\"17\" fill=\"#00366C\"/><rect x=\"12\" y=\"14\" width=\"176\" height=\"220\" rx=\"10\" fill=\"#F6FCE9\"/><rect x=\"71\" y=\"-9\" width=\"58\" height=\"34\" rx=\"14\" fill=\"#7AC53B\"/><rect x=\"49\" y=\"5\" width=\"102\" height=\"30\" rx=\"8\" fill=\"#AAE76C\"/><circle cx=\"100\" cy=\"4\" r=\"6\" fill=\"#00366C\"/><g transform=\"translate(32 60)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#DCEBFA\"/><path d=\"M6 14L12 20L23 8\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#8BB4DC\"/></g><g transform=\"translate(32 114)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#DDF6AD\"/><path d=\"M8 8L21 21M21 8L8 21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#8BB4DC\"/></g><g transform=\"translate(32 168)\"><rect x=\"0\" y=\"0\" width=\"29\" height=\"29\" rx=\"6\" fill=\"#DCEBFA\"/><path d=\"M6 14L12 20L23 8\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"4\"/><rect x=\"42\" y=\"3\" width=\"90\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"42\" y=\"18\" width=\"66\" height=\"5\" rx=\"2.5\" fill=\"#8BB4DC\"/></g></g><g transform=\"translate(305 341) rotate(26) scale(0.87)\"><rect x=\"-16\" y=\"-232\" width=\"32\" height=\"199\" rx=\"6\" fill=\"#AAE76C\"/><path d=\"M-16 -33V-214H-4V-33Z\" fill=\"#7AC53B\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-4 -33V-212H8V-33Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-16 -33H16L0 7Z\" fill=\"#EAF7CB\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-5 -6H5L0 7Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"-16\" y=\"-216\" width=\"32\" height=\"15\" rx=\"0\" fill=\"#F6FCE9\"/><rect x=\"-16\" y=\"-202\" width=\"32\" height=\"5\" rx=\"0\" fill=\"#00366C\"/></g><circle cx=\"111\" cy=\"246\" r=\"54\" fill=\"#77C237\"/><circle cx=\"111\" cy=\"240\" r=\"54\" fill=\"#AAE76C\"/><path d=\"M92 221L130 259M130 221L92 259\" fill=\"none\" stroke=\"#002653\" stroke-width=\"13\"/><g transform=\"translate(355 92) scale(1)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#00366C\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","custom":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-48) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(52) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#F6FCE9\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DDF7B2\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(65 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#DCEBFA\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#8BB4DC\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#AAE76C\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#85CE40\"/><g transform=\"translate(120 86) rotate(-11)\"><rect x=\"4\" y=\"6\" width=\"145\" height=\"194\" rx=\"10\" fill=\"#00366C\"/><rect x=\"0\" y=\"0\" width=\"145\" height=\"194\" rx=\"9\" fill=\"#F6FCE9\"/><rect x=\"18\" y=\"19\" width=\"65\" height=\"9\" rx=\"4\" fill=\"#8FD94A\"/><rect x=\"18\" y=\"44\" width=\"105\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"62\" width=\"95\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"80\" width=\"108\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"98\" width=\"74\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"116\" width=\"107\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"134\" width=\"88\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/><rect x=\"18\" y=\"152\" width=\"56\" height=\"5\" rx=\"2.5\" fill=\"#568FCC\"/></g><g transform=\"translate(286 178) rotate(10)\"><path d=\"M0 49V127M-51 127H51\" fill=\"none\" stroke=\"#002653\" stroke-width=\"16\"/><path d=\"M-65 1V16A65 65 0 0 0 65 16V1\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"13\"/><rect x=\"-48\" y=\"-118\" width=\"96\" height=\"179\" rx=\"48\" fill=\"#002653\"/><rect x=\"-48\" y=\"-118\" width=\"96\" height=\"122\" rx=\"47\" fill=\"#C4EE80\"/><path d=\"M0 -118A48 48 0 0 1 48 -70V-44A48 48 0 0 1 0 4Z\" fill=\"#9BE258\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M-45 -74h21 M45 -74h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -56h21 M45 -56h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -38h21 M45 -38h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><path d=\"M-45 -20h21 M45 -20h-21\" fill=\"none\" stroke=\"#002653\" stroke-width=\"6\"/><circle cx=\"0\" cy=\"27\" r=\"9\" fill=\"#AAE76C\"/><circle cx=\"0\" cy=\"27\" r=\"4\" fill=\"#F6FCE9\"/></g><g transform=\"translate(71 247) rotate(-5)\"><rect x=\"0\" y=\"0\" width=\"132\" height=\"67\" rx=\"17\" fill=\"#AAE76C\"/><g transform=\"translate(21 33) scale(0.8)\"><rect x=\"0\" y=\"-6\" width=\"7\" height=\"12\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"13\" y=\"-14\" width=\"7\" height=\"28\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"26\" y=\"-26.5\" width=\"7\" height=\"53\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"39\" y=\"-17\" width=\"7\" height=\"34\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"52\" y=\"-34\" width=\"7\" height=\"68\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"65\" y=\"-21\" width=\"7\" height=\"42\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"78\" y=\"-11.5\" width=\"7\" height=\"23\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"91\" y=\"-19\" width=\"7\" height=\"38\" rx=\"3.5\" fill=\"#002653\"/><rect x=\"104\" y=\"-7\" width=\"7\" height=\"14\" rx=\"3.5\" fill=\"#002653\"/></g></g><g transform=\"translate(367 63) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#85CE40\" stroke=\"none\" stroke-width=\"0\"/></g></svg>","listen":"<svg class=\"ocv-cill\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 380\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80 261C27 221 68 176 111 157S127 60 204 67S307 106 368 110S467 186 416 241S335 302 260 289S118 307 80 261\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/><g transform=\"translate(199 262) rotate(-53) scale(0.88)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(303 261) rotate(55) scale(0.87)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#8BB4DC\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DCEBFA\" stroke-width=\"2\"/></g><g transform=\"translate(181 284) rotate(-80) scale(0.69)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#9DE35A\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#DDF7B2\" stroke-width=\"2\"/></g><g transform=\"translate(310 280) rotate(81) scale(0.64)\"><path d=\"M0 0C-58 -39 -75 -84 -58 -92C-45 -99 -26 -77 -30 -96C-35 -120 -64 -149 -43 -159C-26 -168 -13 -138 -12 -155C-11 -176 -15 -213 8 -214C32 -211 15 -156 33 -163C61 -180 71 -151 38 -112C19 -86 44 -104 55 -98C82 -80 35 -21 0 0Z\" fill=\"#C8F086\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M0 -1L5 -209M2 -55L-49 -85M3 -86L49 -148M4 -112L-34 -151\" fill=\"none\" stroke=\"#85CE40\" stroke-width=\"2\"/></g><g transform=\"translate(323 66)\"><path d=\"M0 0Q4 -18 21 -14Q37 -42 60 -18Q80 -21 84 0Z\" fill=\"#DCEBFA\" stroke=\"none\" stroke-width=\"0\"/></g><circle cx=\"49\" cy=\"146\" r=\"7\" fill=\"#DCEBFA\"/><circle cx=\"65\" cy=\"125\" r=\"4\" fill=\"#8BB4DC\"/><circle cx=\"422\" cy=\"96\" r=\"6\" fill=\"#AAE76C\"/><circle cx=\"435\" cy=\"112\" r=\"3\" fill=\"#85CE40\"/><path d=\"M104 218V170A136 136 0 0 1 376 170V218\" fill=\"none\" stroke=\"#002653\" stroke-width=\"24\"/><path d=\"M104 174V166A136 136 0 0 1 376 166V174\" fill=\"none\" stroke=\"#00366C\" stroke-width=\"19\"/><path d=\"M133 95Q239 -29 347 95\" fill=\"none\" stroke=\"#568FCC\" stroke-width=\"9\"/><g transform=\"\"><g transform=\"rotate(-12 120 222)\"><rect x=\"72\" y=\"166\" width=\"71\" height=\"113\" rx=\"34\" fill=\"#85CE40\"/><rect x=\"72\" y=\"177\" width=\"38\" height=\"91\" rx=\"19\" fill=\"#C4EE80\"/><rect x=\"109\" y=\"155\" width=\"51\" height=\"136\" rx=\"22\" fill=\"#002653\"/><rect x=\"129\" y=\"158\" width=\"31\" height=\"130\" rx=\"14\" fill=\"#00366C\"/><rect x=\"145\" y=\"173\" width=\"6\" height=\"94\" rx=\"3\" fill=\"#568FCC\"/></g></g><g transform=\"translate(480 0) scale(-1 1)\"><g transform=\"rotate(-12 120 222)\"><rect x=\"72\" y=\"166\" width=\"71\" height=\"113\" rx=\"34\" fill=\"#85CE40\"/><rect x=\"72\" y=\"177\" width=\"38\" height=\"91\" rx=\"19\" fill=\"#C4EE80\"/><rect x=\"109\" y=\"155\" width=\"51\" height=\"136\" rx=\"22\" fill=\"#002653\"/><rect x=\"129\" y=\"158\" width=\"31\" height=\"130\" rx=\"14\" fill=\"#00366C\"/><rect x=\"145\" y=\"173\" width=\"6\" height=\"94\" rx=\"3\" fill=\"#568FCC\"/></g></g><circle cx=\"240\" cy=\"189\" r=\"71\" fill=\"#F2FBD9\"/><g transform=\"translate(184 188) scale(1)\"><rect x=\"0\" y=\"-6\" width=\"7\" height=\"12\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"13\" y=\"-14\" width=\"7\" height=\"28\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"26\" y=\"-26.5\" width=\"7\" height=\"53\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"39\" y=\"-17\" width=\"7\" height=\"34\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"52\" y=\"-34\" width=\"7\" height=\"68\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"65\" y=\"-21\" width=\"7\" height=\"42\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"78\" y=\"-11.5\" width=\"7\" height=\"23\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"91\" y=\"-19\" width=\"7\" height=\"38\" rx=\"3.5\" fill=\"#00366C\"/><rect x=\"104\" y=\"-7\" width=\"7\" height=\"14\" rx=\"3.5\" fill=\"#00366C\"/></g><g transform=\"translate(143 274)\"><rect x=\"0\" y=\"5\" width=\"194\" height=\"52\" rx=\"26\" fill=\"#002653\"/><rect x=\"0\" y=\"0\" width=\"194\" height=\"52\" rx=\"26\" fill=\"#00366C\"/><path d=\"M23 15L23 37L41 26Z\" fill=\"#FFFFFF\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"56\" y=\"23\" width=\"116\" height=\"6\" rx=\"3\" fill=\"#568FCC\"/><rect x=\"56\" y=\"23\" width=\"66\" height=\"6\" rx=\"3\" fill=\"#AAE76C\"/><circle cx=\"122\" cy=\"26\" r=\"8\" fill=\"#AAE76C\"/></g><g transform=\"translate(353 120) scale(0.8)\"><path d=\"M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18Z\" fill=\"#85CE40\" stroke=\"none\" stroke-width=\"0\"/></g></svg>"};
 
   var CARDS = [
     { id: 'lc-exp', t: '오픽 필수표현', dHtml: '주제별 핵심 문장을<br>소리 내어 익혀요', ill: 'exp', pre: '학습 진도 ', suf: '%' },
@@ -32406,12 +33305,16 @@ window.OCV_ART = {
     root.innerHTML = '<header class="ocv-hd">'
       +   '<h1 class="octt" aria-label="OC Training Center"><span class="octt-main"><b>OC</b> <b>T</b>raining <b>C</b>enter</span><small class="ocv-pc-sub">오캔스픽 실전 스피킹 훈련소</small></h1>'
       +   '<div class="ocv-hd-r">'
-      +     '<button type="button" class="ocv-pc-sv" data-act="survey"><i class="ocv-sv-ic">' + icon('clip') + '</i><span>내 오픽 배경 서베이</span><i class="ocv-sv-sep" aria-hidden="true"></i><em></em>' + CHV_SVG + '</button>'
+      +     '<button type="button" class="ocv-pc-sv" data-act="survey"><i class="ocv-sv-ic">' + icon('clip') + '</i><span>내 배경 서베이</span><em></em>' + CHV_SVG + '</button>'
+      +     '<button type="button" class="ocv-pc-voc" data-act="voc" aria-label="오픽단어장" title="오픽단어장">' + VOC_NOTE_SVG + '</button>'
       +     '<button type="button" class="streak" data-act="track"></button>'
       +   '</div>'
       + '</header>'
       + '<div class="ocv-wk-box"><div class="ocv-wk-hd"><b>이번 주 학습 리듬</b><span class="ocv-wk-meta"></span></div><div class="week" aria-label="이번 주 훈련 일정"></div></div>'
-      + '<button type="button" class="surface survey" data-act="survey"><i class="ocv-ic">' + icon('clip') + '</i><b>내 오픽 배경 서베이</b><em></em>' + CHV_SVG + '</button>'
+      + '<div class="ocv-sv-row">'
+      +   '<button type="button" class="surface survey" data-act="survey"><i class="ocv-ic">' + icon('clip') + '</i><b>내 배경 서베이</b>' + CHV_SVG + '</button>'
+      +   '<button type="button" class="surface ocv-voc-btn" data-act="voc" aria-label="오픽단어장" title="오픽단어장">' + VOC_NOTE_SVG + '</button>'
+      + '</div>'
       + '<button type="button" class="surface coaching" data-oc="lcOdal">'
       +   '<span class="ocv-ch-mb"><strong>오달이 14일 일일 코칭</strong><small class="ocv-mb-sm"></small></span>'
       +   '<span class="dial"><span class="portrait"><img src="' + (ART.odal || '') + '" alt="노란 책을 읽는 오달이"></span></span>'
@@ -32427,10 +33330,10 @@ window.OCV_ART = {
       +   '</span>'
       + '</button>'
       + '<button type="button" class="surface book" data-oc="lc-guide"><span class="stage"><span class="shadow" aria-hidden="true"></span><span class="volume"><span class="face front"><img src="' + (ART.front || '') + '" alt="오캔오픽 2주스퍼트 앞표지" draggable="false"><i class="bk-gro" aria-hidden="true"></i><i class="bk-shn" aria-hidden="true"></i></span><span class="face front-in" aria-hidden="true"></span><span class="face back"><img src="' + (ART.back || '') + '" alt="오캔오픽 2주스퍼트 뒷표지" draggable="false"><i class="bk-gro" aria-hidden="true"></i><i class="bk-shn" aria-hidden="true"></i></span><span class="face back-in" aria-hidden="true"></span><span class="face spine"><img src="' + (ART.spine || '') + '" alt="오캔오픽 2주스퍼트 책등" draggable="false"></span><span class="face spine-in" aria-hidden="true"></span><span class="face pages" aria-hidden="true"></span><span class="face p-top" aria-hidden="true"></span><span class="face p-bot" aria-hidden="true"></span></span></span><span class="ocv-dk"><span class="ocv-dk-copy"><strong class="ocv-dk-t">오캔오픽 2주 스퍼트</strong><span class="ocv-dk-d">입에서 말이 터져 나올 때까지 훈련시킵니다.</span></span><span class="ocv-dk-pill"><span>교재 펼치기</span>' + CHV_SVG + '</span></span></button>'
-      + '<div class="ocv-tr-hd"><h2 class="training">필요한 훈련을 해보세요</h2><button type="button" class="legal-tgl" data-act="legal" aria-expanded="false"><span class="legal-tgl-tx">펼치기</span><svg class="legal-chv" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>'
+      + '<div class="ocv-tr-hd"><h2 class="training">필요한 훈련을 해보세요</h2></div>'
       + '<div class="cards"></div>'
       + '<section class="quests" id="ocvQ"><h2><span class="ocv-qt">오늘의 퀘스트<em class="ocv-qbadge"></em></span><time></time></h2><div class="qlist"></div></section>'
-      + '<div class="legal"><div class="legal-links" hidden><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div></div>';
+      + '<div class="legal"><div class="legal-links"><a href="https://www.ocanspic.com/terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="https://www.ocanspic.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a></div></div>';
     var old = sc.querySelector('.octc'); sc.insertBefore(root, old ? old.nextSibling : null);
     var bkBtn = root.querySelector('.surface.book');
     if (bkBtn && window.ocBindBook3D) {
@@ -32628,6 +33531,7 @@ window.OCV_ART = {
       if (window.ocanLoader && window.ocanLoader.flash) window.ocanLoader.flash('nav-track', fnTk); else fnTk();
       return;
     }
+    if (act === 'voc') { if (window.openOpicVoc) window.openOpicVoc(); return; }
     if (act === 'survey') { var g2 = window.getSurveySummary ? window.getSurveySummary() : null; if (window.svOpen) window.svOpen(g2 ? 'peek' : 'menu', b); return; }
     if (oc === 'lc-guide') {
       if (window.__ocBookDragSuppress && performance.now() < window.__ocBookDragSuppress) return;
@@ -41350,29 +42254,87 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (String(p.id).indexOf('local:') === 0 || !s) { emitGoalUpdated(); return Promise.resolve(); }
     return s.from('goals').update({ self_rating: n }).eq('id', p.id).then(function (r) { if (r.error) throw r.error; if (cloudLatest && String(cloudLatest.id) === String(p.id)) cloudLatest.self_rating = n; emitGoalUpdated(); });
   }
-  /* ----- 바텀 시트 ----- */
-  function sheet(html) {
+  /* ----- 바텀 시트 (2026-12-23 ocan-v137: 사진1·3 OCTC-rating.html 100% 동일 + 직각 컨테이너 + 알약 버튼 + 사진2 오달이 중안부 단축) ----- */
+  var OCRT_OTTER_SVG = '<svg class="ocrt-otter" viewBox="0 0 164 100" aria-hidden="true">'
+    + '<defs>'
+    + '<filter id="ocRtSoft" x="-30%" y="-50%" width="160%" height="200%"><feDropShadow dx="1" dy="3" stdDeviation="5" flood-color="#161523" flood-opacity=".58"/></filter>'
+    + '<radialGradient id="ocRtCloud" cx=".49" cy=".34" r=".68"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fffefd"/><stop offset=".91" stop-color="#f3f2fd"/><stop offset="1" stop-color="#e6e7f9"/></radialGradient>'
+    + '<linearGradient id="ocRtCap" x1="0" y1="0" x2=".24" y2="1"><stop stop-color="#57596c"/><stop offset=".57" stop-color="#606275"/><stop offset="1" stop-color="#68697d"/></linearGradient>'
+    + '<linearGradient id="ocRtEar" x2=".2" y2="1"><stop stop-color="#333647"/><stop offset="1" stop-color="#494b5d"/></linearGradient>'
+    + '<radialGradient id="ocRtPink"><stop stop-color="#ff9787" stop-opacity=".44"/><stop offset="1" stop-color="#ffb09e" stop-opacity="0"/></radialGradient>'
+    + '</defs>'
+    + '<g transform="translate(82 48) scale(1.87)">'
+    +   '<g fill="url(#ocRtEar)"><circle cx="-18.5" cy="-16.2" r="4.94"/><circle cx="18.5" cy="-16.2" r="4.94"/></g>'
+    +   '<path fill="url(#ocRtCloud)" d="M-24.55-6.65C-21-17.4-10-23.9 0-23.9S21-17.4 24.55-6.65C28.9 4.5 26.99 15.5 16.56 21.05C11.6 23.74 5.92 24.3 0 24.3S-11.6 23.74-16.56 21.05C-26.99 15.5-28.9 4.5-24.55-6.65Z"/>'
+    +   '<path fill="url(#ocRtCap)" d="M-24.59-6.61C-20.78-18.14-10.4-23.95 0-23.95S20.78-18.14 24.59-6.61Q20.14-3.45 10.55-2.75C13.45-0.45 12.85 4.54 8.62 5.75C5.52 6.68 2.86 5.04 2.38 2.84Q0 5.55-2.38 2.84C-2.86 5.04-5.52 6.68-8.62 5.75C-12.85 4.54-13.45-0.45-10.55-2.75Q-20.14-3.45-24.59-6.61Z"/>'
+    +   '<g fill="url(#ocRtPink)"><ellipse cx="-16" cy="4.77" rx="6.5" ry="3.8"/><ellipse cx="16" cy="4.77" rx="6.5" ry="3.8"/></g>'
+    +   '<g fill="none" stroke="#262736" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round">'
+    +     '<path d="M-2.49 2.70C-1.53 4.97 1.45 5.24 2.49 2.70M.07 4.48Q.38 7.12-.34 8.97"/>'
+    +     '<path d="M-10.1 2.25Q-17.91 2.05-27.95 4.15M-10.31 5.05Q-18.57 7.15-25.6 11.35M10.1 2.25Q17.95 2.08 26.94 4.55M10.31 5.05Q18.83 7.52 24.46 10.75"/>'
+    +   '</g>'
+    +   '<path d="M-10.98-.05C-9.98-2.85-6-3.49-4.93-.91M4.93-.91C6-3.49 9.98-2.85 10.98-.05" fill="none" stroke="#242534" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round"/>'
+    +   '<path stroke="#fc8b7b" stroke-width=".84" stroke-linecap="round" fill="none" d="M-16 2.72l-1.07 2.28m3.13-2.09-1.05 2.33m3.05-2.14-1 2.2M13 2.74l-1 2.31m3.15-2.16-1 2.32m3.16-2.13-1.06 2.33"/>'
+    + '</g>'
+    + '<path d="M0 78H164V99H0Z" fill="#ffffff"/>'
+    + '<g fill="#666879">'
+    +   '<path transform="translate(34 78)" d="M-13 2Q-12-10 0-10Q13-10 13 2C13 10 7 11 5 8Q1 14-4 8C-8 12-14 9-13 2"/>'
+    +   '<path transform="translate(130 78)" d="M-13 2Q-12-10 0-10Q13-10 13 2C13 10 7 11 5 8Q1 14-4 8C-8 12-14 9-13 2"/>'
+    + '</g>'
+    + '<path fill="#ffd268" d="M17 27Q18 38 26 39Q18 41 17 51Q15 41 8 39Q16 38 17 27M143 8Q145 20 153 21Q145 22 143 34Q141 22 133 21Q141 19 143 8"/>'
+    + '<circle cx="154" cy="42" r="2.7" fill="#fff2c6"/>'
+    + '</svg>';
+
+  var OCRT_STAR_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round" d="M24 4L30.4 16.8L44.6 19L34.4 29L36.8 43L24 36.4L11.2 43L13.6 29L3.4 19L17.6 16.8Z"/></svg>';
+
+  function sheet(html, extraCls) {
     var m = $('gSheetMask'); if (!m) { m = document.createElement('div'); m.id = 'gSheetMask'; m.className = 'gsheetmask'; m.innerHTML = '<div class="gsheet" id="gSheet"></div>'; document.body.appendChild(m); m.onclick = function (e) { if (e.target === m) { var a = m.__after; sheetClose(); if (a) setTimeout(a, 250); } }; }
-    $('gSheet').innerHTML = html; m.classList.add('on'); return m;
+    var sh = $('gSheet');
+    sh.className = 'gsheet' + (extraCls ? ' ' + extraCls : '');
+    m.classList.toggle('is-rate', extraCls === 'ocrt-sheet');
+    sh.innerHTML = html; m.classList.add('on'); return m;
   }
-  function sheetClose() { var m = $('gSheetMask'); if (m) { m.classList.remove('on'); m.__after = null; } }
+  function sheetClose() { var m = $('gSheetMask'); if (m) { m.classList.remove('on'); m.classList.remove('is-rate'); m.__after = null; } }
   function openRateSheet(p, after, opts) {
     opts = opts || {};
-    var cur = p.self_rating == null ? 0 : p.self_rating;
-    var hdTxt = opts.afterSparring ? '오늘의 실전 AI 스파링 완주! 오늘 별점을 남겨 볼까요?' : (esc(fmtYmd(p.ymd)) + ' 이 다짐, 얼마나 이뤘나요?');
-    var subTxt = opts.afterSparring ? '오늘의 학습 일정을 모두 마쳤어요. 나만 보는 오늘의 성취 별점을 매겨 주세요.' : '나만 보는 별점입니다. 다른 학습자에게는 보이지 않아요.';
-    var okLab = opts.afterSparring ? '별점 저장하고 오늘 일정 종료' : '저장';
-    var skipBtn = opts.afterSparring ? '<button type="button" class="btn ghost sm" id="gRateSkip">나중에</button>' : '';
-    sheet('<div class="gsh"><i></i></div><h3 style="margin:6px 0 4px;font-size:18px">' + hdTxt + '</h3><p class="sub" style="margin:0 0 10px">' + subTxt + '</p>'
-      + '<div class="gbody grbox" style="border-radius:0;padding:12px 14px;margin:0 0 14px">' + esc(p.body) + '</div>'
-      + '<div class="gbig" id="gRate">' + [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" data-n="' + i + '"' + (i <= cur ? ' class="on"' : '') + '>★</button>'; }).join('') + '</div>'
-      + '<div class="sub" id="gRateTxt" style="text-align:center;margin:6px 0 14px">' + (cur ? cur + '점' : '별을 눌러 오늘의 점수를 골라 주세요') + '</div>'
-      + '<div class="dctl" style="justify-content:center;gap:8px"><button type="button" class="btn" id="gRateOk">' + okLab + '</button>' + skipBtn + '</div>');
-    var sel = cur, W = ['', '조금은 했어요', '절반쯤', '꽤 했어요', '거의 다 해냈어요', '완벽하게 해냈어요!'];
-    var paint = function () { $('gRate').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.n <= sel); }); $('gRateTxt').textContent = sel ? sel + '점 · ' + W[sel] : '별을 눌러 오늘의 점수를 골라 주세요'; };
+    var cur = (p.self_rating == null || isNaN(+p.self_rating)) ? 0 : Math.max(0, Math.min(5, +p.self_rating));
+    var dStore = load();
+    var isSparringBadge = !!(opts.afterSparring || (p.ymd && dStore.sparringDoneDate === p.ymd) || !p.ymd || p.ymd === dkey());
+    var badgeTxt = isSparringBadge ? '실전 AI 스파링 완료' : (esc(fmtYmd(p.ymd)) + ' 다짐 기록');
+    var pledgeBody = String(p && p.body != null ? p.body : '').replace(/\r/g, '').trim();
+    if (!pledgeBody) pledgeBody = '오늘 목표한 학습 분량과 실전 스파링을 끝까지 완주한다!';
+    var pledgeHtml = esc(pledgeBody).replace(/\n/g, '<br>');
+    var MSGS = ['별을 눌러 기록해 보세요', '시작한 것에 의미를 둘래요', '조금은 해냈어요', '절반쯤 해냈어요', '거의 다 해냈어요!', '완벽하게 해냈어요!'];
+    sheet(
+      OCRT_OTTER_SVG
+      + '<small class="ocrt-badge"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#30374b"/><path d="M6 10l3 3 5-6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' + badgeTxt + '</small>'
+      + '<h1 class="ocrt-h1">오늘의 목표, 얼마나 이뤘나요?</h1>'
+      + '<article class="ocrt-box"><b><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V3Q8 1 11 3T17 3V12Q14 14 11 12T4 12"/></svg>오늘의 다짐</b><p>' + pledgeHtml + '</p></article>'
+      + '<div class="ocrt-stars" id="gRate" role="group" aria-label="오늘의 성취 별점">'
+      +   [1, 2, 3, 4, 5].map(function (i) {
+            return '<button type="button" data-n="' + i + '" aria-label="' + i + '점" aria-pressed="' + (i <= cur ? 'true' : 'false') + '">' + OCRT_STAR_SVG + '</button>';
+          }).join('')
+      + '</div>'
+      + '<output class="ocrt-out" id="gRateTxt" aria-live="polite"></output>'
+      + '<div class="ocrt-privacy"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.6" y="7" width="10.8" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>별점은 나만 볼 수 있어요</div>'
+      + '<button type="button" class="ocrt-primary" id="gRateOk">별점 저장하고 학습 마치기</button>'
+      + '<button type="button" class="ocrt-later" id="gRateSkip">나중에 할게요</button>',
+      'ocrt-sheet'
+    );
+    var sel = cur;
+    var paint = function () {
+      var btns = $('gRate').querySelectorAll('button');
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', (+b.dataset.n <= sel) ? 'true' : 'false');
+      });
+      var okBtn = $('gRateOk');
+      if (okBtn) okBtn.disabled = !sel;
+      var outEl = $('gRateTxt');
+      if (outEl) outEl.innerHTML = (sel ? '<b>' + sel + '점</b>' : '') + MSGS[sel];
+    };
+    paint();
     $('gRate').querySelectorAll('button').forEach(function (b) { b.onclick = function () { sel = +b.dataset.n; paint(); }; });
     var done = function (n) {
-      if (!n && opts.afterSparring) { if (window.toast) window.toast('별을 눌러 오늘의 별점을 선택해 주세요'); return; }
+      if (!n) return;
       saveRating(p, n).then(function () {
         renderMine();
         var d = load(); d.rated = (d.rated || 0) + 1; save(d);
@@ -41553,7 +42515,29 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     + '.gseg{display:flex;gap:4px;background:var(--panel2);padding:4px;border-radius:12px;margin:12px 0 4px}.gseg button{flex:1;border:0;background:transparent;border-radius:9px;min-height:38px;font:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}.gseg button.on{background:var(--panel);color:var(--tx);font-weight:700;box-shadow:0 2px 6px rgba(20,20,40,.08)}'
     + '.gstars{background:none;border:0;padding:4px 6px 4px 0;cursor:pointer;display:inline-flex;align-items:center;font:inherit;color:var(--mut)}.gstars i{font-style:normal;font-size:17px;color:#c9c8d3;letter-spacing:1px}.gstars i.on{color:#F5B301}.gstars.wait{cursor:default;opacity:.7}'
     + '.gsheetmask{position:fixed;inset:0;z-index:9995;background:rgba(6,8,12,.45);display:none;align-items:flex-end;justify-content:center}.gsheetmask.on{display:flex}'
+    + '.gsheetmask.is-rate{background:rgba(14,18,31,.57);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding-top:110px;overflow-y:auto}'
     + '.gsheet{width:100%;max-width:560px;background:var(--panel);color:var(--tx);border-radius:22px 22px 0 0;padding:10px 20px calc(22px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));box-shadow:0 -12px 40px -20px rgba(0,0,0,.5);animation:gsheetUp .28s ease}@keyframes gsheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}'
+    + '.gsheet.ocrt-sheet{box-sizing:border-box;position:relative;overflow:visible;max-width:480px;background:#ffffff;color:#191d31;border-radius:29px 29px 0 0;text-align:center;padding:35px 24px calc(16px + max(var(--safe-bottom,0px),env(safe-area-inset-bottom,0px)));box-shadow:0 -12px 48px rgba(12,16,32,.17);font:500 14px "Noto Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em}'
+    + '.gsheet.ocrt-sheet *{box-sizing:border-box}'
+    + '.gsheet.ocrt-sheet .ocrt-otter{width:164px;height:100px;position:absolute;top:-78px;left:50%;transform:translateX(-50%);overflow:visible;pointer-events:none;display:block}'
+    + '.gsheet.ocrt-sheet .ocrt-badge{font-size:13px;font-weight:650;color:#646c7d;display:flex;justify-content:center;gap:5px;align-items:center;line-height:1.3}'
+    + '.gsheet.ocrt-sheet .ocrt-h1{font-size:clamp(20px,5.55vw,25px);letter-spacing:-.06em;line-height:1.35;margin:7px 0 21px;font-weight:800;color:#191d31}'
+    + '.gsheet.ocrt-sheet .ocrt-box{padding:15px 19px 17px;background:#f5f6f8;border-radius:0;border:0;text-align:left;margin:0}'
+    + '.gsheet.ocrt-sheet .ocrt-box b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#626a7a}'
+    + '.gsheet.ocrt-sheet .ocrt-box p{margin:6px 0 0;line-height:1.55;font-size:15px;font-weight:600;color:#191d31;word-break:keep-all}'
+    + '.gsheet.ocrt-sheet button{font:inherit;letter-spacing:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation}'
+    + '.gsheet.ocrt-sheet .ocrt-stars{display:flex;justify-content:center;margin:23px auto 5px;width:min(100%,292px)}'
+    + '.gsheet.ocrt-sheet .ocrt-stars button{flex:1;height:54px;display:grid;place-items:center;color:#e5e8ee}'
+    + '.gsheet.ocrt-sheet .ocrt-stars svg{width:80%;max-width:46px;display:block;transition:transform .16s}'
+    + '.gsheet.ocrt-sheet .ocrt-stars button[aria-pressed="true"]{color:#ffbb24}'
+    + '.gsheet.ocrt-sheet .ocrt-stars button:active svg{transform:scale(.88)}'
+    + '.gsheet.ocrt-sheet .ocrt-out{display:block;min-height:24px;color:#4c5565;font-size:15px;font-weight:550}'
+    + '.gsheet.ocrt-sheet .ocrt-out b{color:#161b2f;font-weight:750;margin-right:7px}'
+    + '.gsheet.ocrt-sheet .ocrt-privacy{font-size:12px;color:#777f8e;display:flex;justify-content:center;gap:5px;align-items:center;margin:22px 0 11px}'
+    + '.gsheet.ocrt-sheet .ocrt-primary{display:inline-flex;align-items:center;justify-content:center;background:#1d223b;color:#ffffff;width:100%;height:54px;font-size:16px;font-weight:700;border-radius:999px;transition:background .15s,color .15s}'
+    + '.gsheet.ocrt-sheet .ocrt-primary:disabled{background:#e8ebef;color:#747b8b;cursor:default}'
+    + '.gsheet.ocrt-sheet .ocrt-later{display:inline-flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:4px;font-size:14px;font-weight:600;color:#626b7d}'
+    + '@media(max-width:360px){.gsheet.ocrt-sheet{padding-inline:16px}.gsheet.ocrt-sheet .ocrt-box p{font-size:14px}}'
     + '.gsh{display:flex;justify-content:center;padding:4px 0 12px}.gsh i{width:44px;height:5px;border-radius:99px;background:var(--line)}'
     + '.gbig{display:flex;justify-content:center;gap:6px}.gbig button{background:none;border:0;font-size:40px;line-height:1;color:#d5d4de;cursor:pointer;padding:2px 4px;transition:transform .12s}.gbig button.on{color:#F5B301}.gbig button:active{transform:scale(1.15)}.gbig.static{font-size:36px;color:#F5B301;letter-spacing:4px}';
   document.head.appendChild(css);
@@ -58228,7 +59212,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   if (MOB) document.documentElement.classList.add('mob');
   if (window.IS_DESKTOP) return;
   /* 화면 별 뒤로 버튼 매핑 */
-  var BACK = { 'sc-consult': 'cBack', 'sc-guide': 'gBack', 'sc-tresult': 'trBack', 'sc-thistory': 'thBack', 'sc-listen': 'lsBack', 'sc-custom': 'cuBack', 'sc-exp': 'expBack', 'sc-focus': 'fcBack',
+  var BACK = { 'sc-consult': 'cBack', 'sc-guide': 'gBack', 'sc-tresult': 'trBack', 'sc-thistory': 'thBack', 'sc-tvoc': 'tvBack', 'sc-listen': 'lsBack', 'sc-custom': 'cuBack', 'sc-exp': 'expBack', 'sc-focus': 'fcBack',
     'sc-learn': 'learnBack', 'sc-history': 'hBack', 'sc-wrong': 'wlBack', 'sc-quiz': 'qzQuit', 'sc-freeres': 'frBack',
     'sc-coach': 'ocBack', 'sc-result': 'resBack', 'sc-survey': 'svBack', 'sc-level': 'lvBack' };
   var BACK_ALT = { 'sc-survey': 'sv-back', 'sc-level': 'lv-back' };
