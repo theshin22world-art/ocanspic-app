@@ -1532,8 +1532,8 @@ html[data-theme="light"] .lvg{--lvg-track:#DDE0EA}html:not([data-theme="light"])
 .gspin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ac);animation:gspin .8s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
 /* ===== 스페셜 퀴즈: 질문 듣기 · 둥근 말하기 버튼 · 지표 · AI 판정 ===== */
-.spk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ac);vertical-align:middle;margin-left:6px;cursor:pointer;padding:0}
-.spk:hover,.spk.on{background:rgba(var(--ac-rgb),.18);border-color:var(--ac)}
+.spk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:0;border:0;background:transparent;box-shadow:none;color:var(--ac);vertical-align:middle;margin-left:6px;cursor:pointer;padding:0}
+.spk:hover,.spk.on{background:transparent;border-color:transparent;opacity:.7}
 .spmic{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 4px}
 .spmic .mic{font-size:28px}
 .spclock{min-height:18px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -7158,10 +7158,10 @@ html:not([data-theme="light"]) #sc-exp .xm-pnw{background:var(--panel)}
 @media (forced-colors:active){#sc-exp .xm-go .spk-shine-txt{background:none;-webkit-text-fill-color:currentColor;color:ButtonText;-webkit-animation:none;animation:none}}   /* (hound 경미-2) 윈도우 고대비: 글자가 투명해지지 않게 */
 /* 2026-12-04 [4] 스피커 아이콘: 연보라 둥근 네모 바탕 전면 삭제 (앱 전체). 누르는 자리는 36×36 · 재생 중은 색 · 투명도로만 */
 html :is(#sc-exp,#sc-focus,#sc-wrong,#sc-listen,#sc-custom) .xm-spk{width:36px;height:36px;margin:-3px;border-radius:0}
-html :is(.xm-spk,.ma-spk,.say:not(.mine),#sc-speed .spk),html :is(.xm-spk,.ma-spk,.say:not(.mine),#sc-speed .spk):hover,html :is(.xm-spk,.ma-spk,.say:not(.mine),#sc-speed .spk).saying{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-html :is(.xm-spk,.ma-spk,.say:not(.mine),#sc-speed .spk):hover{opacity:.7}   /* 마우스를 올리면 투명도만 (다크 모드에서도 보이게) */
+html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk),html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk):hover,html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk).saying{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important}
+html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk):hover{opacity:.7}   /* 마우스를 올리면 투명도만 (다크 모드에서도 보이게) */
 html .malib .ma-spk:hover{color:#6E62B4}
-html :is(.xm-spk,.ma-spk,.say:not(.mine),#sc-speed .spk).saying{color:var(--ac2);-webkit-animation:spkPlay 1s ease-in-out infinite;animation:spkPlay 1s ease-in-out infinite}
+html :is(.xm-spk,.ma-spk,.say:not(.mine),.spk).saying{color:var(--ac2);-webkit-animation:spkPlay 1s ease-in-out infinite;animation:spkPlay 1s ease-in-out infinite}
 @-webkit-keyframes spkPlay{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes spkPlay{0%,100%{opacity:1}50%{opacity:.45}}
 /* 2026-12-04 오달이 예고 모달 (79p_free7 bridge): 얼굴 76 → 53.2px(0.7배) · 제목 2pt(2.67px) ↓ · 본문 3줄 고정 · 빨간 버튼(#DC2626, 눌림 #C62828) 글자 3pt(+4px) ↑ · 한 줄 고정. 모달 곡률 · ✕ 는 그대로 */
@@ -14239,13 +14239,13 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
     var C = window.CLOUD || {};
     return C.ttsBase || (C.url ? C.url + '/storage/v1/object/public/tts/v1/' : '');
   }
-  function pkWant() {   /* 어디서 팩을 쓰나: 스토어 앱 · 모바일 웹 · 데스크톱 온라인 음성 모드. 데스크톱 오프라인 엔진 정상 시에는 내장 Kokoro, PC 브라우저는 설정으로 */
+  function pkWant() {   /* 어디서 팩을 쓰나: 스토어 앱 · 모바일 웹 · PC/Mac 웹 브라우저 기본 활성(고급 신경망 음성 기본값). 데스크톱 오프라인 엔진 정상 시에는 내장 Kokoro */
     /* 2026-12-15 v1.8.0 내장 음성 합성(Kokoro)이 없는 데스크톱(DESKTOP_OFFLINE_TTS === false: 받아쓰기만 오프라인)은 온라인 음성팩을 쓴다 */
     if (window.IS_DESKTOP && !window.DESKTOP_ONLINE_VOICE && window.DESKTOP_OFFLINE_TTS !== false) return false;
     if (window.DESKTOP_ONLINE_VOICE || window.DESKTOP_OFFLINE_TTS === false || window.IS_STORE_APP || window.IS_MOBILE) return true;
     /* 아이패드 사파리는 UA 가 Macintosh 로 나온다(데스크톱 모드) → 터치가 되는 Mac 은 아이패드로 본다 */
     try { if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) return true; } catch (e) {}
-    try { return window.store && window.store.s().voicePack === true; } catch (e) { return false; }
+    try { return !(window.store && window.store.s && window.store.s().voicePack === false); } catch (e) { return true; }
   }
   function pkNorm(t) { return String(t || '').trim().replace(/^["“”]+|["“”]+$/g, '').replace(/\s+/g, ' ').toLowerCase(); }
   function sha1Hex(str) {
@@ -14347,7 +14347,7 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
   }
   /* 2026-12-15 시크릿 특전 북(79j_masterbook) · 고사장 시크릿 팜플렛(PAM_SOS · 서베이 거주별 공간 묘사) · 코칭 신규 드릴 · coach-4 미업로드 구제분 · 모범답안 자연 구어체 교정본 176문장:
      동일 엔진(Kokoro-82M v1.0 · af_heart · 24kHz mono 32kbps MP3)으로 app/tts/<key>.mp3 에 사전 생성하여 팩 미설치 · PC 브라우저에서도 로봇 음성 폴백 없이 즉시 신경망 음성을 재생한다 */
-  var LOCAL_MP3 = {}; '0006f218d7149048 003f025d5f25f302 010219d94539a60b 01914aa3bd4a16a4 01c14b9c35ae0c1f 021908289d575472 04d921f6cd879f75 05b4915db618dd87 05f2f0403c21f18c 064fcc5518494d2e 06ec8008cc827c31 06f1ada468a1c858 0892e0658427c2b3 08dfed905374cb25 09038de15e4cdbc8 099ec2ff4e5bf347 09f615eb77092442 0a41b9cf1a57c15c 0b105eb1f485fd0f 0d50e2d45049a63e 0e521b7ea6131aab 0f2721d8b0fedf8c 105b4e5235ab3f69 10b5021655240948 11a368e474a25609 12b2ee6b037f414e 12d2be226c85398f 13683afe56db4106 14054738be074813 14b8d5bfd91118fb 14bc838ec9911749 14c9d1136b1427a1 154498e18b3d0a9f 1679c9d70a9ab201 1759058d672b1bd6 1799379074228f7d 17a98bcb7736cc4a 18071c0f560633bb 1ab1c39497d6a1fc 1ac2bc79e0eb9af7 1ba7f8891ce15e8a 1c4e82a28725ea4a 1d5b8cf7ca3c99ff 1def14d37215c127 1fc3a701c456700f 1ff4560792e9aeb6 20e87f21b9e14459 21562d497df4246e 222a1fe7f2fb101a 250c94c3cefc3318 263fd80332700725 279d434e70f5ad69 285dd6a1a9fc69f6 28fb733435a7fb27 290f8297c88b41b4 29177e3df7b010fa 299ebbbec4ad9a7e 29e9f903a2a02ec7 2b8dd956cdd28be0 2d240cc954210234 2e8bc88e66532dff 2fd8e388d72917b9 301eae93f24af0a8 303f0aa4a736282f 306f03ac49863a9f 30f6de183d655bc7 31d865ba2471409e 333a368ec8bf3307 33784e931315586f 338d5f2bdf76b057 34b49b5f02a750a6 3520b0bd0b326406 3649852d72c114d3 3681e9e21181f504 36d3a888ce0f9a46 370c67dccccda403 381afc91e6ad5ccf 38b4eb9067692254 3957e7ac53eec272 3965aade6a792207 3a4b19c97d984941 3b7175f385763d50 3be6120cc4fa6da3 3c27f9dd9ef2ee99 3c4166893ee54538 3ce0203e2d05463d 3d8150c8e438c35d 3e256505429d5364 406c85d7122b650a 40e4e22b65c9e1bd 41408232c7852b80 4293156e3e808e40 454c40cc8d514567 45c08c93f113adf8 4603cfc7ab231f02 465afdd449cbb062 47580c2e3c172314 47b4ca4283b640b6 4a2e42e3197de6a6 4b1c667545c809be 4b374615808b7d5c 4beb073bd2803b29 4d932685496d99e2 4e91393ed20ccf0b 4f18ca51d5156cd9 4f4da5e6765fe816 500dd66061d1397c 5068d2f79ebd5ff0 5246379c4e6c746d 54113a7f370edf18 54197468db5457ba 541eb6995dbe5c53 547f0dfc0926c40e 550bdba55c490c96 566369c73fd98c45 56a0e09dd7b0ee76 578e7fe8ea6087d3 5832b6d27c86a4dd 58790a5990f6cb0f 58be2c3cb157af03 5912ef1ebad9d4bc 5934222148c8163d 599feea929f609f9 5a6e7636bca38f75 5a84a3e4423247b1 5b2177ee63b53c47 5c15457df35059cf 5eb16b1a86e9c7a3 5f2ac176d188cdf5 5fb4430acb8a9ea2 615d872754b2e207 6207a2d663c69dac 635f8ce0949afbdf 639373d01db44717 646e69bfc6dfc3f7 64f80d9530400b66 6680407e1a9b7213 66a11fe100dc3f9a 66a9495b50c0827e 66e17df9b38cf181 68ff015a5447b140 6931947658d8403c 694b8f0098215ab1 6954933eef787642 6973bb4f3699ce29 69d83b2395cdcef8 6a576c15a253f75a 6ac83ed9b0ba4866 6aecb97975ecc57d 6b14e69e31bb2f71 6c10522605e2d158 6c2c86fc2875a001 6caebc0049c7ea14 6e2cfc8739d8e94c 6e478ff04755974f 6e7de5172e61845f 6ef6307d7532be64 6facee152cae4d33 70516322508f6c83 71893adb57989c90 734cf251d82d533f 74214d827d3f8986 75f13f5618090f96 7613f685b29e7ee5 766d5547997cc80e 77c66c40d70fc328 78681ebd8bf79a32 78f683c67acaa984 78f6fc6e6ee09bac 79d68642598d221d 7a2ce3554f7c8053 7b57cecbd9265452 7c0f5e23a7b1b3b0 7d4250c6028881d3 7d610423c7dc192c 7de57cfe1777a286 7e2295baf0705313 7e4b6bb18d09859f 7f2985640bc55322 7f3d94d7957aad55 7fc15473da2487fc 8295cf1d84f76c26 82e0eec40fb4fe34 82f93be8345ce7a9 833a7c64d4354b8f 83a1a8384664c154 83bf8761c68e3704 8452ea258c8be2b6 84df9194640fc5b6 84eeff6bcfd3b09d 8520bf0eb5cd4363 859f1e50796ae9b9 85d5aaa244d9ce82 8619f2b4b458d67e 875d962a189c1617 87ba8e6c610199e1 883b56f6edc15ca4 88c0c4b52f998ecf 8a468146ed41256b 8b13dbe236310107 8bc013af97a4a306 8c67513d9da02d09 8cf0de4560a11997 8d11104453d095d3 8d408738596a7c24 8d7d66456c550661 8de887c091c3321b 8e42dd3f635a1471 8eac7d3cb5740343 8f71a7e459cb8cd8 8f737e5692b268f1 8ff7aec24083aeff 90632fc071d1ebe9 9122b73398218ee9 91280c7ced5d0696 912d9fbaa39eb4e4 91fd1db129fb4538 9288f6dda51168e4 92ee2ec7509663f5 9346e9c041284a98 9362e56607d3f1cc 936675e22ea0ffe8 93c7e161a1abf37d 93f1442ca84d94fc 944152d71554ed86 9449cafab6615298 947bd852ce39fd9b 957b09525461e06d 95a5a31f6315e903 95c3e908f453c3e2 9733942105e765f4 99980fe567e1e7da 99cf78c0a55cdad0 9a697316a7720a8e 9a84735aa9b94df0 9b4660fa4dd6d8fc 9b92f1c777cdd0d4 9bb4fdea5139db30 9f6aab176607160d a17bab29b2ad4fa3 a1e3435736b17dad a34633d073b106f3 a3657eb38c696e84 a37ff1546c22a70c a6f4acdaac8f391f a731f5c00767f151 a77e4e6c8bf0eb75 a80088393bd0d5df a84935f0b0b663cc a974a74d56a053dd a9aba8fb03283e59 a9bf4fbca7167115 aa4523879c12063e aa496fb69702c497 aae6020bdfbcdee3 abd3e5b6c999c1f4 ad167d5e8b6986a8 ae320ccf9693e43f ae38fd917f531dd9 af023b1466741ef2 b1655fa35e67b0a9 b1ad0ab5d21f73a1 b1fdbbea060234d3 b2376337ca2916db b26d72ef7dca16f3 b32583c36a28a559 b3e2a7035e3a7cb9 b3f78e105d543936 b400e0584fb791a0 b485df63feaea711 b48aa7786ac5bf0b b4b6810ba36baa74 b5174ea09bf24e3d b53aaeae8722e9e1 b6e1635878c5f612 b6ef2e733a39dce6 b7c4acc746ee82e7 b83c4c3705793005 b844e6e6532bfa4c b9d4969903224513 baf13977c522d7cd baf78b4b7ec647e6 bbae315dd76d8712 bbfdfac4d9ecc056 bc4383b04d4cf8fa bcdbd87e524f869b bcf652d2d08eebe3 bd56b2d0c21163b5 be03310457992224 becd6076a9db1401 bf025d9e2e2f1558 c0408171682d8a3b c15f29f2a6a4cc7c c16ae018e1215789 c2867e0e84b933d2 c36c8683fb092331 c385e017eedfc1af c51b50ba5922f7f8 c689bfd63626c39a c83676f0c79cee30 c90142b1aff51db6 c9fc30a552d5caf5 ca10446b4347f747 ca2c8a606a25f7e6 ca68b83bf3987742 ce26472906618195 ced9be520b8db2f4 cfee4e9211023be4 d0bff8289d1a82ea d117d06f09c67703 d1be2a4dcc4e074b d218788f38bbe00d d353012cce43adf3 d3ad6bedb71b8322 d512fee446ca11e2 d604e02590407349 d631ab3f994ff955 d66c317616ab8a7d d6ca51ffad643064 dcb1100df0d68ed0 dd8c0c805aaa187a ded09032d7abe0df e02c6f8323ee1e76 e0e880e958c6fe92 e1335d1cb597ced6 e1ed941a4c87c64f e2cf3eac373aacc6 e3477032ee90b086 e3e73a256f55981d e45555b0361878ff e51dfc1a072085f6 e7c400bf3b218263 e7f65650428c5e50 e85ad4528185db47 e92b87cff4934fec ea9b993557ea3e2a ead58716d5ccb14f eaf94c9e116f6755 ed269f6affe5b3aa ee965a5485eecbf1 ef78451f727ea69a eff6b19ccbfab7de f0041c6c1aa5f3e6 f0c580a194a1c4d9 f286488289e9c448 f3c34082fed0b5b2 f4d7ba5221efccf5 f5c63a3bbe2334fd f60ac6d590757624 f6213f5617344296 f72fc3863be7ae20 f7800171a0e2f34c f7f8e5c5e3c66cc0 f92eee1822166956 fae349166dac99b2 faeb8f5da001c36c fc1516aa16bc8cbd fc9b5d1d86c659f6 fc9ce1441c314568 fd8b6c30ed7d10cb fe6572044868b624 ffc74c6252cfbc01'.split(' ').forEach(function (k) { LOCAL_MP3[k] = 1; });
+  var LOCAL_MP3 = {}; '000109549d5a3383 0006f218d7149048 003f025d5f25f302 0054dafd61d4a5df 010219d94539a60b 017d90fd807b9ff6 0187d2020ff4a3ff 01914aa3bd4a16a4 01c14b9c35ae0c1f 021908289d575472 037a2bcc960c83da 03fe73041c17081c 044d4ac25bf8aa05 048e9e52f5837793 04d921f6cd879f75 0531ccf3db565aa1 053f6c4e3d42b89d 05b4915db618dd87 05f1559b8e25c678 05f2f0403c21f18c 064fcc5518494d2e 06ebd5f593dd1d63 06ec8008cc827c31 06f1ada468a1c858 06fc55d3dca141ed 072345fdad0463f8 07ca216bebcdac4f 0873846b66f7b252 0876c3e8733b6877 0892e0658427c2b3 08d198f7e37d5a94 08dfed905374cb25 09038de15e4cdbc8 0937eea600c8cec8 099ec2ff4e5bf347 09f615eb77092442 0a41b9cf1a57c15c 0a789c2f37cabe12 0b105eb1f485fd0f 0bf0934f909a8706 0c2afe555145acaf 0c41d02289cc89c3 0d0b2f7dafcb0f87 0d50e2d45049a63e 0df40c3da3864b5d 0e521b7ea6131aab 0eb616126d677893 0f2721d8b0fedf8c 0fb08070975b4249 0fe1c7a84afac966 105b4e5235ab3f69 10660ec4f281c4dd 10b5021655240948 11a368e474a25609 122646bb055c7f22 12b2ee6b037f414e 12cf9e789dc64b7c 12d2be226c85398f 132eb34caaa9ea66 1332ccfe78aa42a2 13683afe56db4106 14054738be074813 14a44b5285a16fee 14b8d5bfd91118fb 14bc838ec9911749 14c9d1136b1427a1 154498e18b3d0a9f 164cab78eba309b9 1679c9d70a9ab201 16e8d5bd18607094 16fb76ead234dacb 170c285c0b3d5895 1759058d672b1bd6 1799379074228f7d 17a98bcb7736cc4a 18071c0f560633bb 184d3a42ae12203b 194fcd9e694acd3f 1968b8dd626f97a1 198fdadb79858e28 19c4c3bdb5f6b9ce 1a7649e5220f288a 1ab1c39497d6a1fc 1ac2bc79e0eb9af7 1b89e46de7eaee87 1b92035948486c5c 1ba7f8891ce15e8a 1c4e82a28725ea4a 1d5b8cf7ca3c99ff 1d65d0d4ae8b5494 1def14d37215c127 1fc3a701c456700f 1ff4560792e9aeb6 204677c27dbb8c30 20e87f21b9e14459 21562d497df4246e 222a1fe7f2fb101a 2346a4bf6df5a1bd 23de52f2bb79223a 23df08c5da44f0e6 2445a92f46aa961d 24b312d8648766dc 250c94c3cefc3318 2535a0ecf7d40162 25c0f26f47f9a29f 25f2d62a3d3f7c61 263fd80332700725 279d434e70f5ad69 27f9835aae83f6d0 285dd6a1a9fc69f6 287b4fe5c33696cc 28fb733435a7fb27 290f8297c88b41b4 29177e3df7b010fa 295ffe147a9d064d 299ebbbec4ad9a7e 29bf6afe9facf056 29d89d0207cd869a 29e9f903a2a02ec7 2ab06dbba6ae3e48 2ad433f9d82213a6 2ad7fef3dbda2615 2afb7773975df7f9 2b8dd956cdd28be0 2ce915a8652ce9e4 2cfdbfa22891b844 2d240cc954210234 2d6295c5bbb3f3d4 2e548b31eb6753d8 2e8bc88e66532dff 2e931bb71b4338aa 2ef405dc1a167bf9 2f439c4d10def563 2fd8e388d72917b9 301eae93f24af0a8 303f0aa4a736282f 306f03ac49863a9f 30f6de183d655bc7 3155b294822fee66 31d865ba2471409e 321aa27c4164fb52 32229455d1b86c23 331fd6da8cd40712 333a368ec8bf3307 33784e931315586f 338d5f2bdf76b057 33d49677f63e0b8b 34434f6c6f9b4a17 344b233965e8d1a5 3465f881c764b954 34b49b5f02a750a6 34d6e9f528f156d2 3520b0bd0b326406 35dd1fdb25ee8f85 3630b858feee5d41 3649852d72c114d3 364e4a512fc8fe0b 367d5484654c9341 3681e9e21181f504 36955285b6334239 36c37c4c0de845da 36d3a888ce0f9a46 370c67dccccda403 37632a0805bc21ae 37cd112c5c971cec 380212ed661e680e 381afc91e6ad5ccf 38994c2c6ac449a8 38b4eb9067692254 38dce25e7d97a406 3957e7ac53eec272 3965aade6a792207 399426613e185556 39bb89d6026f2bad 3a339bed2aaef895 3a367123545c78ee 3a4797b50751b8c9 3a4b19c97d984941 3a987acf8cbc1028 3b7175f385763d50 3b939650fb732da2 3bc7c754a1c31e38 3be6120cc4fa6da3 3c27f9dd9ef2ee99 3c4166893ee54538 3ce0203e2d05463d 3d8150c8e438c35d 3dfc2c283bd0ee78 3e256505429d5364 3e9d206263e4e43e 3ea2d8ebc3b27ea4 3fd9448cda666c96 4001625d6e9cd42e 402545a2ade0eeb2 4035887e48577fe7 406c85d7122b650a 40e4e22b65c9e1bd 41408232c7852b80 4190777d19a2bbc7 41d9a65b2a721c65 41fc4bf422444eaa 41fdbc6a90b5dd11 42390be75edffee0 423a5e7285fe748d 42710e55641c07cc 4293156e3e808e40 429b65a0412f679c 43c0048edf021b2c 446ada821f94637d 4475a39750cc2d1c 454c40cc8d514567 45c08c93f113adf8 4603cfc7ab231f02 465afdd449cbb062 47580c2e3c172314 47b4ca4283b640b6 49b1a1fecdbde1bd 4a0e341f8285b40b 4a2e42e3197de6a6 4a92da8dab80d77c 4aa6df8cb7dac24e 4b1c667545c809be 4b374615808b7d5c 4beb073bd2803b29 4cff99de7261bb86 4d532b40858b37a5 4d932685496d99e2 4db8e4d3daa1e510 4dc90abea1e28b8d 4e91393ed20ccf0b 4f06402b177d1628 4f181597a4beed70 4f18ca51d5156cd9 4f4649d22f5377d5 4f4da5e6765fe816 4fb5a1baa7201f77 500dd66061d1397c 5068d2f79ebd5ff0 513ee543c95bf80d 5246379c4e6c746d 5358e85d2fdf0c5f 538fc06c1bb22ca1 53b5d4ecf8eb07a0 53ccfed79ff81db7 54113a7f370edf18 54197468db5457ba 541eb6995dbe5c53 547f0dfc0926c40e 54dc900e8c3eccc9 550bdba55c490c96 5533450826633729 565d1280963dabad 566369c73fd98c45 567a578e8b48ce95 56a0e09dd7b0ee76 56e86e8961550262 56eb45f353733446 56eb4ef3eaa64561 578e7fe8ea6087d3 57bbe70ea883dd88 5815d9b29c465b2b 5832b6d27c86a4dd 5858d019abb67ac6 58790a5990f6cb0f 587eecf91945933f 58be2c3cb157af03 58cc9dff5b054c33 590a817efe6325ce 5912ef1ebad9d4bc 5934222148c8163d 59570a9ae89c3876 599feea929f609f9 5a6e7636bca38f75 5a84a3e4423247b1 5b2177ee63b53c47 5b83edc5bcfffa55 5bd19732183b151b 5c15457df35059cf 5d3657a93679a9e2 5e383fefe3fbd0bb 5e9bedf2c768f130 5ea82416137fa1a5 5eb16b1a86e9c7a3 5f2ac176d188cdf5 5f4e757806e3a9ef 5f68bc6f6eb8cd7c 5fb4430acb8a9ea2 60c34d0f516f9c4d 615d872754b2e207 6207a2d663c69dac 6225a6be26718bae 626a7423b02935c8 635f8ce0949afbdf 639373d01db44717 646e69bfc6dfc3f7 64f80d9530400b66 662c5f4a76d60067 6680407e1a9b7213 66a11fe100dc3f9a 66a9495b50c0827e 66d77b3517c8f27f 66e06333bf34553c 66e17df9b38cf181 678da0b07c6b46c4 67f18d703bd593fb 67ff944d3f1dda83 68230b715da32c7a 68ac4632139c29a3 68e525d6b6722aa9 68ff015a5447b140 69009a921a8e645a 6931947658d8403c 694b8f0098215ab1 6954933eef787642 695b98ce3496b3f0 6973bb4f3699ce29 69a3912d0e02000d 69d83b2395cdcef8 6a00151380c92d30 6a576c15a253f75a 6abc7ff23c050633 6ac83ed9b0ba4866 6aecb97975ecc57d 6b14e69e31bb2f71 6b29a6b5f6b22418 6b38c9d442033915 6c10522605e2d158 6c2c86fc2875a001 6ca36df3b935dc38 6caebc0049c7ea14 6d48eccf46671d47 6e2cfc8739d8e94c 6e478ff04755974f 6e5696a24d3272b3 6e7de5172e61845f 6ef6307d7532be64 6fac62ae41fafdf8 6facee152cae4d33 6fca5310785790d4 701b1a4ac73816e2 7042086d0c92e0af 70516322508f6c83 70627f6246b734cd 708ed459a736a074 712a7cb791d17d3b 71893adb57989c90 72d8121193909e00 731afea3dffee95d 734cf251d82d533f 73e10d3f6c219fc1 74214d827d3f8986 74bbfec4b3ef3bd2 757bf10029bb0916 758abcb81b6a865c 75f13f5618090f96 7613f685b29e7ee5 7615ed3ff5e4113b 766d5547997cc80e 77249b1c1a55d765 77c66c40d70fc328 78681ebd8bf79a32 78f683c67acaa984 78f6fc6e6ee09bac 7923cbb83e95bc79 795790a848fbeb7a 79d68642598d221d 7a2ce3554f7c8053 7a5b4fd195096d8a 7b4254148148807d 7b57cecbd9265452 7ba5fe94698fb30b 7c0f5e23a7b1b3b0 7c673ce52904172b 7d4250c6028881d3 7d610423c7dc192c 7dcf017d0e66a94c 7de57cfe1777a286 7e2295baf0705313 7e331d902d86722e 7e4b6bb18d09859f 7e66edadfd40c2da 7edebe89d6136f48 7ef00b53dedce909 7f2985640bc55322 7f3d94d7957aad55 7fc15473da2487fc 7ff2f558cf2fd619 80df48e52a85e363 813e8361c11253f1 8142fadefef2def5 81d3edbed5e83d9e 824546756b7406c6 8295cf1d84f76c26 82a4b3b5df8a28e4 82e0eec40fb4fe34 82f93be8345ce7a9 833a7c64d4354b8f 83a1a8384664c154 83bf8761c68e3704 8452ea258c8be2b6 8461e0b2ce6e3573 84da2ed9a2f8e8b0 84df9194640fc5b6 84eeff6bcfd3b09d 8520bf0eb5cd4363 859f1e50796ae9b9 85d5aaa244d9ce82 8619f2b4b458d67e 86c9ec965a0eb13f 872e1b800ec60278 875d962a189c1617 87ba8e6c610199e1 87f13542f613985f 883b56f6edc15ca4 88c0c4b52f998ecf 89aa9284d58c2cc5 89fc85390868b5ac 8a468146ed41256b 8a4b9d48be6200d8 8b13dbe236310107 8bc013af97a4a306 8bd792bb63362fc3 8c044dad8dd56eff 8c67513d9da02d09 8cf0de4560a11997 8d11104453d095d3 8d408738596a7c24 8d5a508f6732059d 8d7d66456c550661 8d94fc91b7bdf903 8de887c091c3321b 8e42dd3f635a1471 8eac7d3cb5740343 8f193d7e873b45ea 8f5c16c8baa22a57 8f71a7e459cb8cd8 8f737e5692b268f1 8ff7aec24083aeff 90632fc071d1ebe9 90c63389699be68b 90cf918acdb3ca39 90f8a0ffd818ea2b 9122b73398218ee9 91280c7ced5d0696 912d9fbaa39eb4e4 91e5775711d8f418 91fd1db129fb4538 925419e473f14f2c 9288f6dda51168e4 92ee2ec7509663f5 92f365006df4bc58 9346e9c041284a98 9362e56607d3f1cc 936675e22ea0ffe8 9378603d3878570b 93c7e161a1abf37d 93eea540f7da8874 93f1442ca84d94fc 944152d71554ed86 9449cafab6615298 947bd852ce39fd9b 957b09525461e06d 9583f9b427879665 959b917538981c6e 95a5a31f6315e903 95c3e908f453c3e2 96ca3269fa63488b 9733942105e765f4 97667fe4d0545ab6 976c0fcf80e24da5 98a99b6c2c70d770 98c60d3f58d3049e 98e85296187bfce4 99980fe567e1e7da 99cf78c0a55cdad0 9a517cc929a3535c 9a697316a7720a8e 9a84735aa9b94df0 9b4660fa4dd6d8fc 9b92f1c777cdd0d4 9bb4fdea5139db30 9c9e3edb6dad9da2 9e14a10c10c36004 9e6c205031b93792 9ecb0543c7adb734 9f22563fe1b00bca 9f6aab176607160d a00c4422695a2a74 a04c08eeb376a227 a17bab29b2ad4fa3 a1e3435736b17dad a34633d073b106f3 a3657eb38c696e84 a37ff1546c22a70c a3aeebb841d9d535 a40309610f4918bb a409f0ec0afcfd14 a59677b585c9c9ea a6f4acdaac8f391f a731f5c00767f151 a77e4e6c8bf0eb75 a80088393bd0d5df a8173f28a10a931c a84935f0b0b663cc a86b0efdef225b2d a9275befdd91dab0 a974a74d56a053dd a9aba8fb03283e59 a9bf4fbca7167115 aa4523879c12063e aa496fb69702c497 aae6020bdfbcdee3 ab89ba0d85d90dfb abbd4d4646fbde0d abd3e5b6c999c1f4 abe783dbebe79107 ac4c205bacf5a6f2 ac508dddb66b29b6 ad167d5e8b6986a8 ae00a8efd8f239f8 ae2fdfe9462f369a ae320ccf9693e43f ae38fd917f531dd9 af023b1466741ef2 b0a51f3ad26ec40c b1655fa35e67b0a9 b1ad0ab5d21f73a1 b1fdbbea060234d3 b2376337ca2916db b2603c115b950760 b26d72ef7dca16f3 b32583c36a28a559 b3904e7ffe926b28 b3e2a7035e3a7cb9 b3f78e105d543936 b400e0584fb791a0 b403cc976a1a7ce2 b485df63feaea711 b48aa7786ac5bf0b b4b6810ba36baa74 b4bc9abe681b7903 b5174ea09bf24e3d b51cb55dae52ac52 b53aaeae8722e9e1 b54d5e5439bcbe16 b5a4283bc360721f b5a75ba609939ae8 b6e1635878c5f612 b6ef2e733a39dce6 b7c4acc746ee82e7 b83c4c3705793005 b844e6e6532bfa4c b917ebf43edaea05 b92f62efe18a7cba b9a8cb7462c00f07 b9d4969903224513 baf13977c522d7cd baf78b4b7ec647e6 bbae315dd76d8712 bbfdfac4d9ecc056 bc27bf20a979bec8 bc4383b04d4cf8fa bcdbd87e524f869b bcf652d2d08eebe3 bd56b2d0c21163b5 bdef5c65743f8b29 be03310457992224 beac5f5300716c57 becd6076a9db1401 bee6109de8f950b0 bee81842889ec1a9 bf025d9e2e2f1558 bfa5864b5ee89e31 c0408171682d8a3b c0d4c22f65f91e24 c15f29f2a6a4cc7c c16ae018e1215789 c16bce5d7b558d89 c18aca8ea8327bff c1ac38d814ea23a7 c25532ae06265f87 c2867e0e84b933d2 c2f34fc614dc3362 c36c8683fb092331 c385e017eedfc1af c3920d9b9332f73c c515d9c6e021d629 c51b50ba5922f7f8 c5ac8d4488c966c1 c634fa6f6e3def42 c689bfd63626c39a c7012be06c69930e c8246a65686740a2 c83676f0c79cee30 c90142b1aff51db6 c9ea7af71e3c1e72 c9fc30a552d5caf5 ca10446b4347f747 ca2c8a606a25f7e6 ca68b83bf3987742 cc93ca79bada43a2 ccaf28c20214845a ce26472906618195 ce74c4e25eb09d07 ced9be520b8db2f4 cf6f7bdeb11fc743 cfee4e9211023be4 d0bff8289d1a82ea d117d06f09c67703 d1204017668e25cf d1be2a4dcc4e074b d218788f38bbe00d d24bfb8ba19772e6 d2cd8339eb59ff7c d353012cce43adf3 d36295174beba7b7 d36abe380682b1d5 d3ad6bedb71b8322 d3d576540d9dc958 d3f5b2f4a2b054e5 d443474a18a1686c d497cf32f27a30d4 d4d6e95fa459b7a3 d512fee446ca11e2 d5cad5d764f287cf d604e02590407349 d631ab3f994ff955 d66c317616ab8a7d d6c812c2a150e8fd d6ca51ffad643064 d6dce3462ef5128c d8b409b6a346aeda d91e521efd04624e d9274f54437ae6fc d97134ffc94beaea d9b2b843fb76c91f d9b336a989e45e6a d9d72f482b08bf95 da7434086ba2753d dc53bd47dd5fa5fc dcb1100df0d68ed0 dd111e66cc07f3fb dd8c0c805aaa187a de06bffdbe56153f de3430b1a6f9e32a ded09032d7abe0df df792daaa0378129 dfc49e42bfbfac12 e02c6f8323ee1e76 e08baa74c2477121 e0e880e958c6fe92 e1335d1cb597ced6 e1ed941a4c87c64f e266df87f24b82e6 e2cf3eac373aacc6 e2fc992e4fa99a20 e3477032ee90b086 e3e73a256f55981d e45555b0361878ff e4f561bb7518b445 e51dfc1a072085f6 e54ff4c2f6e121b5 e5a46945f9a0e2e7 e777fc86484d4555 e77d347593497f56 e7c400bf3b218263 e7f65650428c5e50 e84ccd9cd1b3b138 e852587c495afa7a e85ad4528185db47 e92b87cff4934fec ea87c323b4110805 ea9b993557ea3e2a ead58716d5ccb14f eaf94c9e116f6755 eb8f2164804620cc eb942993780fce3f ebe4bf855f3b1966 ec3bbb16bd08e0df ec9e81c598ad855a ecbfde367ea91399 ecf2956eef112a00 ed269f6affe5b3aa ed50d455ab8233f1 ed902d6d9beb0435 ee965a5485eecbf1 ef37a5596a094296 ef78451f727ea69a efbdecb9c2774419 eff6b19ccbfab7de f0041c6c1aa5f3e6 f014286ba0dba837 f034a6d42a414a2b f03e4b702c7b29bb f0c580a194a1c4d9 f0f2584f21d5f2e0 f1d8e3813a8493af f1de3a7c9e39bf90 f20309e7d934f9b6 f286488289e9c448 f2b79f811f354229 f34fea22c58fa975 f376534ac5d30f07 f3b817e60763ccde f3c34082fed0b5b2 f3cdb33c0fd83cca f4d7ba5221efccf5 f552cdd28924b4fd f5c63a3bbe2334fd f60ac6d590757624 f61887dd0382f10a f6213f5617344296 f654d06de0b7a3b5 f6c29fa588be77d6 f6e4bd747ca859e8 f6e74eb89bd7b002 f71667c43520c8bf f72b1be2ea918743 f72fc3863be7ae20 f7800171a0e2f34c f7a7bf6d83c22c07 f7cea59389b91000 f7f8e5c5e3c66cc0 f8ae66773bd7d73a f92eee1822166956 fa0b12f25d410a4e fae349166dac99b2 faeb8f5da001c36c fb491ded8fc5db22 fb4df67febe5905e fbf491d631c6ab08 fc1516aa16bc8cbd fc327e56eb0617f2 fc344854b0da4e48 fc9b5d1d86c659f6 fc9ce1441c314568 fcd023221875916f fd7a460c11006bee fd8a03cbc05a7e06 fd8b6c30ed7d10cb fe128cd09204f31a fe6572044868b624 fee570c5563c85d3 ffa54d2a557a49e3 ffc74c6252cfbc01'.split(' ').forEach(function (k) { LOCAL_MP3[k] = 1; });
   var LOCAL_BLOBS = {}, LOCAL_PENDING = {};
   function isValidMp3(buf) {
     if (!buf || buf.byteLength < 200) return false;
@@ -14470,15 +14470,23 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
   function pkFollow() {
     try { var sv = window.store && window.store.get().survey; var tps = sv && window.surveyTopics ? window.surveyTopics(sv) : []; window.ttsPack.ensure(['sound', 'q/_intro', 'guide', 'core', 'coach'].concat(tps.map(function (t) { return 'q/' + t; })).concat(['q/_roleplay']).concat(window.MODE_KEYS && window.MODE_KEYS.isToss() ? ['toss'] : []), { toast: false }); } catch (e) {}
   }
-  /* 이미 core 가 있는 기기만 부팅 때 나머지를 조용히 받는다. 처음 받는 core 는 79_upgrade “영어 음성” 팝업의 확인으로 */
+  /* 이미 core 가 있는 기기 또는 일반 웹 브라우저는 부팅 뒤 조용히 핵심 신경망 팩을 준비한다 */
   pkLoadStored().then(function () {
-    if (!pkWant() || !PK.packs.core) return;
-    setTimeout(pkFollow, 4000);
+    if (!pkWant()) return;
+    if (PK.packs.core) { setTimeout(pkFollow, 3000); return; }
+    if (!window.IS_STORE_APP && !(typeof navigator !== 'undefined' && navigator.webdriver)) {
+      setTimeout(function () {
+        try { window.ttsPack.ensure(['core', 'coach', 'guide'], { toast: false, maxWait: 0 }); } catch (e) {}
+      }, 2800);
+    }
   });
-  /* 오달이 코칭 · 시크릿 고사장 팜플렛 진입 시 coach/core 음성 팩을 미리 받아 연속 이어폰 라디오가 기기 음성으로 빠지지 않게 한다 */
+  /* 오달이 코칭 · 교재 진입 시 해당 신경망 음성 팩을 미리 받아 기기 로봇 음성으로 빠지지 않게 한다 */
   document.addEventListener('opic:nav', function (e) {
-    if (e && e.detail && e.detail.id === 'sc-coach') {
+    var nid = e && e.detail && e.detail.id;
+    if (nid === 'sc-coach') {
       try { window.ttsPack.ensure(['coach', 'core'], { toast: false }); } catch (x) {}
+    } else if (nid === 'sc-guide') {
+      try { window.ttsPack.ensure(['guide', 'core'], { toast: false }); } catch (x2) {}
     }
   });
 
@@ -14501,16 +14509,54 @@ window.SPK_ICON = '<svg class="spkic" viewBox="0 0 1024 1024" aria-hidden="true"
       } catch (e) { window.__ttsBusy = false; res(false); }
     });
   }
+  function splitMultiSents(raw) {
+    var clean = String(raw || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+    var safe = clean.replace(/\.\.\./g, '\uE000');
+    var m1 = safe.match(/[^.!?]+[.!?]+["'”’)]*/g);
+    if (m1 && m1.length > 1) {
+      var joined1 = m1.join(' ').replace(/\uE000/g, '...').replace(/\s+/g, ' ').trim();
+      var rem1 = safe.slice(m1.join('').length).replace(/\uE000/g, '...').trim();
+      var out1 = m1.map(function (s) { return s.replace(/\uE000/g, '...').trim(); }).filter(Boolean);
+      if (rem1) out1.push(rem1);
+      if (out1.length > 1 && joined1.length >= clean.length * 0.6) return out1;
+    }
+    var m2 = clean.match(/[^.!?]+[.!?]+["'”’)]*/g);
+    if (m2 && m2.length > 1) {
+      var rem2 = clean.slice(m2.join('').length).trim();
+      var out2 = m2.map(function (s) { return s.trim(); }).filter(Boolean);
+      if (rem2) out2.push(rem2);
+      if (out2.length > 1) return out2;
+    }
+    return [clean];
+  }
   /* 순수 웹 TTS 인터페이스(데스크톱 native-bridge 온라인 폴백 전용: 전역 window.tts* 덮어쓰기와 무관하게 무한 재귀 원천 차단) */
   var webSpeak = function (text, opts) {
     opts = opts || {};
+    var clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return Promise.resolve(false);
     var tok = ++speakSeq;
-    var allowPacks = pkWant() || !!opts.forceNeural || Object.keys(PK.packs).length > 0;
-    var viaPack = pkFind(text, allowPacks).catch(function () { return null; });
+    var viaPack = pkFind(clean, true).catch(function () { return null; });
     return viaPack.then(function (blob) {
       if (tok !== speakSeq) return false;
       if (blob) { settle(); try { speechSynthesis && speechSynthesis.cancel(); } catch (e) {} return playBlob(blob, opts); }
-      return speakSys(text, opts);
+      if (!opts._noSplit) {
+        var parts = splitMultiSents(clean);
+        if (parts.length > 1) {
+          var idx = 0;
+          var runPart = function () {
+            if (tok !== speakSeq || idx >= parts.length) return Promise.resolve(true);
+            var seg = parts[idx++];
+            return pkFind(seg, true).catch(function () { return null; }).then(function (sb) {
+              if (tok !== speakSeq) return false;
+              if (sb) { settle(); try { speechSynthesis && speechSynthesis.cancel(); } catch (e2) {} return playBlob(sb, opts).then(function () { return runPart(); }); }
+              return speakSys(seg, opts).then(function () { return runPart(); });
+            });
+          };
+          return runPart();
+        }
+      }
+      return speakSys(clean, opts);
     });
   };
   window.ttsSpeak = webSpeak;
@@ -21632,8 +21678,9 @@ window.koOf = function (en) {
     + '#resPcB .pcb-qbox.fix small{color:#0F8A5F}'
     + '#resPcB .pcb-qen{font-size:13px;font-weight:600;color:#1F2430;line-height:19px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}'
     + '#resPcB .pcb-qko{font-size:12px;color:#6B7280;margin-top:4px;line-height:17px}'
-    + '#resPcB .pcb-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #ECEBF3;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
-    + '#resPcB .pcb-spk-btn.on{background:#6E62B4;color:#FFFFFF}'
+    + '#resPcB .pcb-spk-btn{width:28px;height:28px;border-radius:0;background:transparent;border:0;box-shadow:none;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#resPcB .pcb-spk-btn:hover{opacity:.72}'
+    + '#resPcB .pcb-spk-btn.on{background:transparent;color:#4836D4;opacity:.68}'
     + '#resPcB .pcb-qtx{font-size:13px;color:#1F2430;line-height:20px;word-break:break-word}'
     + '#resPcB .pcb-qtx.empty{color:#9CA3AF}'
     + '#resPcB .pcb-fixp{margin:0px 0px 4px;font-size:12.5px;color:#1F2430;line-height:19px}'
@@ -22532,8 +22579,9 @@ window.koOf = function (en) {
     + '#hBody .hv-qprompt-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}'
     + '#hBody .hv-qprompt b{display:block;font-size:13px;font-weight:700;color:#141622;line-height:20px}'
     + '#hBody .hv-qprompt p{margin:6px 0px 0px;font-size:12px;color:#4B5563;line-height:18px}'
-    + '#hBody .hv-spk-btn{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:1px solid #ECEBF3;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
-    + '#hBody .hv-spk-btn.on{background:#6E62B4;color:#FFFFFF}'
+    + '#hBody .hv-spk-btn{width:28px;height:28px;border-radius:0;background:transparent;border:0;box-shadow:none;color:#6E62B4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0px}'
+    + '#hBody .hv-spk-btn:hover{opacity:.72}'
+    + '#hBody .hv-spk-btn.on{background:transparent;color:#4836D4;opacity:.68}'
     + '#hBody .hv-ans-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}'
     + '#hBody .hv-ans-col{padding-top:12px;border-top:1px solid #E5E7EB}'
     + '#hBody .hv-ans-col.good{border-top-color:#0F8A5F}'
@@ -24587,7 +24635,13 @@ window.koOf = function (en) {
       var tgl = art ? art.querySelector('.ih-ans-toggle') : null;
       if (tgl) { tgl.setAttribute('aria-expanded', 'true'); tgl.textContent = '모범답안 닫기'; }
     }
-    window.ttsSpeakSeq(sents).then(function () {
+    var readyP = (window.ttsPack && window.ttsPack.ensure)
+      ? window.ttsPack.ensure(['guide'], { toast: false, maxWait: 2500 }).catch(function () {})
+      : Promise.resolve();
+    readyP.then(function () {
+      if (playingBtn !== btn) return;
+      return window.ttsSpeakSeq(sents, { forceNeural: true });
+    }).then(function () {
       if (playingBtn === btn) {
         btn.classList.remove('playing');
         btn.textContent = '모범답안 전체 듣기';
@@ -45924,7 +45978,7 @@ window.DEFAV = [
       + '.fr5-smp-lab{margin-top:14px;font-size:12px;font-weight:700;line-height:17px;color:#7D809D}'
       + '.fr5-smp-row .fr5-smp-lab{margin-top:0px}'
       + '.fr5-smp-lab.purple{color:#6554C0}'
-      + '.fr5-listen-btn{position:relative;width:24px;height:24px;padding:0px;border:0px;border-radius:50%;background:transparent;display:inline-grid;place-items:center;cursor:pointer;flex:none}'
+      + '.fr5-listen-btn{position:relative;width:24px;height:24px;padding:0px;border:0px;border-radius:0px;background:transparent;box-shadow:none;display:inline-grid;place-items:center;cursor:pointer;flex:none}'
       + '.fr5-listen-btn svg{display:block;width:19px;height:19px}'
       + '.fr5-listen-btn.is-playing{animation:fr5Pulse 1s ease-in-out infinite}'
       + '@keyframes fr5Pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}'
@@ -45982,12 +46036,13 @@ window.DEFAV = [
       + '#sc-freeres .occard.ocrec .en{font-size:14.5px;line-height:23px;font-weight:400;color:#262626;margin:0px;word-break:break-word}'
       + '#sc-freeres .occard.ocrec .en b,#sc-freeres .occard.ocrec .en .oc-ke{font-weight:700;color:#111111}'
       + '#sc-freeres .ocrec .bar{display:flex;align-items:center;gap:10px;margin-top:12px}'
-      + '#sc-freeres .ocsp{width:32px;height:32px;border-radius:50%;border:1px solid #E4E4E4;background:#FFFFFF;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none;padding:0px}'
-      + '#sc-freeres .ocsp svg{width:16px;height:16px;display:block}'
+      + '#sc-freeres .ocsp{width:32px;height:32px;border-radius:0px!important;border:0px!important;background:transparent!important;box-shadow:none!important;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none;padding:0px}'
+      + '#sc-freeres .ocsp svg{width:17px;height:17px;display:block}'
+      + '#sc-freeres .ocsp:hover{opacity:0.72}'
       + '#sc-freeres .ocsp.mine{position:relative}'
       + '#sc-freeres .ocsp.mine:disabled{opacity:0.35;cursor:default}'
-      + '#sc-freeres .ocsp.mine .ocbdg{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#E5484D;pointer-events:none}'
-      + '#sc-freeres .ocsp.playing{border-color:#6E62B4}'
+      + '#sc-freeres .ocsp.mine .ocbdg{position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:#E5484D;pointer-events:none}'
+      + '#sc-freeres .ocsp.playing{color:#4836D4;opacity:0.68}'
       + '#sc-freeres .ocsilk{flex:1;height:44px;position:relative;min-width:0px}'
       + '#sc-freeres .ocsilk canvas{position:absolute;top:0px;right:0px;bottom:0px;left:0px;width:100%;height:100%;display:block}'
       + '#sc-freeres .ocmic{width:40px;height:40px;border-radius:50%;border:0px;background:#6E62B4;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;flex:none;padding:0px}'
@@ -49173,7 +49228,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '.occf-hero{width:296px;height:296px;position:relative;margin:14px 0 18px;transform-origin:50% 85%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;background:none;border:0;padding:0}'
     + '.occf-hero::before{content:"";position:absolute;bottom:4px;left:23%;width:54%;height:15px;background:rgba(100,71,41,0.12);border-radius:100%;filter:blur(4px)}'
     + '.occf-hero img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;display:block;pointer-events:none}'
-    + '.occf-week{width:100%;background:linear-gradient(135deg,#f2effe,#eeedf9 58%,#f6f5fc);border:0;box-shadow:inset 0 0 0 1px #FFFFFF,0 8px 26px rgba(54,35,99,0.06);border-radius:22px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}'
+    + '.occf-week{width:100%;background:#FFFFFF;border:1px solid #ECEAF6;box-shadow:0 8px 26px rgba(54,35,99,0.06);border-radius:22px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}'
     + '.occf-wh{display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-size:16px;font-weight:750;color:#20213b}'
     + '.occf-wh small{font-size:13.5px;color:#838294;font-weight:500}'
     + '.occf-wh b{color:#6043de;font-weight:750}'
@@ -49181,7 +49236,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '.occf-date{width:43px;display:grid;justify-items:center;gap:8px;padding:6px 0;color:#464556;font-size:12.5px;font-weight:500}'
     + '.occf-date>div{border-radius:50%;padding:2px;background:#e6e5f0;display:flex;align-items:center;justify-content:center}'
     + '.occf-date b{display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-weight:500;font-size:11px;letter-spacing:-0.4px;width:34px;height:34px;background:#f2f1fb;color:#888796;border-radius:50%}'
-    + '.occf-date.today{background:#FFFFFF;border-radius:23px;box-shadow:0 3px 8px rgba(81,69,135,0.10);font-weight:800;color:#171629}'
+    + '.occf-date.today{background:#F7F6FE;border-radius:23px;box-shadow:inset 0 0 0 1px #EAE6FA,0 3px 8px rgba(81,69,135,0.08);font-weight:800;color:#171629}'
     + '.occf-date.today>div,.occf-date.past>div{background:conic-gradient(from 30deg,#c5efa3,#72eaca,#ddd9ff,#7157de,#c7befc,#c5efa3)}'
     + '.occf-date.today b{font-weight:800;color:#171629;background:#FFFFFF}'
     + '.occf-date.past b{color:#343043;background:#eeecfa}'
@@ -50325,9 +50380,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '@keyframes ocCntBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}'
     + '#sc-coach .ocrec .bar{display:flex;align-items:center;gap:10px;margin-top:12px}'
     + '#sc-coach .ocmic{width:40px;height:40px;border-radius:50%;border:0;background:#6E62B4;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}#sc-coach .ocmic svg{width:20px;height:20px}'
-    + '#sc-coach .ocmic.on{background:#E5484D}#sc-coach .ocsp{width:32px;height:32px;border-radius:50%;border:1px solid #E4E4E4;background:#fff;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none}#sc-coach .ocsp svg{width:16px;height:16px}'
+    + '#sc-coach .ocmic.on{background:#E5484D}#sc-coach .ocsp{width:32px;height:32px;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}#sc-coach .ocsp:hover{opacity:.72}#sc-coach .ocsp svg{width:17px;height:17px}'
     + '#sc-coach .ocsilk{flex:1;height:44px;position:relative}#sc-coach .ocsilk canvas{position:absolute;inset:0;width:100%;height:100%}'
-    + '#sc-coach .ocrec-play{display:flex;align-items:center;gap:10px;margin-top:12px}#sc-coach .ocsp.mine{position:relative}#sc-coach .ocsp.mine:disabled{opacity:.35;cursor:default}#sc-coach .ocsp.mine .ocbdg{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#E5484D;pointer-events:none}#sc-coach .ocsp.playing{border-color:#6E62B4}#sc-coach .ocrec .st{font-size:12.5px;line-height:1.5;min-height:19px;color:#5E5E5E;margin:8px 0 0}#sc-coach .ocrec [data-alt]:empty{display:none;margin-top:0}#sc-coach .ocrec.ok{border-color:#B9D98F}'
+    + '#sc-coach .ocrec-play{display:flex;align-items:center;gap:10px;margin-top:12px}#sc-coach .ocsp.mine{position:relative}#sc-coach .ocsp.mine:disabled{opacity:.35;cursor:default}#sc-coach .ocsp.mine .ocbdg{position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;background:#E5484D;pointer-events:none}#sc-coach .ocsp.playing{color:#4836D4;opacity:.68}#sc-coach .ocrec .st{font-size:12.5px;line-height:1.5;min-height:19px;color:#5E5E5E;margin:8px 0 0}#sc-coach .ocrec [data-alt]:empty{display:none;margin-top:0}#sc-coach .ocrec.ok{border-color:#B9D98F}'
+    + '#sc-coach .oc-bare-spk{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#5B46EC;padding:2px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;font:600 12px "Noto Sans KR",sans-serif;cursor:pointer;vertical-align:middle}#sc-coach .oc-bare-spk:hover{opacity:.7}#sc-coach .oc-bare-spk svg{width:15px;height:15px;flex:none}'
     + '#sc-coach .ocstamp{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:800;margin-top:12px;align-self:flex-start}'
     + '#sc-coach .ocstamp.pass{background:#EEF5DF;color:#4E6B2A;border:1px solid #CFE2B0}'
     + '#sc-coach .ocstamp.pass.bare{background:none;border:0;padding:0;height:auto;min-height:20px}'   /* 2026-11-26 필수 관문 정독 완료: 초록 상자 없이 초록 글자만 */
@@ -50886,7 +50942,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     m.innerHTML = '<div class="occd-card">'
       + '<h3 class="occd-t" id="ocCdTitle">3회 기회를 모두 사용해 10분 뒤에 재응시할 수 있어요</h3>'
       + '<p class="occd-sub" id="ocCdLeft">' + esc(cooldownPopupTimeText(ms)) + '</p>'
-      + '<p class="occd-sub" style="margin-top:6px;font-size:12px;color:#6E7280">3교시 하단의 간단 테스트(3번 말하기)를 완료하면 대기 없이 바로 재도전할 수 있어요.</p>'
+      + '<p class="occd-sub" style="margin-top:6px;font-size:12px;color:#6E7280">3교시 하단의 패자부활전(모범답안 전체 말하기)을 완료하면 대기 없이 바로 재도전할 수 있어요.</p>'
       + '<button type="button" class="occd-btn" id="ocCdOk">확인</button>'
       + '</div>';
     document.body.appendChild(m);
@@ -50937,7 +50993,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   /* ---------- 위젯 B: 만능 템플릿 ---------- */
   function bagCard(k, extra) {
     var v = P.bagOr(k);
-    return (k === 'intro' ? cardHead('내 만능 템플릿') : '<h4>내 만능 템플릿</h4>') + '<h3>' + esc(v.title) + '</h3>' + (extra || '') + '<p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '');
+    return (k === 'intro' ? cardHead('내 만능 템플릿') : '<h4>내 만능 템플릿</h4>') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0!important">' + esc(v.title) + '</h3><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(v.en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>듣기</span></button></div>' + (extra || '') + '<p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '');
   }
   function saveIntroCustom(v) {
     try { var cs = window.customStore; if (!cs) return; var id = cs.addCat('1번 자기소개'); cs.addItems(id, [{ en: v.en, ko: v.ko }]); } catch (e) {}
@@ -51035,7 +51091,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     block('<div class="occard">' + cardHead('1:1 모의고사 핀셋 처방전') + '<h3>' + esc(CNAME[I.k] + ' (' + r[0] + '~' + r[1] + '번)' + (I.avg != null ? ' · 평균 ' + I.avg + '점' : '')) + '</h3>'
       + '<p class="ko" style="margin:0">' + esc(I.has ? '최저 세부 지표: ' + (SUBNAME[I.metric] || I.metric) + (I.metricScore != null ? ' ' + I.metricScore + '점' : '') : '아직 풀세트 기록이 없어서 3콤보 돌발 · 유창성으로 잡았어요') + '</p></div>', seen);
     var ptsHTML = function (k) { var T = (X.tpl || {})[k], o = P.v2Cur(k); return '<div class="occard">' + cardHead('핵심 포인트 먼저') + '<h3>' + esc(o.title) + '</h3>' + ((T && T.points) || []).map(function (p, i) { return '<div class="ocstep"><span class="lab">' + esc('포인트 ' + (i + 1)) + '</span><p class="ko" style="color:#1F1F1F;font-size:13.5px">' + esc(p) + '</p></div>'; }).join('') + '</div>'; };
-    var scrHTML = function (k) { var o = P.v2Cur(k); return '<div class="occard"><div class="ocstep"><span class="lab">' + esc('방어용 내 템플릿 · ' + o.title) + '</span><p class="en">' + hk(o.en) + '</p><p class="ko">' + esc(o.ko) + '</p></div></div>'; };
+    var scrHTML = function (k) { var o = P.v2Cur(k); return '<div class="occard"><div class="ocstep"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="lab" style="margin:0">' + esc('방어용 내 템플릿 · ' + o.title) + '</span><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(o.en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>듣기</span></button></div><p class="en" style="margin-top:6px">' + hk(o.en) + '</p><p class="ko">' + esc(o.ko) + '</p></div></div>'; };
     var finish = function () { P.set(n, { bagOk: P.st(n).bagOk || Date.now() }); if (cb) cb(); };
     if (seen) { I.keys.forEach(function (k) { block(ptsHTML(k), true); block(scrHTML(k), true); }); finish(); return; }
     var t = tok;
@@ -51192,7 +51248,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     try { var o = recTakes[target]; if (o && o.url) URL.revokeObjectURL(o.url); recTakes[target] = { url: URL.createObjectURL(b), heard: false }; } catch (e) {}
   }
   function stopTakePlay() { if (recPlayA) { try { recPlayA.a.pause(); } catch (e) {} if (recPlayA.btn) recPlayA.btn.classList.remove('playing'); recPlayA = null; } }
-  function speakTarget(target) { stopTakePlay(); try { window.ttsCancel && window.ttsCancel(); } catch (e) {} if (window.ttsPack && window.ttsPack.wanted() && window.ttsSpeakSeq) window.ttsSpeakSeq(sents(target)); else if (window.ttsSpeak) window.ttsSpeak(target); }
+  function speakTarget(target) {
+    stopTakePlay(); stopRadio(); stopBlueSpeak();
+    try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
+    var clean = String(target || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    if (window.ttsSpeakSeq) window.ttsSpeakSeq(sents(clean), { forceNeural: true });
+    else if (window.ttsSpeak) window.ttsSpeak(clean, { forceNeural: true });
+  }
   function recPlayRow(target) {
     var tk = recTakes[target];
     return '<div class="ocrec-play"><button type="button" class="ocsp" data-osp aria-label="원문 듣기" title="원문 듣기">' + IC.spk + '</button>'
@@ -51214,10 +51277,17 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       a.play().catch(end);
     });
   }
-  function recCard(target, onPass, done, tag) {
-    var TOTAL = 3, rep = done ? TOTAL : 0, myCoachTok = tok;
-    var card = block('<div class="occard ocrec' + (done ? ' ok' : '') + '"><div class="ocrec-hd"><h4>즉석 녹음' + (tag ? ' · ' + esc(tag) : '') + '</h4><span class="ocrec-cnt" data-cnt>' + (done ? '3 / 3 · 통과' : '0 / 3') + '</span></div><p class="en">' + hk(target) + '</p>'
-      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + (sttOK() ? '마이크를 눌러 3번 소리 내어 말해 줘 (0 / 3)' : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼') + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + (done ? recPlayRow(target) : '') + '</div>', !!done);
+  function recCard(target, onPass, done, tag, opts) {
+    opts = opts || {};
+    var TOTAL = opts.total ? +opts.total : 3, MIN_ACC = opts.minAcc != null ? +opts.minAcc : 0.65, isFullModel = !!opts.fullModel;
+    var rep = done ? TOTAL : 0, myCoachTok = tok;
+    var initPrompt = sttOK()
+      ? (isFullModel
+          ? '마이크를 눌러 모범답안 전체를 처음부터 끝까지 소리 내어 말해 줘 (0 / ' + TOTAL + ')'
+          : ('마이크를 눌러 ' + TOTAL + '번 소리 내어 말해 줘 (0 / ' + TOTAL + ')'))
+      : '이 기기에서는 음성 인식이 안 돼서, 소리 내어 읽고 넘어가면 돼';
+    var card = block('<div class="occard ocrec' + (done ? ' ok' : '') + '"><div class="ocrec-hd"><h4>' + (isFullModel ? esc(tag || '패자부활전 · 모범답안 전체 말하기') : ('즉석 녹음' + (tag ? ' · ' + esc(tag) : ''))) + '</h4><span class="ocrec-cnt" data-cnt>' + (done ? (TOTAL + ' / ' + TOTAL + ' · 통과') : ('0 / ' + TOTAL)) + '</span></div><p class="en">' + hk(target) + '</p>'
+      + (done ? '' : '<div class="bar"><button type="button" class="ocsp" data-sp aria-label="발음 듣기">' + IC.spk + '</button><div class="ocsilk"><canvas id="ocWvc"></canvas></div><button type="button" class="ocmic" data-mic aria-label="녹음">' + IC.mic + '</button></div><p class="st" data-st>' + initPrompt + '</p><div class="row" data-alt>' + (sttOK() ? '' : '<button type="button" class="ocp" data-skip>눈으로 읽었어 넘어갈래</button>') + '</div>') + (done ? recPlayRow(target) : '') + '</div>', !!done);
     wireRecPlay(card, target);
     if (done) return card;
     var st = card.querySelector('[data-st]'), mic = card.querySelector('[data-mic]'), alt = card.querySelector('[data-alt]'), cnt = card.querySelector('[data-cnt]'), listening = false;
@@ -51232,7 +51302,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       stopRec();
       if (log) log.style.minHeight = log.offsetHeight + 'px';
       card.classList.add('ok');
-      bumpCnt('3 / 3 · 통과');
+      bumpCnt(TOTAL + ' / ' + TOTAL + ' · 통과');
       var bar = card.querySelector('.bar'); if (bar) bar.remove();
       if (st) st.remove();
       if (alt) alt.remove();
@@ -51248,18 +51318,22 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       stopTakePlay();
       try { window.ttsCancel && window.ttsCancel(); } catch (e) {}
       listening = true; mic.classList.add('on');
-      st.textContent = '듣고 있어 · 다 말하면 자동 카운팅돼 (' + (rep + 1) + ' / ' + TOTAL + ' 진행 중)';
+      st.textContent = isFullModel
+        ? '듣고 있어 · 모범답안 전체를 끝까지 말한 뒤 마이크 버튼을 한 번 더 누르거나 잠깐 멈추면 채점돼'
+        : ('듣고 있어 · 다 말하면 자동 카운팅돼 (' + (rep + 1) + ' / ' + TOTAL + ' 진행 중)');
       alt.innerHTML = ''; eye(true);
       var t = ++recTok;
-      var pStart = window.voice.start(Math.max(10, target.split(/\s+/).length * 0.9 + 6), { hint: [target] });
+      var wordLen = target.split(/\s+/).length;
+      var durCap = isFullModel ? Math.min(85, Math.max(42, wordLen * 0.9 + 14)) : Math.max(10, wordLen * 0.9 + 6);
+      var pStart = window.voice.start(durCap, { hint: isFullModel ? sents(target) : [target] });
       if (recBridgeHeld) setTimeout(dropRecBridge, 120);
       pStart.then(function (r) {   /* 2026-12-02 hint: 안드로이드 Whisper 에 이번 문장의 낱말을 알려 준다 */
         if (t !== recTok) return;
         listening = false; mic.classList.remove('on'); window.__qzLvl = 0; eye(false);
         var said = (r && r.transcript) || '', m = window.matchTarget ? window.matchTarget(target, said) : null, acc = m ? m.acc : 0;
         keepTake(target, grabTake());   /* 마이크를 반납하면 임시 녹음이 지워지므로 그 전에 이번 회차 목소리를 챙긴다 */
-        var needRescue = acc < 0.65 && !(r && r.whisper) && window.whisperReady && window.whisperReady();
-        if (!needRescue && acc >= 0.65 && (rep + 1) < TOTAL) holdRecBridge();
+        var needRescue = acc < MIN_ACC && !(r && r.whisper) && window.whisperReady && window.whisperReady();
+        if (!needRescue && acc >= MIN_ACC && (rep + 1) < TOTAL) holdRecBridge();
         /* 2026-11-13 하이브리드: 1차 불합격 구제 대상일 때만 녹음을 남겨 멈추고(stop(true)), 통과 또는 Whisper 완료분은 즉시 동기 반납(stop(false)) */
         var stopP; try { stopP = window.voice.stop(!!needRescue); } catch (e) { stopP = Promise.resolve(); }
         if (needRescue) {   /* 2026-12-02 1차가 이미 Whisper 면(안드로이드) 같은 녹음으로 다시 부르지 않는다 */
@@ -51267,14 +51341,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           Promise.resolve(stopP).then(function () { return window.whisperRescue(); }, function () { return null; }).then(function (w) {
             if (t !== recTok) return;
             if (w && w.text) { said = w.text; m = window.matchTarget(target, said); acc = m.acc; }
-            if (acc >= 0.65 && (rep + 1) < TOTAL) holdRecBridge();
+            if (acc >= MIN_ACC && (rep + 1) < TOTAL) holdRecBridge();
             judgeRec();
           });
           return;
         }
         judgeRec();
         function judgeRec() {
-          if (acc >= 0.65) {
+          if (acc >= MIN_ACC) {
             var words = target.replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(function (w, i) { return m.hits[i]; }), w = words.sort(function (a, b) { return b.length - a.length; })[0];
             try { window.sfx && window.sfx.pass && window.sfx.pass(); } catch (e) {}
             rep++;
@@ -51490,8 +51564,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   })();
   function lvSeg() { var lv = P.lv(); return '<div class="oclv" role="group" aria-label="템플릿 레벨">' + ['IH', 'AL'].map(function (x) { return '<button type="button" data-lv="' + x + '"' + (x === lv ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + x + '</button>'; }).join('') + '</div>'; }
   function cardHead(h4) { return '<div class="ochd"><h4>' + h4 + '</h4>' + lvSeg() + '</div>'; }
-  function stepHTML(lab, en, ko) { return '<div class="ocstep"><span class="lab">' + esc(lab) + '</span><p class="en">' + hk(en) + '</p>' + (ko ? '<p class="ko">' + esc(ko) + '</p>' : '') + '</div>'; }
-  function tipsHTML(tips) { return (tips || []).map(function (t) { return '<div class="octip"><b>' + esc(t[0]) + '</b><p>' + esc(t[1]) + '</p><small>' + esc(t[2]) + '</small></div>'; }).join(''); }
+  function stepHTML(lab, en, ko) { return '<div class="ocstep"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="lab" style="margin:0">' + esc(lab) + '</span><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>듣기</span></button></div><p class="en" style="margin-top:6px">' + hk(en) + '</p>' + (ko ? '<p class="ko">' + esc(ko) + '</p>' : '') + '</div>'; }
+  function tipsHTML(tips) { return (tips || []).map(function (t) { return '<div class="octip"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="margin:0">' + esc(t[0]) + '</b><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(t[1]) + '" aria-label="원어민 발음 듣기">' + IC.spk + '</button></div><p style="margin-top:4px">' + esc(t[1]) + '</p><small>' + esc(t[2]) + '</small></div>'; }).join(''); }
   var SHORT_BADGE = {
     space: ['1단 도입', '2단 구조', '3단 환경', '4단 엔딩'],
     routine: ['1단 대조', '2단 시작', '3단 루틴', '4단 엔딩'],
@@ -51847,12 +51921,13 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (sp) sp.textContent = '듣기 중지';
       var seq = [];
       lines.forEach(function (l) { seq = seq.concat(sents(l)); });
-      window.ttsSpeakSeq(seq, function () {
+      var resetBluePlay = function () {
         if (blueSpeakingBtn === pb) {
           if (sp) sp.textContent = '전체 듣기';
           blueSpeakingBtn = null;
         }
-      });
+      };
+      Promise.resolve(window.ttsSpeakSeq(seq, { forceNeural: true })).then(resetBluePlay, resetBluePlay);
       return true;
     }
     var bb = e.target.closest('[data-ocbbuild]');
@@ -51948,7 +52023,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     var t = (window.quest && window.quest.introText && !(window.store && window.store.get().survey)) ? window.quest.introText() : window.odalIntroText({}), v = { title: T, en: t.en, ko: t.ko, from: 'onboarding' };
     P.saveBag('intro', v); return v;
   }
-  function introCardHTML() { var v = introData(); return '<div class="occard"><h4>내 만능 템플릿</h4><h3>' + esc(v.title) + '</h3><p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '') + '</div>'; }
+  function introCardHTML() { var v = introData(); return '<div class="occard"><h4>내 만능 템플릿</h4><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h3 style="margin:0!important">' + esc(v.title) + '</h3><button type="button" class="oc-bare-spk" data-ocplayen="' + esc(v.en) + '" aria-label="원어민 발음 듣기">' + IC.spk + '<span>전체 듣기</span></button></div><p class="en">' + hk(v.en) + '</p>' + (v.ko ? '<p class="ko">' + esc(v.ko) + '</p>' : '') + '</div>'; }
   function typing(ms, cb) {
     var t = tok, el = add('<div class="obask">' + avatar(false) + '<div class="obbub octyping"><i></i><i></i><i></i></div></div>');
     setTimeout(function () { try { el.remove(); } catch (e) {} if (t === tok) { lastWho = null; cb(); } }, ms);
@@ -52196,7 +52271,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
       card.innerHTML = topCommonHTML()
         + '<div class="oc-q13-exp">'
-        +   '<div class="oc-q13-ehd"><b>방금 12번에 나온 상황 주제만 끼워 넣으세요</b><button type="button" class="oc-q13-mbtn" data-q13mode>' + toggleLabel + '</button></div>'
+        +   '<div class="oc-q13-ehd"><b>방금 12번에 나온 상황 주제만 끼워 넣으세요</b><span style="display:inline-flex;align-items:center;gap:10px;flex:none"><button type="button" class="oc-bare-spk" data-q13play>' + IC.spk + '<span>전체 듣기</span></button><button type="button" class="oc-q13-mbtn" data-q13mode>' + toggleLabel + '</button></span></div>'
         +   '<div class="oc-q13-ttabs" role="tablist">'
         +     '<button type="button" class="oc-q13-ttab' + (curTopic === 'movie' ? ' on' : '') + '" data-q13tab="movie">영화관 예매</button>'
         +     '<button type="button" class="oc-q13-ttab' + (curTopic === 'hotel' ? ' on' : '') + '" data-q13tab="hotel">호텔 예약</button>'
@@ -52273,6 +52348,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (tb) {
         curTopic = tb.getAttribute('data-q13tab') || 'movie';
         paint();
+        return;
+      }
+      if (e.target.closest('[data-q13play]')) {
+        var curPack = (viewMode === 'model' && modelPack) ? modelPack : (myPack || modelPack);
+        if (curPack) {
+          var tpNow = (curPack.topics && curPack.topics[curTopic]) || curPack.topics.movie;
+          var q13Full = [tpNow.leadBold + ' ' + tpNow.restEn, curPack.bodyPlain, curPack.closePlain].join(' ');
+          speakTarget(q13Full);
+        }
         return;
       }
       if (e.target.closest('[data-q13mode]')) {
@@ -52734,19 +52818,53 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   window.startCoachingExam = function (n) { startCoachExam(n, 'main'); };
 
-  /* ---------- 데이터 기반 패자부활 ---------- */
+  /* ---------- 데이터 기반 패자부활 (모범답안 전체 말하기) ---------- */
   var RESCUE = {
-    A: ['점수 신경 쓰지 마 끝까지 입 뗀 것만으로도 절반은 성공이얌ㅠ 근데 방금 답변이 쪼끔 짧게 끝나서 채점기가 아쉬워했엉! 마지막에 이 **힐링 마무리 두 문장**만 더 붙이면 바로 점수 확 뛰거든! 이걸 똑같이 3번 말하면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "Honestly, whenever I spend time there, all my daily stress just melts away. That's pretty much why I love it so much!"],
-    B: ['으앙 아까워ㅠ 과거 에피소드 문항인데 현재시제가 섞여서 점수가 깎였엉! 오픽은 과거시제만 딱 지켜도 IM3 이상 주거든! **과거동사 3연타 핵심 문장**만 지금 입에 다시 붙이면 10분 대기 없이 바로 재도전 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "Suddenly my phone died, so I panicked at first, but thankfully a kind staff member helped me out!"],
-    C: ['괜찮아 다들 처음엔 생각하느라 중간에 멈칫해서 그래ㅠ 시험장에선 2초 이상 조용하면 감점이라 막힐 땐 **시간 벌기 마법 문장**을 먼저 툭 던져야 행! 이것만 힘차게 읽어주면 10분 대기 없이 바로 재도전 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "Well, that's a good question, let me think about how to explain it. Actually, what comes to mind first is..."],
-    D: ['조금만 더 자연스럽게 이어 말했으면 바로 골드 스탬프였는데 진짜 아깝당ㅠ 원어민처럼 들리게 해주는 **연결어 징검다리 문장**만 소리 내서 읽고 10분 대기 없이 바로 재도전해보쟈! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "At first it wasn't easy, you know, but to be honest, I ended up enjoying the whole experience."]
+    A: ['점수 신경 쓰지 마 끝까지 입 뗀 것만으로도 절반은 성공이얌ㅠ 근데 방금 답변이 쪼끔 짧게 끝나서 채점기가 아쉬워했엉! 도입부터 마무리까지 호흡을 길게 채울 수 있도록 아래 **오늘의 모범답안 전체**를 처음부터 끝까지 소리 내어 한 번 말하면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "Honestly, whenever I spend time there, all my daily stress just melts away. That's pretty much why I love it so much!"],
+    B: ['으앙 아까워ㅠ 과거 에피소드 문항인데 현재시제가 섞여서 점수가 깎였엉! 오픽은 과거시제만 끝까지 지켜도 IM3 이상 주거든! 과거동사 흐름이 입에 붙도록 아래 **오늘의 모범답안 전체**를 처음부터 끝까지 소리 내어 한 번 말하면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "Suddenly my phone died, so I panicked at first, but thankfully a kind staff member helped me out!"],
+    C: ['괜찮아 다들 처음엔 생각하느라 중간에 멈칫해서 그래ㅠ 시험장에선 2초 이상 조용하면 감점이라 도입부터 엔딩까지 한 호흡으로 이어가는 게 중요행! 아래 **오늘의 모범답안 전체**를 힘차게 한 번 읽어주면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "Well, that's a good question, let me think about how to explain it. Actually, what comes to mind first is..."],
+    D: ['조금만 더 자연스럽게 이어 말했으면 바로 통과였는데 진짜 아깝당ㅠ 원어민 연결어 호흡을 통째로 익힐 수 있게 아래 **오늘의 모범답안 전체**를 소리 내서 한 번 읽고 10분 대기 없이 바로 재도전해보쟈ㅎㅎ', "At first it wasn't easy, you know, but to be honest, I ended up enjoying the whole experience."]
   };
-  /* 2026-11-13 롤플레이 11번 의문문 개수 부족 (최우선) · IH / AL 공용 문장 */
-  RESCUE.Q = ['으앙 아까워ㅠ 11번은 직접 물어보는 의문문이 최소 3개 이상 들려야 점수가 확 오르거든! 평서문 말고 물음표 억양 살려서 아래 **만능 질문 3연타**만 지금 나한테 다시 들려주면 10분 대기 없이 바로 재도전 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "What are your opening hours? How much does it cost, and is it possible to book online in advance?"];
-  /* 2026-11-13 Q12 대안 부족 · Q14 비교 부족 · Q15 의견/연결 부족 (IH / AL 공용 문장) */
-  RESCUE.S = ['으앙 아까워ㅠ 12번은 사과만 하면 안 되구 채점관이 **구체적인 해결 대안이 2개 이상 나왔는지** 꼭 체크하거든! 교재 공식대로 `One option is` 랑 `Alternatively` 가 들어간 아래 핵심 두 줄만 다시 들려주면 10분 대기 없이 바로 재도전 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "One option is to reschedule my booking for next weekend instead. Alternatively, would it be possible to get a refund?"];
-  RESCUE.K = ['조금만 더 대조 표현을 넣었으면 바로 통과였는데 아깝당ㅠ 14번 비교 문제는 **`used to` (예전엔)** 랑 **`these days` (요즘은)** 대비만 선명하게 들려줘도 점수가 확 뛰거든! 아래 문장 3번 힘차게 읽고 바로 재도전해서 도장 받쟈!', "In the past, people used to do everything in person, whereas these days life is much more convenient thanks to smartphones!"];
-  RESCUE.I = ['15번 사회 이슈라 괜히 쫄았지ㅠ 전문 용어 없어도 **`In my opinion`** 이랑 **`make small changes in daily life`** 이 두 마디만 또렷하게 넣어주면 바로 점수 잘 나와! 아래 마무리 두 줄만 다시 들려주면 10분 대기 없이 바로 재도전 열어줄겡! 이걸 똑같이 3번 말해보쟈ㅎㅎ', "In my opinion, there isn't a single perfect solution, so we should make small changes in daily life together!"];
+  RESCUE.Q = ['으앙 아까워ㅠ 11번은 직접 물어보는 의문문이 최소 3개 이상 들려야 점수가 확 오르거든! 평서문 말고 물음표 억양 살려서 아래 **11번 모범답안 전체**를 처음부터 끝까지 나한테 한 번 들려주면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "What are your opening hours? How much does it cost, and is it possible to book online in advance?"];
+  RESCUE.S = ['으앙 아까워ㅠ 12번은 사과만 하면 안 되구 채점관이 **구체적인 해결 대안 2개**까지 꼭 체크하거든! 사정 설명부터 대안 제시까지 담긴 아래 **12번 모범답안 전체**를 한 번 들려주면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "One option is to reschedule my booking for next weekend instead. Alternatively, would it be possible to get a refund?"];
+  RESCUE.K = ['조금만 더 대조 표현을 넣었으면 바로 통과였는데 아깝당ㅠ 14번 비교 문제는 **`used to` (예전엔)** 랑 **`these days` (요즘은)** 대비가 선명해야 점수가 확 뛰거든! 아래 **14번 모범답안 전체**를 힘차게 한 번 완독하고 바로 재도전해서 도장 받쟈!', "In the past, people used to do everything in person, whereas these days life is much more convenient thanks to smartphones!"];
+  RESCUE.I = ['15번 사회 이슈라 괜히 쫄았지ㅠ 전문 용어 없어도 비전문가 방패부터 일상 속 해결책까지 이어 말하면 점수가 잘 나와! 아래 **15번 모범답안 전체**를 한 번 들려주면 10분 대기 없이 바로 재도전 열어줄겡ㅎㅎ', "In my opinion, there isn't a single perfect solution, so we should make small changes in daily life together!"];
+  function stripHtmlTags(s) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+([,.!?])/g, '$1').replace(/\s+/g, ' ').trim(); }
+  function blueModelFullText(k) {
+    return buildBlueModelSteps(k, P.v2Bag(k, 0, P.lv())).map(function (st) { return stripHtmlTags(st[0]); }).filter(Boolean).join(' ');
+  }
+  function rescueFullModelEn(n, cause) {
+    if (n === 0 || n === 14) return stripHtmlTags(introData().en);
+    if (n === 1) return blueModelFullText('space');
+    if (n === 2) return blueModelFullText('routine');
+    if (n === 3) return blueModelFullText('trouble');
+    if (n === 4) return switchParts().indoor.map(function (p) { return stripHtmlTags(p[1]); }).filter(Boolean).join(' ');
+    if (n === 5) return blueModelFullText('origin');
+    if (n === 6) return blueModelFullText('person');
+    if (n === 7) return blueModelFullText('rp_ask');
+    if (n === 8) return blueModelFullText('rp_alt');
+    if (n === 9) {
+      var mp = window.ODAL_3P && window.ODAL_3P.q13ModelPack;
+      if (mp && mp.topics && mp.topics.movie) {
+        return [mp.topics.movie.leadBold + ' ' + mp.topics.movie.restEn, mp.bodyPlain, mp.closePlain].map(stripHtmlTags).filter(Boolean).join(' ');
+      }
+      return q13Parts().parts.map(function (p) { return stripHtmlTags(p[0]); }).filter(Boolean).join(' ');
+    }
+    if (n === 10) return blueModelFullText(cause === 'I' ? 'adv_issue' : 'adv_cmp');
+    if (n === 12) {
+      var wk = (weakInfo().keys && weakInfo().keys[0]) || 'person';
+      return blueModelFullText(wk);
+    }
+    if (n === 13) {
+      var ev = window.odalV2(P.lv()).eva_ask;
+      if (cause === 'Q') return blueModelFullText('rp_ask');
+      if (cause === 'S') return blueModelFullText('rp_alt');
+      return (ev && ev.en) ? stripHtmlTags(ev.en) : blueModelFullText('adv_issue');
+    }
+    /* Day 11 풀세트: 원인별 해당 유형 모범답안 전체 */
+    var byCause = { Q: 'rp_ask', S: 'rp_alt', K: 'adv_cmp', I: 'adv_issue', B: 'trouble', C: 'person', A: 'space', D: 'routine' };
+    return blueModelFullText(byCause[cause] || 'routine');
+  }
   var RESCUE_IH = { Q: RESCUE.Q[1], S: RESCUE.S[1], K: RESCUE.K[1], I: RESCUE.I[1], A: "I mean, when I rest there after a long day, all my stress just goes away. That's why I love spending time there!",
     B: "All of a sudden, my phone ran out of battery! I freaked out at first, but a kind staff member helped me out.",
     C: "Well, that's a good question, let me think for a second. The first thing that comes to mind is...",
@@ -52801,7 +52919,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         + '<div class="oc3p-hd"><h3 class="oc3p-h3">' + esc(T.title || "'I like ~' 대신 쓰는 원어민 선호 표현 3선") + '</h3><span class="oc3p-stat" data-ldcnt>' + doneCnt0 + ' / ' + items.length + ' 완료</span></div>'
         + '<p class="oc3p-sub">각 표현을 소리 내어 3번씩 입에 붙이면 아래 교재 관문이 열려요.</p>'
         + items.map(function (it, i) {
-          return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '"><div class="ocld-top"><span class="ocld-pat">' + esc(it.pat) + '</span><span class="ocld-mean">' + esc(it.mean) + '</span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
+          return '<div class="ocld-row"><div class="ocld-txt" data-ldsay="' + i + '" style="cursor:pointer"><div class="ocld-top"><span class="ocld-pat">' + esc(it.pat) + '</span><span class="ocld-mean" style="display:inline-flex;align-items:center;gap:5px">' + esc(it.mean) + '<i class="ocld-spk" style="display:inline-flex;color:#5B46EC" aria-hidden="true">' + IC.spk + '</i></span></div><p class="ocld-en">' + ldEnHTML(it) + '</p><p class="ocld-ko">' + esc(it.ko) + '</p></div>'
             + '<button type="button" class="' + pillCls(i, false) + '" data-ldp="' + i + '"' + (counts[i] <= 0 ? ' disabled' : '') + '>' + pillInner(i, false) + '</button></div>';
         }).join('') + '</div>', inst);
       var pills = card.querySelectorAll('.ocld-pill'), cur0 = -1, techErrs = items.map(function () { return 0; });
@@ -53029,9 +53147,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .oc3p-next{width:100%;height:50px;margin-top:16px;border:0;border-radius:999px;background:#17181E;color:#FFFFFF;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.3px;box-shadow:0 8px 20px rgba(23,24,30,.16);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}'
     + '#sc-coach .oc3p-next svg{width:17px;height:17px}'
     /* 3교시 시안 2번 라이트 스킨 원형 진도 링 스테이지 3카드 + STAMP COUPON 보스 박스 */
-    + '#sc-coach .oc3p-lounge-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}'
+    + '#sc-coach .ocld-mean svg{width:13.5px;height:13.5px}'
+    + '#sc-coach .oc3p-lounge-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}'
     + '#sc-coach .oc3p-lounge-hd b{font-size:13px;font-weight:800;color:#17181E;letter-spacing:-0.25px}'
     + '#sc-coach .oc3p-lounge-hd span{font-size:11.5px;font-weight:700;color:#7A7E8C}'
+    + '#sc-coach .oc3p-lounge-desc{margin:0 0 13px;font-size:12.6px;line-height:1.6;letter-spacing:-0.22px;color:#3A3E4B;word-break:keep-all}'
+    + '#sc-coach .oc3p-lounge-desc p{margin:0}'
+    + '#sc-coach .oc3p-lounge-desc p+p{margin-top:9px}'
+    + '#sc-coach .oc3p-lounge-desc b{font-weight:800;color:#17181E}'
     + '#sc-coach .oc3p-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}'
     + '#sc-coach .oc3p-rcard{background:#FFFFFF;border-radius:16px;border:.75px solid #ECEEF3;box-shadow:0 2px 8px rgba(17,19,28,.03);padding:13px 11px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:166px;cursor:pointer;text-align:left;font:inherit;transition:border-color .16s ease,transform .16s ease}'
     + '#sc-coach .oc3p-rcard.is-feat{border:1.25px solid #17181E}'
@@ -53067,8 +53190,9 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .oc3p-bitem{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border:0!important;padding:2px 0}'
     + '#sc-coach .oc3p-bitem b{display:block;font-size:13.2px;font-weight:800;color:#16181F;line-height:1.42}'
     + '#sc-coach .oc3p-bitem span{display:block;font-size:11.5px;color:#787C8A;margin-top:2px;line-height:1.42}'
-    + '#sc-coach .oc3p-bspk{width:30px;height:30px;border-radius:50%;border:1px solid #E4E7EF;background:#F8F9FC;color:#5B46EC;display:grid;place-items:center;flex:none;cursor:pointer}'
-    + '#sc-coach .oc3p-bspk svg{width:15px;height:15px}'
+    + '#sc-coach .oc3p-bspk{width:30px;height:30px;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#5B46EC;display:grid;place-items:center;flex:none;cursor:pointer;padding:0}'
+    + '#sc-coach .oc3p-bspk:hover{opacity:.68}'
+    + '#sc-coach .oc3p-bspk svg{width:16px;height:16px}'
     + '#sc-coach .oc3p-bgo{width:100%;height:50px;border:0;border-radius:999px;background:#56507A;color:#FFFFFF;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.3px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}'
     + '#sc-coach .oc3p-bgo:hover{background:#49446B}'
     + '#sc-coach .oc3p-bgo svg{width:17px;height:17px}';
@@ -53296,7 +53420,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var sb = e.target.closest('[data-bspk]');
       if (sb) {
         var idx = +sb.dataset.bspk;
-        if (pairs5[idx]) { stopRadio(); window.ttsSpeakSeq([pairs5[idx][0]]); }
+        if (pairs5[idx]) { stopRadio(); window.ttsSpeakSeq([pairs5[idx][0]], { forceNeural: true }); }
         return;
       }
       if (e.target.closest('[data-bstart]')) {
@@ -53377,6 +53501,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   /* 2교시: 원본 오달이 정독 칭찬(guideDone) + 원본 대화형 심화 레슨(D.lesson) + 원본 템플릿 직전 멘트(preBag) + 4단 대본 조립(introConfirm/bagV2) + 원본 중간 선택지(choices2/react2) + 능동 인출 퀴즈 + 원본 즉석 녹음(recAsk/rec/rec2Ask/rec2) + 원본 마무리 멘트(D.close) */
   function renderPeriod2(n, D, st0, steps) {
     if (n === 11) { renderDay11Period2(n, D, st0, steps); return; }
+    if (n >= 9 && n <= 14) ensureDay11RaceBlob();
     var bagDone = !!st0.bagOk;
     var briefDone = !!st0.brief;
 
@@ -53412,8 +53537,17 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       var tg = recTarget(n, D), tg2 = recTarget2(n, D);
       var appendGo3 = function () {
         paintPeriodTabs(n);
-        var nextBtn = block('<button type="button" class="oc3p-next" data-gop="3"><span>3교시 · 실전 훈련 라운지 입장하기</span></button>', true);
-        nextBtn.onclick = function () { switchPeriod(3); };
+        var isRaceDay = (n >= 9 && n <= 14);
+        var go3Txt = isRaceDay ? '3교시 출정하러 가기' : '3교시 · 실전 훈련 라운지 입장하기';
+        var nextBtn = block('<button type="button" class="oc3p-next" data-gop="3"' + (isRaceDay ? ' data-d11race="1"' : '') + '><span>' + go3Txt + '</span></button>', true);
+        nextBtn.onclick = function () {
+          if (isRaceDay) {
+            nextBtn.disabled = true;
+            playDay11RaceCutscene(function () { switchPeriod(3); });
+            return;
+          }
+          switchPeriod(3);
+        };
         nx();
       };
       if (tg2) {
@@ -53436,6 +53570,18 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         say(praise(w) + '|||' + D.close, appendGo3);
       });
     });
+  }
+
+  function period3DescHTML(n) {
+    var firstLine = '오늘의 수업이 끝났습니다! 최종미션을 통과하면 다음 수업을 들을 수 있어요.';
+    var body1 = '';
+    if (n === 0) body1 = '하단 <b>오늘의 메인 성취 미션</b>에서 Q1 자기소개 실전 마이크를 가볍게 체험하거나 바로 다음 Day 코칭을 열 수 있어요. 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 14) body1 = '하단 <b>오늘의 메인 성취 미션</b> 7문항 워밍업 모의고사를 <b>끝까지 완주</b>하면 골드 스탬프와 함께 최종 졸업이 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (n === 6) body1 = '하단 <b>오늘의 메인 성취 미션</b> 돌발 실전 AI 평가를 <b>2회 완주하고 IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else if (passMinLv(n) === 'IH') body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IH(76점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    else body1 = '하단 <b>오늘의 메인 성취 미션</b> 실전 AI 평가에서 <b>IM3(68점) 이상</b>을 받으면 골드 스탬프와 함께 다음 Day가 열려요. 바로 실전 평가로 가도 좋고 아래 도구들로 더 다진 뒤 도전해도 돼요.';
+    var body2 = '실전 AI 평가의 도전 기회는 총 3회인 만큼 충분한 연습이 필요해요. 점수가 아쉽게 모자라도 상심하지 마세요! 오달이는 <b>' + esc(loungeUserNick()) + '님</b>을 많이 아낀대요.';
+    return '<p>' + firstLine + '<br>' + body1 + '</p><p>' + body2 + '</p>';
   }
 
   /* 3교시: 시안 2번 100% 동일 원형 진도 링 3카드 + STAMP COUPON(PASS 도장) + 데일리 실전 AI 시험 */
@@ -53465,6 +53611,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
       var loungeEl = block('<div class="oc3p-lounge">'
         + '<div class="oc3p-lounge-hd"><b>자율 훈련 라운지 · 필요한 워밍업을 선택하세요</b><span>선택 훈련</span></div>'
+        + '<div class="oc3p-lounge-desc">' + period3DescHTML(n) + '</div>'
         + '<div class="oc3p-rgrid">'
         +   '<button type="button" class="oc3p-rcard" data-rc="1"><div><b>내 대본 한 줄씩</b><small>방금 조립한 내 4단 대본 입에 붙이기</small></div>' + ringCardSVG(c1Pct, '#6353EE', RING_IC.key, c1Runs >= 2 ? '완료' : (c1Runs + ' / 5')) + '<span class="oc3p-rtag">마이크 · 2분</span></button>'
         +   '<button type="button" class="oc3p-rcard is-feat" data-rc="2"><div><b>' + esc(card2Title) + '</b><small>' + esc(card2Desc) + '</small></div>' + ringCardSVG(c2Pct, '#F08C2E', RING_IC.target, c2Runs >= 2 ? '완료' : (isFinalDays && n !== 12 ? '3초 방어' : (c2Runs + ' / 5'))) + '<span class="oc3p-rtag">미리보기 · 2분</span></button>'
@@ -53836,13 +53983,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   }
   function anyEnd(n, instant) { return endBar(n, instant); }   /* 2026-11-26 v2 일차는 loungeBarV2 · missionBarV2 (refreshEnd 가 제자리 갱신) */
   function rescue(n, cb) {
-    var stNow = P.st(n), R = RESCUE[stNow.cause || 'D'] || RESCUE.D;
+    var stNow = P.st(n), causeKey = stNow.cause || 'D', R = RESCUE[causeKey] || RESCUE.D;
     var hasCd = cooldownRemainMs(n) > 0 || (stNow.fails || 0) >= DAILY_MAX_TRIES;
     var leadMsg = hasCd
       ? R[0].replace(/10분 대기 없이 바로 재도전 열어줄겡/g, '10분 대기 없이 바로 재도전과 다음 Day 진도를 열어줄겡')
       : R[0].replace(/10분 대기 없이 바로 재도전 열어줄겡/g, '오늘 아쉽게 미달이어도 바로 다음 Day 진도를 열어줄겡').replace(/10분 대기 없이 바로 재도전해보쟈/g, '바로 다음 Day 진도도 열고 재도전해보쟈');
+    var fullModelEn = rescueFullModelEn(n, causeKey);
     say(leadMsg, function () {
-      recCard(P.lv() === 'IH' ? RESCUE_IH[P.st(n).cause || 'D'] : R[1], function () {
+      recCard(fullModelEn, function () {
         if (n >= 1 && n < 14 && P.st(n).main !== 'gold') P.clear(n, 'pass');
         P.set(n, { rescue: false, fails: 0, cooldownUntil: 0, stampSeen: Date.now() });
         log.querySelectorAll('.ocmission-wrap,[data-ocmcd]').forEach(function (e) { e.remove(); });
@@ -53857,13 +54005,13 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           if (priSpan) priSpan.textContent = 'PASS 도장 받기 재도전';
           bossBtns.insertAdjacentHTML('beforeend', '<button type="button" class="oc3p-exam-cta is-sub" data-go="early"><span>Day ' + (n + 1) + ' 다음 진도 바로 열기</span></button>');
         }
-        toast('간단 테스트 통과! 다음 진도가 열렸어요.');
-        say('간단 테스트 통과!! 약속대로 **다음 Day 진도**를 바로 열어뒀엉ㅎㅎ 지금 바로 다음 진도로 넘어가도 되구, 위 버튼으로 오늘 실전 AI 시험에 다시 도전해서 PASS 도장까지 챙겨가도 돼!', function () {
+        toast('모범답안 전체 말하기 통과! 다음 진도가 열렸어요.');
+        say('모범답안 전체 말하기 통과!! 약속대로 **다음 Day 진도**를 바로 열어뒀엉ㅎㅎ 지금 바로 다음 진도로 넘어가도 되구, 위 버튼으로 오늘 실전 AI 시험에 다시 도전해서 PASS 도장까지 챙겨가도 돼!', function () {
           if (DAYS[n].v2) { if (!log.querySelector('.oc3p-boss')) missionBarV2(n, false); }
           else { log.querySelectorAll('.ocend').forEach(function (e) { e.remove(); }); anyEnd(n); }
           if (cb) cb();
         });
-      });
+      }, false, '패자부활전 · 모범답안 전체 말하기', { total: 1, minAcc: 0.55, fullModel: true });
     });
   }
 
@@ -53943,6 +54091,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     }
   });
   log.addEventListener('click', function (e) {
+    var playEn = e.target.closest('[data-ocplayen]');
+    if (playEn) { speakTarget(playEn.getAttribute('data-ocplayen')); return; }
     var lvb = e.target.closest('[data-lv]');
     if (lvb) { if (lvb.dataset.lv !== P.lv()) { var lvV = lvb.dataset.lv; lvSlide(lvb, function () { P.setLv(lvV); replantAll(); var y = window.scrollY; keepScrollOnce = true; render(); setTimeout(function () { window.scrollTo(0, y); }, 50); }); } return; }
     var b = e.target.closest('[data-go],[data-gs],[data-gm]'); if (!b || b.disabled) return;
@@ -54355,7 +54505,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '.ocpr-ctl{display:flex;flex-direction:column;gap:10px;margin-top:14px}.ocpr-ctl .ocp{width:100%}.ocpr-seg{display:grid;width:100%;box-sizing:border-box}'
     + '.ocpr-trk{cursor:pointer}.ocpr-trk.now{box-shadow:inset 3px 0 0 #1F1F1F,0 2px 14px rgba(17,19,28,.06),0 0 1px rgba(17,19,28,.08)!important}.ocpr .occard .ocpr-first{font-size:14.5px;line-height:1.6;font-weight:400;color:#262626}.ocpr .occard .ocpr-first b{font-weight:800;color:#111111}.ocpr-memo{display:block;margin-top:6px;font-size:12px;color:#8C8C8C}'
     + '.ocpr-more{margin-top:8px}.ocpr-tg{border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;font-weight:700;color:#5E5E5E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ocpr-fulltxt{margin-top:8px}.ocpr-fulltxt[hidden]{display:none}'
-    + '.ocpr-sosrow{display:flex;align-items:flex-start;gap:10px}.ocpr-sosrow .en{flex:1}.ocpr .ocsp{width:32px;height:32px;border-radius:50%;border:1px solid #E4E4E4;background:#fff;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.ocpr .ocsp svg{width:16px;height:16px}'
+    + '.ocpr-sosrow{display:flex;align-items:flex-start;gap:10px}.ocpr-sosrow .en{flex:1}.ocpr .ocsp{width:32px;height:32px;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#6E62B4;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.ocpr .ocsp:hover{opacity:.72}.ocpr .ocsp svg{width:17px;height:17px}'
     + '.ocpr-simbtn{margin-top:18px;width:100%;height:38px}.ocpr .ocp{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 16px;border-radius:999px;border:1px solid #D0D0D0;background:#fff;color:#1F1F1F;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}.ocpr .ocp.pri{background:#1F1F1F;border-color:#1F1F1F;color:#fff}.ocpr .ocp.acc{background:#6E62B4;border-color:#6E62B4;color:#fff}'
     + '.ocpr .ocsty{display:inline-block;font-size:11.5px;line-height:1.5;background:linear-gradient(180deg,transparent 15%,#FEF08A 15%,#FEF08A 92%,transparent 92%);color:#111111;padding:1px 4px;font-weight:700}'
     + '.ocpr .oclv{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;align-items:center;border:0;border-radius:999px;padding:3px;background:#E2E5EC;flex:none}.ocpr .oclv::before{content:\'\';position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 2);border-radius:999px;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .22s cubic-bezier(.22,1,.36,1)}.ocpr .oclv[data-pos="1"]::before,.ocpr .oclv:has(button:nth-child(2).on)::before{-webkit-transform:translateX(100%);transform:translateX(100%)}.ocpr .oclv button{position:relative;z-index:1;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:12px;font-weight:600;color:#787878;cursor:pointer}.ocpr .oclv button.on{color:#171717;font-weight:800}'
@@ -54596,15 +54746,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       +     '<label>Q2　집 묘사</label>'
       +     D2_Q2_ROOM_SVG
       +     '<h4>공간 묘사는 사진처럼</h4>'
-      +     '<p class="oc-q2q3-q">Can you <b>describe</b><br>your home?</p>'
-      +     '<aside class="oc-q2q3-ans"><strong>There’s</strong> a sofa<br>by the window.</aside>'
+      +     '<p class="oc-q2q3-q" data-ocplayen="Can you describe your home?" style="cursor:pointer" title="클릭하여 원어민 발음 듣기">Can you <b>describe</b><br>your home?</p>'
+      +     '<aside class="oc-q2q3-ans" data-ocplayen="There\'s a sofa by the window." style="cursor:pointer" title="클릭하여 원어민 발음 듣기"><strong>There’s</strong> a sofa<br>by the window.</aside>'
       +   '</div>'
       +   '<div class="oc-q2q3-col is-q3">'
       +     '<label>Q3　집에서의 루틴</label>'
       +     D2_Q3_VLOG_V2_SVG
       +     '<h4>루틴은 브이로그처럼</h4>'
-      +     '<p class="oc-q2q3-q">What do you <b>usually do</b><br>at home?</p>'
-      +     '<aside class="oc-q2q3-ans"><strong>I usually read</strong><br>on the sofa.</aside>'
+      +     '<p class="oc-q2q3-q" data-ocplayen="What do you usually do at home?" style="cursor:pointer" title="클릭하여 원어민 발음 듣기">What do you <b>usually do</b><br>at home?</p>'
+      +     '<aside class="oc-q2q3-ans" data-ocplayen="I usually read on the sofa." style="cursor:pointer" title="클릭하여 원어민 발음 듣기"><strong>I usually read</strong><br>on the sofa.</aside>'
       +   '</div>'
       + '</section>'
       + '<footer class="oc-q2q3-foot"><b>오늘은 내 저녁 루틴을 말해 보세요</b><div>After dinner, I usually ...</div></footer>'
@@ -54632,10 +54782,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       + '</section>'
       + '<nav class="oc-ssw-bar" aria-label="답변 시간 배분"><div>평일 15초</div><div>주말 45초</div></nav>'
       + '<div class="oc-ssw-steps">'
-      +   '<label>1단계　평일 배경 깔기</label>'
+      +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">1단계　평일 배경 깔기</label><button type="button" class="oc-bare-spk" data-ocplayen="On weekdays, I\'m swamped with work, so I barely have time to relax at home." aria-label="1단계 발음 듣기">' + IC.spk + '<span>듣기</span></button></div>'
       +   '<blockquote class="oc-ssw-quote"><strong>On weekdays,</strong> I’m swamped with work, so I barely have time to relax at home.</blockquote>'
       +   '<hr>'
-      +   '<label>2단계　‘그래서’로 주말 루틴 이어 가기</label>'
+      +   '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><label style="margin:0">2단계　‘그래서’로 주말 루틴 이어 가기</label><button type="button" class="oc-bare-spk" data-ocplayen="That\'s mainly why I sleep in on weekends. First, I make myself an iced coffee. After that, I listen to music to unwind." aria-label="2단계 발음 듣기">' + IC.spk + '<span>듣기</span></button></div>'
       +   '<blockquote class="oc-ssw-quote"><em>That’s mainly why</em> I sleep in on weekends. <strong>First,</strong> I make myself an iced coffee. <strong>After that,</strong> I listen to music to unwind.</blockquote>'
       + '</div>'
       + '<footer class="oc-ssw-foot">'
@@ -54747,8 +54897,8 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#sc-coach .vsw-content{padding:21px 22px 22px;background:#FFFFFF}'
     + '#sc-coach .vsw-label{display:flex;align-items:center;justify-content:space-between;gap:8px}'
     + '#sc-coach .vsw-ko{font-size:20px;font-weight:800;letter-spacing:-0.85px;margin:0;line-height:1.45;color:#191D34;word-break:keep-all}'
-    + '#sc-coach .vsw-replay{width:32px;height:32px;border-radius:50%;border:0;background:#F2F3F7;color:#2B3048;display:none;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background-color .15s,transform .14s;padding:0}'
-    + '#sc-coach .vsw-replay:hover{background:#E6E8F0}'
+    + '#sc-coach .vsw-replay{width:32px;height:32px;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#5B46EC;display:none;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:opacity .15s,transform .14s;padding:0}'
+    + '#sc-coach .vsw-replay:hover{background:transparent!important;opacity:.7}'
     + '#sc-coach .vsw-replay:active{transform:scale(.94)}'
     + '#sc-coach .vsw-card.done .vsw-replay{display:inline-flex}'
     + '#sc-coach .vsw-sentence{font:600 20px "Noto Sans",Arial,sans-serif;letter-spacing:-0.6px;display:flex;align-items:center;flex-wrap:wrap;margin:12px 0 21px;min-height:40px;color:#191D34}'
@@ -55628,25 +55778,29 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (d3SfxCtx.state === 'suspended') d3SfxCtx.resume();
       var sr = d3SfxCtx.sampleRate || 48000;
       if (!d11RaceAudioBuf) {
-        var dur = 1.72, len = Math.floor(sr * dur);
+        var dur = 3.62, len = Math.floor(sr * dur);
         var buf = d3SfxCtx.createBuffer(1, len, sr);
         var ch = buf.getChannelData(0);
         var r = 0, prev = 0;
         var hits = [
-          [1.18, 0.14, 1450, 0.012],
-          [1.425, 0.46, 810, 0.03],
-          [1.433, 0.59, 190, 0.055],
-          [1.482, 0.40, 1120, 0.026],
-          [1.493, 0.31, 375, 0.038]
+          [1.14, 0.14, 1450, 0.012],
+          [1.385, 0.46, 810, 0.03],
+          [1.393, 0.59, 190, 0.055],
+          [1.442, 0.40, 1120, 0.026],
+          [1.453, 0.31, 375, 0.038]
         ];
         for (var i = 0; i < len; i++) {
           var t = i / sr;
           var n = Math.random() * 2 - 1, h = n - prev;
           prev = n;
           r = 0.87 * r + 0.13 * n;
-          var engEnv = (t >= 0.45 && t <= 1.48) ? Math.sin(Math.min(1, (t - 0.45) / 0.95) * Math.PI) : 0;
-          var engine = engEnv * 0.075 * (Math.sin(6.283 * (68 + t * 44) * t) + 0.5 * Math.sin(6.283 * (136 + t * 88) * t) + 0.35 * r);
-          var a = engine + Math.exp(-Math.pow((t - 1.388) / 0.043, 2)) * 0.28 * r;
+          var preEnv = (t >= 0.08 && t <= 1.44) ? Math.sin(Math.min(1, (t - 0.08) / 1.28) * Math.PI * 0.85) : 0;
+          var postEnv = (t > 1.44 && t <= 3.56)
+            ? (t < 3.22 ? (0.72 + 0.28 * Math.min(1, (t - 1.44) / 0.85)) : Math.max(0, 1 - (t - 3.22) / 0.34))
+            : 0;
+          var rpmF = t <= 1.44 ? (68 + t * 44) : (126 + Math.min(1.6, t - 1.44) * 52);
+          var engine = (preEnv * 0.075 + postEnv * 0.068) * (Math.sin(6.283 * rpmF * t) + 0.5 * Math.sin(6.283 * (rpmF * 2) * t) + 0.35 * r);
+          var a = engine + Math.exp(-Math.pow((t - 1.348) / 0.043, 2)) * 0.28 * r;
           for (var k = 0; k < hits.length; k++) {
             var st = hits[k][0], amp = hits[k][1], f = hits[k][2], d = hits[k][3];
             var x = t - st;
@@ -55714,11 +55868,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     + '#ocRaceCut.is-slit .ocr-seam{animation:ocRaceSeam .32s ease-out forwards}'
     + '@keyframes ocRaceSeam{0%{opacity:.95;transform:scaleY(1.6)}100%{opacity:0;transform:scaleY(.3)}}'
     + '#ocRaceCut .ocr-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;will-change:transform}'
+    + '#ocRaceCut .ocr-freeze{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;pointer-events:none}'
+    + '#ocRaceCut .ocr-freeze[hidden]{display:none!important}'
     + '#ocRaceCut.is-rumble .ocr-img{animation:ocRaceEngine .09s linear infinite,ocRacePush .82s cubic-bezier(.2,.8,.3,1) forwards}'
     + '@keyframes ocRaceEngine{0%{transform:translate3d(0,0,0) scale(1.015)}25%{transform:translate3d(-1.8px,1.4px,0) scale(1.022)}50%{transform:translate3d(1.9px,-1.2px,0) scale(1.028)}75%{transform:translate3d(-1.3px,-1.6px,0) scale(1.033)}100%{transform:translate3d(0,0,0) scale(1.036)}}'
     + '@keyframes ocRacePush{from{filter:contrast(1) brightness(1)}to{filter:contrast(1.05) brightness(1.04)}}'
     + '#ocRaceCut.is-snap .ocr-img{animation:ocRaceVisorSnap .22s cubic-bezier(.18,.92,.26,1.22) forwards}'
     + '@keyframes ocRaceVisorSnap{0%{transform:translate3d(0,-3px,0) scale(1.042)}38%{transform:translate3d(0,5px,0) scale(1.012)}72%{transform:translate3d(0,-1.5px,0) scale(1.02)}100%{transform:translate3d(0,0,0) scale(1.018)}}'
+    + '#ocRaceCut.is-cruise .ocr-img{animation:ocRaceCruise .08s linear infinite;filter:contrast(1.04) brightness(1.03)}'
+    + '@keyframes ocRaceCruise{0%,100%{transform:translate3d(0,0,0) scale(1.022)}33%{transform:translate3d(-1.1px,.8px,0) scale(1.025)}66%{transform:translate3d(1.1px,-.8px,0) scale(1.026)}}'
     + '#ocRaceCut .ocr-flash{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0) 20%,rgba(205,246,255,.32) 50%,rgba(255,255,255,0) 80%);opacity:0;pointer-events:none;z-index:2}'
     + '#ocRaceCut.is-snap .ocr-flash{animation:ocRaceFlash .2s ease-out forwards}'
     + '@keyframes ocRaceFlash{0%{opacity:1}100%{opacity:0}}';
@@ -55755,48 +55913,70 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     if (prev) prev.remove();
     var cut = document.createElement('div');
     cut.id = 'ocRaceCut';
-    cut.innerHTML = '<div class="ocr-stage"><img class="ocr-img" alt="출정하는 오달이" draggable="false"><div class="ocr-flash"></div><div class="ocr-shutter-top"></div><div class="ocr-shutter-bot"></div><div class="ocr-seam"></div></div>';
+    cut.innerHTML = '<div class="ocr-stage"><img class="ocr-img" alt="출정하는 오달이" draggable="false"><canvas class="ocr-freeze" hidden></canvas><div class="ocr-flash"></div><div class="ocr-shutter-top"></div><div class="ocr-shutter-bot"></div><div class="ocr-seam"></div></div>';
     document.body.appendChild(cut);
     var img = cut.querySelector('.ocr-img');
+    var freezeCv = cut.querySelector('.ocr-freeze');
     var blobUrl = null;
     var finished = false;
     var timelineStarted = false;
 
-    /* 0.0~0.3초: 화면 전체가 검게 전환 */
+    /* 0.0~0.24초: 화면 전체가 검게 전환 (이후 Race-v2.webp 108프레임 3.60초 전 구간 풀재생) */
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         if (cut.isConnected) cut.classList.add('is-black');
       });
     });
 
+    function freezeLastFrame() {
+      try {
+        if (!freezeCv || !img || !img.naturalWidth) return;
+        freezeCv.width = img.naturalWidth;
+        freezeCv.height = img.naturalHeight;
+        var ctx2d = freezeCv.getContext('2d');
+        if (ctx2d) {
+          ctx2d.drawImage(img, 0, 0);
+          freezeCv.hidden = false;
+        }
+      } catch (e) {}
+    }
+
     function runDirectorTimeline() {
       if (timelineStarted || !cut.isConnected) return;
       timelineStarted = true;
       playDay11RaceLockSfx();
 
-      /* 0.3~0.6초: 중앙에서 가로로 영상이 열림 */
-      setTimeout(function () {
+      /* 영상 시작과 동시에 중앙 가로 셔터 오픈 -> 0.00초 첫 프레임부터 3.60초 끝 프레임까지 100% 노출 */
+      requestAnimationFrame(function () {
         if (!cut.isConnected) return;
         cut.classList.add('is-slit', 'is-open');
-      }, 300);
+      });
 
-      /* 0.6~1.4초: 오달이 등장, 배경 가속 및 엔진 진동 */
+      /* 0.26~1.38초: 오달이 등장, 배경 가속 및 엔진 진동 */
       setTimeout(function () {
         if (!cut.isConnected) return;
         cut.classList.add('is-rumble');
-      }, 600);
+      }, 260);
 
-      /* 1.4~1.6초: 바이저 철컥! (Race-v2.webp 내부 1.33~1.55초 바이저 낙하와 정밀 동기화) */
+      /* 1.38~1.62초: 바이저 철컥! (Race-v2.webp 내부 1.35~1.55초 바이저 낙하와 정밀 동기화) */
       setTimeout(function () {
         if (!cut.isConnected) return;
         cut.classList.remove('is-rumble');
         cut.classList.add('is-snap');
-      }, 1400);
+      }, 1380);
 
-      /* 바이저 철컥 잠금 직후 곧바로 3교시 페이지로 전환 */
+      /* 1.62~3.55초: 바이저 잠금 후 풀스로틀 질주 구간 유지 */
+      setTimeout(function () {
+        if (!cut.isConnected) return;
+        cut.classList.remove('is-snap');
+        cut.classList.add('is-cruise');
+      }, 1620);
+
+      /* 3.55초(108프레임 3.599초 루프 직전 마지막 프레임): 마지막 프레임 고정 스냅샷 후 곧바로 3교시 전환 */
       setTimeout(function () {
         if (finished) return;
         finished = true;
+        freezeLastFrame();
         try { if (onComplete) onComplete(); } catch (e) {}
         if (!cut.isConnected) return;
         cut.classList.add('is-out');
@@ -55804,20 +55984,24 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
           if (cut.parentNode) cut.remove();
           if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e2) {} }
         }, 190);
-      }, 2020);
+      }, 3550);
     }
 
-    var safetyT = setTimeout(runDirectorTimeline, 220);
-    ensureDay11RaceBlob().then(function (blob) {
+    var blobP = ensureDay11RaceBlob();
+    setTimeout(function () {
       if (!cut.isConnected) return;
-      img.onload = function () { clearTimeout(safetyT); runDirectorTimeline(); };
-      if (blob && window.URL && URL.createObjectURL) {
-        blobUrl = URL.createObjectURL(blob);
-        img.src = blobUrl;
-      } else {
-        img.src = 'media/Race-v2.webp?t=' + Date.now();
-      }
-    });
+      var safetyT = setTimeout(runDirectorTimeline, 220);
+      blobP.then(function (blob) {
+        if (!cut.isConnected) return;
+        img.onload = function () { clearTimeout(safetyT); runDirectorTimeline(); };
+        if (blob && window.URL && URL.createObjectURL) {
+          blobUrl = URL.createObjectURL(blob);
+          img.src = blobUrl;
+        } else {
+          img.src = 'media/Race-v2.webp?t=' + Date.now();
+        }
+      });
+    }, 240);
   }
   window.__playDay11RaceCutscene = playDay11RaceCutscene;
 
@@ -55839,7 +56023,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (closeTriggered || !solved || !wrap.isConnected) return;
       var armedAt = Date.now(), pDown = null;
       var isIgnoredTarget = function (tg) {
-        return !!(tg && tg.closest && tg.closest('[data-d11retry], .obtop, #ocPeriodBar, .tabbar, .mask, .ocsheet'));
+        return !!(tg && tg.closest && tg.closest('[data-d11retry], [data-d11say], .obtop, #ocPeriodBar, .tabbar, .mask, .ocsheet'));
       };
       var fireAdvance = function () {
         if (!wrap.isConnected || myCoachTok !== tok) { detachDay11BgTap(); return; }
@@ -55899,9 +56083,9 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         if (solved) {
           cardEl.classList.add('is-done');
           innerEl.innerHTML = '<div class="d11-sum">'
-            + '<p>· <b>1마디 (시간 벌기)</b> : "Well, that\'s quite a tough question, let me see..."</p>'
-            + '<p>· <b>2마디 (솔직 방패)</b> : "To be honest, I don\'t really pay much attention to this in my daily life."</p>'
-            + '<p>· <b>3마디 (아는 대본 납치)</b> : "Still, speaking of that, what comes to mind is..." 하고 우리가 외운 공간 · 루틴 · 친구 얘기 중 아무거나 2문장만 붙이고 바로 Next!</p>'
+            + '<p>· <b>1마디 (시간 벌기)</b> : <span data-d11say="0" style="cursor:pointer">"Well, that\'s quite a tough question, let me see..."</span></p>'
+            + '<p>· <b>2마디 (솔직 방패)</b> : <span data-d11say="1" style="cursor:pointer">"To be honest, I don\'t really pay much attention to this in my daily life."</span></p>'
+            + '<p>· <b>3마디 (아는 대본 납치)</b> : <span data-d11say="2" style="cursor:pointer">"Still, speaking of that, what comes to mind is..."</span> 하고 우리가 외운 공간 · 루틴 · 친구 얘기 중 아무거나 2문장만 붙이고 바로 Next!</p>'
             + '<div class="d11-sum-act"><button type="button" class="d11-retry" data-d11retry>다시풀기</button></div>'
             + '</div>';
           armBgTapIfNeeded();
@@ -56072,6 +56256,13 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     }
 
     wrap.addEventListener('click', function (e) {
+      var ds = e.target.closest('[data-d11say]');
+      if (ds) {
+        e.stopPropagation();
+        var sIt = D11_LIFELINE_ITEMS[+ds.dataset.d11say];
+        if (sIt) speakTarget(sIt.en);
+        return;
+      }
       var rb = e.target.closest('[data-d11retry]');
       if (rb) {
         e.stopPropagation();
