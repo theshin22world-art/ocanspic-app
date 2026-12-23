@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="transparent">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1306,14 +1306,14 @@ html[data-theme="dark"] .xsubs{background:var(--panel);border-top-color:var(--tx
 #qsMask .ia-ta:focus{border-color:#20213B;background:#FFFFFF}
 #qsMask .ia-ta::placeholder{color:#8A90A2}
 #qsMask .ia-gen-row{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#qsMask .ia-gen-btn{width:100%;min-height:44px;border-radius:11px;font-size:14.2px;font-weight:750}
+#qsMask .ia-gen-btn{width:100%;min-height:46px;border-radius:999px!important;font-size:14.2px;font-weight:750}
 #qsMask .ia-err{margin:7px 0 0;font-size:12px;color:#C83A3A;font-weight:600}
 #qsMask .ia-err:empty{display:none}
 #qsMask .ia-done{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #E4E3F0}
 #qsMask .ia-done li{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #E4E3F0;font-size:14px}
 #qsMask .ia-done li b{color:var(--tx);font-weight:650;flex:none}#qsMask .ia-done li span{color:var(--mut);text-align:right}
 #qsMask .ia-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
-#qsMask .ia-ft .btn{min-height:42px;padding:0 20px}
+#qsMask .ia-ft .btn{min-height:44px;padding:0 22px;border-radius:999px!important}
 #qsMask .ia.fan{text-align:center}#qsMask .ia.fan .ia-done{text-align:left}#qsMask .ia.fan .ia-ft{justify-content:center}
 #qsMask .ia.fan .fan-face{display:flex;justify-content:center}
 @media (max-width:520px){#qsMask .ia-ft .btn{flex:1}#qsMask .ia-done li{flex-direction:column;gap:2px}#qsMask .ia-done li span{text-align:left}}
@@ -4660,9 +4660,22 @@ html:not([data-theme="light"]) #sc-guide[data-mode="opic"] {
   line-height: 1.62;
   letter-spacing: -0.015em;
   word-break: keep-all;
-  user-select: text;
-  -webkit-user-select: text;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
   overflow: visible;
+}
+#sc-guide,
+#sc-guide * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+}
+#sc-guide input,
+#sc-guide textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
 }
 #gBody .mg-spread::after {
   content: "";
@@ -5743,6 +5756,17 @@ html.phonefs #gBody .mg-adm-host > .xv-artadm > span {
   background-color: var(--mg-paper);
   color: var(--mg-ink);
 }
+#gBody .mg-spread .ih-btn-with-tri {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+#gBody .mg-spread .ih-play-tri {
+  flex: none;
+  display: block;
+  transform: translateY(0.2px);
+}
 #gBody .mg-spread .ih-ans-play-text {
   font-size: 12.1px;
   font-weight: 700;
@@ -5988,75 +6012,48 @@ html.phonefs #gBody .mg-adm-host > .xv-artadm > span {
 }
 
 @media (max-width: 700px) {
-  #gBody .mg-page,
-  #gBody .mg-im3-col {
-    padding: 18px 16px 18px;
+  /* 모바일 전자교재: 사진2 2단 매거진 한 페이지 구성을 그대로 유지하는 PDF 뷰어 스테이지 (두 손가락 핀치 및 더블탭 확대 가능) */
+  .wrap:has(#sc-guide.on[data-mode="opic"]) {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
   }
-  #gBody .mg-q-left-top {
-    padding: 18px 16px 0px;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    position: relative;
   }
-  #gBody .mg-q-left-bot {
-    padding: 12px 16px 18px;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-pdf-sizer {
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
   }
-  #gBody .mg-spread .ih-q-head h2 {
-    font-size: 20.9px !important;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-spread {
+    background-color: var(--mg-desk);
+    box-shadow: none;
+    row-gap: 10px;
   }
-  #gBody .mg-p5 {
-    grid-template-columns: 1fr;
-    padding: 48px 16px 16px;
-    gap: 8px;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-q-left-top {
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
-  #gBody .mg-p5-avatar {
-    top: -32px;
-    left: 16px;
-    width: 66px;
-    height: 66px;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-q-left-bot {
+    margin-top: -10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
-  #gBody .mg-p5-cap {
-    padding-top: 0px;
-    text-align: left;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-page-l,
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-page-r,
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-page-im3-l {
+    border-top: 0px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
   }
-  #gBody .mg-spread .ih-category-tabs {
-    margin: 6px 0px 8px 0px !important;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-page-im3-l {
+    grid-template-columns: 158px minmax(0, 1fr);
   }
-  #gBody .mg-spread .ih-cat-tab {
-    min-width: 0px !important;
-    padding: 5px 10px !important;
-    font-size: 11.9px !important;
-  }
-  #gBody .mg-spread .ih-cat-tab.active {
-    padding: 5px 11px !important;
-  }
-  #gBody .mg-chk-grid {
-    grid-template-columns: 1fr;
-  }
-  #gBody .mg-chk-grid .ih-check-row:nth-last-child(-n+2) {
-    border-bottom: 1px solid var(--mg-line);
-  }
-  #gBody .mg-chk-grid .ih-check-row:last-child {
-    border-bottom: 0px;
-  }
-  #gBody .mg-fq,
-  #gBody .mg-fq.mg-fq-r,
-  #gBody .mg-ans-grid,
-  #gBody .mg-cheat-g2,
-  #gBody .mg-combo-grid,
-  #gBody .mg-step-grid {
-    grid-template-columns: 1fr;
-  }
-  #gBody .mg-fq-ph {
-    height: 130px;
-  }
-  #gBody .mg-step-cell,
-  #gBody .mg-step-cell:nth-child(even) {
-    padding: 10px 0px;
-    border-left: 0px;
-  }
-  #gBody .mg-step-cell:nth-last-child(-n+2) {
-    border-bottom: 1px solid var(--mg-line);
-  }
-  #gBody .mg-step-cell:last-child {
-    border-bottom: 0px;
+  #sc-guide[data-mode="opic"] #gBody .mg-pdf-vp.is-pdf-mobile .mg-im3-strip {
+    height: auto;
+    min-height: 100%;
   }
 }
 </style>
@@ -8038,7 +8035,7 @@ html:not([data-theme="light"]) #sc-quiz:not(:has(.qzdone)) #qzCard,html:not([dat
 #sc-history .tsr-radc .tsr-rad{margin-top:14px}
 
 /* ===== 2026-12-23 ocan-v119 데스크톱 V4 · 모바일 통합 OCTC 개편 (사진1 시안 100% + 로고 보라색 OCTC + Noto Sans + 좌측 화이트 탭바) ===== */
-.tabbar .tb-brand,.tabbar .tb-exam,.tabbar .tb-set-rail,.tabbar .tb-coach,#xmvW .wnav{display:none}
+.tabbar .tb-brand,.tabbar .tb-exam,.tabbar .tb-voc,.tabbar .tb-set-rail,.tabbar .tb-coach,#xmvW .wnav{display:none}
 #ocv h1.octt b{color:#6656B2;font-weight:800}
 html:not([data-theme="light"]) #ocv h1.octt b{color:#A79CE0}
 
@@ -8152,9 +8149,12 @@ html:not([data-theme="light"]) :is(#xmv,#xmvF,#xmvL,#xmvC,#xmvW) .xv-icwrap{colo
   /* 기본 4탭 (타이틀로 · OCTC · 맞춤 컨설팅 · 실전 모의고사) + 앱 통일 아이콘(.tbn) + 하단 설정 */
   html:not(.shell-guide):not(.shell-consult):not(.shell-coach) .tabbar .tb-nav{display:flex;flex-direction:column;gap:4px;width:100%}
   html .tabbar .tb-nav .tb-set{display:none!important}
-  html .tabbar .tb-exam{display:flex}
+  html .tabbar .tb-exam,html .tabbar .tb-voc{display:flex}
+  html .tabbar .tb-voc[hidden]{display:none!important}
   html .tabbar .tbi:has(svg.tbn) svg:not(.tbn){display:none}
   html .tabbar .tbi svg.tbn{display:block;width:19px;height:19px;fill:currentColor;stroke:none}
+  html .tabbar .tbi svg.tbn.tbn-stroke{fill:none;stroke:currentColor}
+  html:not([data-theme="light"]) .tabbar .tbi svg.tbn.tbn-stroke path[fill="#FFFFFF"]{fill:var(--panel)}
   html:not(.shell-guide) .tabbar .tb-nav .tb,html .tabbar .tb-set-rail{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;width:100%;height:42px;margin:0;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#55586B;font-size:14px;font-weight:600;letter-spacing:-0.3px;transition:background .16s,color .16s}
   html:not(.shell-guide) .tabbar .tb-nav .tb:hover,html .tabbar .tb-set-rail:hover{background:#F1F2F6;color:#171821}
   html:not(.shell-guide) .tabbar .tb-nav .tb.on{background:#F1F2F6;color:#171821;font-weight:800;border:0}
@@ -25484,9 +25484,8 @@ window.koOf = function (en) {
 
       +   '<div class="mg-ans-bar">'
       +     '<div class="mg-ans-btns">'
-      +       '<button type="button" class="ih-btn-pill ih-ans-toggle" aria-expanded="true" aria-controls="' + esc(ansId) + '">모범답안 닫기</button>'
-      +       '<button type="button" class="ih-btn-pill-outline" data-catdrill="' + esc(q.id + ':' + c.id) + '">문장 스피드 연습</button>'
-      +       '<button type="button" class="ih-btn-pill-outline" data-ansdrill="' + esc(q.id + ':' + c.id) + '">한 문장씩 스피킹퀴즈</button>'
+      +       '<button type="button" class="ih-btn-pill-outline ih-btn-with-tri" data-catdrill="' + esc(q.id + ':' + c.id) + '"><span>문장 스피드 연습</span><svg class="ih-play-tri" width="8.5" height="9.5" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M1.4 1.1 9.6 6l-8.2 4.9Z"/></svg></button>'
+      +       '<button type="button" class="ih-btn-pill-outline ih-btn-with-tri" data-ansdrill="' + esc(q.id + ':' + c.id) + '"><span>한 문장씩 스피킹퀴즈</span><svg class="ih-play-tri" width="8.5" height="9.5" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M1.4 1.1 9.6 6l-8.2 4.9Z"/></svg></button>'
       +     '</div>'
       +     '<button type="button" class="ih-ans-play-text" data-ansplay="' + esc(q.id + ':' + c.id) + '">모범답안 전체 듣기</button>'
       +   '</div>'
@@ -25939,7 +25938,192 @@ window.koOf = function (en) {
       if (msg) msg.textContent = '적용 완료 · 이제 모의고사를 시작하면 국룰 서베이 조합에서 출제됩니다.';
       if (window.toast) window.toast('추천 국룰 서베이 조합이 내 설문에 적용되었습니다.');
     };
+
+    mountMobilePdfStage(body);
   }
+
+  /* ===== 교재 내 드래그·텍스트 선택 전면 금지 + 모바일(<=700px) PDF 깔 2단 한 페이지 유지 및 핀치 확대 스테이지 ===== */
+  (function lockGuideDragAndSelect() {
+    var blockIfGuide = function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (!t.closest('#sc-guide')) return;
+      if (t.closest('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+    };
+    document.addEventListener('dragstart', blockIfGuide, true);
+    document.addEventListener('selectstart', blockIfGuide, true);
+  })();
+
+  var pdfResizeObs = null;
+  var activePdfSync = null;
+
+  function mountMobilePdfStage(body) {
+    if (!body) return;
+    var sc = $('sc-guide');
+    if (sc && sc.dataset.mode === 'toss') return;
+    var spread = body.querySelector('.mg-spread');
+    if (!spread) return;
+
+    var vp = body.querySelector('.mg-pdf-vp');
+    var sizer = body.querySelector('.mg-pdf-sizer');
+    if (!vp) {
+      vp = document.createElement('div');
+      vp.className = 'mg-pdf-vp';
+      sizer = document.createElement('div');
+      sizer.className = 'mg-pdf-sizer';
+      spread.parentNode.insertBefore(vp, spread);
+      sizer.appendChild(spread);
+      vp.appendChild(sizer);
+    }
+
+    var PDF_W = 664;
+    var userZoom = 1;
+    var baseScale = 1;
+    var effScale = 1;
+
+    function isMobilePdf() {
+      var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+      var scEl = $('sc-guide');
+      return w <= 700 && (!scEl || scEl.dataset.mode !== 'toss');
+    }
+
+    function clampZoom(z) {
+      return Math.max(1, Math.min(3.2, z));
+    }
+
+    function syncLayout() {
+      if (!spread.isConnected) return;
+      if (!isMobilePdf()) {
+        userZoom = 1;
+        vp.classList.remove('is-pdf-mobile', 'is-pdf-zoomed');
+        sizer.style.width = '';
+        sizer.style.height = '';
+        spread.style.width = '';
+        spread.style.transform = '';
+        spread.style.transformOrigin = '';
+        return;
+      }
+      vp.classList.add('is-pdf-mobile');
+      vp.classList.toggle('is-pdf-zoomed', userZoom > 1.01);
+      var availW = vp.clientWidth || Math.max(300, (document.documentElement.clientWidth || 390) - 16);
+      baseScale = availW / PDF_W;
+      effScale = baseScale * userZoom;
+
+      spread.style.width = PDF_W + 'px';
+      spread.style.transformOrigin = '0 0';
+      spread.style.transform = 'scale(' + effScale.toFixed(5) + ')';
+
+      var rawH = spread.offsetHeight || spread.scrollHeight || 900;
+      sizer.style.width = Math.round(PDF_W * effScale) + 'px';
+      sizer.style.height = Math.ceil(rawH * effScale) + 'px';
+    }
+
+    function setZoomAt(nextZoom, clientX, clientY) {
+      if (!isMobilePdf()) return;
+      var prevScale = effScale || baseScale || 1;
+      var nz = clampZoom(nextZoom);
+      if (Math.abs(nz - userZoom) < 0.004) return;
+      var vpRect = vp.getBoundingClientRect();
+      var szRect = sizer.getBoundingClientRect();
+      var cx = (typeof clientX === 'number') ? clientX : (vpRect.left + vpRect.width / 2);
+      var cy = (typeof clientY === 'number') ? clientY : (vpRect.top + Math.min(260, window.innerHeight * 0.4));
+      var docX = (vp.scrollLeft + (cx - vpRect.left)) / prevScale;
+      var docY = (cy - szRect.top) / prevScale;
+
+      userZoom = nz;
+      syncLayout();
+
+      var newScale = effScale;
+      vp.scrollLeft = Math.max(0, Math.round(docX * newScale - (cx - vpRect.left)));
+      var newSzRect = sizer.getBoundingClientRect();
+      var dy = (newSzRect.top + docY * newScale) - cy;
+      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+    }
+
+    vp.__setPdfZoom = function (z, cx, cy) {
+      setZoomAt(z, cx, cy);
+      return { userZoom: userZoom, baseScale: baseScale, effScale: effScale };
+    };
+    vp.__getPdfState = function () {
+      return { userZoom: userZoom, baseScale: baseScale, effScale: effScale, pdfWidth: PDF_W };
+    };
+
+    /* 두 손가락 핀치 확대·축소 + 더블탭 확대(1.0x <-> 1.85x) + 트랙패드 Ctrl 휠 확대 */
+    var pinchStartDist = 0;
+    var pinchStartZoom = 1;
+    var lastTapTime = 0;
+    var lastTapX = 0, lastTapY = 0;
+
+    function touchDist(t0, t1) {
+      var dx = t0.clientX - t1.clientX, dy = t0.clientY - t1.clientY;
+      return Math.hypot ? Math.hypot(dx, dy) : Math.sqrt(dx * dx + dy * dy);
+    }
+
+    vp.addEventListener('touchstart', function (e) {
+      if (!isMobilePdf()) return;
+      if (e.touches && e.touches.length === 2) {
+        pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+        pinchStartZoom = userZoom;
+      }
+    }, { passive: true });
+
+    vp.addEventListener('touchmove', function (e) {
+      if (!isMobilePdf()) return;
+      if (e.touches && e.touches.length === 2 && pinchStartDist > 8) {
+        e.preventDefault();
+        var d = touchDist(e.touches[0], e.touches[1]);
+        var mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        setZoomAt(pinchStartZoom * (d / pinchStartDist), mx, my);
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchend', function (e) {
+      if (!isMobilePdf()) return;
+      if (!e.touches || e.touches.length < 2) pinchStartDist = 0;
+      if (e.changedTouches && e.changedTouches.length === 1 && (!e.touches || e.touches.length === 0)) {
+        var t = e.changedTouches[0];
+        var hit = document.elementFromPoint ? document.elementFromPoint(t.clientX, t.clientY) : e.target;
+        if (hit && hit.closest && hit.closest('button, a, input, textarea, .ih-category-tabs, .xv-artadm, .oc-qtip-btn')) {
+          lastTapTime = 0;
+          return;
+        }
+        var now = Date.now();
+        if (now - lastTapTime < 280 && Math.abs(t.clientX - lastTapX) < 28 && Math.abs(t.clientY - lastTapY) < 28) {
+          lastTapTime = 0;
+          setZoomAt(userZoom > 1.15 ? 1 : 1.85, t.clientX, t.clientY);
+        } else {
+          lastTapTime = now;
+          lastTapX = t.clientX;
+          lastTapY = t.clientY;
+        }
+      }
+    }, { passive: true });
+
+    vp.addEventListener('wheel', function (e) {
+      if (!isMobilePdf() || !e.ctrlKey) return;
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.12 : 0.89;
+      setZoomAt(userZoom * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    if (pdfResizeObs) {
+      try { pdfResizeObs.disconnect(); } catch (e) {}
+    }
+    if (window.ResizeObserver) {
+      pdfResizeObs = new ResizeObserver(function () { syncLayout(); });
+      pdfResizeObs.observe(spread);
+    }
+    activePdfSync = syncLayout;
+    syncLayout();
+    requestAnimationFrame(syncLayout);
+    setTimeout(syncLayout, 120);
+  }
+
+  window.addEventListener('resize', function () {
+    if (activePdfSync) activePdfSync();
+  }, { passive: true });
 
   window.renderGuide = function (tab) {
     if (window.GUIDE_TABS && window.GUIDE_TABS[0] && window.GUIDE_TABS[0].id === 'q0') {
@@ -25954,7 +26138,7 @@ window.koOf = function (en) {
     if (tabLock(cur)) cur = latestOpenTab();
 
     var sc = $('sc-guide');
-    if (sc) sc.classList.remove('noselect');
+    if (sc) sc.classList.add('noselect');
 
     var gTabs = $('gTabs');
     if (gTabs) {
@@ -33600,7 +33784,17 @@ window.OCV_ART = {
     houseShellFallback: '<svg class="tbn" viewBox="671 350 325 325" fill="currentColor" aria-hidden="true"><path d="M833 419c7 0 12 3 18 8l91 74c5 4 7 9 7 16v131c0 8-5 13-13 13h-56c-8 0-12-5-12-13v-67c0-7-4-12-11-12h-47c-7 0-11 5-11 12v67c0 8-5 13-13 13h-56c-8 0-13-5-13-13V517c0-7 2-12 7-16l91-74c6-5 11-8 18-8zm0-55c6 0 11 2 16 6l53 43v-39c0-6 4-10 10-10h18c6 0 10 4 10 10v69l44 36c8 6 9 17 3 24-6 7-16 8-24 2L833 398 703 505c-8 6-18 5-24-2-6-7-5-18 3-24l135-109c5-4 10-6 16-6z"/></svg>',
     consultFallback: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="12.5" width="3.8" height="8.5" rx="1" fill="currentColor"/><rect x="10.1" y="10" width="3.8" height="11" rx="1" fill="currentColor"/><rect x="16.2" y="11.5" width="3.8" height="9.5" rx="1" fill="currentColor"/><path d="M3.5 10.2 9.4 4.8l4.1 3.7 6.8-6" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 2.5h4.1v4.1" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>'
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>',
+    vocShell: '<svg class="tbn tbn-stroke" viewBox="8 4 86 92" fill="none" aria-hidden="true">'
+      + '<rect x="16" y="16" width="60" height="72" rx="8" stroke="currentColor" stroke-width="5.6"/>'
+      + '<path d="M16 30.5H76" stroke="currentColor" stroke-width="5.4"/>'
+      + '<path d="M31 9.5V22M46 9.5V22M61 9.5V22" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/>'
+      + '<path d="M31 45.5H61M31 59H61M31 72.5H54" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/>'
+      + '<g transform="translate(50.5 79.5) rotate(-43)">'
+      +   '<path d="M0 0L11.5 -5.6H48.5A2 2 0 0 1 50.5 -3.6V3.6A2 2 0 0 1 48.5 5.6H11.5Z" fill="#FFFFFF" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>'
+      +   '<path d="M0 0L5.2 -2.5V2.5Z" fill="currentColor" stroke="none"/>'
+      +   '<path d="M11.5 -5.2V5.2M42.2 -5.2V5.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>'
+      + '</g></svg>'
   };
 
   var origHouseShellSvg = null;
@@ -33696,6 +33890,23 @@ window.OCV_ART = {
         if (tbtT && tbtT.textContent !== 'OCTC') tbtT.textContent = 'OCTC';
         tbTrain.setAttribute('title', 'OCTC');
       }
+      /* PC 좌측 탭 '실전 모의고사' 바로 아래에 '단어장' 탭 버튼 추가 (src/93d_shell.js 무수정) */
+      var tbExam = document.querySelector('#tabbar .tb-nav .tb-exam');
+      var tbVoc = document.querySelector('#tabbar .tb-nav .tb-voc');
+      if (tbExam && !tbVoc) {
+        tbVoc = document.createElement('button');
+        tbVoc.type = 'button';
+        tbVoc.className = 'tb tb-voc';
+        tbVoc.setAttribute('data-tab', 'voc');
+        tbVoc.setAttribute('title', '단어장');
+        tbVoc.setAttribute('aria-label', '단어장');
+        tbVoc.innerHTML = '<span class="tbi">' + IC.vocShell + '</span><span class="tbt">단어장</span>';
+        tbExam.insertAdjacentElement('afterend', tbVoc);
+      }
+      if (tbVoc) tbVoc.hidden = false;
+    } else {
+      var tbVocToss = document.querySelector('#tabbar .tb-nav .tb-voc');
+      if (tbVocToss) tbVocToss.hidden = true;
     }
 
     /* 3) 활성 탭 상태 반영 */
@@ -33703,6 +33914,17 @@ window.OCV_ART = {
     if (!id) {
       var curOn = document.querySelector('section.screen.on');
       id = curOn ? curOn.id : '';
+    }
+    var tvocEl = $('sc-tvoc');
+    var isOpicVoc = !isToss() && id === 'sc-tvoc' && !!(tvocEl && tvocEl.classList.contains('ovoc-on'));
+    var tbVocNow = document.querySelector('#tabbar .tb-nav .tb-voc');
+    if (tbVocNow) {
+      tbVocNow.classList.toggle('on', isOpicVoc);
+      if (isOpicVoc) {
+        document.querySelectorAll('#tabbar .tb-nav .tb:not(.tb-voc)').forEach(function (b) {
+          b.classList.remove('on');
+        });
+      }
     }
     var isAnalysis = (id === 'sc-consult' || id === 'sc-history' || id === 'sc-thistory' || id === 'sc-result' || id === 'sc-tresult');
     var isTrain = !isAnalysis;
@@ -33805,7 +34027,7 @@ window.OCV_ART = {
   };
   $('ocvNavSet').onclick = openSettings;
 
-  /* PC #tabbar 의 '다짐'(data-tab="home") 클릭을 캡처 단계에서 가로채어 타이틀 이동 대신 다짐장을 즉시 오픈 */
+  /* PC #tabbar 의 '다짐'(data-tab="home") 및 '단어장'(data-tab="voc") 클릭을 캡처 단계에서 가로채어 연결 */
   document.addEventListener('click', function (e) {
     if (isToss()) return;
     var hb = e.target && e.target.closest ? e.target.closest('#tabbar .tb[data-tab="home"]') : null;
@@ -33814,6 +34036,15 @@ window.OCV_ART = {
       e.stopImmediatePropagation();
       e.stopPropagation();
       openGoals();
+      return;
+    }
+    var vb = e.target && e.target.closest ? e.target.closest('#tabbar .tb[data-tab="voc"]') : null;
+    if (vb) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      if (window.openOpicVoc) window.openOpicVoc();
+      syncTabsAndIcons('sc-tvoc');
     }
   }, true);
 
@@ -52407,7 +52638,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
         + '<div class="ocs-od-stage" data-od-kind="teary">' + tearySvg() + '</div>'
         + '<div class="ocs-pop-card"><div class="ocs-pop-in">'
         +   '<span class="ocs-pop-pill">오달이 쪼끔 서운함 · 프레임 보관 완료</span>'
-        +   '<p class="ocs-pop-speech">"에엥 지금 안 찍어...? 나 오늘 머리털도 예쁘게 빗고 기다렸는데 쪼끔 서운하당ㅠ 그래두 화장 잘 먹구 기분 좋은 날 꼭 나랑 찍어줘야 해 약속!!"</p>'
+        +   '<p class="ocs-pop-speech">"에엥 지금 안 찍어...? 나 오늘 머리털도 예쁘게 빗고 기다렸는데 쪼끔 서운하당ㅠ 그래두 기분 좋은 날 꼭 나랑 찍어줘야 해 약속!!"</p>'
         +   '<button type="button" class="ocs-pop-cta" data-ocs-act="shoot-now">마음바꿨어 지금 바로 찍자!</button>'
         +   '<button type="button" class="ocs-pop-later" data-ocs-act="promise-later">약속할게! 이따 꼭 찍자</button>'
         + '</div></div></div>';
