@@ -1,6 +1,6 @@
 /* OCansPic PWA Service Worker : network-first no-store for HTML documents, cache fallback offline */
-const VER = 'ocan-v140';
-const SHELL = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/media/odari-lounge-poster.webp?v=175'];
+const VER = 'ocan-v141';
+const SHELL = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/media/odari-lounge-poster.webp?v=179'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VER).then(async (c) => {
     await c.addAll(SHELL);
