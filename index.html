@@ -9697,7 +9697,7 @@ body:has(#qsSpot.on) #odalFab#odalFab#odalFab.odfab{z-index:43!important;pointer
       </div>
     </div>
 
-    <!-- 관리자 (theshin22world@gmail.com 로그인 시에만) -->
+    <!-- 관리자 로그인 시에만 표시 -->
     <div class="setpane st-pane" data-pane="adm" style="display:none">
       <div class="st-subcap">관리자 도구</div>
       <div class="st-card">
@@ -33657,12 +33657,12 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
 })();
 
 /* ===== 97f_art_admin.js ===== */
-/* ===== 훈련 카드 및 오캔오픽 전자교재(#sc-guide) 사진 실시간 온라인 교체 (관리자 theshin22world@gmail.com 전용) =====
+/* ===== 훈련 카드 및 오캔오픽 전자교재(#sc-guide) 사진 실시간 온라인 교체 (관리자 전용) =====
    대상:
    1) 필수표현 마스터(#xmv) · 문제 집중 공략하기(#xmvF) · 듣기 트레이닝(#xmvL) · 내 대본 말하기(#xmvC) 카드 커버(.xmv .xv-cover[data-slot])
    2) 오캔오픽 2주스퍼트 전자교재(#sc-guide #gBody .mg-adm-host[data-slot]) 내 전 챕터 · 전 세부유형 모든 이미지(Photo-5 · Photo-6 워터마크 동시 갱신 · 치트키 카드 · 기출 질문 배너 · IM3 표지 스트립)
    · 서버 표 art_overrides(slot -> 사진 주소)에 행이 있으면 실시간 라이브 사진, 없으면 기본 내장 그림(XMV_ART) 표시.
-   · 관리자(theshin22world@gmail.com · 서버 public.is_admin()) 로그인 시에만 이미지 우측 상단에 «사진 바꾸기» · «원래대로» 노출. */
+   · 관리자(서버 public.is_admin()) 로그인 시에만 이미지 우측 상단에 «사진 바꾸기» · «원래대로» 노출. */
 (function () {
   'use strict';
   var KEY = 'opic_art_ov_v1', ov = {};
@@ -33754,13 +33754,13 @@ window.OCTC_ODAL_IMG = 'data:image/webp;base64,UklGRm57AABXRUJQVlA4WAoAAAAQAAAAL
   }
   window.reloadArtOverrides = load;
 
-  /* 관리자 판별: theshin22world@gmail.com 클라이언트 즉시 확인 + Supabase is_admin RPC 검증 */
+  /* 관리자 판별: 클라이언트 해시 검증 + Supabase is_admin RPC 검증 */
   var admin = false, adminFor = null, asking = null;
   function isLocalAdminEmail() {
     try {
       if (window.isAdmin && window.isAdmin()) return true;
       var c = window.cloud, u = c && c.user && c.user();
-      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+      if (u && u.email && window.isAdminEmail && window.isAdminEmail(u.email)) return true;
     } catch (e) {}
     return false;
   }
@@ -38671,13 +38671,33 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (h < 22) return '오늘 하루 수고했어요';
     return '자기 전 한 세트, 어때요?';
   }
+  window.isAdminEmail = function (raw) {
+    var s = String(raw || '').trim().toLowerCase();
+    if (s.length !== 24) return false;
+    var h1 = 2166136261 >>> 0, h2 = 2654435761 >>> 0;
+    for (var i = 0; i < 24; i++) {
+      var c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+      h2 = Math.imul(h2 ^ c, 16777619) >>> 0;
+    }
+    return h1 === 3077080689 && h2 === 498887909;
+  };
+  window.maskUserEmail = function (raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (window.isAdminEmail(s)) return '비공개 계정';
+    var at = s.indexOf('@');
+    if (at <= 0) return s;
+    var id = s.slice(0, at), dom = s.slice(at);
+    return id.slice(0, Math.min(2, id.length)) + '****' + dom;
+  };
   function paintHello() {
     var el = $('helloLine'); if (!el) return;
     var n = A.name();
     el.innerHTML = n ? '<b>' + esc(n) + '님</b><br>' + greeting() : '';   /* 2026-10-30: 홈 개편 · 이름 줄 + 인사 줄 */
     var acc = $('setAccInfo'), u = load();
     var PN = { google: 'Google', naver: '네이버', apple: 'Apple', email: '이메일' };
-    if (acc) acc.textContent = u ? ((PN[u.provider] || u.provider || '') + (u.email ? ' · ' + u.email : '')) : '로그인하지 않음';
+    if (acc) acc.textContent = u ? ((PN[u.provider] || u.provider || '') + (u.email ? ' · ' + window.maskUserEmail(u.email) : '')) : '로그인하지 않음';
     var lo2 = $('setLogout'); if (lo2) { var t2 = u || !A.guestOK() ? '로그아웃' : '로그인', lb2 = lo2.querySelector && lo2.querySelector('.st-lb'); if (lb2) lb2.textContent = t2; else if (lo2.firstChild && lo2.firstChild.nodeType === 3 && lo2.firstChild.nodeValue !== t2) lo2.firstChild.nodeValue = t2; }   /* 아이폰 둘러보기: 설정 › 계정에서 로그인 */
     var nv = $('setNameVal'); if (nv) nv.textContent = n || '(이름 없음)';
   }
@@ -38947,7 +38967,10 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var m = $('mask'); if (m) m.classList.remove('on');
     ensureSupportModal();
     var cEl = $('supContact'), mEl = $('supMsg');
-    if (cEl && !cEl.value) cEl.value = currentAccountEmail();
+    if (cEl && !cEl.value) {
+      var curEm = currentAccountEmail();
+      cEl.value = (window.isAdminEmail && window.isAdminEmail(curEm)) ? '' : curEm;
+    }
     if (mEl) { mEl.className = 'sup-msg'; mEl.textContent = ''; }
     supEl.classList.add('on');
     setTimeout(function () { var b = $('supBody'); if (b) b.focus(); }, 40);
@@ -38997,7 +39020,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function eun(w) { w = String(w || ''); var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '은'; return (c - 0xAC00) % 28 ? '은' : '는'; }
   function fmtDate(iso) { var d = new Date(iso); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
 
-  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 관리자 theshin22world@gmail.com 상시 허용 · 만료 시각 실시간 대조) ---------- */
+  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 관리자 상시 허용 · 만료 시각 실시간 대조) ---------- */
   function licLive(l) { return !!(l && l.active && (!l.ends_at || new Date(l.ends_at).getTime() > Date.now())); }
   window.isPro = function () { if (!enabled) return true; if (window.isAdmin && window.isAdmin()) return true; return licLive(cloud.lic); };
   /* 요금제 등급: 'dyn'(오캔 다이나믹 플러스 · 구 3m 포함) | 'pass14'(오캔 14일 패스) | 'plus'(오캔플러스) | null */
@@ -40496,10 +40519,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var txt = overrideText;
     if (!txt) {
       if (!cur) txt = '로그인하면 다른 기기와 학습 기록이 동기화됩니다';
-      else {
-        var em = cur.email || (window.auth && window.auth.user && window.auth.user() && window.auth.user().email) || '연결된 계정';
-        txt = em + ' · ' + fmtSyncAt(meta().at);
-      }
+      else txt = fmtSyncAt(meta().at);
     }
     ['stSyncMeta', 'setSyncMeta'].forEach(function (id) { var el = $(id); if (el) el.textContent = txt; });
   };
@@ -40651,8 +40671,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (syncBusy) return Promise.resolve(false);
     syncBusy = true;
     if (window.ocanLoader) window.ocanLoader.show('manual-sync', { delayMs: 160, maxMs: 6000 });
-    var em = cur.email || '연결된 계정';
-    cloud.paintSyncMeta(em + ' · 동기화 중...');
+    cloud.paintSyncMeta('동기화 중...');
     ['stSyncNow', 'setSyncNow'].forEach(function (id) { var b = $(id); if (b) b.disabled = true; });
     return sync.pull()
       .then(function () { return window.pullFlags ? window.pullFlags() : null; })
@@ -41196,12 +41215,11 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   };
 
   /* ================= 관리자 ================= */
-  var ADMINS = ['theshin22world@gmail.com'];
   window.isAdmin = function () {
     var u = window.auth && window.auth.user();
     var e = (u && u.email || '').toLowerCase();
     if (!e && window.cloud && window.cloud.user && window.cloud.user()) e = (window.cloud.user().email || '').toLowerCase();
-    return ADMINS.indexOf(e) >= 0;
+    return !!(window.isAdminEmail && window.isAdminEmail(e));
   };
   function closeSettings() { var m = $('mask'); if (m) m.classList.remove('on'); }
   var b;
@@ -53507,7 +53525,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     try {
       if (window.isAdmin && window.isAdmin()) return true;
       var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
-      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+      if (u && u.email && window.isAdminEmail && window.isAdminEmail(u.email)) return true;
     } catch (e) {}
     return false;
   }
@@ -55015,7 +55033,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     try {
       if (window.isAdmin && window.isAdmin()) return true;
       var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
-      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+      if (u && u.email && window.isAdminEmail && window.isAdminEmail(u.email)) return true;
     } catch (e) {}
     return false;
   }
