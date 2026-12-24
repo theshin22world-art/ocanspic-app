@@ -35677,11 +35677,15 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     var odSrc = window.OC_TRACK_ODARI_URI || '';
     var STAMP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14v2H5zM7 15h10l1 4H6zM10 15V9.5a2 2 0 1 1 4 0V15"/></svg>';
     var hidePartner = !!(window.ocanSecretRewards && window.ocanSecretRewards.isPartnerRegistered && window.ocanSecretRewards.isPartnerRegistered());
+    var srSum = (window.ocanSecretRewards && window.ocanSecretRewards.getMissionSummary) ? window.ocanSecretRewards.getMissionSummary() : null;
+    var canSecret = !!(srSum && srSum.anyUnlocked);
+    var lockCls = canSecret ? '' : ' is-locked';
+    var lockAria = canSecret ? '' : ' aria-disabled="true"';
     var boastHtml = '<div class="r2-boast-wrap">'
       + '<button type="button" class="r2-boast-btn" id="r2BoastBtn" aria-expanded="false">자랑하기</button>'
       + '<div class="r2-boast-menu" id="r2BoastMenu" hidden>'
-      +   '<button type="button" class="r2-boast-item is-bold" data-boast-act="photo">오달이와 기념사진</button>'
-      +   (hidePartner ? '' : '<button type="button" class="r2-boast-item is-bold" data-boast-act="partner">오캔 파트너스</button>')
+      +   '<button type="button" class="r2-boast-item is-bold' + lockCls + '" data-boast-act="photo"' + lockAria + '>오달이와 기념사진</button>'
+      +   (hidePartner ? '' : '<button type="button" class="r2-boast-item is-bold' + lockCls + '" data-boast-act="partner"' + lockAria + '>오캔 파트너스</button>')
       +   '<button type="button" class="r2-boast-item" data-boast-act="coupon">도장만 저장하기</button>'
       + '</div></div>';
     return '<div class="r2-stamp-zone">'
@@ -36041,11 +36045,16 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
         if (act === 'photo') {
           var sm = SR.getMissionSummary();
           if (!sm.anyUnlocked) {
-            if (window.toast) window.toast('7일 연속 학습 · 14일 연속 학습 · 14일 도장 올클리어 달성 시 오달이와 기념사진 프레임이 열려요!');
+            if (window.toast) window.toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 시 오달이와 기념사진 프레임이 열려요!');
             return;
           }
           SR.openPhotoBooth();
         } else if (act === 'partner') {
+          var smP = SR.getMissionSummary();
+          if (!smP.anyUnlocked && !(SR.isPartnerRegistered && SR.isPartnerRegistered())) {
+            if (window.toast) window.toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 회원만 오캔 파트너스를 신청할 수 있어요!');
+            return;
+          }
           SR.openPartnersFlow({
             onRegistered: function () {
               if (window.renderConsult) window.renderConsult('track');
@@ -38499,9 +38508,9 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
   function eun(w) { w = String(w || ''); var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '은'; return (c - 0xAC00) % 28 ? '은' : '는'; }
   function fmtDate(iso) { var d = new Date(iso); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
 
-  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 만료 시각 실시간 대조) ---------- */
+  /* ---------- 이용권 판정 (로컬 모드 = 제한 없음 · 관리자 theshin22world@gmail.com 상시 허용 · 만료 시각 실시간 대조) ---------- */
   function licLive(l) { return !!(l && l.active && (!l.ends_at || new Date(l.ends_at).getTime() > Date.now())); }
-  window.isPro = function () { if (!enabled) return true; return licLive(cloud.lic); };
+  window.isPro = function () { if (!enabled) return true; if (window.isAdmin && window.isAdmin()) return true; return licLive(cloud.lic); };
   /* 요금제 등급: 'dyn'(오캔 다이나믹 플러스 · 구 3m 포함) | 'pass14'(오캔 14일 패스) | 'plus'(오캔플러스) | null */
   window.planTier = function () { if (!enabled) return 'dyn'; var l = cloud.lic; if (!licLive(l)) return null; if (l.plan === 'pass14' || l.tier === 'pass14') return 'pass14'; return l.tier || ((l.plan === 'plus' || l.plan === 'pass28') ? 'plus' : 'dyn'); };
   window.isDynamic = function () { return window.planTier() === 'dyn'; };
@@ -52852,6 +52861,15 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     return !!(p && p.code && p.registeredAt);
   }
 
+  function isSecretAdmin() {
+    try {
+      if (window.isAdmin && window.isAdmin()) return true;
+      var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
+      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+    } catch (e) {}
+    return false;
+  }
+
   function getNickNoHonorific() {
     var raw = '';
     try { raw = (window.store && window.store.s && window.store.s().userName) || ''; } catch (e) {}
@@ -52889,16 +52907,20 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function getMissionSummary() {
     var st = syncUnlocks();
+    var adm = isSecretAdmin();
     var keys = ['m7', 'm14', 'mAll'];
-    var unlockedList = keys.filter(function (k) { return !!st.unlocked[k]; });
-    var clearList = keys.filter(function (k) { return !!(st.shotClear[k] || st.unlocked[k]); });
+    var effUnlocked = adm
+      ? { m7: st.unlocked.m7 || 1, m14: st.unlocked.m14 || 1, mAll: st.unlocked.mAll || 1 }
+      : st.unlocked;
+    var unlockedList = keys.filter(function (k) { return !!effUnlocked[k]; });
     return {
-      unlocked: st.unlocked,
+      unlocked: effUnlocked,
       shotClear: st.shotClear,
       unlockedCount: unlockedList.length,
       clearCount: unlockedList.length,
       firstUnlocked: unlockedList[0] || 'm7',
-      anyUnlocked: unlockedList.length > 0
+      anyUnlocked: unlockedList.length > 0,
+      adminBypass: adm
     };
   }
 
@@ -52984,6 +53006,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       + '.rp2 .r2-boast-menu[hidden]{display:none!important}'
       + 'html .rp2 button.r2-boast-item{width:100%;border:0;background:transparent;padding:8px 11px;border-radius:7px;text-align:left;font:500 12.8px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:#222634;cursor:pointer;white-space:nowrap}'
       + 'html .rp2 button.r2-boast-item.is-bold{font-weight:800;color:#151823}'
+      + 'html .rp2 button.r2-boast-item.is-locked{opacity:0.44}'
       + 'html .rp2 button.r2-boast-item:hover{background:#F4F5F9}'
       + 'html .rp2 button.r2-dg-photobtn{height:34px;padding:0 13px;border:.75px solid #DCE0EA;border-radius:999px;background:#FFFFFF;color:#171923;font:700 12.4px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-0.025em;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}'
       + 'html .rp2 button.r2-dg-photobtn:hover{border-color:#20213B}'
@@ -53210,6 +53233,10 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     opts = opts || {};
     closePhotoBooth();
     var sum = getMissionSummary();
+    if (!sum.anyUnlocked && !opts.allowPreview) {
+      toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 시 오달이와 기념사진 프레임이 열려요!');
+      return null;
+    }
     var curMission = (initMission && MISSION_META[initMission] && (sum.unlocked[initMission] || opts.allowPreview))
       ? initMission
       : (sum.anyUnlocked ? sum.firstUnlocked : 'm7');
@@ -53502,6 +53529,11 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     opts = opts || {};
     closePartnersFlow();
     var existing = loadPartner();
+    var sum = getMissionSummary();
+    if (!sum.anyUnlocked && !(existing && existing.code)) {
+      toast('7일 · 14일 연속 출석 또는 오달이 14일 PASS 달성 회원만 오캔 파트너스를 신청할 수 있어요!');
+      return null;
+    }
     var step = (existing && existing.code) ? 3 : 1;
 
     var mask = document.createElement('div');
@@ -53636,6 +53668,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     closePartnersFlow: closePartnersFlow,
     exportStampCouponOnlyPng: exportStampCouponOnlyPng,
     isPartnerRegistered: isPartnerRegistered,
+    isSecretAdmin: isSecretAdmin,
     getMissionSummary: getMissionSummary,
     checkAndTriggerMilestone: checkAndTriggerMilestone,
     smilingSvg: smilingSvg,
@@ -54336,8 +54369,16 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   function canUse(n) { return (window.isPro && window.isPro()) || trialOK(n) || P.test(); }
   /* 2026-11-27 Day 1 무료 열람 버그: 이용권 확인이 open() 입구에만 있어서, 코칭 화면 안의 «기세 몰아서 Day 1 코칭 바로 열기»(openNext → render)가 그대로 통과했다.
      다음 Day 열기 · 본문 그리기 · 바깥에서 부르는 goSub/goMain 모두 여기서 막는다 */
+  function isCoachAdmin() {
+    try {
+      if (window.isAdmin && window.isAdmin()) return true;
+      var u = (window.auth && window.auth.user && window.auth.user()) || (window.cloud && window.cloud.user && window.cloud.user());
+      if (u && u.email && String(u.email).toLowerCase() === 'theshin22world@gmail.com') return true;
+    } catch (e) {}
+    return false;
+  }
   function payGate(n) {
-    if (canUse(n)) return true;
+    if (isCoachAdmin() || canUse(n)) return true;
     if (window.requirePro) window.requirePro('오달이 일일 코칭', { momentum: !!(window.inTrial && window.inTrial()) });
     return false;
   }
@@ -55969,10 +56010,11 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   var viewN = null;
   function daySheet() {
     closeSheet();
-    var d = P.load(), today = P.day(), max = Math.max(d.max || 0, today), el = document.createElement('div'), h = ''; el.className = 'ocsheet';
+    var adm = isCoachAdmin();
+    var d = P.load(), today = P.day(), max = adm ? 14 : Math.max(d.max || 0, today), el = document.createElement('div'), h = ''; el.className = 'ocsheet';
     var ex = window.dday && window.dday.get ? window.dday.get() : '', dd = (ex && window.dday && window.dday.days) ? window.dday.days() : null;
-    var hasCheer = !!(d.cheerUnlocked || d.cheerSeenDate || (ex && dd === 0));
-    var hasAfter = !!(d.afterUnlocked || d.afterExamSeen || (ex && dd != null && dd < 0));
+    var hasCheer = !!(adm || d.cheerUnlocked || d.cheerSeenDate || (ex && dd === 0));
+    var hasAfter = !!(adm || d.afterUnlocked || d.afterExamSeen || (ex && dd != null && dd < 0));
     for (var i = 0; i <= Math.min(14, max); i++) {
       var isNowLesson = (curScene === 'lesson' && i === cur);
       h += '<button type="button" data-vd="' + i + '"' + (isNowLesson ? ' class="now"' : '') + '><span><b>Day ' + i + '</b>' + esc(DAYS[i].q + ' · ' + DAYS[i].title) + '</span>' + (P.st(i).main ? IC.chk : '') + '</button>';
@@ -56846,13 +56888,14 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
     bar.hidden = false;
     var st = P.st(n);
     var p1Ok = isP1Done(st);
+    var adm = isCoachAdmin();
     var dones = [p1Ok, isP2Done(st), isP3Done(st)];
     var btns = bar.querySelectorAll('[data-ocper]');
     Array.prototype.forEach.call(btns, function (b, idx) {
       var p = idx + 1;
       var dn = dones[idx];
       var isOn = (curPeriod === p);
-      var isLocked = (p >= 2 && !p1Ok);
+      var isLocked = (!adm && p >= 2 && !p1Ok);
       b.classList.toggle('on', isOn);
       b.classList.toggle('done', dn && !isOn);
       b.classList.toggle('locked', isLocked);
@@ -56864,7 +56907,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
 
   function switchPeriod(p) {
     p = Math.max(1, Math.min(3, +p || 1));
-    if (p >= 2 && cur != null && !isP1Done(P.st(cur))) {
+    if (!isCoachAdmin() && p >= 2 && cur != null && !isP1Done(P.st(cur))) {
       toast('1교시 수업을 끝까지 들어야 2교시로 넘어갈 수 있어요!');
       return;
     }
@@ -56883,7 +56926,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
       if (!b) return;
       var targetP = +b.dataset.ocper;
       if (targetP === curPeriod) return;
-      if (targetP >= 2 && cur != null && !isP1Done(P.st(cur))) {
+      if (!isCoachAdmin() && targetP >= 2 && cur != null && !isP1Done(P.st(cur))) {
         toast('1교시 수업을 끝까지 들어야 2교시로 넘어갈 수 있어요!');
         return;
       }
@@ -57668,7 +57711,7 @@ window.OCAN_ODALI_STAR_URI = "data:image/webp;base64,UklGRth/AQBXRUJQVlA4WAoAAAA
   window.startSingleCoachingExam = function (no, n) { flag(n); startSingle(no); };
   function goMainV2(n, i) {
     var D = DAYS[n], m = D.mains[i], st = P.st(n);
-    if (!st.guideRead) { toast('1교시 교재 정독부터 완료해 주세요'); switchPeriod(1, true); return; }
+    if (!isCoachAdmin() && !st.guideRead) { toast('1교시 교재 정독부터 완료해 주세요'); switchPeriod(1, true); return; }
     if (m.go === 'trial') { startCoachExam(n, 'trial'); return; }
     if (m.go === 'next') { if (st.main && openNextOK()) { window.scrollTo(0, 0); render(); } return; }
     if (showCooldownModal(n)) return;
