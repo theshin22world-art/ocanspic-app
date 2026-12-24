@@ -20836,21 +20836,21 @@ window.koOf = function (en) {
     }
     /* 이용권 배너 · 뱃지 */
     var ls = window.licState ? window.licState() : { s: 'none' };
-    var act = ls.s === 'active';
+    var act = ls.s === 'active', psd = ls.s === 'paused';
     if ($('stLicBadge')) {
-      $('stLicBadge').textContent = act ? '이용 중' : (ls.s === 'expired' ? '만료됨' : (ls.s === 'paused' ? '일시정지' : '체험 중'));
+      $('stLicBadge').textContent = act ? '이용 중' : (ls.s === 'expired' ? '만료됨' : (psd ? '일시정지' : '체험 중'));
       $('stLicBadge').classList.toggle('hi', act);
     }
-    if ($('stPassKicker')) $('stPassKicker').textContent = act ? '오캔스픽 이용권 활성 상태' : '목표 등급까지 학습을 이어가세요';
+    if ($('stPassKicker')) $('stPassKicker').textContent = act ? '오캔스픽 이용권 활성 상태' : (psd ? '구매자 전용 수강 일시정지 보관 중' : '목표 등급까지 학습을 이어가세요');
     if ($('stPassTitle')) {
       $('stPassTitle').innerHTML = act
         ? '제한없이 모든 훈련과<br>AI 채점을 이용 중이에요'
-        : '오캔스픽 패스로 전환하고,<br>제한없이 학습하세요';
+        : (psd ? ('남은 ' + (ls.days || 1) + '일이 차감 없이<br>안전하게 보관되어 있어요') : '오캔스픽 패스로 전환하고,<br>제한없이 학습하세요');
     }
     if ($('stPassCta')) {
       var buyBtn = $('setBuy');
-      var canBuy = !act && !(buyBtn && buyBtn.style.display === 'none');
-      $('stPassCta').textContent = act ? '내 이용권 상세보기' : (canBuy ? '무제한 학습 시작하기' : '이용권 상태 확인');
+      var canBuy = !act && !psd && !(buyBtn && buyBtn.style.display === 'none');
+      $('stPassCta').textContent = act ? '내 이용권 · 일시정지 관리' : (psd ? '일시정지 해제 · 이어서 시작' : (canBuy ? '무제한 학습 시작하기' : '이용권 상태 확인'));
     }
     if ($('stRestoreLb')) $('stRestoreLb').textContent = window.IS_IOS_APP ? '구매 복원' : '이용권 상태 새로고침';
     if ($('stAcctVal')) {
@@ -20905,7 +20905,7 @@ window.koOf = function (en) {
   if ($('stPassCta')) $('stPassCta').onclick = function () {
     var ls = window.licState ? window.licState() : { s: 'none' };
     var buyBtn = $('setBuy');
-    if (ls.s !== 'active' && buyBtn && buyBtn.style.display !== 'none') { buyBtn.click(); return; }
+    if (ls.s !== 'active' && ls.s !== 'paused' && buyBtn && buyBtn.style.display !== 'none') { buyBtn.click(); return; }
     showPane('acct');
   };
   if ($('stRowPred')) $('stRowPred').onclick = function () {
@@ -38735,7 +38735,19 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     render();
     m.classList.add('on');
   }
-  /* 무제한 연기 해제: odal-chat 함수가 남은 기간을 오늘부터 다시 붙인다 */
+  /* 무제한 연기 실행 · 해제: odal-chat 함수가 남은 기간을 보관하거나 오늘부터 다시 붙인다 */
+  window.licensePause = function () {
+    if (!sb) return Promise.resolve(false);
+    var p = sb.functions.invoke('odal-chat', { body: { kind: 'pause' } }).then(function (r) {
+      var d = r.data || {};
+      if (r.error || d.error) {
+        window.tell('일시정지를 적용하지 못했습니다.\n' + (d.message || d.error || (r.error && r.error.message) || ''));
+        return false;
+      }
+      return cloud.refreshLicense().then(function () { return true; });
+    }).catch(function (e) { window.tell('일시정지를 적용하지 못했습니다.\n' + (e && e.message || e)); return false; });
+    return window.ocanLoader ? window.ocanLoader.wrap('lic-pause', p, { delayMs: 80, maxMs: 8000 }) : p;
+  };
   window.licenseResume = function () {
     if (!sb) return Promise.resolve(false);
     var p = sb.functions.invoke('odal-chat', { body: { kind: 'resume' } }).then(function (r) {
@@ -42265,7 +42277,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     if (!licSec || !licSec.parentNode) return;
     var st = window.licState ? window.licState() : { s: 'none' };
     var sec = $('ocanPerksSec');
-    if (st.s !== 'active') {
+    if (st.s !== 'active' && st.s !== 'paused') {
       if (sec) sec.style.display = 'none';
       return;
     }
@@ -42276,7 +42288,43 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       licSec.parentNode.insertBefore(sec, licSec.nextSibling);
     }
     sec.style.display = '';
-    var p14 = isPass14Plan(), dyn = isDynPlan(), store = !!window.IS_STORE_APP;
+    var isPsd = st.s === 'paused';
+    var licObj = (window.cloud && window.cloud.lic) || {};
+    var p14 = isPsd ? (licObj.plan === 'pass14') : isPass14Plan();
+    var dyn = isPsd ? (licObj.plan !== 'pass14' && licObj.plan !== 'plus' && licObj.plan !== 'pass28') : isDynPlan();
+    var store = !!window.IS_STORE_APP;
+    var PAUSE_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+    var PLAY_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/></svg>';
+    var pauseRow = isPsd
+      ? '<button type="button" class="st-row" id="pkResumeLicBtn">'
+        + '<span class="st-ic c-teal">' + PLAY_IC + '</span>'
+        + '<span class="st-main"><span class="st-lb">수강 일시정지 해제 · 이어서 시작</span><small class="st-sub">남은 ' + (st.days || 1) + '일이 하루도 차감 없이 보관 중입니다</small></span>'
+        + '<span class="st-val hi">해제하기</span>'
+        + '<span class="st-ch">' + PERK_CHEV_SVG + '</span></button>'
+      : (dyn
+        ? '<button type="button" class="st-row" id="pkPauseLicBtn">'
+          + '<span class="st-ic c-indigo">' + PAUSE_IC + '</span>'
+          + '<span class="st-main"><span class="st-lb">구매자 전용 수강 일시정지</span><small class="st-sub">켜두면 다시 해제할 때까지 이용기간이 단 하루도 줄지 않습니다</small></span>'
+          + '<span class="st-val hi">일시정지 켜기</span>'
+          + '<span class="st-ch">' + PERK_CHEV_SVG + '</span></button>'
+        : '');
+    if (isPsd) {
+      sec.innerHTML = '<div class="st-sec-hd"><span class="st-sh">수강 일시정지 관리</span></div>'
+        + '<div class="st-card">' + pauseRow + '</div>';
+      if ($('pkResumeLicBtn')) $('pkResumeLicBtn').onclick = function () {
+        window.ask('보관 중인 남은 ' + (st.days || 1) + '일 이용권을 지금부터 다시 시작할까요?', '이어서 시작하기', '취소').then(function (ok) {
+          if (!ok || !window.licenseResume) return;
+          window.licenseResume().then(function (done) {
+            if (done) {
+              if (window.paintSantaHub) window.paintSantaHub();
+              paintPassPerks();
+              if (window.toast) window.toast('일시정지가 해제되어 오늘부터 남은 수강 기간이 다시 시작됩니다!');
+            }
+          });
+        });
+      };
+      return;
+    }
     var giftOk = !!(window.odalPlan && window.odalPlan.giftOpen && window.odalPlan.giftOpen());
     var exCap = (window.mockCap && window.mockCap.cap && window.mockCap.cap()) || (p14 ? PASS14_EXAM_CAP : null);
     var exUsed = (window.mockCap && window.mockCap.used && window.mockCap.used());
@@ -42309,6 +42357,7 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
     sec.innerHTML = '<div class="st-sec-hd"><span class="st-sh">제공 특전 · 이용 한도</span></div>'
       + quotaStrip
       + '<div class="st-card">'
+      + pauseRow
       + '<button type="button" class="st-row" id="pkMbBtn">'
       + '<span class="st-ic c-indigo">' + PERK_BOOK_SVG + '</span>'
       + '<span class="st-main"><span class="st-lb">영어면접 변환 마스터북 (PDF)</span><small class="st-sub">대기업 · 외국계 실전 면접 답변 변환 바이블</small></span>'
@@ -42322,6 +42371,18 @@ window.OC_SMILE_ODARI_URI = "data:image/webp;base64,UklGRr4eAABXRUJQVlA4WAoAAAAw
       + schRow
       + '</div>';
 
+    if ($('pkPauseLicBtn')) $('pkPauseLicBtn').onclick = function () {
+      window.ask('지금부터 수강 일시정지를 켜둘까요?\n다시 시작할 때까지 남은 이용기간이 단 하루도 줄어들지 않고 보관됩니다.', '일시정지 켜기', '취소').then(function (ok) {
+        if (!ok || !window.licensePause) return;
+        window.licensePause().then(function (done) {
+          if (done) {
+            if (window.paintSantaHub) window.paintSantaHub();
+            paintPassPerks();
+            if (window.toast) window.toast('수강 일시정지가 켜졌습니다. 원하시는 날 언제든 해제하고 시작하세요!');
+          }
+        });
+      });
+    };
     if ($('pkMbBtn')) $('pkMbBtn').onclick = function () {
       closeSettings();
       if (window.masterbook && typeof window.masterbook.open === 'function') window.masterbook.open();
