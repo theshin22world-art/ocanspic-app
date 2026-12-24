@@ -1,5 +1,5 @@
 /* OCansPic PWA Service Worker : network-first no-store for HTML documents, cache fallback offline */
-const VER = 'ocan-v143';
+const VER = 'ocan-v144';
 const SHELL = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/media/odari-lounge-poster.webp?v=179'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VER).then(async (c) => {
@@ -14,8 +14,12 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (e.request.headers.has('range') || /\.(webm|mp4)$/i.test(u.pathname)) return;
-  if (e.request.mode === 'navigate' || u.pathname === '/' || u.pathname.endsWith('.html')) {
+  if (u.pathname === '/' || u.pathname === '/index.html') {
     e.respondWith(fetch(e.request, { cache: 'no-store' }).then((r) => { const cp = r.clone(); caches.open(VER).then((c) => c.put('/', cp)); return r; }).catch(() => caches.match('/')));
+    return;
+  }
+  if (e.request.mode === 'navigate' || u.pathname.endsWith('.html')) {
+    e.respondWith(fetch(e.request, { cache: 'no-store' }).then((r) => { const cp = r.clone(); caches.open(VER).then((c) => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => { const cp = r.clone(); caches.open(VER).then((c) => c.put(e.request, cp)); return r; })));
